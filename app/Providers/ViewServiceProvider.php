@@ -149,8 +149,8 @@ class ViewServiceProvider extends ServiceProvider
                         ['text' => 'My Requests', 'url' => route('portal.documents.index'), 'icon' => 'list', 'active' => ['portal/documents']],
                     ]],
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
-                        ['text' => 'Book Appointment', 'url' => route('portal.advising.index'), 'icon' => 'plus', 'active' => ['portal/advising']],
-                        ['text' => 'My Appointments', 'url' => route('portal.advising.index').'#appointments-history', 'icon' => 'list'],
+                        ['text' => 'Book Appointment', 'url' => route('portal.advising.index', ['section' => 'booking']), 'icon' => 'plus'],
+                        ['text' => 'My Appointments', 'url' => route('portal.advising.index', ['section' => 'appointments']), 'icon' => 'list'],
                         ['text' => 'Document Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
                     ]],
                     ['text' => 'Certificate of Registration', 'url' => route('portal.cor.show'), 'icon' => 'file-badge'],
@@ -172,8 +172,8 @@ class ViewServiceProvider extends ServiceProvider
                     ['text' => 'Payment History', 'url' => route('portal.transactions.index'), 'icon' => 'receipt', 'active' => ['regex:#^portal/transactions(?:/|$)#']],
                     ...(AppointmentService::where('is_active', true)->whereJsonContains('eligible_roles', 'new_applicant')->exists() ? [[
                         'text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
-                            ['text' => 'Book Appointment', 'url' => route('portal.advising.index'), 'icon' => 'plus', 'active' => ['portal/advising']],
-                            ['text' => 'My Appointments', 'url' => route('portal.advising.index').'#appointments-history', 'icon' => 'list'],
+                            ['text' => 'Book Appointment', 'url' => route('portal.advising.index', ['section' => 'booking']), 'icon' => 'plus'],
+                            ['text' => 'My Appointments', 'url' => route('portal.advising.index', ['section' => 'appointments']), 'icon' => 'list'],
                         ],
                     ]] : []),
                     ['header' => 'SYSTEM'],
@@ -192,8 +192,8 @@ class ViewServiceProvider extends ServiceProvider
                     ]],
                     ['text' => 'Payment History', 'url' => route('portal.transactions.index'), 'icon' => 'receipt', 'active' => ['regex:#^portal/transactions(?:/|$)#']],
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
-                        ['text' => 'Book Appointment', 'url' => route('portal.advising.index'), 'icon' => 'plus', 'active' => ['portal/advising']],
-                        ['text' => 'My Appointments', 'url' => route('portal.advising.index').'#appointments-history', 'icon' => 'list'],
+                        ['text' => 'Book Appointment', 'url' => route('portal.advising.index', ['section' => 'booking']), 'icon' => 'plus'],
+                        ['text' => 'My Appointments', 'url' => route('portal.advising.index', ['section' => 'appointments']), 'icon' => 'list'],
                         ['text' => 'Document Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
                     ]],
                     ['header' => 'SYSTEM'],

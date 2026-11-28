@@ -39,16 +39,20 @@ class AppointmentServiceController extends Controller
 
     private function validated(Request $request, ?AppointmentService $service = null): array
     {
+        $roleRules = $request->boolean('is_active')
+            ? ['required', 'array', 'min:1']
+            : ['nullable', 'array'];
         $data = $request->validate([
             'name' => ['required', 'string', 'max:160', 'unique:appointment_services,name'.($service ? ','.$service->id : '')],
             'description' => ['nullable', 'string', 'max:2000'],
             'instructions' => ['nullable', 'string', 'max:4000'],
-            'eligible_roles' => ['required', 'array', 'min:1'],
+            'eligible_roles' => $roleRules,
             'eligible_roles.*' => ['required', 'distinct', 'in:'.implode(',', self::ROLES)],
             'is_active' => ['required', 'boolean'],
             'requires_approval' => ['required', 'boolean'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:65535'],
         ]);
+        $data['eligible_roles'] ??= [];
         $data['is_active'] = (bool) $data['is_active'];
         $data['requires_approval'] = (bool) $data['requires_approval'];
 

@@ -4,54 +4,64 @@
 @section('title', 'Appointment Requests')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
+    <div class="rg-appointment-page-heading">
         <div>
             <h4 class="mb-0 font-weight-bold u-text">{{ $kind === 'historical' ? 'Historical document appointments' : 'Registrar service appointments' }}</h4>
             <p class="mb-0 u-text-secondary-sm">{{ $kind === 'historical' ? 'Read-only appointment history; continue document and payment actions in their own workspaces.' : 'Manage in-person consultation requests and lifecycle.' }}</p>
         </div>
-        <a href="{{ route('registrar.appointments.slots') }}" class="btn btn-primary dtc-header-btn rg-manage-slots">
-            <i data-lucide="clock" class="mr-1"></i>
-            <span class="dtc-header-btn-label">Manage Slots</span>
-        </a>
-        <a href="{{ route('registrar.appointments.services.index') }}" class="btn btn-outline-primary ml-2">Manage services</a>
+        <nav class="rg-appointment-page-actions" aria-label="Appointment settings">
+            <a href="{{ route('registrar.appointments.slots') }}" class="btn btn-primary dtc-header-btn rg-manage-slots"><i data-lucide="clock" aria-hidden="true"></i><span class="dtc-header-btn-label">Manage slots</span></a>
+            <a href="{{ route('registrar.appointments.services.index') }}" class="btn btn-outline-primary">Manage services</a>
+        </nav>
     </div>
 @endsection
 
 @push('css')
 <link rel="stylesheet" href="{{ asset('css/dtc-filters.css') }}">
 <link rel="stylesheet" href="{{ asset('css/registrar-workspace.css') }}">
+<link rel="stylesheet" href="{{ asset('css/registrar-appointments-polish.css') }}">
 @endpush
 @section('content')
 <div class="registrar-workspace rg-appointments">
-<div class="card card-body mb-3">
-    <strong>{{ $kind === 'historical' ? 'Legacy records' : 'Consultation appointments' }}</strong>
-    <p class="mb-2">{{ $kind === 'historical' ? 'Historical document-related appointments remain readable here. Do not modify their appointment or financial history.' : 'Consultations are free. Document requests and walk-in collection are managed separately and do not need an appointment.' }}</p>
-    <a href="{{ route('registrar.appointments.index', ['kind' => $kind === 'historical' ? 'consultation' : 'historical']) }}">{{ $kind === 'historical' ? 'Open consultation appointments' : 'View historical document appointments' }}</a>
-    · <a href="{{ route('registrar.documents.index') }}">Open document requests</a>
-</div>
+<section class="rg-appt-context" aria-label="Appointment workflow information">
+    <div>
+        <h2>{{ $kind === 'historical' ? 'Legacy document visits' : 'Consultation appointments' }}</h2>
+        <p>{{ $kind === 'historical' ? 'These records are read-only. Manage document status and payments in their own workspaces.' : 'Consultations are free. Document requests and walk-in collection are handled separately.' }}</p>
+    </div>
+    <nav class="rg-appt-context-links" aria-label="Related appointment workspaces">
+        <a href="{{ route('registrar.appointments.index', ['kind' => $kind === 'historical' ? 'consultation' : 'historical']) }}"><i data-lucide="calendar-check" aria-hidden="true"></i>{{ $kind === 'historical' ? 'Consultation appointments' : 'Historical document visits' }}</a>
+        <a href="{{ route('registrar.documents.index') }}"><i data-lucide="folder-open" aria-hidden="true"></i>Document requests</a>
+        @hasanyrole('registrar|admin')
+            <a href="{{ route('registrar.claiming-appointments.index') }}"><i data-lucide="history" aria-hidden="true"></i>Past claiming visits</a>
+        @endhasanyrole
+    </nav>
+</section>
+
 @if($kind === 'consultation')
-<section class="card card-body mb-3" aria-labelledby="appointmentReportHeading">
-    <h5 id="appointmentReportHeading">Consultation summary</h5>
-    <form method="GET" action="{{ route('registrar.appointments.index') }}" class="form-inline mb-2">
-        <input type="hidden" name="kind" value="consultation">
-        <label class="mr-2" for="appointmentReportFrom">From</label><input id="appointmentReportFrom" class="form-control mr-2" type="date" name="from" value="{{ request('from') }}">
-        <label class="mr-2" for="appointmentReportTo">To</label><input id="appointmentReportTo" class="form-control mr-2" type="date" name="to" value="{{ request('to') }}">
-        <button class="btn btn-outline-primary" type="submit">Apply range</button>
-    </form>
-    <div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>Service</th><th>Status</th><th>Appointments</th></tr></thead><tbody>
-    @forelse($report as $row)
-        <tr><td>{{ $row->service?->name ?? 'Unavailable service' }}</td><td>{{ str_replace('_', ' ', ucfirst($row->status)) }}</td><td>{{ $row->total }}</td></tr>
-    @empty
-        <tr><td colspan="3">No appointments in this range.</td></tr>
-    @endforelse
-    </tbody></table></div>
+<section class="card rg-appointment-report mb-3" aria-labelledby="appointmentReportHeading">
+    <div class="card-body">
+        <div class="rg-appointment-report-heading">
+            <div><h2 id="appointmentReportHeading">Consultation summary</h2><p>Appointments by service and status for the selected date range</p></div>
+        </div>
+        <form method="GET" action="{{ route('registrar.appointments.index') }}" class="rg-appointment-report-filter">
+            <input type="hidden" name="kind" value="consultation">
+            <label for="appointmentReportFrom">From<input id="appointmentReportFrom" class="form-control" type="date" name="from" value="{{ request('from') }}"></label>
+            <label for="appointmentReportTo">To<input id="appointmentReportTo" class="form-control" type="date" name="to" value="{{ request('to') }}"></label>
+            <button class="btn btn-primary" type="submit">Apply dates</button>
+        </form>
+        <div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>Service</th><th>Status</th><th>Appointments</th></tr></thead><tbody>
+        @forelse($report as $row)
+            <tr><td>{{ $row->service?->name ?? 'Unavailable service' }}</td><td>{{ str_replace('_', ' ', ucfirst($row->status)) }}</td><td>{{ $row->total }}</td></tr>
+        @empty
+            <tr><td colspan="3">No appointments in this range.</td></tr>
+        @endforelse
+        </tbody></table></div>
+    </div>
 </section>
 @endif
-@hasanyrole('registrar|admin')
-<p><a class="btn btn-outline-secondary" href="{{ route('registrar.claiming-appointments.index') }}">Historical claiming visits</a></p>
-@endhasanyrole
 
 <form method="GET" action="{{ route('registrar.appointments.index') }}" class="dtc-fl rg-appointment-search" aria-label="Search and filter appointments">
+    <input type="hidden" name="kind" value="{{ $kind }}">
     <input type="hidden" name="status" value="{{ $status }}">
     <div class="dtc-fl-toolbar">
         <div class="dtc-pay-search dtc-fl-search">
@@ -73,10 +83,7 @@
         </div>
     </div>
 </form>
-
-
-
-{{-- ── Pending GCash Payments Alert ──────────────────────────────────────── --}}
+{{-- Pending GCash Payments Alert --}}
 @if($pendingPayments->isNotEmpty())
 <div class="card mb-3" style="border-left: 4px solid var(--dtc-warning, #F59E0B);">
     <div class="card-header d-flex align-items-center" style="gap:10px;">
@@ -97,7 +104,7 @@
                 <thead>
                     <tr>
                         <th>Student</th>
-                        <th>Document / service</th>
+                        <th>Document</th>
                         <th>Date</th>
                         <th>Reference No.</th>
                         <th>Submitted</th>
@@ -227,8 +234,7 @@
     </div>
 </div>
 @endif
-
-{{-- ── Status Filter Tabs ─────────────────────────────────────────────────── --}}
+{{-- Status Filter Tabs --}}
         <nav class="rg-appointment-tabs" aria-label="Appointment status">
             @foreach([
                 ['key' => 'pending',   'label' => 'Pending'],
@@ -271,7 +277,7 @@
                 <thead>
                     <tr>
                         <th>Student</th>
-                        <th>Document</th>
+                        <th>{{ $kind === 'consultation' ? 'Service' : 'Document' }}</th>
                         <th>Date &amp; Time</th>
                         <th>Purpose</th>
                         <th>Payment</th>
@@ -296,15 +302,15 @@
                                 </div>
                             </div>
                         </td>
-                        <td data-reg-label="Document / service">
+                        <td data-reg-label="{{ $kind === 'consultation' ? 'Service' : 'Document' }}">
                             @if ($appointment->appointment_service_id)
                                 <span class="dtc-status-badge is-info rg-document-name">{{ $appointment->service?->name }}</span>
                             @else
                             @if ($appointment->documentRequests->isNotEmpty())
                                 @foreach ($appointment->documentRequests as $documentRequest)
                                     <div class="rg-document-entry">
-                                        <span class="dtc-status-badge is-info rg-document-name">{{ $documentRequest->document_label }} × {{ $documentRequest->copies }}</span>
-                                        <span class="rg-document-meta">{{ ucfirst($documentRequest->status) }} <span aria-hidden="true">·</span> ₱{{ number_format($documentRequest->fee, 2) }}</span>
+                                        <span class="dtc-status-badge is-info rg-document-name">{{ $documentRequest->document_label }} &times; {{ $documentRequest->copies }}</span>
+                                        <span class="rg-document-meta">{{ ucfirst($documentRequest->status) }} <span aria-hidden="true">&middot;</span> &#8369;{{ number_format($documentRequest->fee, 2) }}</span>
                                     </div>
                                 @endforeach
                             @else
@@ -334,7 +340,7 @@
                             @if($appointment->paymentNotRequired())
                                 <span class="dtc-status-badge is-info rg-payment-status">No Payment Required</span>
                             @elseif(!$pay)
-                                <span class="rg-payment-empty">—</span>
+                                <span class="rg-payment-empty">&mdash;</span>
                             @elseif($pay->payment_method === 'walk_in' && $pay->status !== 'verified')
                                 <span class="dtc-status-badge is-warning rg-payment-status">Walk-in unpaid</span>
                             @elseif($pay->payment_method === 'walk_in')
@@ -357,7 +363,7 @@
                                 <span class="dtc-status-badge is-neutral rg-payment-status">Payment status unavailable</span>
                             @endif
                             @if($pay && $pay->is_document_bundle)
-                                <div class="rg-payment-total"><span>Total due</span><strong>₱{{ number_format($pay->amount, 2) }}</strong></div>
+                                <div class="rg-payment-total"><span>Total due</span><strong>&#8369;{{ number_format($pay->amount, 2) }}</strong></div>
                             @endif
                             @endif
                         </td>
@@ -411,7 +417,7 @@
                                     <a href="{{ route('registrar.claiming-appointments.index') }}" class="btn btn-sm btn-outline-primary">View handover</a>
                                     @endhasanyrole
                                 @else
-                                    <span style="font-size:12px;color:var(--dtc-text-muted);">—</span>
+                                    <span style="font-size:12px;color:var(--dtc-text-muted);">&mdash;</span>
                                 @endif
                             </div>
 

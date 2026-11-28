@@ -61,6 +61,15 @@ class AppointmentServiceWorkflowTest extends TestCase
         $this->assertDatabaseCount('appointment_payments', 0);
         $this->actingAs($owner)->get(route('portal.appointments.create'))->assertOk()
             ->assertSee(route('portal.documents.index'), false);
+        $this->get(route('portal.advising.index', ['section' => 'appointments']))->assertOk()
+            ->assertSee('id="appointments-history"', false)->assertSee('Review your Registrar consultation requests', false)
+            ->assertDontSee('id="advising-intro"', false);
+        $this->get(route('portal.advising.index', ['section' => 'booking']))->assertOk()
+            ->assertSee('id="advising-services-title"', false)->assertSee('Choose a date and time')
+            ->assertSee('data-advising-slot-picker', false)->assertSee('name="appointment_date"', false)
+            ->assertSee('Appointment request steps')->assertSee('Choose time and date')->assertSee('Purpose (optional)')
+            ->assertSee('data-appointment-next', false)
+            ->assertDontSee('id="appointments-history"', false);
 
         $this->actingAs($this->makeUserWithRole('registrar'))
             ->get(route('registrar.appointments.index', ['status' => 'all', 'from' => now()->addDays(2)->toDateString(), 'to' => now()->addDays(4)->toDateString()]))
@@ -70,6 +79,20 @@ class AppointmentServiceWorkflowTest extends TestCase
         $this->get(route('registrar.appointments.index', ['status' => 'all']))
             ->assertOk()->assertSee('registrar-appointments-index-remarks-'.$appointment->id, false);
         $this->get(route('registrar.appointments.index', ['from' => 'invalid']))->assertSessionHasErrors('from');
+    }
+
+    public function test_student_can_book_without_a_purpose(): void
+    {
+        $student = $this->makeUserWithRole('student');
+        $service = AppointmentService::where('slug', 'general-registrar-consultation')->firstOrFail();
+        $slot = $this->slot();
+
+        $this->actingAs($student)->post(route('portal.advising.store'), [
+            'appointment_service_id' => $service->id,
+            'appointment_slot_id' => $slot->id,
+        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index'));
+
+        $this->assertSame('', Appointment::where('user_id', $student->id)->firstOrFail()->purpose);
     }
 
     public function test_service_eligibility_and_active_state_are_enforced_on_the_server(): void
@@ -103,6 +126,13 @@ class AppointmentServiceWorkflowTest extends TestCase
 
         $this->assertTrue($service->fresh()->is_active);
         $this->assertSame(['student', 'alumni'], $service->fresh()->eligible_roles);
+        $this->put(route('registrar.appointments.services.update', $service), [
+            'name' => $service->name, 'is_active' => '0', 'requires_approval' => '1', 'sort_order' => 2,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame([], $service->fresh()->eligible_roles);
+        $this->put(route('registrar.appointments.services.update', $service), [
+            'name' => $service->name, 'is_active' => '1', 'requires_approval' => '1', 'sort_order' => 2,
+        ])->assertSessionHasErrors('eligible_roles');
         $this->actingAs($this->makeUserWithRole('cashier'))->get(route('registrar.appointments.services.index'))->assertForbidden();
     }
 

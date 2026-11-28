@@ -171,7 +171,8 @@ body.dtc-dark .rg-rejection-panel textarea.dtc-form-control { width:100%; min-he
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Status"] { grid-column:2; grid-row:1; align-self:center; justify-self:end; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Status"]::before { display:none; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Status"] .dtc-status-badge { max-width:100%; white-space:nowrap; }
-    .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Document"] { grid-column:1/-1; grid-row:2; padding-top:10px !important; border-top:1px solid var(--dtc-border) !important; }
+    .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Document"],
+    .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Service"] { grid-column:1/-1; grid-row:2; padding-top:10px !important; border-top:1px solid var(--dtc-border) !important; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Date & Time"] { grid-column:1/-1; grid-row:3; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Purpose"] { grid-column:1; grid-row:4; max-width:none !important; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Payment"] { grid-column:2; grid-row:4; }

@@ -41,8 +41,9 @@ class AppointmentController extends Controller
         $data = $request->validate([
             'appointment_service_id' => ['required', 'integer', 'exists:appointment_services,id'],
             'appointment_slot_id' => ['required', 'integer', 'exists:appointment_slots,id'],
-            'purpose' => ['required', 'string', 'max:500'],
+            'purpose' => ['nullable', 'string', 'max:500'],
         ]);
+        $data['purpose'] = trim((string) ($data['purpose'] ?? ''));
         $service = AppointmentService::whereKey($data['appointment_service_id'])->where('is_active', true)->firstOrFail();
         abort_unless(collect($service->eligible_roles)->intersect($request->user()->getRoleNames())->isNotEmpty(), 403);
         $appointment = app(\App\Services\AppointmentLifecycle::class)->run($request, 'advising.booked', null,

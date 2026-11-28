@@ -1,0 +1,79 @@
+.rg-appointment-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.rg-appointment-page-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rg-appointment-page-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 0; }
+.rg-appointment-page-actions svg { width: 17px; height: 17px; }
+.rg-appointments .rg-appt-context { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 16px; padding: 18px 20px; border: 1px solid var(--dtc-border); border-radius: 12px; background: var(--dtc-surface); }
+.rg-appt-context h2 { margin: 0; color: var(--dtc-text); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.rg-appt-context p { max-width: 68ch; margin: 4px 0 0; color: var(--dtc-text-secondary); font-size: 13px; line-height: 1.5; }
+.rg-appt-context-links { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; }
+.rg-appt-context-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 11px; border: 1px solid var(--dtc-border); border-radius: 8px; background: var(--dtc-surface); color: var(--dtc-text-secondary); font-size: 12px; font-weight: 500; text-decoration: none; }
+.rg-appt-context-links a:hover { border-color: var(--dtc-primary); color: var(--dtc-primary); text-decoration: none; }
+.rg-appt-context-links svg { width: 15px; height: 15px; color: var(--dtc-primary); }
+.rg-appointment-report { border: 1px solid var(--dtc-border); }
+.rg-appointment-report .card-body { padding: 18px 20px; }
+.rg-appointment-report-heading h2 { margin: 0; color: var(--dtc-text); font-size: 16px; font-weight: 600; line-height: 1.4; }
+.rg-appointment-report-heading p { margin: 3px 0 14px; color: var(--dtc-text-secondary); font-size: 12px; line-height: 1.5; }
+.rg-appointment-report-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin: 0 0 14px; }
+.rg-appointment-report-filter label { display: grid; gap: 5px; margin: 0; color: var(--dtc-text-secondary); font-size: 12px; font-weight: 500; }
+.rg-appointment-report-filter .form-control { width: 180px; min-height: 40px; }
+.rg-appointment-report-filter .btn { min-height: 40px; padding-inline: 16px; }
+.rg-appointment-report .table { border: 1px solid var(--dtc-border); border-radius: 8px; overflow: hidden; }
+.rg-appointment-report .table th { border-top: 0; background: var(--dtc-surface-soft); color: var(--dtc-text-secondary); font-size: 12px; font-weight: 600; }
+.rg-appointment-report .table td { color: var(--dtc-text); font-size: 13px; vertical-align: middle; }
+.rg-appointments #registrar-table-2 { min-width: 1360px; table-layout: fixed; }
+.rg-appointments #registrar-table-2 th:nth-child(1), .rg-appointments #registrar-table-2 td:nth-child(1) { width: 190px; }
+.rg-appointments #registrar-table-2 th:nth-child(2), .rg-appointments #registrar-table-2 td:nth-child(2) { width: 220px; }
+.rg-appointments #registrar-table-2 th:nth-child(3), .rg-appointments #registrar-table-2 td:nth-child(3) { width: 125px; }
+.rg-appointments #registrar-table-2 th:nth-child(4), .rg-appointments #registrar-table-2 td:nth-child(4) { width: 250px; }
+.rg-appointments #registrar-table-2 th:nth-child(5), .rg-appointments #registrar-table-2 td:nth-child(5) { width: 140px; }
+.rg-appointments #registrar-table-2 th:nth-child(6), .rg-appointments #registrar-table-2 td:nth-child(6) { width: 120px; }
+.rg-appointments #registrar-table-2 th:nth-child(7), .rg-appointments #registrar-table-2 td:nth-child(7) { width: 315px; }
+.rg-appointments #registrar-table-2 tbody td { padding: 14px 12px; vertical-align: top; }
+.rg-appointments #registrar-table-2 .rg-appointment-purpose { max-width: none; overflow-wrap: anywhere; line-height: 1.5; }
+.rg-appointments #registrar-table-2 [data-reg-label="Actions"] { min-width: 315px; }
+.rg-appointments #registrar-table-2 .u-actions-gap { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.rg-appointments #registrar-table-2 .u-actions-gap > form { margin: 0; }
+.rg-appointments #registrar-table-2 .u-actions-gap > form.mt-2 { flex: 1 0 100%; padding-top: 8px; border-top: 1px solid var(--dtc-border); }
+.rg-appointments #registrar-table-2 .u-actions-gap > form.mt-2 label { font-size: 12px; font-weight: 600; }
+.rg-appointments #registrar-table-2 .u-actions-gap > form.mt-2 textarea { min-height: 64px; }
+.rg-appointments #registrar-table-2 .rg-appointment-purpose small { overflow-wrap: anywhere; }
+
+.rg-appointment-schedule .rg-schedule-grid { align-items: start; }
+.rg-appointment-schedule .rg-schedule-card { height: 100%; border: 1px solid var(--dtc-border); }
+.rg-appointment-schedule .rg-schedule-card > .card-header { min-height: 56px; align-items: center; background: var(--dtc-surface); color: var(--dtc-text); font-size: 15px; font-weight: 600; }
+.rg-appointment-schedule .rg-schedule-card .card-body { padding: 20px; }
+.rg-appointment-schedule .rg-schedule-intro { margin: 0 0 18px; color: var(--dtc-text-secondary); font-size: 13px; line-height: 1.55; }
+.rg-appointment-schedule .rg-schedule-days { display: flex; flex-wrap: wrap; gap: 8px; }
+.rg-appointment-schedule .rg-schedule-day { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0; padding: 6px 10px; border: 1px solid var(--dtc-border); border-radius: 8px; background: var(--dtc-surface); color: var(--dtc-text-secondary); font-size: 12px; cursor: pointer; }
+.rg-appointment-schedule .rg-schedule-day:has(input:checked) { border-color: var(--dtc-primary); background: var(--dtc-primary-soft); color: var(--dtc-primary); }
+.rg-appointment-schedule .rg-schedule-day input { margin: 0; accent-color: var(--dtc-primary); }
+.rg-appointment-schedule .form-control { min-height: 42px; }
+.rg-appointment-schedule textarea.form-control { min-height: 86px; }
+.rg-appointment-schedule .rg-schedule-card .card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--dtc-surface); }
+.rg-appointment-schedule .rg-schedule-card > .card-footer .btn { min-height: 42px; }
+.rg-appointment-schedule #closure-impact-count { margin-bottom: 16px; border: 1px solid var(--dtc-border); border-radius: 8px; background: var(--dtc-surface-soft); color: var(--dtc-text-secondary); font-size: 12px; line-height: 1.5; }
+.rg-appointment-schedule .rg-closure-calendar { margin-top: 20px; }
+.rg-appointment-schedule .rg-closure-calendar .table-responsive { padding: 0; }
+.rg-appointment-schedule .rg-closure-calendar .rg-record-table { min-width: 1050px; }
+
+@media (max-width: 991.98px) {
+    .rg-appointments .rg-appt-context { align-items: flex-start; flex-direction: column; gap: 14px; }
+    .rg-appt-context-links { width: 100%; }
+    .rg-appt-context-links a { flex: 1 1 180px; justify-content: center; }
+}
+@media (max-width: 767.98px) {
+    .rg-appointment-page-heading { flex-direction: column; gap: 12px; }
+    .rg-appointment-page-actions { width: 100%; }
+    .rg-appointment-page-actions .btn { flex: 1 1 140px; }
+    .rg-appointment-report .card-body { padding: 16px; }
+    .rg-appointment-report-filter { align-items: stretch; }
+    .rg-appointment-report-filter label, .rg-appointment-report-filter .form-control { width: 100%; }
+    .rg-appointment-report-filter .btn { width: 100%; }
+    .rg-appointments #registrar-table-2 { min-width: 0; }
+    .rg-appointments #registrar-table-2 td { width: auto; }
+    .rg-appointment-schedule .rg-schedule-card { height: auto; }
+    .rg-appointment-schedule .rg-schedule-card .card-body { padding: 16px; }
+}
+body.dtc-dark .rg-appt-context-links a { background: var(--dtc-surface-soft); }
+body.dtc-dark .rg-appointment-schedule .rg-schedule-day:has(input:checked) { background: color-mix(in srgb, var(--dtc-primary) 20%, var(--dtc-surface)); }
+body.dtc-dark .rg-appt-context-links a:hover { color: var(--dtc-primary); }
