@@ -27,22 +27,26 @@
     foreach ($items as $appointment) $counts[$groupFor($appointment)]++;
 @endphp
 <div class="dr dr-index dtc-appointments-page dr-alumni-history dr-appointment-history">
-    <div class="dr-history-intro">
-        <p>Current status, fees, and release details are in <a href="{{ route('portal.documents.index') }}">Document requests</a>. Ready documents can be collected during posted office hours without booking.</p>
-        <p>Need a Registrar consultation? <a href="{{ route('portal.advising.index', ['section' => 'booking']) }}">Book an appointment</a>.</p>
-    </div>
-
     @if (session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="dr-alert dr-alert--error" role="alert"><i data-lucide="circle-alert" aria-hidden="true"></i><div>{{ $errors->first() }}</div></div>@endif
 
     @if ($items->isEmpty())
         <div class="dr-empty dr-appointments-empty dr-visit-empty">
             <span class="dr-appointments-empty-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span>
-            <h2>No document appointments</h2>
-            <p>Ready documents can be collected during posted office hours without an appointment. Check Document Requests for progress or Enrollment Advising to request a consultation.</p>
-            <a href="{{ route('portal.documents.index') }}" class="dr-btn dr-btn--primary">View document requests</a>
+            <div class="dr-history-empty-copy">
+                <h2>No document appointments</h2>
+                <p>Earlier scheduled document visits will appear here. Ready documents can be collected during posted office hours without an appointment.</p>
+                <div class="dr-history-empty-actions">
+                    <a href="{{ route('portal.documents.index') }}" class="dr-btn dr-btn--primary">View document requests</a>
+                    <a href="{{ route('portal.advising.index', ['section' => 'booking']) }}" class="dr-btn dr-btn--ghost">Book a Registrar consultation</a>
+                </div>
+            </div>
         </div>
     @else
+        <div class="dr-history-intro">
+            <p>Current status, fees, and release details are in <a href="{{ route('portal.documents.index') }}">Document requests</a>. Ready documents can be collected during posted office hours without booking.</p>
+            <p>Need a Registrar consultation? <a href="{{ route('portal.advising.index', ['section' => 'booking']) }}">Book an appointment</a>.</p>
+        </div>
         <div class="dr-filters" role="group" aria-label="Filter document appointments" data-dr-filters>
             <button type="button" class="dr-filter" data-filter="all" aria-pressed="true">All <span class="dr-filter-count">{{ $counts['all'] }}</span></button>
             @foreach (['upcoming' => 'Upcoming', 'past' => 'Past', 'cancelled' => 'Cancelled'] as $key => $label)

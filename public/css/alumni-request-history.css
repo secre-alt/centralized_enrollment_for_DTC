@@ -116,6 +116,20 @@
 .dr-appointment-history .dr-history-intro { max-width: 92ch; margin: 0 0 24px; color: var(--dr-ink-2); font-size: 13px; line-height: 1.6; }
 .dr-appointment-history .dr-history-intro p { margin: 0; }
 .dr-appointment-history .dr-history-intro p + p { margin-top: 4px; }
+.dr-index.dr-appointment-history > .dr-history-intro { margin: 0; }
+.dr-appointment-history .dr-appointments-empty.dr-visit-empty {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start;
+    gap: 16px; min-height: 0; padding: 24px; text-align: left;
+}
+.dr-appointment-history .dr-visit-empty .dr-appointments-empty-icon { margin: 0; }
+.dr-appointment-history .dr-history-empty-copy { min-width: 0; }
+.dr-appointment-history .dr-history-empty-copy p { max-width: 68ch; margin: 8px 0 20px; line-height: 1.6; }
+.dr-history-empty-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 575.98px) {
+    .dr-appointment-history .dr-appointments-empty.dr-visit-empty { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+    .dr-history-empty-actions { flex-direction: column; align-items: stretch; }
+    .dr-history-empty-actions .dr-btn { white-space: normal; text-align: center; }
+}
 .dr-appointment-history .dr-filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 0; border-bottom: 1px solid var(--dr-line); }
 .dr-appointment-history .dr-filter { flex: 0 0 auto; min-height: 44px; padding: 9px 12px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--dr-ink-2); font-size: 13px; }
 .dr-appointment-history .dr-filter:hover { border-color: transparent; color: var(--dr-ink); }

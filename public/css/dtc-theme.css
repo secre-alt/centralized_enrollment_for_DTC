@@ -3732,9 +3732,6 @@ body.dtc-dark .dtc-portal-dashboard .card-header {
     .dtc-enrollment-step { flex-direction: row; align-items: flex-start; gap: 9px; text-align: left; }
     .dtc-enrollment-step [data-step-state] { flex: 0 0 36px; margin: 0 !important; }
     .dtc-enrollment-step > div:not([data-step-state]) { text-align: left; }
-    .dtc-avatar-confirm-dialog { margin: .5rem; }
-    .dtc-avatar-confirm-actions { flex-direction: column-reverse; }
-    .dtc-avatar-confirm-actions .btn { width: 100%; }
 }
 @media (max-width: 420px) {
     .dtc-dashboard-overview--four { grid-template-columns: 1fr; }

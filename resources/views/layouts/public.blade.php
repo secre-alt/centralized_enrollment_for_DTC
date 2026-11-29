@@ -81,7 +81,7 @@
 
     <script src="{{ asset('js/session-feedback.js') }}" defer></script>
     <script src="{{ asset('js/dtc-app.js') }}" defer></script>
-    <script src="{{ asset('js/dtc-feedback.js') }}" defer></script>
+    <script src="{{ asset('js/dtc-feedback.js') }}?v={{ filemtime(public_path('js/dtc-feedback.js')) }}" defer></script>
 
     {{-- DTC toast container (flash messages → toasts) --}}
     <x-dtc.toast />

@@ -11,8 +11,10 @@ const root = path.resolve(__dirname, '../..');
         : { channel: 'msedge', headless: true });
     try {
         const page = await browser.newPage();
-        const css = fs.readFileSync(path.join(root, 'public/css/dtc-theme.css'), 'utf8').replace(/^@import.*$/gm, '');
-        await page.setContent('<!doctype html><style>' + css + '</style><body><button id="background-action">Continue</button><div class="modal dtc-confirm-modal" id="dtcConfirmModal" aria-hidden="true"><div class="modal-dialog">Confirmation</div></div></body>');
+        const css = ['dtc-theme.css', 'confirmation-dialogs.css'].map(file =>
+            fs.readFileSync(path.join(root, 'public/css', file), 'utf8').replace(/^@import.*$/gm, '')).join('\n');
+        const confirmation = fs.readFileSync(path.join(root, 'resources/views/components/dtc/confirm-modal.blade.php'), 'utf8').replace(/\{\{--[\s\S]*?--\}\}/g, '');
+        await page.setContent('<!doctype html><style>' + css + '</style><body><button id="background-action">Continue</button>' + confirmation + '</body>');
         assert.equal(await page.locator('#dtcConfirmModal').isVisible(), false, 'Hidden confirmation must not cover public pages without Bootstrap CSS');
         await page.locator('#background-action').click();
         await page.addScriptTag({ path: path.join(root, 'public/js/dtc-feedback.js') });

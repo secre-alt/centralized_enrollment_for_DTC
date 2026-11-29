@@ -176,7 +176,7 @@
      *   data-dtc-confirm-form     (CSS selector of <form> to submit on confirm)
      *   data-dtc-confirm-href     (URL to navigate to on confirm)
      */
-    var confirmState = { trigger: null, action: null, open: false, busy: false, underlyingModal: null, closeTimer: null, inertElements: [] };
+    var confirmState = { trigger: null, action: null, onClose: null, open: false, busy: false, underlyingModal: null, closeTimer: null, inertElements: [] };
     var confirmModal = document.getElementById('dtcConfirmModal');
 
     function setConfirmBusy(busy) {
@@ -208,6 +208,8 @@
         var trigger = confirmState.trigger;
         var underlyingModal = confirmState.underlyingModal;
         confirmState.action = null;
+        var onClose = confirmState.onClose;
+        confirmState.onClose = null;
         confirmState.underlyingModal = null;
         confirmState.inertElements.forEach(function (element) { element.inert = false; });
         confirmState.inertElements = [];
@@ -215,6 +217,9 @@
         else if (underlyingModal && underlyingModal.isConnected) underlyingModal.focus();
         if (confirmModal.contains(document.activeElement)) document.activeElement.blur();
         confirmModal.setAttribute('aria-hidden', 'true');
+        var preview = confirmModal.querySelector('#dtcConfirmPreview');
+        preview.removeAttribute('src');
+        preview.hidden = true;
         if (underlyingModal && window.jQuery) {
             var bootstrapModal = window.jQuery(underlyingModal).data('bs.modal');
             if (bootstrapModal && typeof bootstrapModal._enforceFocus === 'function') bootstrapModal._enforceFocus();
@@ -222,6 +227,7 @@
         confirmState.closeTimer = window.setTimeout(function () {
             if (!confirmState.open) confirmModal.style.display = 'none';
         }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+        if (onClose) onClose();
     }
 
     function renderConfirmMessage(message, subject) {
@@ -258,6 +264,7 @@
         confirmState.trigger = options.trigger || document.activeElement;
         confirmState.underlyingModal = confirmState.trigger && confirmState.trigger.closest ? confirmState.trigger.closest('.modal.show') : null;
         confirmState.action = options.onConfirm || null;
+        confirmState.onClose = options.onClose || null;
         confirmState.open = true;
 
         confirmModal.className = 'modal dtc-confirm-modal is-' + tone;
@@ -271,14 +278,16 @@
         var error = confirmModal.querySelector('#dtcConfirmError');
         error.hidden = true;
         error.textContent = '';
+        var preview = confirmModal.querySelector('#dtcConfirmPreview');
+        preview.hidden = !options.previewSrc;
+        if (options.previewSrc) preview.src = options.previewSrc;
+        confirmModal.querySelector('.dtc-confirm-icon-wrap').hidden = !!options.previewSrc;
         var icon = confirmModal.querySelector('#dtcConfirmIcon');
         if (icon) {
-            var replacement = document.createElement('i');
-            replacement.id = 'dtcConfirmIcon';
-            replacement.setAttribute('data-lucide', options.icon || iconNames[tone]);
-            replacement.setAttribute('aria-hidden', 'true');
-            icon.replaceWith(replacement);
-            if (window.lucide) window.lucide.createIcons();
+            var iconName = ['help-circle', 'check-circle', 'alert-triangle', 'x-circle', 'info'].indexOf(options.icon) >= 0 ? options.icon : iconNames[tone];
+            Array.prototype.forEach.call(icon.querySelectorAll('[data-confirm-icon]'), function (glyph) {
+                glyph.style.display = glyph.dataset.confirmIcon === iconName ? '' : 'none';
+            });
         }
 
         confirmModal.style.display = 'block';
@@ -353,6 +362,11 @@
             } catch (failure) {
                 setConfirmBusy(false);
                 error.textContent = 'The action could not be completed. Please try again.';
+                if (failure && failure.response && failure.response.status === 422) {
+                    var validation = failure.response.data || {};
+                    var fields = Object.keys(validation.errors || {});
+                    error.textContent = fields.length ? validation.errors[fields[0]][0] : (validation.message || 'Please correct the form errors.');
+                }
                 error.hidden = false;
                 this.focus();
                 if (failure && failure.response && window.dtcHandleAjaxError) window.dtcHandleAjaxError(failure);

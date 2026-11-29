@@ -184,7 +184,7 @@
 
 @section('css')
     <link rel="stylesheet" href="{{ asset('css/document-request-flow.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/pickup-picker.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pickup-picker.css') }}?v={{ filemtime(public_path('css/pickup-picker.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/booking-create.css') }}">
     <link rel="stylesheet" href="{{ asset('css/advising-appointments.css') }}?v={{ filemtime(public_path('css/advising-appointments.css')) }}">
 @endsection

@@ -94,7 +94,42 @@ class AppointmentSchedulingTest extends TestCase
     {
         $registrar = $this->makeUserWithRole('registrar');
         $this->actingAs($registrar)->get(route('registrar.appointments.schedule'))->assertOk()->assertSee('Recurring schedule');
-        $this->actingAs($registrar)->get(route('registrar.appointments.slots'))->assertOk()->assertSee('Manage Appointment Slots');
+        $page = $this->actingAs($registrar)->get(route('registrar.appointments.slots'))->assertOk()
+            ->assertSee('Manage Appointment Slots')->assertSee('No slots yet.')
+            ->assertSee('dtc-slot-add-form', false)->assertDontSee('addSlotModal');
+        $directory = storage_path('framework/testing');
+        if (! is_dir($directory)) mkdir($directory, 0755, true);
+        file_put_contents($directory.'/registrar-slots-empty.html', $page->getContent());
+    }
+
+    public function test_slot_table_and_inline_validation_preserve_the_existing_actions(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        $open = AppointmentSlot::factory()->create(['date' => '2026-10-20', 'start_time' => '08:00', 'end_time' => '09:00', 'max_bookings' => 5, 'status' => 'open']);
+        $full = AppointmentSlot::factory()->create(['date' => '2026-10-21', 'start_time' => '08:00', 'end_time' => '09:00', 'max_bookings' => 1, 'status' => 'open']);
+        Appointment::factory()->create(['appointment_slot_id' => $full->id, 'status' => 'pending']);
+        AppointmentSlot::factory()->create(['date' => '2026-10-22', 'start_time' => '08:00', 'end_time' => '09:00', 'max_bookings' => 5, 'status' => 'closed']);
+        $url = route('registrar.appointments.slots');
+        $page = $this->get($url)->assertOk()->assertSee('Booked / Max')->assertSee('Full')->assertSee('Closed')
+            ->assertSee('slot-status-'.$open->id, false)->assertSee('del-slot-'.$open->id, false)
+            ->assertSee('data-dtc-confirm', false)->assertSee('dtc-slot-edit-btn', false);
+        $directory = storage_path('framework/testing');
+        if (! is_dir($directory)) mkdir($directory, 0755, true);
+        file_put_contents($directory.'/registrar-slots-populated.html', $page->getContent());
+
+        $this->from($url)->post(route('registrar.appointments.slots.store'), [
+            'date' => '', 'start_time' => '09:00', 'end_time' => '08:00', 'max_bookings' => 0,
+        ])->assertSessionHasErrors(['date', 'end_time', 'max_bookings']);
+        $page = $this->get($url)->assertOk()->assertSee('The slot action could not be completed.')->assertDontSee('addSlotModal');
+        file_put_contents($directory.'/registrar-slots-add-errors.html', $page->getContent());
+        $this->assertDatabaseCount('appointment_slots', 3);
+
+        $this->from($url)->put(route('registrar.appointments.slots.update', $open), [
+            'date' => '2026-10-20', 'start_time' => '09:00', 'end_time' => '08:00', 'max_bookings' => 4,
+        ])->assertSessionHasErrors('end_time');
+        $page = $this->get($url)->assertOk()->assertDontSee('The slot action could not be completed.');
+        file_put_contents($directory.'/registrar-slots-edit-errors.html', $page->getContent());
+        $this->assertSame('08:00:00', $open->fresh()->start_time);
     }
 
     public function test_overlapping_slots_are_rejected_but_adjacent_slots_are_allowed(): void

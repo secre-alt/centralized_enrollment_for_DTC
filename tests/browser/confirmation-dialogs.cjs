@@ -61,6 +61,7 @@ async function dimensions(page) {
                         await page.evaluate(()=>dtcConfirm.close());
                         await page.evaluate(tone=>dtcConfirm.open({tone,title:'Remove item?',message:'This item will be removed.',okLabel:'Remove'}),tone);
                         await expect(page.locator('#dtcConfirmModal')).toHaveClass(new RegExp(`is-${tone === 'informational'?'info':tone}`));
+                        assert.equal(await page.locator('#dtcConfirmIcon [data-confirm-icon]:visible').count(),1);
                         const accessibility = await new AxeBuilder({page}).include('#dtcConfirmModal').withRules(['color-contrast','aria-dialog-name','button-name']).analyze();
                         assert.deepEqual(accessibility.violations,[],`${surface}/${theme}/${width}/${tone}: accessibility`);
                     }
@@ -81,6 +82,7 @@ async function dimensions(page) {
             await page.locator('#opener').focus();
             await page.evaluate(()=>dtcConfirm.open({tone:'danger',title:'Delete item?',message:'This cannot be undone.',okLabel:'Delete'}));
             await expect(page.locator('#dtcConfirmCancel')).toBeFocused();
+            assert.equal(await page.locator('#dtcConfirmCancel').evaluate(el=>getComputedStyle(el).boxShadow),'none');
             await page.keyboard.press('Shift+Tab'); await expect(page.locator('#dtcConfirmOk')).toBeFocused();
             await page.keyboard.press('Tab'); await expect(page.locator('#dtcConfirmCancel')).toBeFocused();
             await page.evaluate(()=>document.querySelector('#opener').focus());
@@ -110,9 +112,10 @@ async function dimensions(page) {
             assert.equal(await page.evaluate(()=>window.calls),1);
             await expect(page.locator('#dtcConfirmModal')).toBeVisible();
             await page.screenshot({path:path.join(output,'after-loading.png')});
-            await page.evaluate(()=>window.rejectAction(new Error('Simulated request failure')));
+            await page.evaluate(()=>window.rejectAction({response:{status:422,data:{errors:{value:['Enter a valid value.']}}}}));
             await expect(page.locator('#dtcConfirmOk')).toBeEnabled();
             await expect(page.locator('#dtcConfirmError')).toBeVisible();
+            await expect(page.locator('#dtcConfirmError')).toHaveText('Enter a valid value.');
             await expect(page.locator('#dtcConfirmOk')).toHaveText('Delete');
             await page.locator('#dtcConfirmOk').click();
             await page.evaluate(()=>window.resolveAction());
@@ -123,6 +126,31 @@ async function dimensions(page) {
             await expect(page.locator('#dtcConfirmError')).toBeVisible();
             await expect(page.locator('#dtcConfirmOk')).toBeEnabled();
             await page.keyboard.press('Escape');
+            await page.evaluate(()=>{
+                window.closedPreview=0;
+                dtcConfirm.open({trigger:document.querySelector('#opener'),title:'Use this profile photo?',message:'This will replace your current profile photo.',okLabel:'Save photo',
+                    previewSrc:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="72" height="72" fill="gray"/></svg>',
+                    onClose:()=>window.closedPreview++});
+            });
+            await expect(page.locator('#dtcConfirmPreview')).toBeVisible();
+            await expect(page.locator('.dtc-confirm-icon-wrap')).toBeHidden();
+            await page.screenshot({path:path.join(output,'after-photo-preview.png')});
+            await page.keyboard.press('Escape');
+            assert.equal(await page.evaluate(()=>window.closedPreview),1);
+            await expect(page.locator('#dtcConfirmPreview')).not.toHaveAttribute('src');
+            // Preserve an already-inert region and restore a nested Bootstrap dialog's focus hook.
+            await page.evaluate(()=>{
+                const inert=document.createElement('aside');inert.id='already-inert';inert.inert=true;document.body.appendChild(inert);
+                const underlying=document.createElement('section');underlying.className='modal show';underlying.id='underlying';underlying.style.display='block';
+                underlying.tabIndex=-1;underlying.innerHTML='<button id="nested-opener">Nested action</button>';document.body.appendChild(underlying);
+                window.enforced=0;window.jQuery=el=>({off:()=>{},data:()=>({_enforceFocus:()=>window.enforced++})});
+                dtcConfirm.open({trigger:document.querySelector('#nested-opener'),title:'Nested confirmation?'});
+            });
+            await page.keyboard.press('Escape');
+            await expect(page.locator('#nested-opener')).toBeFocused();
+            assert.equal(await page.evaluate(()=>document.querySelector('#already-inert').inert),true);
+            assert.equal(await page.evaluate(()=>window.enforced),1);
+            await page.evaluate(()=>{document.querySelector('#underlying').remove();delete window.jQuery;});
             await page.emulateMedia({reducedMotion:'reduce'});
             await page.evaluate(()=>dtcConfirm.open({title:'Reduced motion?'}));
             assert.equal(await page.locator('#dtcConfirmModal').evaluate(el=>getComputedStyle(el).transitionDuration),'0s');

@@ -81,7 +81,7 @@
                                             title="Delete program"
                                             data-dtc-confirm
                                             data-dtc-confirm-title="Delete program?"
-                                            data-dtc-confirm-message="Are you sure you want to delete this program? This action cannot be undone."
+                                            data-dtc-confirm-message="This program will be deleted. This action cannot be undone."
                                             data-dtc-confirm-ok="Delete"
                                             data-dtc-confirm-tone="danger"
                                             data-dtc-confirm-form="#del-program-{{ $program->id }}">

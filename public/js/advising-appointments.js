@@ -51,7 +51,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.target.name === 'appointment_date') showDate(event.target.value);
     });
     form.querySelectorAll('input[name="appointment_slot_id"]').forEach(slot => slot.addEventListener('change', updatePickedTime));
-    const selectedDate = dateRail.querySelector('input[name="appointment_date"]:checked') || dateRail.querySelector('input[name="appointment_date"]');
+    const months = [...dateRail.querySelectorAll('[data-calendar-month]')];
+    const previousMonth = form.querySelector('[data-calendar-prev]');
+    const nextMonth = form.querySelector('[data-calendar-next]');
+    let monthIndex = Math.max(0, months.findIndex(month => !month.hidden));
+    function showMonth(index) {
+        monthIndex = index;
+        months.forEach((month, i) => { month.hidden = i !== index; });
+        previousMonth.disabled = index === 0;
+        nextMonth.disabled = index === months.length - 1;
+    }
+    previousMonth.addEventListener('click', () => showMonth(Math.max(0, monthIndex - 1)));
+    nextMonth.addEventListener('click', () => showMonth(Math.min(months.length - 1, monthIndex + 1)));
+    showMonth(monthIndex);
+    const selectedDate = dateRail.querySelector('input[name="appointment_date"]:checked') || dateRail.querySelector('input[name="appointment_date"]:not(:disabled)');
     if (selectedDate && !selectedDate.checked) selectedDate.checked = true;
     if (selectedDate) showDate(selectedDate.value);
     if (!panels.length) return;

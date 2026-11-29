@@ -132,7 +132,6 @@ body .modal :is(.form-control, .dtc-form-control) {
 }
 body .modal .dtc-review-loading { min-height: 180px; padding: 24px; gap: 12px; }
 
-/* Confirmation uses the same left-aligned rhythm; tone stays on the action. */
 @media (max-width: 575.98px) {
     body .modal:not(.dtc-confirm-modal) .modal-dialog { margin: 12px; width: auto; max-width: calc(100% - 24px); }
     body .modal :is(.modal-header, .dtc-modal-header, .dtc-review-header, .modal-body, .dtc-review-body) { padding: 16px !important; }

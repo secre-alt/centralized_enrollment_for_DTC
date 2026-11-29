@@ -18,5 +18,5 @@
 @endpush
 @push('js')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
-<script src="{{ asset('js/dashboard-avatar.js') }}"></script>
+<script src="{{ asset('js/dashboard-avatar.js') }}?v={{ filemtime(public_path('js/dashboard-avatar.js')) }}"></script>
 @endpush
