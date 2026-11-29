@@ -114,7 +114,8 @@ class AppointmentLifecycleIntegrityTest extends TestCase
     public function test_edit_confirmation_and_supported_cancellation_increment_once_and_reject_stale_commands(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'document_type' => 'transcript']);
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'document_type' => 'consultation', 'visit_type' => 'consultation',
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id]);
         $document = DocumentRequest::create(['user_id' => $owner->id, 'appointment_id' => $appointment->id, 'document_type' => 'tor', 'fee' => 0, 'status' => 'submitted']);
         $edit = ['operation_key' => (string) Str::uuid(), 'lifecycle_version' => 0,
             'appointment_slot_id' => AppointmentSlot::factory()->create()->id, 'document_type' => 'transcript', 'purpose' => 'Updated purpose'];
@@ -130,7 +131,7 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         $this->post(route('registrar.appointments.cancel', $appointment), $cancel)->assertSessionHasNoErrors();
         $this->post(route('registrar.appointments.cancel', $appointment), $cancel)->assertSessionHasNoErrors();
         $this->assertSame(3, $appointment->fresh()->lifecycle_version);
-        $this->assertSame('cancelled', $document->fresh()->status);
+        $this->assertSame('submitted', $document->fresh()->status);
         $this->assertSame([1, 2, 3], $appointment->lifecycleEvents()->orderBy('id')->pluck('resulting_version')->all());
     }
 

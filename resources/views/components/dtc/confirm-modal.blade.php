@@ -15,6 +15,7 @@
             <div class="modal-body">
                 <h2 class="dtc-confirm-title" id="dtcConfirmTitle">Confirm action?</h2>
                 <p class="dtc-confirm-message" id="dtcConfirmMessage">Please confirm that you want to continue.</p>
+                <p class="dtc-confirm-error" id="dtcConfirmError" role="alert" hidden></p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="dtc-confirm-cancel" id="dtcConfirmCancel">Cancel</button>

@@ -69,7 +69,7 @@
                             data-dtc-confirm-title="Record physical handover?"
                             data-dtc-confirm-message="Only the checked documents for {subject} will be recorded as released. Unselected documents remain reserved."
                             data-dtc-confirm-subject="{{ $appointment->user->name }}"
-                            data-dtc-confirm-ok="Record handover" data-dtc-confirm-tone="success"
+                            data-dtc-confirm-ok="Record" data-dtc-confirm-tone="success"
                             data-dtc-confirm-form="#release-claim-{{ $appointment->id }}">Record selected handover</button>
                     @endif
                 </form>

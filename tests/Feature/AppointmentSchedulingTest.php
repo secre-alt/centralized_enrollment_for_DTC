@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Appointment;
 use App\Models\AppointmentSlot;
+use App\Models\DocumentRequest;
 use App\Models\OfficeClosure;
 use App\Models\Setting;
 use App\Services\AppointmentScheduleService;
@@ -81,7 +82,7 @@ class AppointmentSchedulingTest extends TestCase
         $slot = AppointmentSlot::factory()->create(['date' => '2026-10-19', 'start_time' => '08:00:00', 'end_time' => '09:00:00', 'max_bookings' => 5]);
         OfficeClosure::create(['start_date' => '2026-10-19', 'end_date' => '2026-10-19', 'title' => 'Office closure', 'type' => 'office_closure', 'is_confirmed' => true, 'is_active' => true]);
 
-        $document = \App\Models\DocumentRequest::create(['user_id' => $student->id, 'document_type' => 'tor', 'status' => 'ready', 'fee' => 0]);
+        $document = DocumentRequest::create(['user_id' => $student->id, 'document_type' => 'tor', 'status' => 'ready', 'fee' => 0]);
         $this->actingAs($student)->post(route('portal.claiming-appointments.store'), [
             'appointment_slot_id' => $slot->id,
             'document_ids' => [$document->id],
@@ -102,5 +103,46 @@ class AppointmentSchedulingTest extends TestCase
         AppointmentSlot::factory()->create(['date' => '2026-10-20', 'start_time' => '08:00:00', 'end_time' => '09:00:00']);
         $this->actingAs($staff)->post(route('registrar.appointments.slots.store'), ['date' => '2026-10-20', 'start_time' => '08:30', 'end_time' => '09:30', 'max_bookings' => 3])->assertSessionHasErrors('start_time');
         $this->actingAs($staff)->post(route('registrar.appointments.slots.store'), ['date' => '2026-10-20', 'start_time' => '09:00', 'end_time' => '10:00', 'max_bookings' => 3])->assertSessionHasNoErrors();
+    }
+
+    public function test_closure_preview_rejects_incomplete_times_and_partial_date_ranges(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        $url = route('registrar.appointments.closures.impact');
+        $this->getJson($url.'?start_date=2026-10-20&end_date=2026-10-20&end_time=10:00')->assertUnprocessable()->assertJsonValidationErrors('start_time');
+        $this->getJson($url.'?start_date=2026-10-20&end_date=2026-10-21&start_time=09:00&end_time=10:00')->assertUnprocessable()->assertJsonValidationErrors('end_date');
+    }
+
+    public function test_closure_requires_current_review_and_preserves_existing_bookings(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        $data = ['start_date' => '2026-10-20', 'end_date' => '2026-10-20', 'title' => 'Office closed', 'type' => 'office_closure', 'confirmed' => 1, 'confirm_impact' => 1];
+        $url = route('registrar.appointments.closures.store');
+        $this->post($url, $data)->assertSessionHasErrors('impact_token');
+        $preview = $this->getJson(route('registrar.appointments.closures.impact', $data))->assertOk();
+        $token = $preview->json('impact_token');
+        $this->assertNotEmpty($token);
+        $this->post($url, $data + ['impact_token' => 'invalid'])->assertSessionHasErrors('impact_token');
+        $changed = array_merge($data, ['end_date' => '2026-10-21', 'impact_token' => $token]);
+        $this->post($url, $changed)->assertSessionHasErrors('impact_token');
+        $registrar = auth()->user();
+        $this->actingAs($this->makeUserWithRole('registrar'))->post($url, $data + ['impact_token' => $token])->assertSessionHasErrors('impact_token');
+        $this->actingAs($registrar);
+        $slot = AppointmentSlot::factory()->create(['date' => '2026-10-20', 'start_time' => '08:00:00', 'end_time' => '09:00:00']);
+        $appointment = Appointment::factory()->create(['appointment_slot_id' => $slot->id, 'status' => 'pending']);
+        $this->post($url, $data + ['impact_token' => $token])->assertSessionHasErrors('confirm_impact');
+        $this->assertDatabaseCount('office_closures', 0);
+        $token = $this->getJson(route('registrar.appointments.closures.impact', $data))->json('impact_token');
+        $this->post($url, $data + ['impact_token' => $token])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('office_closures', ['title' => 'Office closed', 'is_confirmed' => 1]);
+        $this->assertDatabaseHas('appointments', ['id' => $appointment->id, 'status' => 'pending', 'appointment_slot_id' => $slot->id]);
+    }
+
+    public function test_failed_closure_does_not_blank_the_saved_schedule(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'))->withSession(['_old_input' => ['title' => 'Holiday', 'type' => 'weather']])
+            ->get(route('registrar.appointments.schedule'))->assertOk()
+            ->assertSee('value="08:00"', false)->assertSee('Back to appointments')
+            ->assertSee('value="weather" selected', false);
     }
 }

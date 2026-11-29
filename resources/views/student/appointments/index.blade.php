@@ -4,7 +4,7 @@
 @section('title', 'Document Appointment History')
 
 @section('content_header')
-    <x-dtc.page-header title="Document appointment history" subtitle="Review scheduled visits connected to your document requests.">
+    <x-dtc.page-header title="Document appointment history" subtitle="Earlier scheduled visits linked to your document requests.">
         <x-slot name="actions">
             <a href="{{ route('portal.documents.index') }}" class="dtc-btn dtc-btn-primary">Document requests</a>
             <a href="{{ route('portal.claiming-appointments.index') }}" class="dtc-btn dtc-btn-secondary">Past claiming bookings</a>
@@ -28,7 +28,8 @@
 @endphp
 <div class="dr dr-index dtc-appointments-page dr-alumni-history dr-appointment-history">
     <div class="dr-history-intro">
-        This page is only for scheduled document visits. Enrollment advising has its own <a href="{{ route('portal.advising.index') }}">Enrollment advising</a> page. Document status, fees, and release details are in <a href="{{ route('portal.documents.index') }}">Document Requests</a>. Ready documents can be collected during posted office hours without booking.
+        <p>Current status, fees, and release details are in <a href="{{ route('portal.documents.index') }}">Document requests</a>. Ready documents can be collected during posted office hours without booking.</p>
+        <p>Need a Registrar consultation? <a href="{{ route('portal.advising.index', ['section' => 'booking']) }}">Book an appointment</a>.</p>
     </div>
 
     @if (session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
@@ -60,26 +61,31 @@
                     $documents = $documentRequests->map(fn ($document) => $document->document_label.' × '.$document->copies)->unique()->values();
                 @endphp
                 <li class="dr-req {{ $appointment->status === 'cancelled' ? 'is-muted' : '' }}" data-group="{{ $group }}">
-                    <div class="dr-req-top">
-                        <div>
-                            <h2 class="dr-req-name">Document appointment #{{ $appointment->id }}</h2>
-                            <p class="dr-req-meta">{{ ucfirst($group) }} · Recorded {{ $appointment->created_at->timezone('Asia/Manila')->format('M j, Y g:i A') }}</p>
+                    <div class="dr-visit-row">
+                        @if ($slot)
+                            <time class="dr-visit-date" datetime="{{ $slot->date }}"><span>{{ \Carbon\Carbon::parse($slot->date)->format('M') }}</span><strong>{{ \Carbon\Carbon::parse($slot->date)->format('d') }}</strong><small>{{ \Carbon\Carbon::parse($slot->date)->format('D Y') }}</small></time>
+                        @else
+                            <div class="dr-visit-date dr-visit-date--missing"><span>Date</span><strong>—</strong><small>Unavailable</small></div>
+                        @endif
+                        <div class="dr-visit-body">
+                            <div class="dr-req-top">
+                                <div>
+                                    <h2 class="dr-req-name">Document visit #{{ $appointment->id }}</h2>
+                                    <p class="dr-req-meta">@if ($group !== 'cancelled'){{ ucfirst($group) }} visit <span aria-hidden="true">·</span> @endif Recorded {{ $appointment->created_at->timezone('Asia/Manila')->format('M j, Y g:i A') }}</p>
+                                </div>
+                                <span class="dtc-status-badge is-{{ $appointment->status === 'confirmed' || $appointment->status === 'completed' ? 'success' : ($appointment->status === 'pending' ? 'warning' : 'neutral') }}">{{ ucfirst(str_replace('_', ' ', $appointment->status)) }}</span>
+                            </div>
+                            <dl class="dr-visit-facts">
+                                <div><dt>Scheduled time</dt><dd>{{ $slot ? \Carbon\Carbon::parse($slot->start_time)->format('g:i A').'–'.\Carbon\Carbon::parse($slot->end_time)->format('g:i A') : 'Not available' }}</dd></div>
+                                @if ($appointment->purpose)<div><dt>Purpose</dt><dd>{{ $appointment->purpose }}</dd></div>@endif
+                                @if ($documents->isNotEmpty())<div class="dr-visit-documents"><dt>Linked documents</dt><dd>{{ $documents->implode(', ') }}</dd></div>@endif
+                            </dl>
+                            @if ($documents->isNotEmpty())<a class="dr-visit-link" href="{{ route('portal.documents.index') }}">View current document status <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>@endif
+                            @if ($appointment->status === 'cancelled' && $documentRequests->contains(fn ($document) => $document->status !== 'cancelled'))
+                                <p class="dr-step-note">This visit was cancelled. The linked document request remains separate; check Document requests for its current status.</p>
+                            @endif
                         </div>
-                        <span class="dtc-status-badge is-{{ $appointment->status === 'confirmed' || $appointment->status === 'completed' ? 'success' : ($appointment->status === 'pending' ? 'warning' : 'neutral') }}">{{ ucfirst($appointment->status) }}</span>
                     </div>
-
-                    @if ($slot)
-                        <p class="dr-req-purpose"><strong>Scheduled for:</strong> {{ \Carbon\Carbon::parse($slot->date, 'Asia/Manila')->format('D, M j, Y') }} · {{ \Carbon\Carbon::parse($slot->start_time)->format('g:i A') }}–{{ \Carbon\Carbon::parse($slot->end_time)->format('g:i A') }}</p>
-                    @else
-                        <p class="dr-req-purpose"><strong>Schedule:</strong> Not available</p>
-                    @endif
-                    @if ($appointment->purpose)<p class="dr-req-purpose"><strong>Purpose:</strong> {{ $appointment->purpose }}</p>@endif
-                    @if ($documents->isNotEmpty())
-                        <p class="dr-req-purpose"><strong>Linked documents:</strong> {{ $documents->implode(', ') }}. View their current status in <a href="{{ route('portal.documents.index') }}">Document Requests</a>.</p>
-                    @endif
-                    @if ($appointment->status === 'cancelled' && $documentRequests->contains(fn ($document) => $document->status !== 'cancelled'))
-                        <p class="dr-step-note">This appointment was cancelled. Your linked document request remains separate; check Document Requests for its current status.</p>
-                    @endif
                 </li>
             @endforeach
         </ul>

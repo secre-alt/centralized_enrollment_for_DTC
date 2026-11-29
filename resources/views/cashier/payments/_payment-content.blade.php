@@ -221,7 +221,7 @@
                             data-dtc-confirm-title="Confirm cash payment?"
                             data-dtc-confirm-message="Confirm that cash payment has been received from {subject}. Payment will be recorded, and any pending enrollment will then be sent to the Registrar for subject review."
                             data-dtc-confirm-subject="{{ $enrollment->user->name }}"
-                            data-dtc-confirm-ok="Confirm"
+                            data-dtc-confirm-ok="Record"
                             data-dtc-confirm-tone="success"
                             data-dtc-confirm-form="#walkinForm-{{ $enrollment->id }}">
                         Confirm payment

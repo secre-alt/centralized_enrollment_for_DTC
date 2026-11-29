@@ -2,7 +2,7 @@
 @include('partials.navbar')
 @section('title', 'Office Appointment Schedule')
 @section('content_header')
-<div class="rg-appointment-page-heading"><div><h4 class="mb-0 font-weight-bold u-text">Office Schedule &amp; Closures</h4><p class="mb-0 u-text-secondary-sm">Configure the Registrar's operating hours and confirmed office closures.</p></div><nav class="rg-appointment-page-actions" aria-label="Appointment settings"><a href="{{ route('registrar.appointments.slots') }}" class="btn btn-outline-primary">Manage slots</a></nav></div>
+<div class="rg-appointment-page-heading rg-schedule-heading"><div><h4 class="mb-0 font-weight-bold u-text">Office Schedule &amp; Closures</h4><p class="mb-0 u-text-secondary-sm">Configure the Registrar's operating hours and confirmed office closures.</p></div><nav class="rg-appointment-page-actions" aria-label="Appointment settings"><a href="{{ route('registrar.appointments.index') }}" class="btn btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to appointments</a><a href="{{ route('registrar.appointments.slots') }}" class="btn btn-outline-primary">Manage slots</a></nav></div>
 @endsection
 @push('css')
 <link rel="stylesheet" href="{{ asset('css/registrar-workspace.css') }}">
@@ -13,24 +13,30 @@
 
 @if(session('status'))<div class="alert alert-success" role="status">{{ session('status') }}</div>@endif
 @if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+@if($schedule)
+<p class="rg-schedule-summary">Saved schedule: {{ implode(', ', array_map('ucfirst', $schedule['weekdays'])) }} &middot; {{ $schedule['opens_at'] }}&ndash;{{ $schedule['closes_at'] }} (Manila time)</p>
+@else
+<p class="rg-schedule-summary">No recurring schedule saved. Configure office hours below to generate appointment slots.</p>
+@endif
 <div class="row rg-schedule-grid">
-<div class="col-lg-6"><div class="card rg-schedule-card"><div class="card-header"><strong>Recurring schedule</strong></div><form method="POST" action="{{ route('registrar.appointments.schedule.update') }}">@csrf @method('PUT') @php($s = old() ? old() : ($schedule ?? []))<div class="card-body">
-<p class="text-muted rg-schedule-intro">Unconfigured schedules generate no automatic slots. Class suspensions do not affect office availability.</p>
+<div class="col-lg-6"><div class="card rg-schedule-card"><div class="card-header"><strong>Recurring schedule</strong></div><form method="POST" action="{{ route('registrar.appointments.schedule.update') }}">@csrf @method('PUT')<input type="hidden" name="schedule_form" value="1"> @php($s = old('schedule_form') ? old() : ($schedule ?? []))<div class="card-body">
+<p class="text-muted rg-schedule-intro">Choose office days and hours, then save to generate slots. Existing slots and bookings stay unchanged.</p>
 <div class="form-group"><div class="font-weight-bold mb-2" id="operating-weekdays-heading">Operating weekdays</div><div role="group" aria-labelledby="operating-weekdays-heading" class="rg-schedule-days">@foreach(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'] as $day)<label class="rg-schedule-day"><input type="checkbox" name="weekdays[]" value="{{ $day }}" {{ in_array($day, $s['weekdays'] ?? [], true) ? 'checked' : '' }}> {{ ucfirst($day) }}</label>@endforeach</div></div>
 <div class="form-row"><div class="form-group col"><label for="registrar-appointments-schedule-opens-at-1">Opens</label><input id="registrar-appointments-schedule-opens-at-1" class="form-control" type="time" name="opens_at" value="{{ $s['opens_at'] ?? '' }}" required></div><div class="form-group col"><label for="registrar-appointments-schedule-closes-at-2">Closes</label><input id="registrar-appointments-schedule-closes-at-2" class="form-control" type="time" name="closes_at" value="{{ $s['closes_at'] ?? '' }}" required></div></div>
 <div class="form-row"><div class="form-group col"><label for="registrar-appointments-schedule-break-start-3">Break starts (optional)</label><input id="registrar-appointments-schedule-break-start-3" class="form-control" type="time" name="break_start" value="{{ $s['break_start'] ?? '' }}"></div><div class="form-group col"><label for="registrar-appointments-schedule-break-end-4">Break ends</label><input id="registrar-appointments-schedule-break-end-4" class="form-control" type="time" name="break_end" value="{{ $s['break_end'] ?? '' }}"></div></div>
 <div class="form-row"><div class="form-group col"><label for="registrar-appointments-schedule-duration-5">Slot duration (minutes)</label><input id="registrar-appointments-schedule-duration-5" class="form-control" type="number" name="duration" min="5" max="480" value="{{ $s['duration'] ?? 30 }}" required></div><div class="form-group col"><label for="registrar-appointments-schedule-capacity-6">Capacity per slot</label><input id="registrar-appointments-schedule-capacity-6" class="form-control" type="number" name="capacity" min="1" max="50" value="{{ $s['capacity'] ?? 5 }}" required></div><div class="form-group col"><label for="registrar-appointments-schedule-window-7">Booking window (days)</label><input id="registrar-appointments-schedule-window-7" class="form-control" type="number" name="window" min="1" max="90" value="{{ $s['window'] ?? 30 }}" required></div></div>
-</div><div class="card-footer d-flex justify-content-between flex-wrap" style="gap:8px"><button class="btn btn-primary">Save & Generate Slots</button></form><form method="POST" action="{{ route('registrar.appointments.schedule.generate') }}">@csrf<button class="btn btn-outline-primary" {{ !$schedule ? 'disabled' : '' }}>Generate Slots Now</button></form></div></div></div>
-<div class="col-lg-6"><div class="card rg-schedule-card"><div class="card-header"><strong>Confirm an office closure</strong></div><form method="POST" action="{{ route('registrar.appointments.closures.store') }}">@csrf<div class="card-body"><p class="text-muted rg-schedule-intro">Only confirmed Registrar's Office closures block appointments. Class suspension alone has no effect. Existing appointments are retained and students are notified.</p>
+</div><div class="card-footer"><button class="btn btn-primary">Save &amp; generate slots</button><button class="btn btn-outline-secondary" type="submit" form="generate-slots" {{ !$schedule ? 'disabled' : '' }}>Generate from saved schedule</button></div></form><form id="generate-slots" method="POST" action="{{ route('registrar.appointments.schedule.generate') }}">@csrf</form></div></div>
+<div class="col-lg-6"><div class="card rg-schedule-card"><div class="card-header"><strong>Confirm an office closure</strong></div><form id="closure-form" method="POST" action="{{ route('registrar.appointments.closures.store') }}" data-impact-url="{{ route('registrar.appointments.closures.impact') }}">@csrf<div class="card-body"><p class="text-muted rg-schedule-intro">Block new bookings during an official office closure. Existing appointments stay on record; affected users receive a notice. Class suspension alone does not close the office.</p>
 <div class="form-row"><div class="form-group col"><label for="registrar-appointments-schedule-start-date-8">From</label><input id="registrar-appointments-schedule-start-date-8" type="date" class="form-control" name="start_date" min="{{ today()->toDateString() }}" value="{{ old('start_date') }}" required></div><div class="form-group col"><label for="registrar-appointments-schedule-end-date-9">Through</label><input id="registrar-appointments-schedule-end-date-9" type="date" class="form-control" name="end_date" min="{{ today()->toDateString() }}" value="{{ old('end_date') }}" required></div></div>
-<div class="form-row"><div class="form-group col"><label for="registrar-appointments-schedule-start-time-10">Partial closure starts (optional)</label><input id="registrar-appointments-schedule-start-time-10" type="time" class="form-control" name="start_time" value="{{ old('start_time') }}"></div><div class="form-group col"><label for="registrar-appointments-schedule-end-time-11">Ends</label><input id="registrar-appointments-schedule-end-time-11" type="time" class="form-control" name="end_time" value="{{ old('end_time') }}"></div></div>
-<div class="form-group"><label for="registrar-appointments-schedule-title-12">Title</label><input id="registrar-appointments-schedule-title-12" class="form-control" name="title" maxlength="150" value="{{ old('title') }}" required></div>
-<div class="form-group"><label for="registrar-appointments-schedule-type-13">Type</label><select id="registrar-appointments-schedule-type-13" class="form-control" name="type" required>@foreach(['national_holiday'=>'National holiday','local_holiday'=>'Local holiday','office_closure'=>'Registrar office closure','weather'=>'Weather-related office closure','emergency'=>'Emergency office closure','other'=>'Other official closure'] as $key=>$label)<option value="{{ $key }}">{{ $label }}</option>@endforeach</select></div>
+<div class="form-row"><div class="form-group col"><label for="registrar-appointments-schedule-start-time-10">Partial-day start (optional)</label><input id="registrar-appointments-schedule-start-time-10" type="time" class="form-control" name="start_time" value="{{ old('start_time') }}"></div><div class="form-group col"><label for="registrar-appointments-schedule-end-time-11">Ends</label><input id="registrar-appointments-schedule-end-time-11" type="time" class="form-control" name="end_time" value="{{ old('end_time') }}"></div></div>
+<p class="rg-schedule-intro">Leave both times blank for an all-day closure. Partial-day closures apply to one date.</p><div class="form-group"><label for="registrar-appointments-schedule-title-12">Title</label><input id="registrar-appointments-schedule-title-12" class="form-control" name="title" maxlength="150" value="{{ old('title') }}" required></div>
+<div class="form-group"><label for="registrar-appointments-schedule-type-13">Type</label><select id="registrar-appointments-schedule-type-13" class="form-control" name="type" required>@foreach(['national_holiday'=>'National holiday','local_holiday'=>'Local holiday','office_closure'=>'Registrar office closure','weather'=>'Weather-related office closure','emergency'=>'Emergency office closure','other'=>'Other official closure'] as $key=>$label)<option value="{{ $key }}" {{ old('type', 'national_holiday') === $key ? 'selected' : '' }}>{{ $label }}</option>@endforeach</select></div>
 <div class="form-group"><label for="registrar-appointments-schedule-reason-14">Reason</label><textarea id="registrar-appointments-schedule-reason-14" class="form-control" name="reason" maxlength="1000">{{ old('reason') }}</textarea></div>
-<div class="alert alert-info py-2" id="closure-impact-count">Select dates to see the number of existing bookings affected.</div>
+<div class="alert alert-info py-2" id="closure-impact-count" role="status" aria-live="polite">Select dates to see the number of existing bookings affected.</div>
+<button type="button" id="closure-impact-refresh" class="btn btn-outline-secondary btn-sm mb-3">Check affected bookings again</button>
 <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="confirmed" value="1" id="closure-confirm" required><label class="form-check-label" for="closure-confirm">I confirm the Registrar's Office is closed for these dates and times.</label></div>
-<div class="form-check"><input class="form-check-input" type="checkbox" name="confirm_impact" value="1" id="closure-impact" required><label class="form-check-label" for="closure-impact">I reviewed the affected booking count above. Existing appointments will be retained for staff follow-up.</label></div>
-</div><div class="card-footer"><button class="btn btn-primary">Record Confirmed Closure</button></div></form></div></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" name="confirm_impact" value="1" id="closure-impact" required disabled><label class="form-check-label" for="closure-impact">I reviewed the affected booking count above. Existing appointments will be retained for staff follow-up.</label></div>
+</div><div class="card-footer"><input type="hidden" name="impact_token" id="closure-impact-token"><button id="closure-submit" class="btn btn-primary" disabled>Confirm closure</button></div></form></div></div>
 </div>
 <div class="card rg-closure-calendar"><div class="card-header"><strong>Closure calendar</strong></div><div class="card-body table-responsive">@include('partials.table-rows', ['tableRecords' => $closures, 'tableId' => 'registrar-table-1', 'fixedRows' => true])
 <table id="registrar-table-1" class="rg-record-table table"><thead><tr><th>Date(s)</th><th>Closure</th><th>Type</th><th>Existing appointments</th><th>Recorded by</th><th>Status</th><th>Action</th></tr></thead><tbody>@forelse($closures as $closure)<tr><td data-reg-label="Date(s)">{{ $closure->start_date }} – {{ $closure->end_date }}<br>{{ $closure->start_time ? $closure->start_time.'–'.$closure->end_time : 'All day' }}</td><td data-reg-label="Closure">{{ $closure->title }}<br><small>{{ $closure->reason }}</small></td><td data-reg-label="Type">{{ str_replace('_',' ',ucfirst($closure->type)) }}</td><td data-reg-label="Existing appointments">{{ $closure->affected_count }}</td><td data-reg-label="Recorded by">{{ optional($closure->creator)->name ?? 'Account removed' }}</td><td data-reg-label="Status">{{ $closure->is_active && $closure->is_confirmed ? 'Confirmed' : 'Inactive' }}</td><td data-reg-label="Action">@if($closure->is_active)<form method="POST" action="{{ route('registrar.appointments.closures.deactivate',$closure) }}">@csrf<button class="btn btn-sm btn-outline-danger">Deactivate</button></form>@endif</td></tr>@empty<tr><td colspan="7" class="text-center text-muted">No closures recorded.</td></tr>@endforelse</tbody></table>{{ $closures->links() }}</div></div>
@@ -38,27 +44,5 @@
 </div>
 @endsection
 @section('js')
-<script>
-(() => {
-    const fields = ['start_date', 'end_date', 'start_time', 'end_time'].map(name => document.querySelector('[name="' + name + '"]'));
-    const output = document.getElementById('closure-impact-count');
-    let timer;
-    const refreshImpact = () => {
-        clearTimeout(timer);
-        timer = setTimeout(async () => {
-            const values = Object.fromEntries(fields.map(field => [field.name, field.value]));
-            if (!values.start_date || !values.end_date) return;
-            output.textContent = 'Checking affected appointments…';
-            try {
-                const query = new URLSearchParams(values);
-                const response = await window.dtcFetch('{{ route('registrar.appointments.closures.impact') }}?' + query.toString(), { headers: { 'Accept': 'application/json' } });
-                if (!response.ok) throw new Error('Could not check affected appointments.');
-                const result = await response.json();
-                output.textContent = result.affected_appointments + ' existing appointment(s) will be affected. They will remain in the system for staff follow-up.';
-            } catch (error) { output.textContent = 'Unable to check the affected count. Try again before recording the closure.'; }
-        }, 250);
-    };
-    fields.forEach(field => field.addEventListener('change', refreshImpact));
-})();
-</script>
+<script src="{{ asset('js/registrar-office-schedule.js') }}" defer></script>
 @endsection

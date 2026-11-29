@@ -138,7 +138,7 @@
                                                     data-dtc-confirm
                                                     data-dtc-confirm-title="Remove subject?"
                                                     data-dtc-confirm-message="Are you sure you want to remove this subject from the program?"
-                                                    data-dtc-confirm-ok="Remove Subject"
+                                                    data-dtc-confirm-ok="Remove"
                                                     data-dtc-confirm-tone="danger"
                                                     data-dtc-confirm-form="#del-subject-{{ $subject->id }}">
                                                 <i data-lucide="trash-2"></i>

@@ -40,6 +40,7 @@
     <script src="{{ asset('js/signin-modal.js') }}" defer></script>
     {{-- Page-specific styles --}}
     @yield('styles')
+    <link rel="stylesheet" href="{{ asset('css/confirmation-dialogs.css') }}?v={{ filemtime(public_path('css/confirmation-dialogs.css')) }}">
 
     {{-- DTC EMS theme preload: prevents light-mode flash on saved dark theme --}}
     <script>

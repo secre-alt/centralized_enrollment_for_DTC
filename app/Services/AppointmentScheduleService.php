@@ -20,7 +20,7 @@ class AppointmentScheduleService
         return $schedule;
     }
 
-    public function isClosed(string $date, string $start, string $end): bool
+    public function isClosed(string $date, string $start, string $end, bool $lock = false): bool
     {
         return OfficeClosure::where('is_active', true)->where('is_confirmed', true)
             ->whereDate('start_date', '<=', $date)->whereDate('end_date', '>=', $date)
@@ -28,7 +28,7 @@ class AppointmentScheduleService
                 $query->whereNull('start_time')->orWhere(function ($q) use ($start, $end) {
                     $q->where('start_time', '<', $end)->where('end_time', '>', $start);
                 });
-            })->exists();
+            })->when($lock, fn ($query) => $query->lockForUpdate())->exists();
     }
 
     public function generate(?Carbon $from = null): int

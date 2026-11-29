@@ -76,14 +76,15 @@ class PrecommitFlowRegressionTest extends TestCase
         }
     }
 
-    public function test_only_linked_requests_show_document_preparation_tracker(): void
+    public function test_document_preparation_tracker_is_separate_from_historical_visits(): void
     {
         $student = $this->makeUserWithRole('student');
         $appointment = Appointment::factory()->create(['user_id' => $student->id, 'appointment_slot_id' => $this->slot()->id, 'status' => 'confirmed']);
         $this->actingAs($student)->get(route('portal.appointments.index'))->assertOk()
-            ->assertSee('· Confirmed')->assertDontSee('class="dr-track"', false)->assertDontSee('Preparing');
+            ->assertSee('Confirmed')->assertDontSee('class="dr-track"', false)->assertDontSee('Preparing');
         $this->document($student, ['appointment_id' => $appointment->id, 'status' => 'processing']);
-        $this->get(route('portal.appointments.index'))->assertOk()->assertSee('class="dr-track"', false)->assertSee('Preparing');
+        $this->get(route('portal.appointments.index'))->assertOk()->assertDontSee('class="dr-track"', false)->assertSee(route('portal.documents.index'), false);
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('dr-document-track')->assertSee('Preparing');
     }
 
     public function test_retired_pickup_booking_preserves_cancelled_history_and_prevents_duplicates(): void

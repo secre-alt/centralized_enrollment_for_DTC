@@ -100,10 +100,10 @@ body .modal :is(.close, .dtc-modal-close, .dtc-review-close, .dtc-confirm-close)
     opacity: 1;
     font-size: 0 !important;
 }
-/* Match Update Request Status's bold multiplication sign for every dismiss X. */
+/* Use a regular-weight multiplication sign for every dismiss X. */
 body .modal :is(.close, .dtc-modal-close, .dtc-review-close, .dtc-confirm-close)::before {
     content: "\00d7";
-    font: 700 24px/1 Arial, sans-serif;
+    font: 400 24px/1 Arial, sans-serif;
     pointer-events: none;
 }
 body .modal :is(.close, .dtc-modal-close, .dtc-review-close, .dtc-confirm-close) > :is(svg, i, span) { display: none !important; }
@@ -133,50 +133,11 @@ body .modal :is(.form-control, .dtc-form-control) {
 body .modal .dtc-review-loading { min-height: 180px; padding: 24px; gap: 12px; }
 
 /* Confirmation uses the same left-aligned rhythm; tone stays on the action. */
-body .modal.dtc-confirm-modal .modal-content {
-    padding: 24px;
-    text-align: center;
-}
-body .modal.dtc-confirm-modal .modal-body { padding: 0 !important; }
-body .modal.dtc-confirm-modal .dtc-confirm-icon-wrap {
-    width: 32px;
-    height: 32px;
-    margin: 0 auto 16px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--dtc-surface-soft) !important;
-    color: var(--dtc-text-secondary) !important;
-}
-body .modal.dtc-confirm-modal .dtc-confirm-icon-wrap svg { width: 18px; height: 18px; stroke-width: 1.8; }
-body .modal.dtc-confirm-modal .dtc-confirm-title { margin: 0 0 8px; font-size: 18px; line-height: 1.4; color: var(--dtc-text); }
-body .modal.dtc-confirm-modal .dtc-confirm-message { margin: 0; font-size: 14px; line-height: 1.6; color: var(--dtc-text-secondary); }
-body .modal.dtc-confirm-modal .dtc-confirm-message strong { color: var(--dtc-text); font-weight: 700; }
-body .modal.dtc-confirm-modal .modal-footer { margin-top: 24px; padding: 0 !important; border: 0 !important; gap: 8px; }
-body .modal :is(.dtc-confirm-cancel, .dtc-confirm-ok) { min-height: 44px; border-radius: 8px; font-size: 14px; box-shadow: none; }
-body .modal .dtc-confirm-cancel { border-color: var(--dtc-border); background: var(--dtc-surface); color: var(--dtc-text-secondary); }
-body .modal .dtc-confirm-ok { border-color: var(--dtc-primary); background: var(--dtc-primary); color: #fff; }
-body .modal.dtc-confirm-modal.is-success .dtc-confirm-ok,
-body .modal.dtc-avatar-confirm-modal .dtc-confirm-ok { border-color: var(--dtc-primary) !important; background: var(--dtc-primary) !important; color: #fff !important; }
-body .modal.dtc-confirm-modal.is-danger .dtc-confirm-ok { border-color: #b91c1c !important; background: #b91c1c !important; color: #fff !important; }
-body .modal.dtc-confirm-modal .dtc-confirm-close { top: 12px; right: 12px; }
-
-/* Photo preview remains content; remove the decorative success frame. */
-body .modal.dtc-avatar-confirm-modal .dtc-avatar-confirm-card { padding: 0; }
-body .modal.dtc-avatar-confirm-modal .modal-body { text-align: center !important; }
-body .modal.dtc-avatar-confirm-modal .dtc-avatar-confirm-preview { width: 72px; height: 72px; margin: 0 auto 16px; border: 1px solid var(--dtc-border); }
-body .modal.dtc-avatar-confirm-modal .dtc-avatar-confirm-title { font-size: 18px; margin-bottom: 8px; padding-right: 0; }
-body .modal.dtc-avatar-confirm-modal .dtc-avatar-confirm-copy { color: var(--dtc-text-secondary); }
-body .modal.dtc-avatar-confirm-modal .dtc-avatar-confirm-actions { margin-top: 24px; gap: 8px; }
-
 @media (max-width: 575.98px) {
     body .modal:not(.dtc-confirm-modal) .modal-dialog { margin: 12px; width: auto; max-width: calc(100% - 24px); }
     body .modal :is(.modal-header, .dtc-modal-header, .dtc-review-header, .modal-body, .dtc-review-body) { padding: 16px !important; }
     body .modal :is(.modal-footer, .dtc-review-footer) { padding: 16px !important; }
     body .modal .modal-footer { flex-wrap: wrap; }
-    body .modal.dtc-confirm-modal .modal-content { padding: 24px; }
-    body .modal.dtc-confirm-modal .modal-body { padding: 0 !important; }
-    body .modal.dtc-confirm-modal .modal-footer { padding: 0 !important; }
-    body .modal.dtc-avatar-confirm-modal .dtc-avatar-confirm-actions { flex-wrap: wrap; }
 }
 /* Review identities must remain readable, including long names and emails. */
 /* Quiet secondary rejection; the existing DTC accent identifies approval. */

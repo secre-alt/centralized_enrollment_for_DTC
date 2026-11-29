@@ -151,7 +151,7 @@ class ViewServiceProvider extends ServiceProvider
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                         ['text' => 'Book Appointment', 'url' => route('portal.advising.index', ['section' => 'booking']), 'icon' => 'plus'],
                         ['text' => 'My Appointments', 'url' => route('portal.advising.index', ['section' => 'appointments']), 'icon' => 'list'],
-                        ['text' => 'Document Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
+                        ['text' => 'Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
                     ]],
                     ['text' => 'Certificate of Registration', 'url' => route('portal.cor.show'), 'icon' => 'file-badge'],
                     ['header' => 'SYSTEM'],
@@ -194,7 +194,7 @@ class ViewServiceProvider extends ServiceProvider
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                         ['text' => 'Book Appointment', 'url' => route('portal.advising.index', ['section' => 'booking']), 'icon' => 'plus'],
                         ['text' => 'My Appointments', 'url' => route('portal.advising.index', ['section' => 'appointments']), 'icon' => 'list'],
-                        ['text' => 'Document Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
+                        ['text' => 'Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
                     ]],
                     ['header' => 'SYSTEM'],
                     $notifItem,

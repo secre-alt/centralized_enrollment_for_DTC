@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
-const { spawnSync } = require('node:child_process');
+const { chromium } = require('@playwright/test');
 const root = path.resolve(__dirname, '../..');
 const directory = path.join(root, 'storage/framework/testing/toast-polish');
 fs.mkdirSync(directory, { recursive: true });
@@ -39,12 +39,16 @@ window.addEventListener('load', function () {
  }
  document.body.dataset.result=failures.length?JSON.stringify(failures):'passed';
 });</script>`);
-const result = spawnSync(process.env.EDGE_BINARY || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    ['--headless=new','--no-first-run','--disable-background-networking','--disable-extensions','--disable-gpu','--in-process-gpu',
-        '--user-data-dir='+path.join(directory,'profile'),'--window-size=1440,1000','--virtual-time-budget=1000','--screenshot='+path.join(directory,'preview.png'),
-        '--dump-dom',pathToFileURL(path.join(directory,'fixture.html')).href],
-    { windowsHide:true, timeout:45000, encoding:'utf8', maxBuffer:4*1024*1024 });
-assert.ifError(result.error);
-assert.equal(result.status,0,result.stderr.slice(-1000));
-assert.equal(result.stdout.match(/data-result="([^"]*)"/)?.[1],'passed');
-console.log('PASS: four toast variants and incoming updates in both themes at 320px and 768px.');
+(async () => {
+    const instance = await chromium.launch({ executablePath: process.env.EDGE_BINARY || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
+    try {
+        const page = await instance.newPage({ viewport: { width: 1440, height: 1000 } });
+        await page.goto(pathToFileURL(path.join(directory, 'fixture.html')).href);
+        await page.waitForFunction(() => document.body.dataset.result !== undefined);
+        assert.equal(await page.locator('body').getAttribute('data-result'), 'passed');
+        await page.screenshot({ path: path.join(directory, 'preview.png') });
+        console.log('PASS: four toast variants and incoming updates in both themes at 320px and 768px.');
+    } finally {
+        await instance.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -39,7 +39,7 @@ class AppointmentServiceWorkflowTest extends TestCase
     {
         $this->actingAs($owner)->post(route('portal.advising.store'), [
             'appointment_service_id' => $service->id, 'appointment_slot_id' => $slot->id, 'purpose' => 'Need help reviewing my enrollment.',
-        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index'));
+        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index', ['section' => 'appointments']));
 
         return Appointment::where('user_id', $owner->id)->latest('id')->firstOrFail();
     }
@@ -77,7 +77,8 @@ class AppointmentServiceWorkflowTest extends TestCase
         $this->get(route('registrar.appointments.index', ['kind' => 'historical']))
             ->assertOk()->assertSee('kind=historical&amp;status=pending', false);
         $this->get(route('registrar.appointments.index', ['status' => 'all']))
-            ->assertOk()->assertSee('registrar-appointments-index-remarks-'.$appointment->id, false);
+            ->assertOk()->assertSee('staff-remarks-'.$appointment->id, false)
+            ->assertSee(route('registrar.appointments.remarks', $appointment), false);
         $this->get(route('registrar.appointments.index', ['from' => 'invalid']))->assertSessionHasErrors('from');
     }
 
@@ -90,7 +91,7 @@ class AppointmentServiceWorkflowTest extends TestCase
         $this->actingAs($student)->post(route('portal.advising.store'), [
             'appointment_service_id' => $service->id,
             'appointment_slot_id' => $slot->id,
-        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index'));
+        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index', ['section' => 'appointments']));
 
         $this->assertSame('', Appointment::where('user_id', $student->id)->firstOrFail()->purpose);
     }
@@ -147,9 +148,17 @@ class AppointmentServiceWorkflowTest extends TestCase
 
         $reference = $appointment->reference_number;
         $newSlot = $this->slot(['date' => now()->addDays(4)->toDateString()]);
+        $this->actingAs($student)->get(route('portal.appointments.edit', $appointment))->assertOk()
+            ->assertSee('class="dr dtc-booking-page dtc-advising-reschedule"', false)
+            ->assertSee('Choose a date and time')->assertSee('Philippine time (Asia/Manila)')
+            ->assertSee('data-advising-slot-picker', false)->assertSee('name="appointment_date"', false)
+            ->assertSee('data-advising-form', false)->assertDontSee('<select', false)
+            ->assertSee('Current time')->assertSee($reference)
+            ->assertSee('Need help reviewing my enrollment.')
+            ->assertSee('Save new time')->assertSee('Keep current time');
         $this->actingAs($student)->put(route('portal.appointments.update', $appointment), $this->command($appointment) + [
             'appointment_slot_id' => $newSlot->id, 'purpose' => 'Updated concern.',
-        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index'));
+        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index', ['section' => 'appointments']));
         $appointment->refresh();
         $this->assertSame($newSlot->id, $appointment->appointment_slot_id);
         $this->assertSame($reference, $appointment->reference_number);

@@ -24,12 +24,12 @@ class ClaimingAppointmentBookingService
         return app(AppointmentLifecycle::class)->run($request, 'claim.booked', null, [$slotId], $documentIds, function () use ($user, $slotId, $documentIds, $request) {
             $slot = AppointmentSlot::whereKey($slotId)->lockForUpdate()->firstOrFail();
             // A locking read sees committed occupancy even with an earlier repeatable-read snapshot.
-            $active = Appointment::where('appointment_slot_id', $slot->id)->whereIn('status', ['pending', 'confirmed'])
+            $active = Appointment::where('appointment_slot_id', $slot->id)->occupyingCapacity()
                 ->orderBy('id')->lockForUpdate()->get();
             if (($slot->status ?? 'open') !== 'open' || $active->count() >= $slot->max_bookings
                 || $slot->date < today()->toDateString()
                 || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))
-                || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time)) {
+                || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time, true)) {
                 throw ValidationException::withMessages(['appointment_slot_id' => 'This claiming time is no longer available. Choose another time.']);
             }
             if ($active->contains('user_id', $user->id)) {

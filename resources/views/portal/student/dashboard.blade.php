@@ -293,7 +293,7 @@
                     </div>
                     <div>
                         <div  class="u-text-sm-bold">
-                            {{ $nextAppointment->document_labels->join(', ') }}
+                            {{ $nextAppointment->service?->name ?? 'Registrar consultation' }}
                         </div>
                         <div style="font-size:12px; opacity:0.75; margin-top:2px;">
                             <i data-lucide="clock" class="mr-1"></i>

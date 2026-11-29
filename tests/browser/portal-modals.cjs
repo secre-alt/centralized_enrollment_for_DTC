@@ -2,13 +2,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const { spawnSync } = require('node:child_process');
+const { chromium } = require('@playwright/test');
 const { pathToFileURL } = require('node:url');
 const root = path.resolve(__dirname, '../..');
 const directory = path.join(root, 'storage/framework/testing/portal-modals');
 fs.mkdirSync(directory, { recursive: true });
 const styles = ['vendor/adminlte/dist/css/adminlte.min.css', 'css/dtc-theme.css', 'css/admin-users.css',
-    'css/profile.css', 'css/student-welcome.css', 'css/cashier-payment-pages.css', 'css/portal-modals.css']
+    'css/profile.css', 'css/student-welcome.css', 'css/cashier-payment-pages.css', 'css/portal-modals.css', 'css/confirmation-dialogs.css']
     .map(file => `<link rel="stylesheet" href="${pathToFileURL(path.join(root, 'public', file)).href}">`).join('');
 const controls = '<label for="reason">Reason</label><textarea id="reason" class="form-control" rows="3">The selected section is unavailable.</textarea>';
 const footer = '<div class="modal-footer"><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save changes</button></div>';
@@ -39,7 +39,17 @@ window.addEventListener('load', function () {
     check(style.backgroundImage === 'none', 'decorative surface');
     const primary = doc.querySelector('.btn-primary, .dtc-btn-success, .dtc-confirm-ok, .student-welcome-primary');
     check(primary.getBoundingClientRect().height >= 44, 'small primary control');
-    if (doc.querySelector('.dtc-confirm-modal')) check(style.textAlign === 'center', 'confirmation alignment');
+    if (doc.querySelector('.dtc-confirm-modal')) {
+      check(style.textAlign === 'center', 'confirmation alignment');
+      const cancel = doc.querySelector('.dtc-confirm-cancel');
+      primary.textContent = 'Confirm appointment';
+      const cancelRect = cancel.getBoundingClientRect(), okRect = primary.getBoundingClientRect();
+      check(Math.abs(cancelRect.width - okRect.width) < 1, 'confirmation button widths differ');
+      if (win.innerWidth > 360) {
+        check(Math.abs(cancelRect.height - okRect.height) < 1, 'confirmation button heights differ');
+        check(Math.abs(cancelRect.top - okRect.top) < 1, 'confirmation buttons misaligned');
+      }
+    }
     const title = doc.querySelector('h2, h5');
     check(parseFloat(win.getComputedStyle(title).fontSize) >= 18, 'title hierarchy');
     if (doc.querySelector('#enrollmentReviewModal')) {
@@ -74,13 +84,16 @@ window.addEventListener('load', function () {
 const fixture = path.join(directory, 'fixture.html');
 fs.writeFileSync(fixture, html);
 const browser = process.env.EDGE_BINARY || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const result = spawnSync(browser, ['--headless=new', '--no-first-run', '--disable-background-networking', '--disable-extensions',
-    '--disable-gpu', '--in-process-gpu', '--user-data-dir=' + path.join(directory, 'profile'), '--window-size=1440,1100',
-    '--screenshot=' + path.join(directory, 'preview.png'), '--dump-dom', pathToFileURL(fixture).href],
-{ windowsHide: true, timeout: 45000, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
-assert.ifError(result.error);
-assert.equal(result.status, 0, result.stderr.slice(-1500));
-const actual = result.stdout.match(/data-result="([^"]*)"/);
-assert.ok(actual, 'Browser did not finish fixture verification');
-assert.equal(actual[1], 'passed');
-console.log('PASS: 42 modal fixtures, seven dialog families, two themes, three widths. Preview: ' + path.join(directory, 'preview.png'));
+(async () => {
+    const instance = await chromium.launch({ executablePath: browser, headless: true });
+    try {
+        const page = await instance.newPage({ viewport: { width: 1440, height: 1100 } });
+        await page.goto(pathToFileURL(fixture).href);
+        await page.waitForFunction(() => document.body.dataset.result !== undefined);
+        assert.equal(await page.locator('body').getAttribute('data-result'), 'passed');
+        await page.screenshot({ path: path.join(directory, 'preview.png') });
+        console.log('PASS: 42 modal fixtures, seven dialog families, two themes, three widths. Preview: ' + path.join(directory, 'preview.png'));
+    } finally {
+        await instance.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

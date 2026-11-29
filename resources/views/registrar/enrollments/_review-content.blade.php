@@ -206,7 +206,7 @@
                             data-dtc-confirm
                             data-dtc-confirm-title="Return enrollment for subject replacement?"
                             data-dtc-confirm-message="This keeps the verified payment and gives the student a replacement or refund choice."
-                            data-dtc-confirm-ok="Return for replacement"
+                            data-dtc-confirm-ok="Return"
                             data-dtc-confirm-tone="warning"
                             data-dtc-confirm-form="#return-subject-replacement-{{ $enrollment->id }}">
                         <i data-lucide="rotate-ccw"></i> Return for Subject Replacement
@@ -323,7 +323,7 @@
                                 </button>
                                 <form method="POST" action="{{ route('registrar.enrollments.credited-subjects.destroy', $credit) }}" id="remove-credit-{{ $credit->id }}">
                                     @csrf @method('DELETE')
-                                    <button type="button" class="dtc-icon-btn danger" title="Remove" data-dtc-confirm data-dtc-confirm-tone="danger" data-dtc-confirm-title="Remove credited subject?" data-dtc-confirm-message="This credited subject record will be removed." data-dtc-confirm-ok="Remove Subject" data-dtc-confirm-form="#remove-credit-{{ $credit->id }}">
+                                    <button type="button" class="dtc-icon-btn danger" title="Remove" data-dtc-confirm data-dtc-confirm-tone="danger" data-dtc-confirm-title="Remove credited subject?" data-dtc-confirm-message="This credited subject record will be removed." data-dtc-confirm-ok="Remove" data-dtc-confirm-form="#remove-credit-{{ $credit->id }}">
                                         <i data-lucide="trash-2"></i>
                                     </button>
                                 </form>
@@ -431,7 +431,7 @@
                                     class="dtc-btn dtc-btn-primary"
                                     style="font-size:12px;"
                                     data-dtc-confirm
-                                    data-dtc-confirm-title="Promote to Alumni?"
+                                    data-dtc-confirm-title="Promote to alumni?"
                                     data-dtc-confirm-message="The account for {subject} will be promoted to Alumni and the graduation year will be recorded."
                                     data-dtc-confirm-subject="{{ $enrollment->user->name }}"
                                     data-dtc-confirm-ok="Promote"
@@ -509,7 +509,7 @@
         <div class="dtc-review-footer-reject u-hidden" >
             <div class="rg-rejection-buttons">
             <button type="button" class="dtc-btn dtc-btn-secondary dtc-review-reject-cancel">Cancel</button>
-            <button type="button" class="dtc-btn dtc-btn-danger" data-dtc-confirm data-dtc-confirm-tone="danger" data-dtc-confirm-title="Reject paid enrollment?" data-dtc-confirm-message="This ends the enrollment request for {subject} and requires Cashier refund reconciliation. For full classes, cancel and use Return for Subject Replacement to preserve the paid enrollment." data-dtc-confirm-subject="{{ $enrollment->user->name }}" data-dtc-confirm-ok="Reject enrollment" data-dtc-confirm-form="#rejectForm-{{ $enrollment->id }}">
+            <button type="button" class="dtc-btn dtc-btn-danger" data-dtc-confirm data-dtc-confirm-tone="danger" data-dtc-confirm-title="Reject paid enrollment?" data-dtc-confirm-message="This ends the enrollment request for {subject} and requires Cashier refund reconciliation. For full classes, cancel and use Return for Subject Replacement to preserve the paid enrollment." data-dtc-confirm-subject="{{ $enrollment->user->name }}" data-dtc-confirm-ok="Reject" data-dtc-confirm-form="#rejectForm-{{ $enrollment->id }}">
                 Confirm rejection
             </button>
             </div>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AppointmentService;
 use App\Models\AuditLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class AppointmentServiceController extends Controller
@@ -25,16 +26,23 @@ class AppointmentServiceController extends Controller
         $service = AppointmentService::create($data);
         $this->audit($request, 'appointment_service.created', $service);
 
-        return back()->with('success', 'Appointment service created.');
+        return redirect()->to(route('registrar.appointments.services.index').'#service-'.$service->id)
+            ->with('success', 'Appointment service created.')
+            ->with('saved_service_id', $service->id);
     }
 
     public function update(Request $request, AppointmentService $service)
     {
         $data = $this->validated($request, $service);
-        $service->update($data);
-        $this->audit($request, 'appointment_service.updated', $service);
+        DB::transaction(function () use ($request, $service, $data) {
+            $locked = AppointmentService::whereKey($service->id)->lockForUpdate()->firstOrFail();
+            $locked->update($data);
+            $this->audit($request, 'appointment_service.updated', $locked);
+        }, 3);
 
-        return back()->with('success', 'Appointment service updated.');
+        return redirect()->to(route('registrar.appointments.services.index').'#service-'.$service->id)
+            ->with('success', 'Appointment service updated.')
+            ->with('saved_service_id', $service->id);
     }
 
     private function validated(Request $request, ?AppointmentService $service = null): array

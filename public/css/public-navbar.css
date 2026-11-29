@@ -359,6 +359,15 @@ body.dtc-dark .public-mobile-nav a.active {
 }
 
 @media (max-width: 576px) {
+  .public-brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .public-brand-text {
+    min-width: 0;
+  }
+
   :root {
     --dtc-public-shell-width: calc(100% - 40px);
   }

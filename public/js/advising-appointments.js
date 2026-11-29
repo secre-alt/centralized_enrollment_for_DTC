@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('advising-booking-form');
+    const form = document.getElementById('advising-booking-form') || document.querySelector('[data-advising-form]');
     if (!form) return;
 
     const panels = [...form.querySelectorAll('[data-appointment-stage]')];
@@ -47,6 +47,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (index === stepButtons.length - 1) form.querySelector('#advising-purpose').focus({ preventScroll: true });
     }
 
+    dateRail.addEventListener('change', event => {
+        if (event.target.name === 'appointment_date') showDate(event.target.value);
+    });
+    form.querySelectorAll('input[name="appointment_slot_id"]').forEach(slot => slot.addEventListener('change', updatePickedTime));
+    const selectedDate = dateRail.querySelector('input[name="appointment_date"]:checked') || dateRail.querySelector('input[name="appointment_date"]');
+    if (selectedDate && !selectedDate.checked) selectedDate.checked = true;
+    if (selectedDate) showDate(selectedDate.value);
+    if (!panels.length) return;
+
     next.addEventListener('click', () => {
         const invalid = panels.filter(panel => Number(panel.dataset.appointmentStage) === current)
             .flatMap(panel => [...panel.querySelectorAll('[required]')])
@@ -59,10 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = Number(button.dataset.appointmentStepTarget);
         if (target <= current) showStep(target);
     }));
-    dateRail.addEventListener('change', event => {
-        if (event.target.name === 'appointment_date') showDate(event.target.value);
-    });
-    form.querySelectorAll('input[name="appointment_slot_id"]').forEach(slot => slot.addEventListener('change', updatePickedTime));
     form.addEventListener('invalid', event => {
         const panel = event.target.closest('[data-appointment-stage]');
         if (panel) showStep(Number(panel.dataset.appointmentStage));
@@ -77,8 +82,5 @@ document.addEventListener('DOMContentLoaded', () => {
         submit.disabled = true;
         submit.textContent = 'Submitting request…';
     });
-    const selectedDate = dateRail.querySelector('input[name="appointment_date"]:checked') || dateRail.querySelector('input[name="appointment_date"]');
-    if (selectedDate && !selectedDate.checked) selectedDate.checked = true;
-    if (selectedDate) showDate(selectedDate.value);
     showStep(current);
 });

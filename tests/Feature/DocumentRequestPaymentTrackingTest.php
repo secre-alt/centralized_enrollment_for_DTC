@@ -693,7 +693,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         Mail::assertQueued(\App\Mail\WorkflowUpdate::class, 1);
     }
 
-    public function test_linked_pickup_appointment_waits_for_ready_and_verified_request_and_appears_in_history(): void
+    public function test_historical_pickup_confirmation_is_retired_and_preserves_payment_and_history(): void
     {
         $registrar = $this->makeUserWithRole('registrar');
         $alumni = $this->makeUserWithRole('alumni');
@@ -712,19 +712,20 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         $request = $this->makeDocumentRequest($alumni, ['appointment_id' => $appointment->id]);
 
         $this->actingAs($registrar)->post(route('registrar.appointments.confirm', $appointment))
-            ->assertRedirect()->assertSessionHas('error');
+            ->assertStatus(410);
         $this->assertSame('pending', $appointment->fresh()->status);
 
         $request->update(['status' => 'ready', 'is_paid' => true, 'payment_status' => 'verified']);
+        $paymentBefore = $request->fresh()->only(['fee', 'is_paid', 'payment_status', 'receipt_no', 'amount_received', 'verified_at']);
         $this->actingAs($registrar)->post(route('registrar.appointments.confirm', $appointment))
-            ->assertRedirect(route('registrar.documents.index'));
-        $this->assertSame('confirmed', $appointment->fresh()->status);
+            ->assertStatus(410);
+        $this->assertSame('pending', $appointment->fresh()->status);
+        $this->assertEquals($paymentBefore, $request->fresh()->only(array_keys($paymentBefore)));
 
-        $this->actingAs($alumni)->get(route('portal.documents.index'))
+        $this->actingAs($alumni)->get(route('portal.appointments.index'))
             ->assertOk()
-            ->assertSee('Pickup:')
-            ->assertSee(today()->addDay()->format('M j, Y'))
-            ->assertSee('Confirmed.');
+            ->assertSee('datetime="'.$slot->date.'"', false);
+        $this->actingAs($alumni)->post(route('registrar.appointments.confirm', $appointment))->assertForbidden();
     }
 
     public function test_confirmed_pickup_is_blocked_if_its_slot_is_unavailable(): void
@@ -744,16 +745,18 @@ class DocumentRequestPaymentTrackingTest extends TestCase
             'document_type' => 'tor',
             'status' => 'pending',
         ]);
-        $this->makeDocumentRequest($alumni, [
+        $request = $this->makeDocumentRequest($alumni, [
             'appointment_id' => $appointment->id,
             'status' => 'ready',
             'is_paid' => true,
             'payment_status' => 'verified',
         ]);
 
+        $paymentBefore = $request->fresh()->getAttributes();
         $this->actingAs($registrar)->post(route('registrar.appointments.confirm', $appointment))
-            ->assertRedirect()->assertSessionHas('error');
+            ->assertStatus(410);
         $this->assertSame('pending', $appointment->fresh()->status);
+        $this->assertEquals($paymentBefore, $request->fresh()->getAttributes());
     }
 
     public function test_email_queue_failure_does_not_report_a_committed_request_as_failed(): void

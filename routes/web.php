@@ -340,6 +340,9 @@ if (app()->environment('ui-testing')) {
     Route::middleware('role:student|alumni|new_applicant')->group(function () {
         Route::get('/advising', [StudentAppointmentController::class, 'advising'])->name('advising.index');
         Route::post('/advising', [StudentAppointmentController::class, 'bookAdvising'])->middleware('appointment.lifecycle:advising.booked')->name('advising.store');
+        Route::post('/appointments/{appointment}/cancel', [StudentAppointmentController::class, 'cancel'])->middleware('appointment.lifecycle:appointment.cancelled')->name('appointments.cancel');
+        Route::get('/appointments/{appointment}/edit', [StudentAppointmentController::class, 'edit'])->name('appointments.edit');
+        Route::put('/appointments/{appointment}', [StudentAppointmentController::class, 'update'])->middleware('appointment.lifecycle:appointment.updated')->name('appointments.update');
     });
     Route::middleware('role:student|alumni')->group(function () {
     Route::get('/claiming-appointments', [\App\Http\Controllers\ClaimingAppointmentController::class, 'index'])->name('claiming-appointments.index');
@@ -359,9 +362,6 @@ if (app()->environment('ui-testing')) {
     Route::get('/appointments/create', [StudentAppointmentController::class, 'create'])->name('appointments.create');
     Route::post('/appointments', [StudentAppointmentController::class, 'store'])->middleware('document.submission')->name('appointments.store');
     Route::get('/appointments', [StudentAppointmentController::class, 'index'])->name('appointments.index');
-    Route::post('/appointments/{appointment}/cancel', [StudentAppointmentController::class, 'cancel'])->middleware('appointment.lifecycle:appointment.cancelled')->name('appointments.cancel');
-    Route::get('/appointments/{appointment}/edit', [StudentAppointmentController::class, 'edit'])->name('appointments.edit');
-    Route::put('/appointments/{appointment}', [StudentAppointmentController::class, 'update'])->middleware('appointment.lifecycle:appointment.updated')->name('appointments.update');
     Route::post('/appointments/{appointment}/payment/gcash', [StudentAppointmentController::class, 'submitGcash'])->name('appointments.payment.gcash');
     Route::post('/appointments/{appointment}/bundle-payment/gcash', [StudentAppointmentController::class, 'submitBundleGcash'])->name('appointments.bundle-payment.gcash');
     Route::get('/appointments/payment/proof/{payment}', [StudentAppointmentController::class, 'viewProof'])->name('appointments.payment.proof');

@@ -1,0 +1,147 @@
+/* Shared by public and authenticated layouts; load after framework/page styles. */
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) {
+    --confirm-width: 400px;
+    --confirm-radius: var(--dtc-radius-lg, 12px);
+    --confirm-padding: 24px;
+    --confirm-gap: 8px;
+    --confirm-icon: var(--dtc-text-secondary);
+    --confirm-icon-bg: var(--dtc-surface-soft);
+    --confirm-action: var(--dtc-primary);
+    --confirm-action-hover: var(--dtc-primary-hover);
+    --confirm-on-action: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+.dtc-confirm-open { overflow: hidden; }
+body .modal.dtc-confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    padding: 0;
+    overflow: auto;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+}
+body .modal.dtc-confirm-modal[aria-hidden="true"] { display: none !important; }
+body .modal.dtc-confirm-modal.show { opacity: 1; }
+.dtc-confirm-backdrop { position: fixed; inset: 0; z-index: 1050; background: rgba(2, 6, 23, .7); }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .modal-dialog {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 32px);
+    max-width: var(--confirm-width);
+    min-height: calc(100% - 32px);
+    margin: 16px auto;
+    padding: 0;
+    transform: none;
+}
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .modal-content {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: var(--confirm-padding);
+    overflow: visible;
+    border: 1px solid var(--dtc-border) !important;
+    border-radius: var(--confirm-radius) !important;
+    background: var(--dtc-surface) !important;
+    background-image: none !important;
+    color: var(--dtc-text);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, .14) !important;
+    text-align: center;
+    font-family: inherit;
+}
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .modal-body { padding: 0 !important; }
+body .modal.dtc-confirm-modal .dtc-confirm-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--confirm-icon-bg);
+    color: var(--confirm-icon);
+}
+body .modal.dtc-confirm-modal .dtc-confirm-icon-wrap :is(svg, [data-lucide]) { width: 18px; height: 18px; stroke-width: 1.8; }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) :is(.dtc-confirm-title, .dtc-avatar-confirm-title) {
+    margin: 0 0 8px;
+    padding: 0;
+    color: var(--dtc-text) !important;
+    font: 600 18px/1.4 'Poppins', sans-serif !important;
+    letter-spacing: 0;
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) :is(.dtc-confirm-message, .dtc-avatar-confirm-copy) {
+    margin: 0;
+    color: var(--dtc-text-secondary);
+    font: 400 14px/1.6 'Poppins', sans-serif;
+    overflow-wrap: anywhere;
+}
+body .modal.dtc-confirm-modal .dtc-confirm-message strong { color: var(--dtc-text); font-weight: 700; }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) :is(.modal-footer, .dtc-avatar-confirm-actions) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--confirm-gap);
+    margin: 24px 0 0;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) :is(.dtc-confirm-cancel, .dtc-confirm-ok) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px solid;
+    border-radius: var(--dtc-radius-sm, 8px);
+    font: 600 14px/20px 'Poppins', sans-serif;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+}
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .dtc-confirm-cancel { border-color: var(--dtc-border); background: var(--dtc-surface); color: var(--dtc-text-secondary); }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .dtc-confirm-cancel:hover { background: var(--dtc-surface-soft); }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .dtc-confirm-ok { border-color: var(--confirm-action); background: var(--confirm-action); color: var(--confirm-on-action); }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .dtc-confirm-ok:hover { border-color: var(--confirm-action-hover); background: var(--confirm-action-hover); }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) button:focus-visible { outline: 2px solid var(--dtc-text); outline-offset: 3px; }
+body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) button:disabled { cursor: wait; opacity: .7; }
+body .modal.dtc-confirm-modal.is-success { --confirm-icon: #15803d; --confirm-icon-bg: #dcfce7; }
+body .modal.dtc-confirm-modal.is-info { --confirm-icon: #1d4ed8; --confirm-icon-bg: #eff6ff; }
+body .modal.dtc-confirm-modal.is-warning {
+    --confirm-icon: #92400e;
+    --confirm-icon-bg: #fef3c7;
+    --confirm-action: var(--dtc-accent);
+    --confirm-action-hover: #eab308;
+    --confirm-on-action: #1e293b;
+}
+body .modal.dtc-confirm-modal.is-danger { --confirm-icon: #b91c1c; --confirm-icon-bg: #fee2e2; --confirm-action: #b91c1c; --confirm-action-hover: #991b1b; }
+body .modal.dtc-confirm-modal .dtc-confirm-error { margin: 16px 0 0; color: var(--dtc-text); font: 400 14px/1.6 'Poppins', sans-serif; }
+body .modal.dtc-confirm-modal [hidden] { display: none !important; }
+body .modal.dtc-avatar-confirm-modal .dtc-avatar-confirm-preview { display: block; width: 72px; height: 72px; margin: 0 auto 16px; border: 1px solid var(--dtc-border); border-radius: 50%; object-fit: cover; }
+:is(body.dtc-dark, html.dtc-dark body) .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .modal-content { box-shadow: none !important; }
+:is(body.dtc-dark, html.dtc-dark body) .modal.dtc-confirm-modal.is-success { --confirm-icon: #86efac; --confirm-icon-bg: #14532d; }
+:is(body.dtc-dark, html.dtc-dark body) .modal.dtc-confirm-modal.is-warning { --confirm-icon: #fde68a; --confirm-icon-bg: #78350f; }
+:is(body.dtc-dark, html.dtc-dark body) .modal.dtc-confirm-modal.is-danger { --confirm-icon: #fca5a5; --confirm-icon-bg: #7f1d1d; }
+:is(body.dtc-dark, html.dtc-dark body) .modal.dtc-confirm-modal.is-info { --confirm-icon: #bfdbfe; --confirm-icon-bg: #1e3a8a; }
+@media (max-width: 360px) {
+    body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) :is(.modal-footer, .dtc-avatar-confirm-actions) { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal),
+    body .modal:is(.dtc-confirm-modal, .dtc-avatar-confirm-modal) .modal-dialog,
+    .dtc-confirm-backdrop { animation: none !important; transition: none !important; }
+}

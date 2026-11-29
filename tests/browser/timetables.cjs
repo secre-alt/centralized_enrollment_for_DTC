@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const { spawnSync } = require('node:child_process');
+const { chromium } = require('@playwright/test');
 const { pathToFileURL } = require('node:url');
 const root = path.resolve(__dirname, '../..');
 const directory = path.join(root, 'storage/framework/testing/timetables-layout');
@@ -81,12 +81,16 @@ window.addEventListener('load', () => {
 });
 </script>`);
 const browser = process.env.EDGE_BINARY || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const result = spawnSync(browser, ['--headless=new', '--no-first-run', '--disable-background-networking', '--disable-extensions',
-    '--host-resolver-rules=MAP fonts.googleapis.com ~NOTFOUND,MAP fonts.gstatic.com ~NOTFOUND',
-    '--disable-gpu', '--in-process-gpu', '--user-data-dir=' + path.join(directory, 'profile-' + process.pid), '--window-size=1500,1200',
-    '--screenshot=' + path.join(directory, 'preview.png'), '--dump-dom', pathToFileURL(fixture).href],
-{ windowsHide: true, timeout: 45000, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
-assert.ifError(result.error);
-assert.equal(result.status, 0, result.stderr.slice(-1500));
-assert.match(result.stdout, /data-result="passed"/, result.stdout.match(/data-result="([^"]*)"/)?.[1] || result.stdout.slice(-2500));
-console.log('PASS: timetable fields and action spacing at six widths in light and dark themes. Preview: ' + path.join(directory, 'preview.png'));
+(async () => {
+    const instance = await chromium.launch({ executablePath: browser, headless: true });
+    try {
+        const page = await instance.newPage({ viewport: { width: 1500, height: 1200 } });
+        await page.goto(pathToFileURL(fixture).href);
+        await page.waitForFunction(() => document.body.dataset.result !== undefined);
+        assert.equal(await page.locator('body').getAttribute('data-result'), 'passed');
+        await page.screenshot({ path: path.join(directory, 'preview.png') });
+        console.log('PASS: timetable fields and action spacing at six widths in light and dark themes. Preview: ' + path.join(directory, 'preview.png'));
+    } finally {
+        await instance.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -8,6 +8,7 @@
     @yield('css')
     <link rel="stylesheet" href="{{ asset('css/dtc-layout.css') }}?v={{ filemtime(public_path('css/dtc-layout.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/portal-modals.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/confirmation-dialogs.css') }}?v={{ filemtime(public_path('css/confirmation-dialogs.css')) }}">
 @stop
 
 @section('classes_body', $layoutHelper->makeBodyClasses())

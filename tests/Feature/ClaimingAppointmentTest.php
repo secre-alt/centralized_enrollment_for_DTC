@@ -124,15 +124,15 @@ class ClaimingAppointmentTest extends TestCase
         $this->actingAs($owner)->historicalClaiming(['appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'document_ids' => [$document->id]])->assertSessionHasNoErrors();
         $claim = Appointment::where('visit_type', 'claiming')->sole();
-        $this->get(route('portal.appointments.edit', $claim))->assertStatus(422);
-        $this->put(route('portal.appointments.update', $claim), [])->assertStatus(422);
-        $this->post(route('portal.appointments.cancel', $claim))->assertStatus(422);
+        $this->get(route('portal.appointments.edit', $claim))->assertStatus(410);
+        $this->put(route('portal.appointments.update', $claim), [])->assertStatus(410);
+        $this->post(route('portal.appointments.cancel', $claim))->assertStatus(410);
         $this->post(route('portal.appointments.payment.gcash', $claim), [])->assertStatus(422);
         $this->get(route('portal.payments.appointment', $claim))->assertRedirect(route('portal.claiming-appointments.index'));
         $this->post(route('portal.documents.pickup-appointment', $document),
             ['appointment_slot_id' => AppointmentSlot::factory()->create()->id])->assertSessionHasErrors('appointment_slot_id');
         $this->actingAs($this->makeUserWithRole('registrar'))
-            ->post(route('registrar.appointments.confirm', $claim))->assertStatus(422);
+            ->post(route('registrar.appointments.confirm', $claim))->assertStatus(410);
         $this->assertFalse($claim->canBeConfirmed());
         $this->assertDatabaseCount('document_requests', 1);
         $this->assertDatabaseCount('appointment_payments', 0);

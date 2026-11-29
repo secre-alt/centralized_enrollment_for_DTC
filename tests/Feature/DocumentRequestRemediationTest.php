@@ -177,15 +177,22 @@ class DocumentRequestRemediationTest extends TestCase
         $owner = $this->makeUserWithRole('new_applicant'); $document = $this->document($owner);
         $appointment = Appointment::factory()->create(['user_id' => $owner->id]);
         $payment = AppointmentPayment::create(['appointment_id' => $appointment->id, 'payment_method' => 'gcash', 'status' => 'pending', 'amount' => 50]);
-        $gets = [route('portal.appointments.create'), route('portal.appointments.index'), route('portal.appointments.edit', $appointment),
+        $gets = [route('portal.appointments.create'), route('portal.appointments.index'),
             route('portal.payments.document', $document), route('portal.payments.appointment', $appointment), route('portal.documents.create'), route('portal.documents.index'),
             route('portal.appointments.payment.proof', $payment), route('portal.appointments.document-payment.proof', $document), route('portal.appointments.gcash.qr')];
         foreach ($gets as $url) $this->actingAs($owner)->getJson($url)->assertForbidden();
-        $posts = [route('portal.appointments.store'), route('portal.documents.store'), route('portal.appointments.cancel', $appointment),
+        $posts = [route('portal.appointments.store'), route('portal.documents.store'),
             route('portal.appointments.payment.gcash', $appointment), route('portal.appointments.bundle-payment.gcash', $appointment),
             route('portal.appointments.document-payment.gcash', $document), route('portal.documents.payment.submit', $document)];
         foreach ($posts as $url) $this->postJson($url, ['fee' => 0, 'payment_status' => 'verified'])->assertForbidden();
-        $this->putJson(route('portal.appointments.update', $appointment), [])->assertForbidden();
+        $this->getJson(route('portal.appointments.edit', $appointment))->assertStatus(410);
+        $command = ['operation_key' => (string) \Illuminate\Support\Str::uuid(), 'lifecycle_version' => 0];
+        $this->postJson(route('portal.appointments.cancel', $appointment), $command)->assertStatus(410);
+        $this->putJson(route('portal.appointments.update', $appointment), $command)->assertStatus(410);
+        $foreignAppointment = Appointment::factory()->create();
+        $this->getJson(route('portal.appointments.edit', $foreignAppointment))->assertForbidden();
+        $this->putJson(route('portal.appointments.update', $foreignAppointment), [])->assertForbidden();
+        $this->postJson(route('portal.appointments.cancel', $foreignAppointment))->assertForbidden();
         $this->getJson(route('search', ['q' => 'Appointment']))->assertOk()->assertJsonCount(0, 'results');
         $this->get(route('portal.dashboard'))->assertOk()->assertDontSee('href="'.route('portal.appointments.create').'"', false);
         $this->get(route('portal.transactions.show', 'D-'.$document->id))->assertNotFound();
@@ -248,7 +255,8 @@ class DocumentRequestRemediationTest extends TestCase
         $owner = $this->makeUserWithRole('student'); $slot = $this->slot();
         $this->actingAs($owner)->historicalSubmission( ['appointment_slot_id' => $slot->id, 'documents' => [['document_type' => 'diploma', 'copies' => 1]]])->assertSessionHasNoErrors();
         $appointment = Appointment::where('user_id', $owner->id)->firstOrFail();
-        $this->put(route('portal.appointments.update', $appointment), ['appointment_slot_id' => $slot->id, 'document_type' => 'certification', 'purpose' => 'Employment'])->assertSessionHasErrors('document_type');
+        $this->put(route('portal.appointments.update', $appointment), ['appointment_slot_id' => $slot->id, 'document_type' => 'certification', 'purpose' => 'Employment'])->assertStatus(410);
+        $this->assertSame('diploma', $appointment->fresh()->documentRequests()->sole()->document_type);
         $this->assertTrue($appointment->fresh()->paymentNotRequired()); $this->assertSame(0, AppointmentPayment::count());
     }
 }

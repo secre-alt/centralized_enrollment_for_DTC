@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
        WIZARD NAVIGATION
     ════════════════════════════════════════════════════════════ */
 
-    function goTo(n, skipValidation) {
+    function goTo(n, skipValidation, focusHeading = true) {
         if (!skipValidation && n > current && !validateStep(current)) return;
         current = Math.max(1, Math.min(TOTAL, n));
         const draft = loadDraft();
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (window.lucide) lucide.createIcons();
         const heading = document.querySelector('#step-' + current + ' .wiz-panel-title');
-        if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+        if (heading && focusHeading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
@@ -736,7 +736,8 @@ document.addEventListener('DOMContentLoaded', function () {
     window._wizGoTo = goTo;
     function restoreStep() {
         const savedStep = loadDraft().__step;
-        goTo(Number.isInteger(savedStep) && savedStep >= 1 && savedStep <= TOTAL ? savedStep : 1, true);
+        // Restore the panel without moving focus on page load or refresh.
+        goTo(Number.isInteger(savedStep) && savedStep >= 1 && savedStep <= TOTAL ? savedStep : 1, true, false);
     }
 
 

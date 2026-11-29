@@ -24,7 +24,7 @@ class AppointmentController extends Controller
 
     public function slots()
     {
-        $activeCount = fn ($query) => $query->whereIn('status', ['pending', 'confirmed']);
+        $activeCount = fn ($query) => $query->occupyingCapacity();
         $slots = AppointmentSlot::withCount(['appointments as appointments_count' => $activeCount])
             ->orderBy('date')
             ->orderBy('start_time')
@@ -90,16 +90,17 @@ class AppointmentController extends Controller
 
         DB::transaction(function () use ($slot, $validated) {
             $lockedSlot = AppointmentSlot::whereKey($slot->id)->lockForUpdate()->firstOrFail();
-            $booked = Appointment::where('appointment_slot_id', $lockedSlot->id)
-                ->whereIn('status', ['pending', 'confirmed'])->orderBy('id')->lockForUpdate()->get()->count();
+            $history = Appointment::where('appointment_slot_id', $lockedSlot->id)->orderBy('id')->lockForUpdate()->get();
+            $booked = $history->whereIn('status', Appointment::CAPACITY_STATUSES)->count();
             if ($booked > $validated['max_bookings']) {
-                throw ValidationException::withMessages(['max_bookings' => 'Capacity cannot be lower than existing active bookings.']);
+                throw ValidationException::withMessages(['max_bookings' => 'Capacity cannot be lower than reserved or consumed seats.']);
             }
-            if ($booked > 0 && ($validated['date'] !== $lockedSlot->date || $validated['start_time'] !== substr($lockedSlot->start_time, 0, 5) || $validated['end_time'] !== substr($lockedSlot->end_time, 0, 5))) {
-                throw ValidationException::withMessages(['date' => 'This slot has existing bookings. Use the appointment request workflow to contact and reschedule affected students before changing its time.']);
+            $scheduleChanged = $validated['date'] !== $lockedSlot->date || $validated['start_time'] !== substr($lockedSlot->start_time, 0, 5) || $validated['end_time'] !== substr($lockedSlot->end_time, 0, 5);
+            if ($scheduleChanged && ($history->isNotEmpty() || $lockedSlot->hasLifecycleHistory())) {
+                throw ValidationException::withMessages(['date' => 'This slot has appointment history. Its date and times cannot change. Create a replacement slot instead.']);
             }
             $lockedSlot->update(array_merge($validated, ['source' => 'manual']));
-        });
+        }, 3);
 
         return redirect()->route('registrar.appointments.slots')
             ->with('success', 'Appointment slot updated.');
@@ -109,12 +110,12 @@ class AppointmentController extends Controller
     {
         $deleted = DB::transaction(function () use ($slot) {
             $lockedSlot = AppointmentSlot::whereKey($slot->id)->lockForUpdate()->firstOrFail();
-            if (Appointment::where('appointment_slot_id', $lockedSlot->id)->lockForUpdate()->exists()) {
+            if (Appointment::where('appointment_slot_id', $lockedSlot->id)->lockForUpdate()->exists() || $lockedSlot->hasLifecycleHistory()) {
                 return false;
             }
             $lockedSlot->delete();
             return true;
-        });
+        }, 3);
         if (! $deleted) {
             return back()->withErrors(['slot' => 'This slot has appointment history and cannot be deleted. Close it instead to preserve records.']);
         }
@@ -144,41 +145,73 @@ class AppointmentController extends Controller
 
     public function index(Request $request)
     {
-        $range = $request->validate(['from' => ['nullable', 'date'], 'to' => ['nullable', 'date', 'after_or_equal:from']]);
+        $filters = $request->validate([
+            'from' => ['nullable', 'date_format:Y-m-d'],
+            'to' => array_merge(['nullable', 'date_format:Y-m-d'], $request->filled('from') ? ['after_or_equal:from'] : []),
+            'service_id' => ['nullable', 'integer', 'exists:appointment_services,id'],
+            'schedule' => ['nullable', 'in:upcoming,past'],
+            'sort' => ['nullable', 'in:soonest,latest,newest'],
+            'search' => ['nullable', 'string', 'max:200'],
+        ]);
+        $sort = $filters['sort'] ?? 'soonest';
+        $manilaNow = now('Asia/Manila');
         $status = $request->get('status', 'pending');
         $kind = $request->get('kind', 'consultation');
         if (! in_array($kind, ['consultation', 'historical'], true)) $kind = 'consultation';
         $allowed = ['pending', 'confirmed', 'checked_in', 'completed', 'cancelled', 'rejected', 'no_show', 'all'];
         if (! in_array($status, $allowed)) $status = 'pending';
 
-        $countsQuery = Appointment::when($kind === 'consultation', fn ($appointments) => $appointments->whereNotNull('appointment_service_id'),
-            fn ($appointments) => $appointments->whereNull('appointment_service_id'));
-        $report = Appointment::query()->whereNotNull('appointment_service_id')
-            ->when($range['from'] ?? null, fn ($appointments, $from) => $appointments->whereHas('slot', fn ($slots) => $slots->whereDate('date', '>=', $from)))
-            ->when($range['to'] ?? null, fn ($appointments, $to) => $appointments->whereHas('slot', fn ($slots) => $slots->whereDate('date', '<=', $to)))
-            ->selectRaw('appointment_service_id, status, count(*) as total')
-            ->groupBy('appointment_service_id', 'status')->with('service')->get();
-        $query = Appointment::with(['user', 'slot', 'latestPayment', 'documentRequests', 'service'])
+        $query = Appointment::query()
             ->when($kind === 'consultation', fn ($appointments) => $appointments->whereNotNull('appointment_service_id'),
                 fn ($appointments) => $appointments->whereNull('appointment_service_id'))
-            ->latest();
+            ->when($kind === 'consultation' && !empty($filters['service_id']), fn ($appointments) => $appointments->where('appointment_service_id', $filters['service_id']))
+            ->when($filters['from'] ?? null, fn ($appointments, $from) => $appointments->whereHas('slot', fn ($slots) => $slots->whereDate('date', '>=', $from)))
+            ->when($filters['to'] ?? null, fn ($appointments, $to) => $appointments->whereHas('slot', fn ($slots) => $slots->whereDate('date', '<=', $to)))
+            ->when($filters['schedule'] ?? null, function ($appointments, $schedule) use ($manilaNow) {
+                $appointments->whereHas('slot', function ($slots) use ($schedule, $manilaNow) {
+                    $past = $schedule === 'past';
+                    $slots->where(function ($dates) use ($past, $manilaNow) {
+                        $dates->where('date', $past ? '<' : '>', $manilaNow->toDateString())
+                            ->orWhere(function ($today) use ($past, $manilaNow) {
+                                $today->where('date', $manilaNow->toDateString())
+                                    ->where('end_time', $past ? '<=' : '>', $manilaNow->format('H:i:s'));
+                            });
+                    });
+                });
+            });
 
-        if ($status !== 'all') {
-            $query->where('status', $status);
-        }
-
-        $search = trim((string) $request->query('search', ''));
+        $search = trim((string) ($filters['search'] ?? ''));
         if ($search !== '') {
             $query->where(function ($matches) use ($search) {
                 $matches->whereHas('user', function ($user) use ($search) {
                     $user->where('name', 'like', '%' . $search . '%')
                         ->orWhere('email', 'like', '%' . $search . '%');
                 })->orWhere('document_type', 'like', '%' . $search . '%')
-                    ->orWhere('purpose', 'like', '%' . $search . '%');
+                    ->orWhere('purpose', 'like', '%' . $search . '%')
+                    ->orWhere('reference_number', 'like', '%' . $search . '%')
+                    ->orWhereHas('service', fn ($service) => $service->where('name', 'like', '%' . $search . '%'));
             });
         }
 
-        $appointments = $query->paginate(\App\Support\TablePagination::perPage(15))->withQueryString();
+        $counts = (clone $query)->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status')->all();
+        $counts['all'] = array_sum($counts);
+        $report = $kind === 'consultation'
+            ? (clone $query)->selectRaw('appointment_service_id, status, count(*) as total')
+                ->groupBy('appointment_service_id', 'status')->with('service')->get()
+            : collect();
+        $services = $kind === 'consultation' ? \App\Models\AppointmentService::orderBy('name')->get() : collect();
+
+        if ($status !== 'all') $query->where('appointments.status', $status);
+        if ($sort === 'newest') {
+            $query->orderByDesc('appointments.created_at')->orderByDesc('appointments.id');
+        } else {
+            $direction = $sort === 'latest' ? 'desc' : 'asc';
+            $query->leftJoin('appointment_slots as sort_slots', 'sort_slots.id', '=', 'appointments.appointment_slot_id')
+                ->select('appointments.*')->orderByRaw('sort_slots.date IS NULL')
+                ->orderBy('sort_slots.date', $direction)->orderBy('sort_slots.start_time', $direction)->orderBy('appointments.id');
+        }
+        $appointments = $query->with(['user', 'slot', 'latestPayment', 'documentRequests', 'service'])
+            ->paginate(\App\Support\TablePagination::perPage(15))->withQueryString();
 
         // Only the labeled legacy workspace exposes historical appointment payment records.
         $pendingPayments = AppointmentPayment::with(['appointment.user', 'appointment.slot', 'appointment.documentRequests'])
@@ -190,14 +223,8 @@ class AppointmentController extends Controller
             ->latest()
             ->get();
 
-        $counts = [
-            'pending' => (clone $countsQuery)->where('status', 'pending')->count(),
-            'confirmed' => (clone $countsQuery)->where('status', 'confirmed')->count(),
-            'cancelled' => (clone $countsQuery)->where('status', 'cancelled')->count(),
-        ];
-
         return view('registrar.appointments.index', compact(
-            'appointments', 'pendingPayments', 'status', 'counts', 'kind', 'report'
+            'appointments', 'pendingPayments', 'status', 'counts', 'kind', 'report', 'services', 'sort'
         ));
     }
 
@@ -213,10 +240,15 @@ class AppointmentController extends Controller
 
             if ($locked->appointment_service_id) {
                 $slot = AppointmentSlot::whereKey($locked->appointment_slot_id)->firstOrFail();
-                $active = $slot->appointments()->whereIn('status', ['pending', 'confirmed'])->count();
+                $service = \App\Models\AppointmentService::whereKey($locked->appointment_service_id)->lockForUpdate()->firstOrFail();
+                $owner = User::findOrFail($locked->user_id);
+                if (! $service->is_active || collect($service->eligible_roles)->intersect($owner->roles()->lockForUpdate()->pluck('name'))->isEmpty()) {
+                    throw ValidationException::withMessages(['appointment_service_id' => 'This appointment service is no longer available to the requester.']);
+                }
+                $active = $slot->appointments()->occupyingCapacity()->orderBy('id')->lockForUpdate()->get()->count();
                 if ($locked->status !== 'pending' || $active > $slot->max_bookings || $slot->date < today()->toDateString()
                     || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))
-                    || ($slot->status ?? 'open') !== 'open' || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time)) {
+                    || ($slot->status ?? 'open') !== 'open' || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time, true)) {
                     return 'slot_unavailable';
                 }
                 $locked->update(['status' => 'confirmed', 'confirmed_by' => Auth::id(), 'confirmed_at' => now()]);
@@ -275,8 +307,8 @@ class AppointmentController extends Controller
             $schedule = app(AppointmentScheduleService::class);
             $isPast = $slot->date < today()->toDateString()
                 || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'));
-            $activeBookings = $slot->appointments()->whereIn('status', ['pending', 'confirmed'])->orderBy('id')->lockForUpdate()->get()->count();
-            if (($slot->status ?? 'open') !== 'open' || $isPast || $schedule->isClosed($slot->date, $slot->start_time, $slot->end_time)
+            $activeBookings = $slot->appointments()->occupyingCapacity()->orderBy('id')->lockForUpdate()->get()->count();
+            if (($slot->status ?? 'open') !== 'open' || $isPast || $schedule->isClosed($slot->date, $slot->start_time, $slot->end_time, true)
                 || $activeBookings > $slot->max_bookings) {
                 return 'slot_unavailable';
             }
@@ -325,7 +357,7 @@ class AppointmentController extends Controller
             $time = \Carbon\Carbon::parse($appointment->slot->start_time)->format('h:i A');
             $notified = NotificationService::sendUserUpdateSafely($appointment->user, 'appointment-confirmed:'.$appointment->id,
                 'Appointment confirmed', 'Your '.$appointment->service?->name.' is confirmed for '.$date.' at '.$time.'. Reference: '.$appointment->reference_number.'. '.$appointment->service?->instructions,
-                'success', route('portal.advising.index'), 'View appointment');
+                'success', route('portal.advising.index', ['section' => 'appointments']), 'View appointment');
             return redirect()->route('registrar.appointments.index')->with('success', 'Appointment confirmed.'.($notified ? ' The user was notified.' : ' Notification delivery failed.'));
         }
         $confirmedRequests = DocumentRequest::where('appointment_id', $appointment->id)->get();
@@ -445,7 +477,7 @@ class AppointmentController extends Controller
     {
         $appointment->loadMissing(['user', 'service']);
         NotificationService::sendUserUpdateSafely($appointment->user, 'appointment-state:'.$appointment->id.':'.$appointment->lifecycle_version,
-            $title, $message, $type, route('portal.advising.index'), 'View appointment');
+            $title, $message, $type, route('portal.advising.index', ['section' => 'appointments']), 'View appointment');
     }
 
     public function cancel(Request $request, Appointment $appointment)

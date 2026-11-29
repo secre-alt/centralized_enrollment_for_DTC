@@ -73,7 +73,7 @@ class RegistrarWorkspaceLayoutTest extends TestCase
             \App\Models\Appointment::create(['user_id' => $student->id, 'appointment_slot_id' => $slot->id, 'document_type' => 'tor', 'purpose' => 'Scholarship inquiry', 'status' => $status]);
         }
         foreach ([$student->name, $student->email, 'tor', 'Scholarship'] as $search) {
-            $this->actingAs($registrar)->get(route('registrar.appointments.index', ['search' => $search, 'status' => 'pending', 'per_page' => 5]))
+            $this->actingAs($registrar)->get(route('registrar.appointments.index', ['kind' => 'historical', 'search' => $search, 'status' => 'pending', 'per_page' => 5]))
                 ->assertOk()->assertViewHas('appointments', fn ($rows) => $rows->total() === 1 && $rows->perPage() === 5 && $rows->first()->status === 'pending');
         }
         $this->get(route('registrar.appointments.index', ['search' => 'no-matching-record']))

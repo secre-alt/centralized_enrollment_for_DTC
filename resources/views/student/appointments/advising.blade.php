@@ -4,10 +4,9 @@
 @section('title', request()->query('section') === 'appointments' ? 'My Appointments' : 'Book an Appointment')
 
 @section('content_header')
-    <div class="dr dr-head dtc-booking-header dtc-advising-header">
+    <div class="dr dr-head dtc-booking-header dtc-advising-header @if(request()->query('section') === 'appointments') dtc-advising-header--history @endif">
         <div>
             @if(request()->query('section') === 'appointments')
-                <a href="{{ route('portal.advising.index', ['section' => 'booking']) }}" class="dr-back"><i data-lucide="chevron-left" aria-hidden="true"></i> Book an appointment</a>
                 <h1>My appointments</h1>
                 <p>Review your Registrar consultation requests and appointment history.</p>
             @else
@@ -16,11 +15,14 @@
                 <p>Choose a Registrar service and an available time. Consultations do not require payment.</p>
             @endif
         </div>
+        @if(request()->query('section') === 'appointments' && $appointments->isNotEmpty())
+            <a href="{{ route('portal.advising.index', ['section' => 'booking']) }}" class="dr-btn dr-btn--primary dtc-advising-history-book"><i data-lucide="plus" aria-hidden="true"></i>Book an appointment</a>
+        @endif
     </div>
 @endsection
 
 @section('content')
-<div class="dr dr-create dtc-booking-page dtc-advising-page">
+<div class="dr dr-create dtc-booking-page dtc-advising-page @if(request()->query('section') === 'appointments') dtc-advising-page--history @endif">
     @if(request()->query('section') !== 'appointments')
         @if(session('success'))
             <div class="dr-alert dr-alert--ok" role="status"><i data-lucide="circle-check" aria-hidden="true"></i>{{ session('success') }}</div>
@@ -81,44 +83,7 @@
                             <section class="dr-sec" aria-labelledby="advising-time-title" data-appointment-stage="1">
                                 <h2 class="dr-sec-title" id="advising-time-title">Choose a date and time</h2>
                                 <p class="dr-sec-hint">Choose a day, then select an open time. Times are shown in Philippine time.</p>
-                                <div class="dp dp--compact dtc-advising-slot-picker" data-advising-slot-picker>
-                                    <div>
-                                        <span class="dp-label" id="advising-date-label">Available dates</span>
-                                        <div class="dp-rail" role="radiogroup" aria-labelledby="advising-date-label" data-advising-date-rail>
-                                            @foreach($slotDays as $date => $daySlots)
-                                                @php $day = \Carbon\Carbon::parse($date); @endphp
-                                                <label class="dp-day">
-                                                    <input class="dp-input dr-visually-hidden" type="radio" name="appointment_date" value="{{ $date }}" @checked($selectedAppointmentDate === $date)>
-                                                    <span class="dp-day-wd">{{ $day->format('D') }}</span>
-                                                    <span class="dp-day-num">{{ $day->format('j') }}</span>
-                                                    <span class="dp-day-mo">{{ $day->format('M') }}</span>
-                                                    <span class="dp-day-count">{{ $daySlots->count() }} {{ \Illuminate\Support\Str::plural('time', $daySlots->count()) }}</span>
-                                                </label>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                    <div class="dp-times" aria-live="polite">
-                                        @foreach($slotDays as $date => $daySlots)
-                                            @php $day = \Carbon\Carbon::parse($date); @endphp
-                                            <div class="dp-panel" data-advising-date-panel="{{ $date }}" @if($selectedAppointmentDate !== $date) hidden @endif>
-                                                <h3 class="dp-panel-title">{{ $day->format('l, F j') }} <span class="dp-count">{{ $daySlots->count() }} open {{ \Illuminate\Support\Str::plural('time', $daySlots->count()) }}</span></h3>
-                                                <div class="dp-grid">
-                                                    @foreach($daySlots as $slot)
-                                                        @php $start = \Carbon\Carbon::parse($slot->start_time)->format('g:i A'); $end = \Carbon\Carbon::parse($slot->end_time)->format('g:i A'); @endphp
-                                                        <label class="dp-time">
-                                                            <input class="dp-input dr-visually-hidden" type="radio" name="appointment_slot_id" value="{{ $slot->id }}" data-date="{{ $day->format('D, M j, Y') }}" data-time="{{ $start }} to {{ $end }}" @checked((string) old('appointment_slot_id') === (string) $slot->id) @if($selectedAppointmentDate === $date && $loop->first) required @endif>
-                                                            <span class="dp-time-start">{{ $start }}</span>
-                                                            <span class="dp-time-end">to {{ $end }}</span>
-                                                            <span class="dp-time-flag">Available</span>
-                                                            <span class="dp-time-check" aria-hidden="true"></span>
-                                                        </label>
-                                                    @endforeach
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    <p class="dp-picked" data-advising-picked aria-live="polite">Choose an open time.</p>
-                                </div>
+                                @include('partials.advising-slot-picker', ['selectedSlotId' => old('appointment_slot_id')])
                             </section>
 
                             <section class="dr-sec" aria-labelledby="advising-purpose-title" data-appointment-stage="2">
@@ -173,23 +138,33 @@
         </div>
     @else
         <section class="dtc-advising-history" id="appointments-history" tabindex="-1" aria-label="My appointments">
+            @if(session('success'))<div class="dr-alert dr-alert--ok" role="status"><i data-lucide="circle-check" aria-hidden="true"></i>{{ session('success') }}</div>@endif
+            @if(session('error'))<div class="dr-alert dr-alert--error" role="alert">{{ session('error') }}</div>@endif
+            @if($errors->any())<div class="dr-alert dr-alert--error" role="alert">{{ $errors->first() }}</div>@endif
+            @if($appointments->isNotEmpty())<p class="dtc-advising-history-count">{{ $appointments->count() }} {{ $appointments->count() === 1 ? 'consultation' : 'consultations' }}</p>@endif
             @forelse($appointments as $appointment)
                 <article class="card dtc-advising-appointment">
                     <div class="card-body">
                         <div class="dtc-advising-appointment-main">
                             <div class="dtc-advising-appointment-heading">
-                                <span class="dtc-advising-status dtc-advising-status--{{ str_replace('_', '-', $appointment->status) }}">{{ ucfirst(str_replace('_', ' ', $appointment->status)) }}</span>
                                 <h2>{{ $appointment->service?->name ?? 'Historical appointment' }}</h2>
+                                <span class="dtc-advising-status dtc-advising-status--{{ str_replace('_', '-', $appointment->status) }}">{{ ucfirst(str_replace('_', ' ', $appointment->status)) }}</span>
                             </div>
+                            @if($appointment->slot)
+                                <p class="dtc-advising-when"><i data-lucide="calendar-clock" aria-hidden="true"></i><time datetime="{{ $appointment->slot->date }}T{{ $appointment->slot->start_time }}">{{ \Carbon\Carbon::parse($appointment->slot->date)->format('D, M j, Y') }} <span aria-hidden="true">at</span> {{ \Carbon\Carbon::parse($appointment->slot->start_time)->format('g:i A') }}–{{ \Carbon\Carbon::parse($appointment->slot->end_time)->format('g:i A') }}</time></p>
+                            @else
+                                <p class="dtc-advising-when">Schedule unavailable</p>
+                            @endif
                             <p class="dtc-advising-reference">Reference <span>{{ $appointment->reference_number ?? 'Historical record' }}</span></p>
-                            <p class="dtc-advising-when"><i data-lucide="calendar-clock" aria-hidden="true"></i><time datetime="{{ $appointment->slot->date }}T{{ $appointment->slot->start_time }}">{{ \Carbon\Carbon::parse($appointment->slot->date)->format('M j, Y') }} <span aria-hidden="true">at</span> {{ \Carbon\Carbon::parse($appointment->slot->start_time)->format('g:i A') }}</time></p>
                             @if($appointment->purpose)<p class="dtc-advising-purpose"><strong>Purpose</strong> {{ $appointment->purpose }}</p>@endif
-                            @if($appointment->rejection_reason)<p class="dtc-advising-reason"><strong>Reason</strong> {{ $appointment->rejection_reason }}</p>@endif
-                            @if($appointment->cancellation_reason)<p class="dtc-advising-reason"><strong>Reason</strong> {{ $appointment->cancellation_reason }}</p>@endif
+                            @if($appointment->rejection_reason)<p class="dtc-advising-reason"><strong>Rejection reason</strong> {{ $appointment->rejection_reason }}</p>@endif
+                            @if($appointment->cancellation_reason)<p class="dtc-advising-reason"><strong>Cancellation reason</strong> {{ $appointment->cancellation_reason }}</p>@endif
                         </div>
-                        @if($appointment->appointment_service_id && in_array($appointment->status, ['pending', 'confirmed'], true))
+                        @if($appointment->appointment_service_id && in_array($appointment->status, ['pending', 'confirmed'], true) && $appointment->slot && !$appointment->scheduleHasPassed())
                             <div class="dtc-advising-appointment-actions">
-                                <a class="dr-btn dr-btn--ghost dr-btn--sm" href="{{ route('portal.appointments.edit', $appointment) }}">Reschedule</a>
+                                @if($appointment->slot && !$appointment->scheduleHasPassed())
+                                    <a class="dr-btn dr-btn--ghost dr-btn--sm" href="{{ route('portal.appointments.edit', $appointment) }}">Reschedule</a>
+                                @endif
                                 <form method="POST" id="advising-cancel-{{ $appointment->id }}" action="{{ route('portal.appointments.cancel', $appointment) }}">
                                     @csrf
                                     @include('partials.appointment-command', ['lifecycleAppointment' => $appointment])
@@ -200,7 +175,7 @@
                     </div>
                 </article>
             @empty
-                <div class="dtc-advising-history-empty">You have no advising appointments yet.</div>
+                <div class="dtc-advising-history-empty"><i data-lucide="calendar-days" aria-hidden="true"></i><h2>No consultations yet</h2><p>Choose a Registrar service and an open time to request an appointment.</p><a class="dr-btn dr-btn--primary" href="{{ route('portal.advising.index', ['section' => 'booking']) }}">Book an appointment</a></div>
             @endforelse
         </section>
     @endif

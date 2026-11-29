@@ -18,8 +18,14 @@ class AppointmentSlot extends Model
     public function availableSlots(): int
     {
         return $this->max_bookings - $this->appointments()
-            ->whereIn('status', ['pending', 'confirmed'])
+            ->occupyingCapacity()
             ->count();
+    }
+
+    public function hasLifecycleHistory(): bool
+    {
+        return AppointmentLifecycleEvent::where('before->appointment->appointment_slot_id', $this->id)
+            ->orWhere('after->appointment->appointment_slot_id', $this->id)->lockForUpdate()->exists();
     }
 
     public function isAvailable(): bool

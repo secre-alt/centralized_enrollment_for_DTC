@@ -208,6 +208,14 @@
 @section('js')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Chart === 'undefined') {
+        document.querySelectorAll('#collectionChart').forEach(function (canvas) {
+            const message = document.createElement('p');
+            message.textContent = 'Chart unavailable. Summary figures remain available on this page.';
+            canvas.replaceWith(message);
+        });
+        return;
+    }
     const ctx = document.getElementById('collectionChart');
     if (ctx) {
         const chartTheme = getDtcChartTheme();

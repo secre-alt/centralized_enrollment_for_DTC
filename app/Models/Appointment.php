@@ -10,6 +10,15 @@ use Illuminate\Support\Str;
 class Appointment extends Model
 {
     use HasFactory;
+
+    // Attendance consumes the reserved seat, even when recorded before the scheduled start.
+    public const CAPACITY_STATUSES = ['pending', 'confirmed', 'checked_in', 'completed'];
+
+    public function scopeOccupyingCapacity($query)
+    {
+        return $query->whereIn($this->qualifyColumn('status'), self::CAPACITY_STATUSES);
+    }
+
     protected $fillable = [
         'user_id', 'appointment_service_id', 'appointment_slot_id', 'document_type', 'purpose', 'status', 'remarks',
         'visit_type', 'reference_number', 'confirmed_by', 'confirmed_at', 'checked_in_by', 'checked_in_at',
@@ -131,7 +140,7 @@ class Appointment extends Model
             return false;
         }
 
-        return \Carbon\Carbon::parse($this->slot->date.' '.$this->slot->end_time)->lte(now());
+        return \Carbon\Carbon::parse($this->slot->date.' '.$this->slot->end_time, config('app.timezone'))->lte(now());
     }
 
     public function paymentNotRequired(): bool
@@ -156,7 +165,7 @@ class Appointment extends Model
 
         $isPast = $slot->date < today()->toDateString()
             || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'));
-        $activeBookings = $slot->appointments()->whereIn('status', ['pending', 'confirmed'])->count();
+        $activeBookings = $slot->appointments()->occupyingCapacity()->count();
         $schedule = app(\App\Services\AppointmentScheduleService::class);
 
         $slotIsAvailable = ($slot->status ?? 'open') === 'open'
@@ -166,6 +175,11 @@ class Appointment extends Model
 
         if (! $slotIsAvailable) {
             return false;
+        }
+
+        if ($this->appointment_service_id) {
+            return $this->service?->is_active
+                && collect($this->service->eligible_roles)->intersect($this->user->getRoleNames())->isNotEmpty();
         }
 
         $documentRequests = $this->relationLoaded('documentRequests')

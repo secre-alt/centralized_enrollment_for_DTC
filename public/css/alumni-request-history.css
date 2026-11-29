@@ -110,3 +110,46 @@
     .dr-document-history .dr-document-track li:first-child::before { display: none; }
     .dr-document-history .dr-document-track li::after { display: block; width: 18px; height: 18px; border-width: 2px; }
 }
+
+/* Historical document visits read as an archive, with the scheduled date as the anchor. */
+.dr-appointment-history { max-width: 1180px; padding-bottom: 32px; }
+.dr-appointment-history .dr-history-intro { max-width: 92ch; margin: 0 0 24px; color: var(--dr-ink-2); font-size: 13px; line-height: 1.6; }
+.dr-appointment-history .dr-history-intro p { margin: 0; }
+.dr-appointment-history .dr-history-intro p + p { margin-top: 4px; }
+.dr-appointment-history .dr-filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 0; border-bottom: 1px solid var(--dr-line); }
+.dr-appointment-history .dr-filter { flex: 0 0 auto; min-height: 44px; padding: 9px 12px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--dr-ink-2); font-size: 13px; }
+.dr-appointment-history .dr-filter:hover { border-color: transparent; color: var(--dr-ink); }
+.dr-appointment-history .dr-filter[aria-pressed="true"] { border-color: var(--dr-brand); background: transparent; color: var(--dr-brand); }
+.dr-appointment-history .dr-filter[aria-pressed="true"] .dr-filter-count { color: inherit; }
+.dr-appointment-history .dr-list { margin: 0; padding: 0; list-style: none; }
+.dr-appointment-history .dr-req { padding: 20px; border-radius: 12px; }
+.dr-appointment-history .dr-visit-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 20px; }
+.dr-appointment-history .dr-visit-date { display: grid; align-content: center; justify-items: center; width: 76px; height: 88px; border: 1px solid var(--dr-line); border-radius: 8px; background: var(--dr-soft); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.dr-appointment-history .dr-visit-date span { color: var(--dr-brand); font-size: 12px; font-weight: 600; }
+.dr-appointment-history .dr-visit-date strong { color: var(--dr-ink); font-size: 28px; font-weight: 600; }
+.dr-appointment-history .dr-visit-date small { color: var(--dr-ink-2); font-size: 10px; }
+.dr-appointment-history .dr-visit-date--missing strong { color: var(--dr-ink-2); }
+.dr-appointment-history .dr-visit-body { min-width: 0; }
+.dr-appointment-history .dr-req-top { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; }
+.dr-appointment-history .dr-req-name { margin: 0; font-size: 16px; line-height: 1.4; }
+.dr-appointment-history .dr-req-meta { margin: 4px 0 0; font-size: 12px; }
+.dr-appointment-history .dr-req-top > .dtc-status-badge { margin: 0 0 0 auto; }
+.dr-appointment-history .dr-visit-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--dr-line); }
+.dr-appointment-history .dr-visit-facts > div { flex: 0 1 200px; min-width: 0; }
+.dr-appointment-history .dr-visit-facts > .dr-visit-documents { flex: 1 1 240px; }
+.dr-appointment-history .dr-visit-facts dt { margin-bottom: 3px; color: var(--dr-ink-2); font-size: 11px; font-weight: 500; }
+.dr-appointment-history .dr-visit-facts dd { margin: 0; color: var(--dr-ink); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.dr-appointment-history .dr-visit-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; font-size: 12px; font-weight: 600; }
+.dr-appointment-history .dr-visit-link svg { width: 14px; height: 14px; }
+.dr-appointment-history .dr-step-note { max-width: none; margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--dr-soft); color: var(--dr-ink-2); font-size: 12px; }
+@media (max-width: 575.98px) {
+    .dr-appointment-history .dr-history-intro { margin-bottom: 20px; }
+    .dr-appointment-history .dr-filter:first-child { grid-column: auto; }
+    .dr-appointment-history .dr-req { padding: 16px; }
+    .dr-appointment-history .dr-visit-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .dr-appointment-history .dr-visit-date { display: flex; align-items: baseline; gap: 5px; width: max-content; height: auto; padding: 7px 10px; }
+    .dr-appointment-history .dr-visit-date strong { font-size: 18px; }
+    .dr-appointment-history .dr-req-top { flex-direction: row; }
+    .dr-appointment-history .dr-visit-facts { gap: 12px; }
+    .dr-appointment-history .dr-visit-facts > div { flex-basis: 100%; }
+}

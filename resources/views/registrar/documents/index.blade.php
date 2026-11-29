@@ -249,8 +249,9 @@
                         </td>
                         <td class="dq-sub" style="white-space:nowrap;">{{ $req->created_at->format('M d, Y') }}</td>
                         <td class="text-right">
+                            <div class="dq-row-actions">
                             @if ($req->assessment_required && $req->status === 'submitted')
-                                <button type="button" class="btn btn-sm btn-secondary mb-2" data-toggle="modal" data-target="#assessmentModal{{ $req->id }}">Assess request</button>
+                                <button type="button" class="btn btn-sm btn-secondary" data-toggle="modal" data-target="#assessmentModal{{ $req->id }}">Assess request</button>
                             @endif
                             @if ($req->status === 'ready')
                                 @if ($req->paymentSatisfied() && $req->assessmentSatisfied())
@@ -271,6 +272,7 @@
                                 <span class="dq-sub">{{ $req->status === 'released' ? 'Completed' : 'Closed' }}</span>
                                 @if ($req->released_at)<div class="dq-sub">Released {{ $req->released_at->timezone('Asia/Manila')->format('M d, Y g:i A') }} by {{ $req->releaser?->name ?? 'Recorded staff' }}</div>@endif
                             @endif
+                            </div>
                         </td>
                     </tr>
                     @endforeach
@@ -367,4 +369,5 @@
 
 @section('js')
     <script src="{{ asset('js/document-release.js') }}" defer></script>
+    <script src="{{ asset('js/document-assessment.js') }}" defer></script>
 @endsection

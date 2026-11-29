@@ -62,7 +62,7 @@ class AppointmentLifecycle
                     throw (new \Illuminate\Database\Eloquent\ModelNotFoundException())->setModel(AppointmentSlot::class, array_diff($slotIds, $slots->modelKeys()));
                 }
                 $appointments = Appointment::where(function ($query) use ($slotIds, $candidates) {
-                    $query->whereIn('id', $candidates->keys())->orWhere(fn ($active) => $active->whereIn('appointment_slot_id', $slotIds)->whereIn('status', ['pending', 'confirmed']));
+                    $query->whereIn('id', $candidates->keys())->orWhere(fn ($active) => $active->whereIn('appointment_slot_id', $slotIds)->occupyingCapacity());
                 })->orderBy('id')->lockForUpdate()->get()->keyBy('id');
                 foreach ($candidates as $candidate) {
                     $current = $appointments->get($candidate->id);

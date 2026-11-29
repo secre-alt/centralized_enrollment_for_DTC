@@ -49,13 +49,13 @@ class AppointmentController extends Controller
         $appointment = app(\App\Services\AppointmentLifecycle::class)->run($request, 'advising.booked', null,
             [(int) $data['appointment_slot_id']], [], function () use ($request, $data, $service) {
                 $service = AppointmentService::whereKey($service->id)->lockForUpdate()->firstOrFail();
-                if (! $service->is_active || collect($service->eligible_roles)->intersect($request->user()->getRoleNames())->isEmpty()) {
+                if (! $service->is_active || collect($service->eligible_roles)->intersect($request->user()->roles()->lockForUpdate()->pluck('name'))->isEmpty()) {
                     throw ValidationException::withMessages(['appointment_service_id' => 'This appointment service is no longer available to your account.']);
                 }
                 $slot = AppointmentSlot::whereKey($data['appointment_slot_id'])->lockForUpdate()->firstOrFail();
-                $active = Appointment::where('appointment_slot_id', $slot->id)->whereIn('status', ['pending', 'confirmed'])->orderBy('id')->lockForUpdate()->get();
+                $active = Appointment::where('appointment_slot_id', $slot->id)->occupyingCapacity()->orderBy('id')->lockForUpdate()->get();
                 if (($slot->status ?? 'open') !== 'open' || $active->count() >= $slot->max_bookings || $active->contains('user_id', $request->user()->id)
-                    || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time)
+                    || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time, true)
                     || $slot->date < today()->toDateString()
                     || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))) {
                     throw ValidationException::withMessages(['appointment_slot_id' => 'This time is no longer available. Choose another open time.']);
@@ -72,10 +72,10 @@ class AppointmentController extends Controller
         } elseif (! $request->attributes->get('lifecycle_replayed')) {
             NotificationService::sendUserUpdateSafely($request->user(), 'appointment-confirmed:'.$appointment->id,
                 'Appointment confirmed', 'Your '.$service->name.' is confirmed. Reference: '.$appointment->reference_number.'.',
-                'success', route('portal.advising.index'), 'View appointment');
+                'success', route('portal.advising.index', ['section' => 'appointments']), 'View appointment');
         }
-        return redirect()->route('portal.advising.index')->with('success', $appointment->status === 'pending'
-            ? 'Appointment request submitted. It will appear here after Registrar confirmation.'
+        return redirect()->route('portal.advising.index', ['section' => 'appointments'])->with('success', $appointment->status === 'pending'
+            ? 'Appointment request submitted. Check its status here while the Registrar reviews it.'
             : 'Appointment confirmed. Your reference is '.$appointment->reference_number.'.');
     }
 
@@ -105,7 +105,7 @@ class AppointmentController extends Controller
     {
         abort_if($appointment->user_id !== Auth::id(), 403);
         abort_unless($appointment->appointment_service_id, 410, 'Historical document appointments are read-only. Manage the request in Document Requests.');
-        abort_unless(in_array($appointment->status, ['pending', 'confirmed'], true), 422, 'This appointment can no longer be rescheduled.');
+        abort_unless($appointment->slot && in_array($appointment->status, ['pending', 'confirmed'], true) && ! $appointment->scheduleHasPassed(), 422, 'This appointment can no longer be rescheduled.');
         $slots = AppointmentSlot::where('date', '>=', today())->orderBy('date')->orderBy('start_time')->get()
             ->filter(fn ($slot) => $slot->id === $appointment->appointment_slot_id || ($slot->isAvailable()
                 && ! app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time)
@@ -120,28 +120,31 @@ class AppointmentController extends Controller
         abort_unless($appointment->appointment_service_id, 410, 'Historical document appointments are read-only. Manage the request in Document Requests.');
         $validated = $request->validate([
             'appointment_slot_id' => ['required', 'integer', 'exists:appointment_slots,id'],
-            'purpose' => ['required', 'string', 'max:500'],
+            'purpose' => ['nullable', 'string', 'max:500'],
         ]);
-        $oldSlotId = (int) $appointment->appointment_slot_id;
+        $validated['purpose'] = trim((string) ($validated['purpose'] ?? ''));
         $newSlotId = (int) $validated['appointment_slot_id'];
         $appointment = app(\App\Services\AppointmentLifecycle::class)->run($request, 'appointment.updated', $appointment,
-            [$newSlotId], [], function () use ($appointment, $validated, $newSlotId) {
+            [$newSlotId], [], function () use ($request, $appointment, $validated, $newSlotId) {
                 $locked = Appointment::whereKey($appointment->id)->lockForUpdate()->firstOrFail();
-                if (! in_array($locked->status, ['pending', 'confirmed'], true) || ! $locked->appointment_service_id) {
+                abort_unless($locked->user_id === $request->user()->id, 403);
+                if (! in_array($locked->status, ['pending', 'confirmed'], true) || ! $locked->appointment_service_id || ! $locked->slot || $locked->scheduleHasPassed()) {
                     throw ValidationException::withMessages(['appointment' => 'This appointment can no longer be rescheduled.']);
                 }
-                if ($newSlotId !== (int) $locked->appointment_slot_id) {
-                    $slot = AppointmentSlot::whereKey($newSlotId)->lockForUpdate()->firstOrFail();
-                    $active = Appointment::where('appointment_slot_id', $slot->id)->whereIn('status', ['pending', 'confirmed'])->orderBy('id')->lockForUpdate()->get();
-                    if (($slot->status ?? 'open') !== 'open' || $active->count() >= $slot->max_bookings
-                        || $active->contains('user_id', $locked->user_id)
-                        || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time)
-                        || $slot->date < today()->toDateString()
-                        || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))) {
-                        throw ValidationException::withMessages(['appointment_slot_id' => 'This time is no longer available. Choose another open time.']);
-                    }
+                $service = AppointmentService::whereKey($locked->appointment_service_id)->lockForUpdate()->firstOrFail();
+                if (! $service->is_active || collect($service->eligible_roles)->intersect($request->user()->roles()->lockForUpdate()->pluck('name'))->isEmpty()) {
+                    throw ValidationException::withMessages(['appointment_service_id' => 'This appointment service is no longer available to your account.']);
                 }
-                $service = $locked->service;
+                $slot = AppointmentSlot::whereKey($newSlotId)->lockForUpdate()->firstOrFail();
+                $active = Appointment::where('appointment_slot_id', $slot->id)->whereKeyNot($locked->id)
+                    ->occupyingCapacity()->orderBy('id')->lockForUpdate()->get();
+                if (($slot->status ?? 'open') !== 'open' || $active->count() >= $slot->max_bookings
+                    || $active->contains('user_id', $locked->user_id)
+                    || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time, true)
+                    || $slot->date < today()->toDateString()
+                    || ($newSlotId !== (int) $locked->appointment_slot_id && $slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))) {
+                    throw ValidationException::withMessages(['appointment_slot_id' => 'This time is no longer available. Choose another open time.']);
+                }
                 $updates = $validated;
                 if ($newSlotId !== (int) $locked->appointment_slot_id) {
                     $updates['status'] = $service->requires_approval ? 'pending' : 'confirmed';
@@ -159,10 +162,10 @@ class AppointmentController extends Controller
             }
             NotificationService::sendUserUpdateSafely(Auth::user(), 'appointment-rescheduled:'.$appointment->id.':'.$appointment->lifecycle_version,
                 'Appointment rescheduled', 'Your appointment is now scheduled for '.\Carbon\Carbon::parse($appointment->slot->date)->format('M d, Y').' at '.\Carbon\Carbon::parse($appointment->slot->start_time)->format('g:i A').'.'.($appointment->status === 'pending' ? ' Registrar confirmation is required.' : ''),
-                'info', route('portal.advising.index'), 'View appointment');
+                'info', route('portal.advising.index', ['section' => 'appointments']), 'View appointment');
         }
 
-        return redirect()->route('portal.advising.index')->with('success', 'Appointment rescheduled. Your reference remains '.$appointment->reference_number.'.');
+        return redirect()->route('portal.advising.index', ['section' => 'appointments'])->with('success', 'Appointment rescheduled. Your reference remains '.$appointment->reference_number.'.');
     }
 
     public function cancel(Appointment $appointment)
@@ -173,12 +176,13 @@ class AppointmentController extends Controller
             ->cancel($appointment, Auth::user(), request());
 
         if ($result['result'] === 'cancelled') {
-            return redirect()->route('portal.advising.index')->with('success', 'Appointment cancelled.');
+            return redirect()->route('portal.advising.index', ['section' => 'appointments'])->with('success', 'Appointment cancelled.');
         }
 
         return match ($result['result']) {
             'already_cancelled' => back()->with('error', 'Appointment is already cancelled.'),
-            'invalid_status' => back()->withErrors(['error' => 'Only pending appointments can be cancelled here. Contact the Registrar to change a confirmed booking.']),
+            'invalid_status' => back()->withErrors(['error' => 'Only pending or confirmed consultations before their scheduled end can be cancelled.']),
+            'schedule_passed' => back()->withErrors(['error' => 'This appointment has reached its scheduled end and can no longer be cancelled. Contact the Registrar.']),
             'verified_legacy_payment' => back()->withErrors(['error' => 'This appointment has a verified payment. Contact the Registrar to resolve it before cancellation.']),
             'resolved_request' => back()->withErrors(['error' => 'This booking can no longer be cancelled because one of the linked documents is already in progress or has been released.']),
             default => redirect()->route('portal.appointments.index')->with('success', $result['user_message']),

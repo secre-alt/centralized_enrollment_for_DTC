@@ -452,7 +452,7 @@ class PortalDashboardController extends Controller
                             ->where('appointment_slots.start_time', '>', $now->format('H:i:s'));
                     });
             })
-            ->with(['slot', 'documentRequests'])
+            ->with(['slot', 'service'])
             ->orderBy('appointment_slots.date')
             ->orderBy('appointment_slots.start_time')
             ->orderBy('appointments.id')

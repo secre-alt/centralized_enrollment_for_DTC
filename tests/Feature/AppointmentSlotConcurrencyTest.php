@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\Registrar\AppointmentController;
+use App\Http\Controllers\Registrar\AppointmentScheduleController;
 use App\Models\Appointment;
 use App\Models\AppointmentSlot;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
@@ -85,20 +86,49 @@ class AppointmentSlotConcurrencyTest extends TestCase
                     $connectionId = (int) file_get_contents($directory.'/ready');
                     $waiting = (int) DB::selectOne("SELECT COUNT(*) AS total FROM information_schema.innodb_trx WHERE trx_mysql_thread_id = ? AND trx_state = 'LOCK WAIT'", [$connectionId])->total === 1;
                 }
-                if (! $waiting) usleep(100000);
+                if (! $waiting) {
+                    usleep(100000);
+                }
             } while (! $waiting && microtime(true) < $deadline);
             $this->assertTrue($waiting, 'The booking must wait on the appointment-slot lock.');
 
             $staffChange();
             DB::commit();
             proc_close($process);
+
             return (string) file_get_contents($directory.'/result');
         } finally {
-            if (DB::transactionLevel() > 0) DB::rollBack();
-            if (is_resource($process)) proc_terminate($process);
-            foreach (glob($directory.'/*') ?: [] as $file) unlink($file);
-            if (is_dir($directory)) rmdir($directory);
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
+            }
+            if (is_resource($process)) {
+                proc_terminate($process);
+            }
+            foreach (glob($directory.'/*') ?: [] as $file) {
+                unlink($file);
+            }
+            if (is_dir($directory)) {
+                rmdir($directory);
+            }
         }
+    }
+
+    public function test_waiting_booking_is_rejected_after_staff_confirms_closure(): void
+    {
+        $registrar = $this->makeUserWithRole('registrar');
+        $student = $this->makeUserWithRole('student');
+        $slot = AppointmentSlot::factory()->create(['date' => now()->addDays(2)->toDateString(), 'status' => 'open', 'max_bookings' => 2]);
+        $data = ['start_date' => $slot->date, 'end_date' => $slot->date, 'title' => 'Office closed', 'type' => 'office_closure', 'confirmed' => 1, 'confirm_impact' => 1];
+        $token = $this->actingAs($registrar)->getJson(route('registrar.appointments.closures.impact', $data))->assertOk()->json('impact_token');
+        $result = $this->holdBooking($student->id, $slot->id, function () use ($registrar, $data, $token) {
+            Auth::login($registrar);
+            $request = Request::create('/', 'POST', $data + ['impact_token' => $token]);
+            $request->setUserResolver(fn () => $registrar);
+            app(AppointmentScheduleController::class)->storeClosure($request);
+        });
+        $this->assertStringContainsString('ValidationException', $result);
+        $this->assertDatabaseHas('office_closures', ['title' => 'Office closed', 'is_active' => 1]);
+        $this->assertDatabaseMissing('appointments', ['appointment_slot_id' => $slot->id, 'user_id' => $student->id]);
     }
 
     public function test_student_and_alumni_competing_for_last_submission_slot_cannot_overbook(): void
@@ -127,13 +157,17 @@ class AppointmentSlotConcurrencyTest extends TestCase
                     $ids = [(int) file_get_contents($directory.'/0.ready'), (int) file_get_contents($directory.'/1.ready')];
                     $waiting = (int) DB::selectOne("SELECT COUNT(*) AS total FROM information_schema.innodb_trx WHERE trx_mysql_thread_id IN (?, ?) AND trx_state = 'LOCK WAIT'", $ids)->total === 2;
                 }
-                if (! $waiting) usleep(100000);
+                if (! $waiting) {
+                    usleep(100000);
+                }
             } while (! $waiting && microtime(true) < $deadline);
             $this->assertTrue($waiting, 'Both submission workers must wait on the same slot lock.');
             DB::commit();
             foreach ($processes as $process) {
                 $deadline = microtime(true) + 20;
-                while (proc_get_status($process)['running'] && microtime(true) < $deadline) usleep(100000);
+                while (proc_get_status($process)['running'] && microtime(true) < $deadline) {
+                    usleep(100000);
+                }
                 $this->assertFalse(proc_get_status($process)['running']);
             }
             $results = [file_get_contents($directory.'/0.result'), file_get_contents($directory.'/1.result')];
@@ -144,14 +178,20 @@ class AppointmentSlotConcurrencyTest extends TestCase
             $this->assertDatabaseCount('appointment_document_items', 1);
             $this->assertSame('submission', Appointment::sole()->visit_type);
         } finally {
-            if (DB::transactionLevel()) DB::rollBack();
+            if (DB::transactionLevel()) {
+                DB::rollBack();
+            }
             foreach ($processes as $process) {
                 if (is_resource($process)) {
-                    if (proc_get_status($process)['running']) proc_terminate($process);
+                    if (proc_get_status($process)['running']) {
+                        proc_terminate($process);
+                    }
                     proc_close($process);
                 }
             }
-            foreach (glob($directory.'/*') ?: [] as $file) unlink($file);
+            foreach (glob($directory.'/*') ?: [] as $file) {
+                unlink($file);
+            }
             rmdir($directory);
         }
     }

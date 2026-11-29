@@ -83,6 +83,7 @@ const watchdog = setTimeout(() => { console.error('Browser check timed out'); br
                     window.scrollTo(0, 0);
                     return { actionsReachable, width: innerWidth, height: innerHeight,
                         horizontalOverflow: document.documentElement.scrollWidth > innerWidth,
+                        overflowElements: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 1 && el.getBoundingClientRect().width > 0).slice(0, 8).map(el => ({ tag: el.tagName, classes: el.className, width: el.getBoundingClientRect().width })),
                         navBottom: Math.ceil(nav.bottom),
                         clearOfFooter: nav.bottom <= footerTop + 1,
                         fieldCount: fields.length,

@@ -198,10 +198,13 @@ body .main-sidebar.sidebar-no-expand .nav-sidebar > .nav-item > .nav-link.active
     .dr-index.dr-alumni-history.dr-document-history .dr-filter:first-child { grid-column: 1 / -1; }
 }
 
-/* Keep page/component overrides from thinning the shared heading hierarchy. */
-html body .wrapper .content-wrapper :is(h1, h2, h3, h4, h5, h6, [role="heading"], .dtc-page-title, .card-title, .dtc-empty-title) { font-weight: 700 !important; }
-html body .content-wrapper > .content-header :is(.dtc-page-title, h1, h4) { font-weight: 700 !important; }
-html body .users-management .users-directory-panel > .card-header > span:first-child { font-weight: 700 !important; }
+/* Semibold portal headings; size and spacing retain the visual hierarchy.
+   Unslop typography guidance: Damir Sokolovsky, CC BY 4.0,
+   https://heydamir.design/unslop. */
+html body .wrapper .content-wrapper :is(h1, h2, h3, h4, h5, h6, [role="heading"], .dtc-page-title, .dtc-card-title, .card-title, .dtc-empty-title) { font-weight: 600 !important; }
+html body .content-wrapper > .content-header :is(.dtc-page-title, h1, h4) { font-weight: 600 !important; }
+html body .users-management .users-directory-panel > .card-header > span:first-child { font-weight: 600 !important; }
+html body:has(.content-wrapper) .modal :is(h1, h2, h3, h4, h5, h6, [role="heading"], .modal-title) { font-weight: 600 !important; }
 
 /* Match the page and subject header actions, including AJAX-loaded subjects. */
 .content-wrapper .dtc-btn.dtc-program-add {

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { spawnSync } = require('node:child_process');
+const { chromium } = require('@playwright/test');
 const root = path.resolve(__dirname, '../..');
 const testing = path.join(root, 'storage/framework/testing');
 const source = path.join(testing, 'walk-in-release-form.html');
@@ -32,16 +32,18 @@ try {
     document.body.dataset.testResult = 'passed';
 } catch (error) { document.body.dataset.testResult = error.message; }
 </script>`);
-try {
-    const edge = process.env.EDGE_BINARY || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-    const result = spawnSync(edge, ['--headless=new', '--no-first-run', '--disable-background-networking',
-        '--disable-extensions', '--disable-gpu', '--in-process-gpu', '--user-data-dir=' + path.join(directory, 'profile'),
-        '--dump-dom', pathToFileURL(fixture).href], { encoding: 'utf8', timeout: 30000, windowsHide: true });
-    assert.ifError(result.error);
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /data-test-result="passed"/, result.stdout.slice(-3000));
-    console.log('Edge rendered walk-in form: payment controls, exact selection, command identity and required physical confirmation passed.');
-} finally {
-    assert.equal(path.dirname(path.resolve(directory)), testing);
-    fs.rmSync(directory, { recursive: true, force: true });
-}
+(async () => {
+    let browser;
+    try {
+        const edge = process.env.EDGE_BINARY || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+        browser = await chromium.launch({ executablePath: edge, headless: true });
+        const page = await browser.newPage();
+        await page.goto(pathToFileURL(fixture).href);
+        assert.equal(await page.locator('body').getAttribute('data-test-result'), 'passed');
+        console.log('Edge rendered walk-in form: payment controls, exact selection, command identity and required physical confirmation passed.');
+    } finally {
+        await browser?.close();
+        assert.equal(path.dirname(path.resolve(directory)), testing);
+        fs.rmSync(directory, { recursive: true, force: true });
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

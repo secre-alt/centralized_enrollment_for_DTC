@@ -46,8 +46,8 @@ class DocumentRequestUiTest extends TestCase
             if (! is_dir($directory)) mkdir($directory, 0755, true);
             file_put_contents($directory.'/document-history-'.$role.'.html', $historyPage->getContent());
             $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('No appointment records')
-                ->assertSee('Claiming history')
+                ->assertSee('No document appointments')
+                ->assertSee('Past claiming bookings')
                 ->assertDontSee('Historical submission appointments appear below.');
             $this->get(route('portal.claiming-appointments.index'))->assertOk()
                 ->assertSee('No claiming history')->assertSee('Back to appointments')
@@ -62,7 +62,7 @@ class DocumentRequestUiTest extends TestCase
             $this->get(route('registrar.documents.index'))->assertOk()
                 ->assertSee('Assess requirements and saved fees');
             $this->get(route('registrar.appointments.index'))->assertOk()
-                ->assertSee('Scheduled visits')->assertSee('Open document requests');
+                ->assertSee('Consultations are free. Document requests and walk-in collection are handled separately.')->assertSee('Document requests');
         }
         foreach (['cashier', 'admin'] as $role) {
             $this->actingAs($this->makeUserWithRole($role))->get(route('cashier.document-payments.index'))->assertOk()
@@ -89,15 +89,14 @@ class DocumentRequestUiTest extends TestCase
                 'purpose' => 'My visible request', 'remarks' => 'Staff-only confidential note']);
             $foreign = DocumentRequest::create(['user_id' => $other->id, 'document_type' => 'tor', 'copies' => 1,
                 'fee' => 50, 'status' => 'submitted', 'purpose' => 'Foreign confidential purpose']);
-            $this->actingAs($owner)->get(route('portal.documents.index'))->assertOk()
+            $history = $this->actingAs($owner)->get(route('portal.documents.index'))->assertOk()
                 ->assertSee('My visible request')->assertSee('Awaiting collection')
                 ->assertSee(route('portal.transactions.receipt', 'D-'.$own->id), false)
                 ->assertDontSee('Staff-only confidential note')->assertDontSee('Foreign confidential purpose');
-            $menu = collect(config('adminlte.menu'));
-            $documents = $menu->firstWhere('icon', 'folder-open');
-            $this->assertSame(route('portal.documents.create'), $documents['submenu'][0]['url']);
-            $this->assertSame(route('portal.documents.index'), $documents['submenu'][1]['url']);
-            $this->assertSame(route('portal.appointments.index'), $menu->firstWhere('icon', 'calendar')['url']);
+            $history->assertSee('href="'.route('portal.documents.create').'"', false)
+                ->assertSee('href="'.route('portal.documents.index').'"', false)
+                ->assertSee('href="'.route('portal.advising.index', ['section' => 'booking']).'"', false)
+                ->assertSee('href="'.route('portal.appointments.index').'"', false);
             $this->get(route('portal.appointments.index'))->assertOk();
             $owner->assignRole('cashier');
             $this->get(route('portal.payments.document', $foreign))->assertForbidden();

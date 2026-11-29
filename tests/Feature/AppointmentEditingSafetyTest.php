@@ -92,9 +92,9 @@ class AppointmentEditingSafetyTest extends TestCase
         [, $document] = $this->booking('unpaid');
         $this->get(route('portal.appointments.index'))
             ->assertOk()
-            ->assertSee('Appointment history')
-            ->assertSee('Document progress and release details')
-            ->assertSee('Document Requests')
+            ->assertSee('Document appointment history')
+            ->assertSee('Current status, fees, and release details')
+            ->assertSee(route('portal.documents.index'), false)
             ->assertDontSee('dr-edit-modal')
             ->assertDontSee('Edit booking')
             ->assertDontSee('Ready for pickup');
@@ -125,7 +125,7 @@ class AppointmentEditingSafetyTest extends TestCase
             $appointment->slot->update(['date' => '2026-10-28', 'start_time' => '08:00:00', 'end_time' => '08:30:00']);
             $this->assertTrue($appointment->fresh()->scheduleHasPassed());
             $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('Past appointment')
+                ->assertSee('Past visit')
                 ->assertDontSee('choose a new time')
                 ->assertDontSee('Edit booking')
                 ->assertDontSee('Ready for pickup');
@@ -135,7 +135,7 @@ class AppointmentEditingSafetyTest extends TestCase
 
             $appointment->update(['status' => 'confirmed']);
             $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('Past appointment')
+                ->assertSee('Past visit')
                 ->assertDontSee('Need to reschedule')
                 ->assertDontSee('another pickup time')
                 ->assertDontSee('data-registrar-contact', false);
@@ -169,7 +169,7 @@ class AppointmentEditingSafetyTest extends TestCase
             $overdue->update(['status' => 'confirmed']);
             $overdue->slot->update(['date' => '2026-10-27', 'start_time' => '08:00:00', 'end_time' => '08:30:00']);
             $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('Payment history')
+                ->assertSee(route('portal.transactions.index'), false)
                 ->assertDontSee('Review payment')
                 ->assertDontSee('Payment details');
 
@@ -200,7 +200,7 @@ class AppointmentEditingSafetyTest extends TestCase
 
         $appointment->update(['status' => 'confirmed']);
         $this->get(route('portal.appointments.index'))->assertOk()
-            ->assertSee('Appointment history')
+            ->assertSee('Document appointment history')
             ->assertDontSee('Need to change or cancel?')
             ->assertDontSee('data-registrar-contact', false)
             ->assertDontSee('another pickup time');
@@ -226,15 +226,16 @@ class AppointmentEditingSafetyTest extends TestCase
         $slot = \App\Models\AppointmentSlot::factory()->create(['date' => now()->addDays(2)->toDateString()]);
         $advising = Appointment::factory()->create([
             'user_id' => $user->id,
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->firstOrFail()->id,
             'appointment_slot_id' => $slot->id,
-            'visit_type' => 'advising',
+            'visit_type' => 'consultation',
             'status' => 'pending',
-            'document_type' => 'advising',
+            'document_type' => 'consultation',
         ]);
         $this->actingAs($user)->post(route('portal.appointments.cancel', $advising), [
             'operation_key' => (string) \Illuminate\Support\Str::uuid(),
             'lifecycle_version' => 0,
-        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index'));
+        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.advising.index', ['section' => 'appointments']));
         $this->assertSame('cancelled', $advising->fresh()->status);
     }
 }
