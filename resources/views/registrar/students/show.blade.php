@@ -46,8 +46,8 @@
 <div class="registrar-workspace academic-record-page">
 
 
-    <section class="card ar-record-card" aria-label="Student academic details">
-        <div class="card-body">
+    <section class="ar-record-sections" aria-label="Student academic details">
+        <div>
             @if (session('success'))<div class="record-notice record-notice-success" role="status">{{ session('success') }}</div>@endif
             @if (session('error'))<div class="record-notice record-notice-error" role="alert">{{ session('error') }}</div>@endif
             @if ($errors->has('account'))<div class="record-notice record-notice-error" role="alert">{{ $errors->first('account') }}</div>@endif
