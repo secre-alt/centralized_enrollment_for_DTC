@@ -21,6 +21,13 @@ This is the existing Danao Technological College Enrollment Management System. P
 - Read the configured academic year and semester from existing settings. Preserve the distinction between an enrollment's own term and the currently configured term. Use Asia/Manila for user-facing academic/payment dates, following existing storage conventions.
 - Render untrusted text with escaped Blade expressions or DOM text APIs. Enforce permissions, ownership, eligibility and state transitions on the server; client-side controls are supplementary.
 
+## UI alignment and layout verification
+
+- Use the shared page container, gutters and layout tokens in `public/css/dtc-layout.css`. Align page headings, navigation actions, cards and form actions to that container; do not add a page-specific width cap unless the requested design calls for a narrower form.
+- Keep corresponding columns aligned across sections, including record-type options and form fields. Use consistent column gaps, card padding, label spacing and control heights; check row alignment when helper text or validation errors appear.
+- Verify UI changes in the full rendered page shell with the actual stylesheet order, navbar, sidebar and footer. Comparing an isolated heading only with its own form is insufficient: compare both edges against their shared parent container, check horizontal overflow, and scroll to the end to confirm the final controls can clear a fixed footer and remain clickable.
+- For layout changes, run focused browser checks at narrow mobile, tablet and desktop widths in light/dark modes; include the reported viewport or browser zoom when relevant. Inspect screenshots as well as geometry assertions. State whether evidence comes from a rendered fixture or a live authenticated page, and do not claim live or cross-role acceptance from a fixture alone.
+
 ## Confirmation dialogs
 
 - Reuse `<x-dtc.confirm-modal />`, `public/css/confirmation-dialogs.css` and `window.dtcConfirm` in `public/js/dtc-feedback.js` for every confirmation on public pages and authenticated portals. Do not add page-specific confirmation markup, geometry, button sizing or CSS overrides.

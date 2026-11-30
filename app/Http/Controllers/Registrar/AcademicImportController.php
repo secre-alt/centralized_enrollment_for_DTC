@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Registrar;
 
 use App\Http\Controllers\Controller;
 use App\Models\AcademicImportBatch;
+use App\Models\Program;
 use App\Models\StudentProfile;
 use App\Services\AcademicRecordImportService;
 use App\Services\PortalAccountProvisioningService;
@@ -37,6 +38,19 @@ class AcademicImportController extends Controller
     {
         $this->authorizeBatch($batch);
         $rows = $batch->status === 'previewed' ? $service->previewRows($batch) : [];
+        $readyToCreate = collect($rows)->filter(fn ($row) => $row['valid'] && ! $row['existing'])->count();
+        $lastPreviewPage = max(1, (int) ceil(count($rows) / 25));
+        $requestedPreviewPage = filter_var(request()->query('preview_page', 1), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 1;
+        $previewPage = min($requestedPreviewPage, $lastPreviewPage);
+        $previewRows = new \Illuminate\Pagination\LengthAwarePaginator(
+            array_slice($rows, ($previewPage - 1) * 25, 25),
+            count($rows),
+            25,
+            $previewPage,
+            ['path' => request()->url(), 'pageName' => 'preview_page', 'query' => request()->query()]
+        );
+        $programIds = collect($rows)->pluck('data.program_id')->filter()->unique();
+        $programNames = $programIds->isEmpty() ? collect() : Program::whereIn('id', $programIds)->pluck('name', 'id');
         $importedProfiles = $batch->status === 'completed' || $batch->status === 'partial'
             ? $batch->studentProfiles()->with(['portalInvitation', 'user'])->orderBy('last_name')->orderBy('student_number')->get()
             : collect();
@@ -47,7 +61,7 @@ class AcademicImportController extends Controller
             ->mapWithKeys(static fn ($email) => [mb_strtolower($email) => true]);
         $accountEmails = $emails->isEmpty() ? collect() : \App\Models\User::whereIn('email', $emails)->pluck('email')
             ->mapWithKeys(static fn ($email) => [mb_strtolower($email) => true]);
-        return view('registrar.imports.show', compact('batch', 'rows', 'importedProfiles', 'duplicateEmails', 'accountEmails'));
+        return view('registrar.imports.show', compact('batch', 'rows', 'previewRows', 'readyToCreate', 'programNames', 'importedProfiles', 'duplicateEmails', 'accountEmails'));
     }
 
     public function provisionSelected(Request $request, AcademicImportBatch $batch, PortalAccountProvisioningService $provisioning)
@@ -104,7 +118,7 @@ class AcademicImportController extends Controller
     public function commit(Request $request, AcademicImportBatch $batch, AcademicRecordImportService $service)
     {
         $this->authorizeBatch($batch);
-        $request->validate(['confirm' => ['accepted']]);
+        $request->validate(['confirm' => ['required', 'accepted']]);
         $service->commit($batch, $request->user()->id);
         return redirect()->route('registrar.imports.show', $batch)->with('success', 'Import processing completed.');
     }

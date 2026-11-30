@@ -71,7 +71,8 @@ class AcademicRecordImportService
 
     public function commit(AcademicImportBatch $batch, int $actorId): AcademicImportBatch
     {
-        return DB::transaction(function () use ($batch, $actorId) {
+        $sourcePath = null;
+        $completedBatch = DB::transaction(function () use ($batch, $actorId, &$sourcePath) {
             $batch = AcademicImportBatch::whereKey($batch->id)->lockForUpdate()->firstOrFail();
             abort_unless($batch->imported_by === $actorId || auth()->user()->hasAnyRole(['registrar', 'admin']), 403);
             abort_unless($batch->status === 'previewed' && $batch->expires_at && $batch->expires_at->isFuture(), 409, 'This preview has expired or was already processed.');
@@ -106,9 +107,14 @@ class AcademicRecordImportService
                 'source_path' => '',
             ]);
             $this->audit($actorId, 'academic_import.completed', $batch, ['created' => $created, 'skipped' => $skipped, 'failed' => $failed]);
-            Storage::disk('local')->delete($sourcePath);
             return $batch->fresh();
         });
+
+        if ($sourcePath) {
+            Storage::disk('local')->delete($sourcePath);
+        }
+
+        return $completedBatch;
     }
 
     private function parse(string $path, string $type): array

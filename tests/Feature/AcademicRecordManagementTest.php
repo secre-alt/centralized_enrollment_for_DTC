@@ -2,11 +2,17 @@
 
 namespace Tests\Feature;
 
-use App\Models\StudentProfile;
+use App\Models\AcademicImportBatch;
+use App\Models\Application;
+use App\Models\AuditLog;
+use App\Models\DocumentRequest;
 use App\Models\Enrollment;
 use App\Models\Setting;
+use App\Models\StudentProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
 use Tests\SeedsRoles;
 use Tests\TestCase;
 
@@ -31,6 +37,54 @@ class AcademicRecordManagementTest extends TestCase
             'academic_status' => 'active', 'email' => 'ana@example.test', 'enrolled_ay' => '2025-2026'];
     }
 
+    public function test_linked_legacy_record_can_save_without_guessing_names_and_protects_original_year(): void
+    {
+        $owner = $this->makeUserWithRole('student');
+        $record = StudentProfile::create(['user_id' => $owner->id, 'student_number' => 'LEGACY-EDIT', 'academic_status' => 'active', 'enrolled_ay' => '2025-2026']);
+        $this->actingAs($this->staff('registrar'));
+        $html = $this->get(route('registrar.students.edit', $record))->assertOk()
+            ->assertSee('Back to record')->assertSee($owner->name)->assertSee('Profile year level')
+            ->assertSee('Academic contact email is read-only here.')->getContent();
+        $directory = storage_path('framework/testing');
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+        file_put_contents($directory.'/academic-record-edit.html', $html);
+        $payload = ['student_number' => $record->student_number, 'academic_status' => 'active', 'email' => null,
+            'first_name' => null, 'last_name' => null, 'year_level' => 2, 'enrolled_ay' => '2025-2026'];
+        $this->put(route('registrar.students.update', $record), $payload)->assertSessionHasNoErrors()->assertRedirect(route('registrar.students.show', $record));
+        $this->assertNull($record->fresh()->first_name);
+        $this->assertSame($owner->name, $owner->fresh()->name);
+        $audit = AuditLog::where('action', 'academic_record.updated')->latest('id')->firstOrFail();
+        $this->assertSame(['before' => null, 'after' => 2], $audit->metadata['changes']['year_level']);
+        foreach ([['enrolled_ay', '2026-2027'], ['academic_status', 'inactive'], ['email', 'changed@example.test']] as [$field, $value]) {
+            $this->put(route('registrar.students.update', $record), array_replace($payload, [$field => $value]))->assertSessionHasErrors($field);
+        }
+        $this->assertSame('2025-2026', $record->fresh()->enrolled_ay);
+        $this->withSession(['_old_input' => ['student_number' => 'CHANGED-NUMBER', 'email' => 'changed@example.test', 'enrolled_ay' => '2026-2027', 'academic_status' => 'inactive']])
+            ->get(route('registrar.students.edit', $record))->assertOk()
+            ->assertDontSee('value="CHANGED-NUMBER"', false)
+            ->assertDontSee('value="changed@example.test"', false)
+            ->assertDontSee('value="2026-2027"', false)
+            ->assertSee('name="academic_status" value="active"', false);
+    }
+
+    public function test_approved_application_names_are_used_without_overwriting_existing_parts(): void
+    {
+        $owner = $this->makeUserWithRole('student');
+        $enrollment = Enrollment::factory()->create(['user_id' => $owner->id]);
+        Application::create(['reference_no' => 'APP-EDIT-NAMES', 'program_id' => $enrollment->program_id,
+            'user_id' => $owner->id, 'status' => 'approved', 'first_name' => 'Ana', 'last_name' => 'Santos', 'email' => $owner->email]);
+        StudentProfile::createForEnrollmentIfMissing($owner, $enrollment);
+        $record = $owner->studentProfile()->firstOrFail();
+        $this->assertSame('Ana', $record->first_name);
+        $this->assertSame('Santos', $record->last_name);
+        $record->update(['first_name' => 'Maria', 'last_name' => null]);
+        $this->actingAs($this->staff('admin'))->get(route('registrar.students.edit', $record))
+            ->assertOk()->assertSee('value="Maria"', false)->assertSee('value="Santos"', false);
+        $this->assertNull($record->fresh()->last_name);
+    }
+
     public function test_record_overview_and_histories_render_for_both_staff_roles(): void
     {
         foreach (['registrar', 'admin'] as $role) {
@@ -40,12 +94,14 @@ class AcademicRecordManagementTest extends TestCase
                 ->assertSee('Ana Santos')->assertSee('No portal account')
                 ->assertSee('No enrollments yet.')->assertSee('No document requests yet.');
             $directory = storage_path('framework/testing');
-            if (! is_dir($directory)) mkdir($directory, 0755, true);
+            if (! is_dir($directory)) {
+                mkdir($directory, 0755, true);
+            }
             file_put_contents($directory.'/academic-record-'.$role.'-empty.html', $empty->getContent());
             $owner = $this->makeUserWithRole('student');
             $record->update(['user_id' => $owner->id]);
             Enrollment::factory()->create(['user_id' => $owner->id, 'status' => 'approved']);
-            \App\Models\DocumentRequest::create(['user_id' => $owner->id, 'document_type' => 'certification',
+            DocumentRequest::create(['user_id' => $owner->id, 'document_type' => 'certification',
                 'copies' => 1, 'fee' => 0, 'status' => 'submitted']);
             $populated = $this->get(route('registrar.students.show', $record))->assertOk()
                 ->assertSee('Approved')->assertSee('Certification')->assertSee('Submitted')
@@ -60,6 +116,28 @@ class AcademicRecordManagementTest extends TestCase
         foreach (['cashier', 'student', 'alumni', 'new_applicant'] as $role) {
             $this->actingAs($this->makeUserWithRole($role))->get(route('registrar.students.show', $record))->assertForbidden();
         }
+    }
+
+    public function test_alumni_promotion_filter_shows_only_student_accounts_with_approved_paid_enrollments(): void
+    {
+        $eligible = $this->makeUserWithRole('student');
+        $eligibleRecord = StudentProfile::create(array_replace($this->recordPayload(), ['student_number' => 'PROMO-ELIGIBLE', 'user_id' => $eligible->id]));
+        $eligibleEnrollment = Enrollment::factory()->paid()->create(['user_id' => $eligible->id]);
+
+        $unpaid = $this->makeUserWithRole('student');
+        StudentProfile::create(array_replace($this->recordPayload(), ['student_number' => 'PROMO-UNPAID', 'user_id' => $unpaid->id]));
+        Enrollment::factory()->create(['user_id' => $unpaid->id]);
+
+        $noPortalAccount = StudentProfile::create(array_replace($this->recordPayload(), ['student_number' => 'PROMO-UNLINKED']));
+
+        $this->actingAs($this->staff('registrar'))
+            ->get(route('registrar.students.index', ['promotion_eligible' => 1]))
+            ->assertOk()
+            ->assertSee($eligibleRecord->student_number)
+            ->assertSee('Review promotion')
+            ->assertSee(route('registrar.enrollments.show', $eligibleEnrollment))
+            ->assertDontSee('PROMO-UNPAID')
+            ->assertDontSee($noPortalAccount->student_number);
     }
 
     public function test_school_year_order_is_enforced_on_creation_and_update(): void
@@ -108,7 +186,7 @@ class AcademicRecordManagementTest extends TestCase
         $stale = StudentProfile::create($payload);
         $owner = $this->makeUserWithRole('student');
         StudentProfile::whereKey($stale->id)->update(['user_id' => $owner->id]);
-        \Illuminate\Support\Facades\Route::bind('student', fn () => $stale);
+        Route::bind('student', fn () => $stale);
         foreach ([['email', 'other@example.test'], ['academic_status', 'alumni']] as [$field, $value]) {
             $this->put(route('registrar.students.update', $stale), array_replace($payload, [$field => $value]))
                 ->assertSessionHasErrors($field);
@@ -125,26 +203,31 @@ class AcademicRecordManagementTest extends TestCase
         $this->withoutExceptionHandling();
         $payload = $this->recordPayload();
         $record = StudentProfile::create(array_replace($payload, ['student_number' => 'EXISTING-1001']));
-        $event = 'eloquent.creating: '.\App\Models\AuditLog::class;
-        \Illuminate\Support\Facades\Event::listen($event, function ($audit) {
-            if (str_starts_with($audit->action, 'academic_record.')) throw new \RuntimeException('Simulated audit failure');
+        $event = 'eloquent.creating: '.AuditLog::class;
+        Event::listen($event, function ($audit) {
+            if (str_starts_with($audit->action, 'academic_record.')) {
+                throw new \RuntimeException('Simulated audit failure');
+            }
         });
         try {
             foreach (['create', 'update'] as $operation) {
                 try {
-                    if ($operation === 'create') $this->post(route('registrar.students.store'), $payload);
-                    else $this->put(route('registrar.students.update', $record), array_replace($payload, ['student_number' => $record->student_number, 'first_name' => 'Changed']));
+                    if ($operation === 'create') {
+                        $this->post(route('registrar.students.store'), $payload);
+                    } else {
+                        $this->put(route('registrar.students.update', $record), array_replace($payload, ['student_number' => $record->student_number, 'first_name' => 'Changed']));
+                    }
                     $this->fail('Expected audit failure');
                 } catch (\RuntimeException $exception) {
                     $this->assertSame('Simulated audit failure', $exception->getMessage());
                 }
             }
         } finally {
-            \Illuminate\Support\Facades\Event::forget($event);
+            Event::forget($event);
         }
         $this->assertDatabaseMissing('student_profiles', ['student_number' => 'GAP-1001']);
         $this->assertSame('Ana', $record->fresh()->first_name);
-        $this->assertSame(0, \App\Models\AuditLog::where('action', 'like', 'academic_record.%')->count());
+        $this->assertSame(0, AuditLog::where('action', 'like', 'academic_record.%')->count());
     }
 
     public function test_record_type_and_academic_status_must_agree(): void
@@ -249,7 +332,7 @@ class AcademicRecordManagementTest extends TestCase
         $response = $this->actingAs($registrar)->post(route('registrar.imports.upload'), [
             'import_type' => 'students', 'file' => UploadedFile::fake()->createWithContent('students.csv', $csv),
         ]);
-        $batch = \App\Models\AcademicImportBatch::firstOrFail();
+        $batch = AcademicImportBatch::firstOrFail();
         $response->assertRedirect(route('registrar.imports.show', $batch));
         $this->assertDatabaseMissing('student_profiles', ['student_number' => 'DTC-2001']);
         $this->actingAs($registrar)->get(route('registrar.imports.show', $batch))->assertOk();
@@ -260,6 +343,27 @@ class AcademicRecordManagementTest extends TestCase
         $this->assertSame(1, StudentProfile::where('student_number', 'DTC-2001')->count());
     }
 
+    public function test_import_preview_paginates_every_row_and_shows_only_rows_ready_to_create(): void
+    {
+        $registrar = $this->staff('registrar');
+        $csv = "Student ID no.,First Name,Middle Name,Last Name,Suffix,Email,Program,Year Level,School Year\n";
+        for ($i = 1; $i <= 26; $i++) {
+            $csv .= implode(',', ['DTC-PAGE-'.str_pad((string) $i, 4, '0', STR_PAD_LEFT), 'Test', '', 'Student'.$i, '', '', '', '2', '2025-2026'])."\n";
+        }
+
+        $this->actingAs($registrar)->post(route('registrar.imports.upload'), [
+            'import_type' => 'students', 'file' => UploadedFile::fake()->createWithContent('students.csv', $csv),
+        ])->assertRedirect();
+        $batch = AcademicImportBatch::firstOrFail();
+
+        $this->actingAs($registrar)->get(route('registrar.imports.show', $batch))
+            ->assertOk()->assertSee('Ready to create')->assertSee('Page 1 of 2')
+            ->assertSee('DTC-PAGE-0025')->assertDontSee('DTC-PAGE-0026');
+        $this->actingAs($registrar)->get(route('registrar.imports.show', [$batch, 'preview_page' => 2]))
+            ->assertOk()->assertSee('Page 2 of 2')->assertSee('DTC-PAGE-0026');
+        $this->assertDatabaseCount('student_profiles', 0);
+    }
+
     public function test_duplicate_student_numbers_in_upload_are_marked_invalid_and_existing_rows_are_not_overwritten(): void
     {
         StudentProfile::create(['student_number' => 'DTC-3001', 'first_name' => 'Existing', 'last_name' => 'Person', 'academic_status' => 'active', 'admission_type' => 'imported']);
@@ -268,7 +372,7 @@ class AcademicRecordManagementTest extends TestCase
         $this->actingAs($registrar)->post(route('registrar.imports.upload'), [
             'import_type' => 'students', 'file' => UploadedFile::fake()->createWithContent('rows.csv', $csv),
         ])->assertRedirect();
-        $batch = \App\Models\AcademicImportBatch::firstOrFail();
+        $batch = AcademicImportBatch::firstOrFail();
         $this->assertSame(2, $batch->valid_rows);
         $this->assertSame(1, $batch->invalid_rows);
         $this->actingAs($registrar)->post(route('registrar.imports.commit', $batch), ['confirm' => '1']);
@@ -299,7 +403,7 @@ class AcademicRecordManagementTest extends TestCase
         $this->actingAs($registrar)->post(route('registrar.imports.upload'), [
             'import_type' => 'students', 'file' => UploadedFile::fake()->createWithContent('rows.csv', $csv),
         ])->assertRedirect();
-        $batch = \App\Models\AcademicImportBatch::latest('id')->firstOrFail();
+        $batch = AcademicImportBatch::latest('id')->firstOrFail();
         $this->actingAs($registrar)->post(route('registrar.imports.cancel', $batch))->assertRedirect();
         $this->assertSame('cancelled', $batch->fresh()->status);
         $this->assertDatabaseMissing('student_profiles', ['student_number' => 'DTC-4001']);

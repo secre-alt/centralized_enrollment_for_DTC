@@ -3,13 +3,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-function setup(type = 'students', value = 'active') {
+function setup(type = 'students', value = 'active', editing = false) {
     const inputs = ['students', 'alumni'].map(value => ({ value, addEventListener(event, handler) { this.change = handler; } }));
     const status = { value, options: ['active', 'inactive', 'alumni'].map(value => ({ value })) };
     const student = {}, alumni = {}, cancel = { href: 'https://college.example/registrar/students?type=' + type };
     const form = { querySelectorAll() { return inputs; }, querySelector(selector) {
         return ({ '#academic_status': status, '[data-student-fields]': student, '[data-alumni-fields]': alumni,
-            '[data-record-cancel]': cancel, 'input[name="record_type"]:checked': inputs.find(input => input.value === type) })[selector];
+            '[data-record-cancel]': editing ? null : cancel, 'input[name="record_type"]:checked': inputs.find(input => input.value === type) })[selector];
     } };
     vm.runInNewContext(fs.readFileSync('public/js/academic-record-form.js', 'utf8'), {
         URL, location: { href: cancel.href }, document: { querySelector: () => form },
@@ -24,6 +24,12 @@ test('student records retain inactive status and omit graduation fields', () => 
     assert.equal(app.alumni.hidden, true);
     assert.equal(app.alumni.disabled, true);
     assert.equal(app.status.options[2].disabled, true);
+});
+
+test('editing preserves the record return destination without a list cancel control', () => {
+    const app = setup('alumni', 'alumni', true);
+    assert.equal(app.alumni.disabled, false);
+    assert.equal(app.student.disabled, true);
 });
 
 test('changing record type updates status, applicable fields, and cancel destination', () => {

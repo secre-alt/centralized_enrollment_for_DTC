@@ -15,9 +15,11 @@
         });
         studentFields.hidden = studentFields.disabled = alumni;
         alumniFields.hidden = alumniFields.disabled = !alumni;
-        const url = new URL(cancel.href, location.href);
-        url.searchParams.set('type', type);
-        cancel.href = url.href;
+        if (cancel) {
+            const url = new URL(cancel.href, location.href);
+            url.searchParams.set('type', type);
+            cancel.href = url.href;
+        }
     }
     types.forEach(input => input.addEventListener('change', function () { update(input.value, true); }));
     const selected = form.querySelector('input[name="record_type"]:checked');

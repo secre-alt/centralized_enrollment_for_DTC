@@ -95,6 +95,10 @@ class StudentProfile extends Model
 
         static::create([
             'user_id'        => $user->id,
+            'first_name'     => $application?->first_name,
+            'middle_name'    => $application?->middle_name,
+            'last_name'      => $application?->last_name,
+            'suffix'         => $application?->suffix,
             'student_number' => static::generateStudentNumber(),
             'lrn'            => $application?->lrn,
             'admission_type' => $application?->academic_status ?? 'new_student',
