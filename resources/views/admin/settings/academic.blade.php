@@ -4,7 +4,7 @@
 @section('title', 'Academic Settings')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:12px;">
+    <div class="dtc-page-header">
         <div>
             <h4 class="mb-0 font-weight-bold u-text">Academic Settings</h4>
             <nav aria-label="breadcrumb">
@@ -17,13 +17,13 @@
         </div>
 
         <button type="submit" form="academic-settings-form" class="btn btn-primary">
-            <i data-lucide="save" class="mr-1"></i> Save Changes
+            <i data-lucide="save" class="mr-1"></i> Save changes
         </button>
     </div>
 @endsection
 
 @section('content')
-<div class="row">
+<div class="row admin-settings-page">
 
     <div class="col-12">
 
@@ -58,9 +58,10 @@
 
                             <div class="form-group">
                                 <label for="admin-settings-academic-current-school-year-1">Academic Year</label>
-                                <input id="admin-settings-academic-current-school-year-1" type="text" name="current_school_year" class="form-control"
+                                <input id="admin-settings-academic-current-school-year-1" type="text" name="current_school_year" class="form-control @error('current_school_year') is-invalid @enderror" @error('current_school_year') aria-invalid="true" aria-describedby="current_school_year-error" @enderror
                                        placeholder="e.g. 2026-2027"
                                        value="{{ old('current_school_year', $settings->current_school_year ?? '2026-2027') }}">
+                                @error('current_school_year')<span class="invalid-feedback" id="current_school_year-error">{{ $message }}</span>@enderror
                                 <small class="form-text" style="color:var(--dtc-text-muted);">
                                     Format: YYYY-YYYY. This is shown across the enrollment portal and reports.
                                 </small>
@@ -68,24 +69,27 @@
 
                             <div class="form-group mb-0">
                                 <label for="admin-settings-academic-current-semester-2">Semester</label>
-                                <select id="admin-settings-academic-current-semester-2" name="current_semester" class="form-control">
+                                <select id="admin-settings-academic-current-semester-2" name="current_semester" class="form-control @error('current_semester') is-invalid @enderror" @error('current_semester') aria-invalid="true" aria-describedby="current_semester-error" @enderror>
                                     @php $currentSem = old('current_semester', $settings->current_semester ?? '1st'); @endphp
                                     <option value="1st"    {{ $currentSem === '1st'    ? 'selected' : '' }}>1st Semester</option>
                                     <option value="2nd"    {{ $currentSem === '2nd'    ? 'selected' : '' }}>2nd Semester</option>
                                     <option value="Summer" {{ $currentSem === 'Summer' ? 'selected' : '' }}>Summer</option>
                                 </select>
+                                @error('current_semester')<span class="invalid-feedback" id="current_semester-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-row mt-3">
                                 <div class="form-group col-md-6">
                                     <label for="semester_starts_on">Semester starts</label>
-                                    <input type="date" id="semester_starts_on" name="semester_starts_on" class="form-control"
+                                    <input type="date" id="semester_starts_on" name="semester_starts_on" class="form-control @error('semester_starts_on') is-invalid @enderror" @error('semester_starts_on') aria-invalid="true" aria-describedby="semester_starts_on-error" @enderror
                                            value="{{ old('semester_starts_on', $settings->semester_starts_on ?? '') }}">
+                                @error('semester_starts_on')<span class="invalid-feedback" id="semester_starts_on-error">{{ $message }}</span>@enderror
                                 </div>
                                 <div class="form-group col-md-6 mb-0">
                                     <label for="semester_ends_on">Semester ends</label>
-                                    <input type="date" id="semester_ends_on" name="semester_ends_on" class="form-control"
+                                    <input type="date" id="semester_ends_on" name="semester_ends_on" class="form-control @error('semester_ends_on') is-invalid @enderror" @error('semester_ends_on') aria-invalid="true" aria-describedby="semester_ends_on-error" @enderror
                                            value="{{ old('semester_ends_on', $settings->semester_ends_on ?? '') }}">
+                                @error('semester_ends_on')<span class="invalid-feedback" id="semester_ends_on-error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <small class="form-text" style="color:var(--dtc-text-muted);">
@@ -106,7 +110,7 @@
                                 <h3>Enrollment Status</h3>
                             </div>
 
-                            <div class="d-flex align-items-center justify-content-between flex-wrap" style="gap:16px;">
+                            <div class="settings-toggle-row d-flex align-items-center justify-content-between flex-wrap" style="gap:16px;">
                                 <div style="max-width:320px;">
                                     <h3 style="font-size:15px; font-weight:600; color:var(--dtc-text); margin:0;">
                                         Accept Enrollment Applications
@@ -118,7 +122,7 @@
                                 </div>
 
                                 <label class="dtc-toggle">
-                                    <input type="checkbox" name="enrollment_open" value="1"
+                                    <input type="checkbox" aria-label="Accept enrollment applications" name="enrollment_open" value="1"
                                            {{ old('enrollment_open', $settings->enrollment_open ?? '1') === '1' ? 'checked' : '' }}>
                                     <span class="slider"></span>
                                 </label>
@@ -140,9 +144,10 @@
 
                             <div class="form-group mb-0">
                                 <label for="admin-settings-academic-registrar-name-3">College Registrar Name</label>
-                                <input id="admin-settings-academic-registrar-name-3" type="text" name="registrar_name" class="form-control"
+                                <input id="admin-settings-academic-registrar-name-3" type="text" name="registrar_name" class="form-control @error('registrar_name') is-invalid @enderror" @error('registrar_name') aria-invalid="true" aria-describedby="registrar_name-error" @enderror
                                        placeholder="e.g. Marynol Virgie P. Lofranco, LPT"
                                        value="{{ old('registrar_name', $settings->registrar_name ?? '') }}">
+                                @error('registrar_name')<span class="invalid-feedback" id="registrar_name-error">{{ $message }}</span>@enderror
                                 <small class="form-text" style="color:var(--dtc-text-muted);">
                                     Printed on the signature line of the Certificate of Registration and other
                                     official documents issued by this office.
@@ -183,3 +188,7 @@
     </div>
 </div>
 @endsection
+
+@push('css')
+<link rel="stylesheet" href="{{ asset('css/admin-settings.css') }}?v={{ filemtime(public_path('css/admin-settings.css')) }}">
+@endpush

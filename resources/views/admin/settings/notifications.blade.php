@@ -4,7 +4,7 @@
 @section('title', 'Notification Settings')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:12px;">
+    <div class="dtc-page-header">
         <div>
             <h4 class="mb-0 font-weight-bold u-text">Notification Settings</h4>
             <nav aria-label="breadcrumb">
@@ -17,13 +17,13 @@
         </div>
 
         <button type="submit" form="notifications-settings-form" class="btn btn-primary">
-            <i data-lucide="save" class="mr-1"></i> Save Changes
+            <i data-lucide="save" class="mr-1"></i> Save changes
         </button>
     </div>
 @endsection
 
 @section('content')
-<div class="row">
+<div class="row admin-settings-page">
 
     <div class="col-12">
 
@@ -61,7 +61,7 @@
                         </div>
 
                         <label class="dtc-toggle">
-                            <input type="checkbox" name="email_notifications" value="1"
+                            <input type="checkbox" aria-label="Email notifications" name="email_notifications" value="1"
                                    {{ old('email_notifications', $settings->email_notifications ?? '1') === '1' ? 'checked' : '' }}>
                             <span class="slider"></span>
                         </label>
@@ -83,7 +83,7 @@
                         </div>
 
                         <label class="dtc-toggle">
-                            <input type="checkbox" name="sms_notifications" value="1"
+                            <input type="checkbox" aria-label="SMS notifications" name="sms_notifications" value="1"
                                    {{ old('sms_notifications', $settings->sms_notifications ?? '0') === '1' ? 'checked' : '' }}>
                             <span class="slider"></span>
                         </label>
@@ -105,7 +105,7 @@
                         </div>
 
                         <label class="dtc-toggle">
-                            <input type="checkbox" name="app_notifications" value="1"
+                            <input type="checkbox" aria-label="In-app alerts" name="app_notifications" value="1"
                                    {{ old('app_notifications', $settings->app_notifications ?? '1') === '1' ? 'checked' : '' }}>
                             <span class="slider"></span>
                         </label>
@@ -117,3 +117,7 @@
     </div>
 </div>
 @endsection
+
+@push('css')
+<link rel="stylesheet" href="{{ asset('css/admin-settings.css') }}?v={{ filemtime(public_path('css/admin-settings.css')) }}">
+@endpush

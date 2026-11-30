@@ -1,12 +1,12 @@
 @extends('adminlte::page')
 @include('partials.navbar')
 
-@section('title', 'Settings')
+@section('title', 'Payment Settings')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:12px;">
+    <div class="dtc-page-header">
         <div>
-            <h4 class="mb-0 font-weight-bold u-text">Settings</h4>
+            <h4 class="mb-0 font-weight-bold u-text">Payment Settings</h4>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0 p-0">
                     <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}" class="u-text-secondary">Dashboard</a></li>
@@ -17,13 +17,13 @@
         </div>
 
         <button type="submit" form="payment-settings-form" class="btn btn-primary">
-            <i data-lucide="save" class="mr-1"></i> Save Changes
+            <i data-lucide="save" class="mr-1"></i> Save changes
         </button>
     </div>
 @endsection
 
 @section('content')
-<div class="row">
+<div class="row admin-settings-page">
 
     {{-- Payment Settings panels --}}
     <div class="col-12">
@@ -55,8 +55,9 @@
                                        step="0.01"
                                        min="0"
                                        value="{{ old('enrollment_fee', $settings->enrollment_fee ?? 500) }}"
-                                       class="form-control"
+                                       class="form-control @error('enrollment_fee') is-invalid @enderror" @error('enrollment_fee') aria-invalid="true" aria-describedby="enrollment_fee-error" @enderror
                                        required>
+                                @error('enrollment_fee')<span class="invalid-feedback" id="enrollment_fee-error">{{ $message }}</span>@enderror
                             </div>
 
                             <hr>
@@ -73,7 +74,8 @@
                                     <input id="document_fee_{{ $type }}" type="number" name="document_fee_{{ $type }}"
                                            step="0.01" min="0" max="999999.99"
                                            value="{{ old('document_fee_' . $type, $settings->{'document_fee_' . $type} ?? $defaultFee) }}"
-                                           class="form-control" required>
+                                           class="form-control @error('document_fee_' . $type) is-invalid @enderror" @error('document_fee_' . $type) aria-invalid="true" aria-describedby="document_fee_{{ $type }}-error" @enderror required>
+                                    @error('document_fee_' . $type)<span class="invalid-feedback" id="document_fee_{{ $type }}-error">{{ $message }}</span>@enderror
                                 </div>
                             @endforeach
 
@@ -82,8 +84,9 @@
                                 <input id="admin-settings-payment-gcash-name-2" type="text"
                                        name="gcash_name"
                                        value="{{ old('gcash_name', $settings->gcash_name ?? '') }}"
-                                       class="form-control"
+                                       class="form-control @error('gcash_name') is-invalid @enderror" @error('gcash_name') aria-invalid="true" aria-describedby="gcash_name-error" @enderror
                                        placeholder="e.g. DTC Cashier">
+                                @error('gcash_name')<span class="invalid-feedback" id="gcash_name-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group">
@@ -91,9 +94,10 @@
                                 <input id="admin-settings-payment-gcash-number-3" type="text"
                                        name="gcash_number"
                                        value="{{ old('gcash_number', $settings->gcash_number ?? '') }}"
-                                       class="form-control"
+                                       class="form-control @error('gcash_number') is-invalid @enderror" @error('gcash_number') aria-invalid="true" aria-describedby="gcash_number-error" @enderror
                                        placeholder="e.g. 09XXXXXXXXX"
                                        maxlength="11">
+                                @error('gcash_number')<span class="invalid-feedback" id="gcash_number-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group mb-0">
@@ -102,8 +106,9 @@
                                        name="payment_deadline"
                                        min="1"
                                        value="{{ old('payment_deadline', $settings->payment_deadline ?? '') }}"
-                                       class="form-control"
+                                       class="form-control @error('payment_deadline') is-invalid @enderror" @error('payment_deadline') aria-invalid="true" aria-describedby="payment_deadline-error" @enderror
                                        placeholder="e.g. 7">
+                                @error('payment_deadline')<span class="invalid-feedback" id="payment_deadline-error">{{ $message }}</span>@enderror
                             </div>
                         </form>
                     </div>
@@ -135,8 +140,7 @@
                                             border:1.5px solid var(--dtc-border); border-radius:12px; padding:8px;">
                             </div>
                         @else
-                            <div style="background:#FEF9C3; border:1.5px solid #FDE68A; border-radius:8px;
-                                        padding:12px 16px; margin-bottom:16px; font-size:13px; color:#92400E;">
+                            <div class="settings-qr-warning">
                                 <i data-lucide="alert-triangle" class="mr-2"></i>
                                 No QR code uploaded yet. Students will see a placeholder on the payment page.
                             </div>
@@ -153,14 +157,14 @@
                                 <input id="admin-settings-payment-gcash-qr-5" type="file"
                                        name="gcash_qr"
                                        accept=".jpg,.jpeg,.png"
-                                       class="form-control-file"
+                                       class="form-control-file settings-file-control"
                                        required>
                                 @error('gcash_qr')
                                     <p style="color:#DC2626; font-size:12px; margin-top:4px;">{{ $message }}</p>
                                 @enderror
                             </div>
 
-                            <button type="submit" class="btn btn-dark">
+                            <button type="submit" class="btn btn-primary">
                                 <i data-lucide="upload" class="mr-1"></i> Upload QR Code
                             </button>
                         </form>
@@ -171,3 +175,7 @@
     </div>
 </div>
 @endsection
+
+@push('css')
+<link rel="stylesheet" href="{{ asset('css/admin-settings.css') }}?v={{ filemtime(public_path('css/admin-settings.css')) }}">
+@endpush

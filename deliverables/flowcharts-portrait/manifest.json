@@ -1,0 +1,3385 @@
+[
+  {
+    "title": "User roles: log in",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Open user access page",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Has an account?",
+        "row": 2,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m3",
+        "text": "Enter email and password",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Authenticate: rate limit and credentials",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Credentials valid?",
+        "row": 5,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m6",
+        "text": "Account allowed to sign in?",
+        "row": 6,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m7",
+        "text": "Identify role and apply account security requirements",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Open role dashboard",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "End",
+        "row": 9,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b10",
+        "text": "Apply for admission (Figure 2)",
+        "row": 2,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b11",
+        "text": "Show validation error; retry login",
+        "row": 5,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Locked or pending: access denied; contact Admin",
+        "row": 6,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        "Yes"
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        "Yes"
+      ],
+      [
+        "m6",
+        "m7",
+        "Yes"
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m2",
+        "b10",
+        "No"
+      ],
+      [
+        "m5",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m3",
+        ""
+      ],
+      [
+        "m6",
+        "b12",
+        "No"
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "title": "Public applicant: application and activation",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: public application",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Complete form and upload required files",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Valid and within limit?",
+        "row": 2,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m3",
+        "text": "Save application: submitted",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Show success / status and reference",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Registrar review (Figure 10)",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Application approved?",
+        "row": 6,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m7",
+        "text": "Create new_applicant account; email setup link",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Setup token valid and unexpired?",
+        "row": 8,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m9",
+        "text": "Set password; mark email verified",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "Proceed to login",
+        "row": 10,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b11",
+        "text": "Correct details or retry later",
+        "row": 2,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Cancellation request: Registrar approves or rejects",
+        "row": 5,
+        "col": 2,
+        "type": "process"
+      },
+      {
+        "id": "b13",
+        "text": "Revision: signed email correction only; other changes via Registrar",
+        "row": 6,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b14",
+        "text": "Rejected: read remarks; apply again or contact Registrar",
+        "row": 6,
+        "col": 2,
+        "type": "process"
+      },
+      {
+        "id": "b15",
+        "text": "Request a fresh activation link",
+        "row": 8,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        "Yes"
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        "Yes"
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        "Yes"
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m2",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m1",
+        ""
+      ],
+      [
+        "m5",
+        "b12",
+        "Cancel"
+      ],
+      [
+        "m6",
+        "b13",
+        "Revision"
+      ],
+      [
+        "b13",
+        "m5",
+        ""
+      ],
+      [
+        "m6",
+        "b14",
+        "Rejected"
+      ],
+      [
+        "m8",
+        "b15",
+        "No"
+      ],
+      [
+        "b15",
+        "m8",
+        ""
+      ]
+    ],
+    "note": "Revision is not a general online editing workflow. Email verification resubmits the application; other corrections require Registrar handling."
+  },
+  {
+    "title": "Admin: dashboard",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: authenticated Admin",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Display Admin dashboard",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "User management (Figure 4)",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Programs, subjects and timetable drafts (Figure 5)",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "System settings (Figure 6)",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Audit logs and database backup (Figure 7)",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Reports and transaction history (Figure 8)",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Log out; session ended",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "End",
+        "row": 8,
+        "col": 1,
+        "type": "terminal"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m1",
+        "m3",
+        ""
+      ],
+      [
+        "m1",
+        "m4",
+        ""
+      ],
+      [
+        "m1",
+        "m5",
+        ""
+      ],
+      [
+        "m1",
+        "m6",
+        ""
+      ],
+      [
+        "m1",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ]
+    ],
+    "note": "Module boxes summarize available destinations; they are independent menu choices, not mandatory sequential tasks.",
+    "menu": true
+  },
+  {
+    "title": "Admin: user management",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: user management",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Display users / select action",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Enter staff name, email, password and role",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Input valid?",
+        "row": 3,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m4",
+        "text": "Create active staff account; assign role",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Select existing user",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Edit identity/status; staff role changes only",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Or reset password using temporary password",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Delete requested and safe?",
+        "row": 8,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m9",
+        "text": "Delete eligible unlinked account",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "Return to user list",
+        "row": 10,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b11",
+        "text": "Correct validation errors",
+        "row": 3,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Own account or linked records: deletion blocked",
+        "row": 8,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        "Yes"
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        "Yes"
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m3",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m2",
+        ""
+      ],
+      [
+        "m8",
+        "b12",
+        "No"
+      ],
+      [
+        "b12",
+        "m10",
+        ""
+      ]
+    ],
+    "note": "Create, edit, password reset and delete are separate actions. Linked records and self-deletion restrictions remain enforced."
+  },
+  {
+    "title": "Admin: programs, subjects and timetable drafts",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: academic configuration",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Choose program / subjects or timetable draft",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Add or edit program details",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Input valid?",
+        "row": 3,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m4",
+        "text": "Save program",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Manage curriculum subjects, schedules and directed equivalencies",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Validate and save changes",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Timetable: add resources / download sample CSV",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Generate, review and edit draft",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "Save and export timetable draft",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "End",
+        "row": 10,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b11",
+        "text": "Correct details",
+        "row": 3,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Delete only when existing record guards permit",
+        "row": 5,
+        "col": 2,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        "Yes"
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m3",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m2",
+        ""
+      ],
+      [
+        "m5",
+        "b12",
+        "Delete"
+      ]
+    ],
+    "note": "Program/subject management and timetable drafting are independent paths. A draft export alone does not establish published enrollment offerings."
+  },
+  {
+    "title": "Admin: system settings",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: system settings",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Choose settings category",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "General: system name, logo and favicon",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Academic: configured term and enrollment settings",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Payment: GCash details and QR code",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Notifications: preference settings",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Security: password rules and login attempts",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Enter changes in selected category",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Values valid?",
+        "row": 8,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m9",
+        "text": "Save settings",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "End",
+        "row": 10,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b11",
+        "text": "Show validation errors",
+        "row": 8,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        "Yes"
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m8",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m7",
+        ""
+      ]
+    ],
+    "note": "Categories are independent. Test mail is omitted: a controller method exists, but no live route is registered."
+  },
+  {
+    "title": "Admin: audit logs and backup",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: audit logs / backups",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Choose activity history or backup management",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "View and filter audit logs",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "View backup history and offline recovery guidance",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Create backup?",
+        "row": 4,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m5",
+        "text": "Generate SQL backup",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Backup successful?",
+        "row": 6,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m7",
+        "text": "Record backup history",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Download or delete selected backup",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "End",
+        "row": 9,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b10",
+        "text": "Choose an existing backup",
+        "row": 4,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b11",
+        "text": "Show error; inspect system logs",
+        "row": 6,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Web restore rejected and logged; use approved offline recovery",
+        "row": 3,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        "Yes"
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        "Yes"
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m4",
+        "b10",
+        "No"
+      ],
+      [
+        "b10",
+        "m8",
+        ""
+      ],
+      [
+        "m6",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m9",
+        ""
+      ],
+      [
+        "m3",
+        "b12",
+        "Restore requested"
+      ]
+    ],
+    "note": "Audit viewing and backup management are independent paths. Audit CSV export is omitted because its controller method has no registered route."
+  },
+  {
+    "title": "Admin and Cashier: reports and transaction history",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: Admin or Cashier",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Choose report or transaction history",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Payment report: filter and review totals",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Optional: export payment PDF or CSV",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Transaction history: list and open details",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Admin only: enrollment report",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Return to dashboard",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "End",
+        "row": 7,
+        "col": 1,
+        "type": "terminal"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ]
+    ],
+    "note": "Report destinations are independent choices. Enrollment reports are Admin-only; payment reports and transaction history are available to Admin and Cashier."
+  },
+  {
+    "title": "Registrar: dashboard",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: authenticated Registrar",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Display Registrar dashboard",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Application review (Figure 10)",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Enrollment review (Figure 11)",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Advising and office schedule (Figure 12)",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Document requests and release (Figure 13)",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Student records and import (Figure 14)",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Log out; session ended",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "End",
+        "row": 8,
+        "col": 1,
+        "type": "terminal"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m1",
+        "m3",
+        ""
+      ],
+      [
+        "m1",
+        "m4",
+        ""
+      ],
+      [
+        "m1",
+        "m5",
+        ""
+      ],
+      [
+        "m1",
+        "m6",
+        ""
+      ],
+      [
+        "m1",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ]
+    ],
+    "note": "Module boxes summarize independent dashboard destinations.",
+    "menu": true
+  },
+  {
+    "title": "Registrar: application review",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: application review",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "List applications or cancellation requests",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Open application and uploaded documents",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Start review: under_review",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Review possible duplicates / existing account conflicts",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Record duplicate review when applicable",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Approve application?",
+        "row": 6,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m7",
+        "text": "Create new_applicant account and setup email",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Status approved; send decision notification",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "Resend decision email if needed",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "End",
+        "row": 10,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b11",
+        "text": "Revision required: record remarks; notify applicant",
+        "row": 6,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Reject: record reason; notify applicant",
+        "row": 6,
+        "col": 2,
+        "type": "process"
+      },
+      {
+        "id": "b13",
+        "text": "Cancellation: approve -> cancelled; reject -> application continues",
+        "row": 1,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        "Yes"
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m6",
+        "b11",
+        "Revision"
+      ],
+      [
+        "b11",
+        "m9",
+        ""
+      ],
+      [
+        "m6",
+        "b12",
+        "Reject"
+      ],
+      [
+        "b12",
+        "m9",
+        ""
+      ],
+      [
+        "m1",
+        "b13",
+        "Cancellation"
+      ]
+    ],
+    "note": "Approval requires under_review and no pending cancellation. General online revision is unavailable; verified email correction returns the application to submitted."
+  },
+  {
+    "title": "Registrar: enrollment review",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: enrollment queue",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Open section hold or paid pending enrollment",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Unpaid section-assignment hold?",
+        "row": 2,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m3",
+        "text": "Select active same-term offerings; check capacity and schedule",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Record complete assignments; keep enrollment pending",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Notify student: payment may proceed",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Cashier verifies payment (Figure 16)",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Review paid load, credits and assignments",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Approve final enrollment?",
+        "row": 8,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m9",
+        "text": "Create student record; approve enrollment",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "Notify student: COR available",
+        "row": 10,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m11",
+        "text": "End",
+        "row": 11,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b12",
+        "text": "Already paid: proceed to final load review",
+        "row": 2,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b13",
+        "text": "Return for subject replacement; preserve payment",
+        "row": 8,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b14",
+        "text": "Reject paid enrollment; record remarks; refund pending",
+        "row": 8,
+        "col": 2,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        "Yes"
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        "Yes"
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m10",
+        "m11",
+        ""
+      ],
+      [
+        "m2",
+        "b12",
+        "No"
+      ],
+      [
+        "b12",
+        "m7",
+        ""
+      ],
+      [
+        "m8",
+        "b13",
+        "Revise"
+      ],
+      [
+        "m8",
+        "b14",
+        "Reject"
+      ]
+    ],
+    "note": "Replacement returns to review after student confirmation; refund requests go to Cashier reconciliation. Unpaid holds cannot be approved as final enrollments."
+  },
+  {
+    "title": "Registrar: advising and office schedule",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: advising / office schedule",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Set office hours and closure dates",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Check impact on booked appointments",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Generate or update slots",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Display appointment queue",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Open pending request",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Confirm appointment?",
+        "row": 6,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m7",
+        "text": "Notify requester: confirmed",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Requester attends?",
+        "row": 8,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m9",
+        "text": "Check in, add remarks and complete",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "End",
+        "row": 10,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b11",
+        "text": "Record rejection reason; notify requester",
+        "row": 6,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Mark no-show when allowed",
+        "row": 8,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b13",
+        "text": "Cancel with reason; notify requester",
+        "row": 8,
+        "col": 2,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        "Yes"
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        "Yes"
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m6",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m10",
+        ""
+      ],
+      [
+        "m8",
+        "b12",
+        "No-show"
+      ],
+      [
+        "b12",
+        "m10",
+        ""
+      ],
+      [
+        "m8",
+        "b13",
+        "Cancel"
+      ],
+      [
+        "b13",
+        "m10",
+        ""
+      ]
+    ],
+    "note": "Schedule management and appointment handling are separate activities. Existing lifecycle and date restrictions apply."
+  },
+  {
+    "title": "Registrar: document requests and releasing",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: document request queue",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Open submitted request",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Record requirements and fee assessment",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Assessment complete?",
+        "row": 3,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m4",
+        "text": "Move request to processing",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Prepare documents; mark ready; queue email",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Payment satisfied or fee is zero?",
+        "row": 6,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m7",
+        "text": "Choose walk-in or claiming appointment",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Select exact documents; confirm physical handover",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "Mark released with staff and time",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "End",
+        "row": 10,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b11",
+        "text": "Record missing requirements; complete assessment",
+        "row": 3,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Collect / verify payment before physical release",
+        "row": 6,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        "Yes"
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        "Yes"
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m3",
+        "b11",
+        "No"
+      ],
+      [
+        "b11",
+        "m2",
+        ""
+      ],
+      [
+        "m6",
+        "b12",
+        "No"
+      ],
+      [
+        "b12",
+        "m6",
+        ""
+      ]
+    ],
+    "note": "Processing and ready are permitted before payment verification. Assessment and payment must both be satisfied before physical release."
+  },
+  {
+    "title": "Registrar: student records and academic import",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: records and academic import",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Display student / alumni records",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Choose record action",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Add or edit academic record; validate and save",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Or promote eligible student to alumni",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Or provision one-time portal invitation",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Resend or revoke invitation when needed",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Import: download CSV template and upload file",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Validate rows and show preview",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "Commit import?",
+        "row": 9,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m10",
+        "text": "Commit valid rows; view report",
+        "row": 10,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m11",
+        "text": "End",
+        "row": 11,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b12",
+        "text": "Cancel import batch",
+        "row": 9,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m9",
+        "m10",
+        "Yes"
+      ],
+      [
+        "m10",
+        "m11",
+        ""
+      ],
+      [
+        "m9",
+        "b12",
+        "No"
+      ],
+      [
+        "b12",
+        "m11",
+        ""
+      ]
+    ],
+    "note": "Record actions and CSV import are independent choices; invitation handling preserves existing account and record safeguards."
+  },
+  {
+    "title": "Cashier: dashboard",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: authenticated Cashier",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Display Cashier dashboard",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Enrollment payments and refunds (Figure 16)",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Document payments (Figure 17)",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Payment reports and transaction history (Figure 8)",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Log out; session ended",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "End",
+        "row": 6,
+        "col": 1,
+        "type": "terminal"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m1",
+        "m3",
+        ""
+      ],
+      [
+        "m1",
+        "m4",
+        ""
+      ],
+      [
+        "m1",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ]
+    ],
+    "note": "Module boxes represent independent menu destinations. Enrollment reports remain Admin-only.",
+    "menu": true
+  },
+  {
+    "title": "Cashier: enrollment payments and refunds",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: enrollment payment queue",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Open enrollment / payment details",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Sections fully assigned?",
+        "row": 2,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m3",
+        "text": "Choose walk-in or submitted GCash proof",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Enter amount/reference or inspect GCash proof",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Payment valid?",
+        "row": 5,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m6",
+        "text": "Record verified payment; mark enrollment paid",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Issue receipt; notify Registrar review queue",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Rejected / refund requested?",
+        "row": 8,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m9",
+        "text": "Record externally completed full refund and reference",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "Exact full refund?",
+        "row": 10,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m11",
+        "text": "Confirm refund; remove applicable new-payment block",
+        "row": 11,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m12",
+        "text": "End",
+        "row": 12,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b13",
+        "text": "Payment blocked: Registrar section hold",
+        "row": 2,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b14",
+        "text": "Reject proof with reason; student resubmits",
+        "row": 5,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b15",
+        "text": "Continue normal enrollment review",
+        "row": 8,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b16",
+        "text": "Reject partial / mismatched amount; block remains",
+        "row": 10,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        "Yes"
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        "Yes"
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        "Yes"
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m10",
+        "m11",
+        "Yes"
+      ],
+      [
+        "m11",
+        "m12",
+        ""
+      ],
+      [
+        "m2",
+        "b13",
+        "No"
+      ],
+      [
+        "m5",
+        "b14",
+        "No"
+      ],
+      [
+        "b14",
+        "m12",
+        ""
+      ],
+      [
+        "m8",
+        "b15",
+        "No"
+      ],
+      [
+        "b15",
+        "m12",
+        ""
+      ],
+      [
+        "m10",
+        "b16",
+        "No"
+      ],
+      [
+        "b16",
+        "m12",
+        ""
+      ]
+    ],
+    "note": "The system records an external refund; it does not send money. Original verified payment and receipt remain intact. Replacement itself does not require another collection."
+  },
+  {
+    "title": "Cashier: document payments",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: document payment queue",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Search and filter requests or bundles",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Open request with Registrar fee assessment",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Choose walk-in or GCash",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Enter amount/reference or view submitted proof",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Payment valid?",
+        "row": 5,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m6",
+        "text": "Verify payment; retain audit details",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Request may continue; release still requires handover",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Print / download PDF receipt",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "End",
+        "row": 9,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b10",
+        "text": "Reject proof with required reason; requester resubmits",
+        "row": 5,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        "Yes"
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m5",
+        "b10",
+        "No"
+      ],
+      [
+        "b10",
+        "m9",
+        ""
+      ]
+    ],
+    "note": "Use the shared document/bundle payment identity. Bundles have one receipt; do not create duplicate child receipts."
+  },
+  {
+    "title": "Student, alumni and applicant: portal",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: authenticated portal account",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Display role-appropriate dashboard",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Enrollment and payment (Figure 19)",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Advising appointments (Figure 20)",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Student / alumni: document requests (Figure 21)",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "View own application, COR, transactions and profile",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "View notifications",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Log out; session ended",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "End",
+        "row": 8,
+        "col": 1,
+        "type": "terminal"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m1",
+        "m3",
+        ""
+      ],
+      [
+        "m1",
+        "m4",
+        ""
+      ],
+      [
+        "m1",
+        "m5",
+        ""
+      ],
+      [
+        "m1",
+        "m6",
+        ""
+      ],
+      [
+        "m1",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ]
+    ],
+    "note": "Menu items are independent and eligibility-dependent. New applicants cannot use student/alumni document request endpoints; COR requires eligible enrollment records.",
+    "menu": true
+  },
+  {
+    "title": "Portal: enrollment and payment",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: eligible portal account",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Use official / approved program and configured term",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Select curriculum subjects; validate selection",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Submit pending enrollment",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Attempt automatic complete section assignment",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Complete section group assigned?",
+        "row": 5,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m6",
+        "text": "Choose walk-in payment or upload GCash proof",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Cashier verifies payment",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Registrar reviews paid enrollment",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "Enrollment approved?",
+        "row": 9,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m10",
+        "text": "Student record created; view / download COR",
+        "row": 10,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m11",
+        "text": "End",
+        "row": 11,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b12",
+        "text": "Payment hold: Registrar completes section assignments",
+        "row": 5,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b13",
+        "text": "Choose replacement or full refund",
+        "row": 9,
+        "col": 0,
+        "type": "decision"
+      },
+      {
+        "id": "b14",
+        "text": "Rejected: read remarks; resolve full refund before paying again",
+        "row": 9,
+        "col": 2,
+        "type": "process"
+      },
+      {
+        "id": "refundChoice",
+        "text": "Request full refund; Cashier reconciliation (Figure 16)",
+        "row": 10,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        "Yes"
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m9",
+        "m10",
+        "Yes"
+      ],
+      [
+        "m10",
+        "m11",
+        ""
+      ],
+      [
+        "m5",
+        "b12",
+        "No"
+      ],
+      [
+        "b12",
+        "m6",
+        ""
+      ],
+      [
+        "m9",
+        "b13",
+        "Revise"
+      ],
+      [
+        "b13",
+        "m8",
+        "Replace"
+      ],
+      [
+        "m9",
+        "b14",
+        "Rejected"
+      ],
+      [
+        "b13",
+        "refundChoice",
+        "Refund"
+      ]
+    ],
+    "note": "Application status guidance currently omits section-hold and open-replacement detail. Use the enrollment portal for the actual required action. Program and term are constrained by institutional records/settings."
+  },
+  {
+    "title": "Portal: advising appointments",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: advising booking",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Choose service, available slot and purpose",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Slot still available?",
+        "row": 2,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m3",
+        "text": "Submit pending appointment",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Registrar reviews request",
+        "row": 4,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m5",
+        "text": "Confirmed?",
+        "row": 5,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m6",
+        "text": "Attend as scheduled",
+        "row": 6,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m7",
+        "text": "Registrar records completion or no-show",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "End",
+        "row": 8,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b9",
+        "text": "Choose another available slot",
+        "row": 2,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b10",
+        "text": "Read rejection reason; book another appointment",
+        "row": 5,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b11",
+        "text": "Reschedule through validated booking flow",
+        "row": 6,
+        "col": 2,
+        "type": "process"
+      },
+      {
+        "id": "b12",
+        "text": "Cancel pending/confirmed consultation before scheduled end",
+        "row": 6,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        "Yes"
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        ""
+      ],
+      [
+        "m5",
+        "m6",
+        "Yes"
+      ],
+      [
+        "m6",
+        "m7",
+        ""
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m2",
+        "b9",
+        "No"
+      ],
+      [
+        "b9",
+        "m1",
+        ""
+      ],
+      [
+        "m5",
+        "b10",
+        "No"
+      ],
+      [
+        "b10",
+        "m1",
+        ""
+      ],
+      [
+        "m6",
+        "b11",
+        "Reschedule"
+      ],
+      [
+        "b11",
+        "m1",
+        ""
+      ],
+      [
+        "m6",
+        "b12",
+        "Cancel"
+      ],
+      [
+        "b12",
+        "m8",
+        ""
+      ]
+    ],
+    "note": "Cancellation and rescheduling retain ownership, availability and lifecycle checks. Historical document appointments are read-only in this endpoint."
+  },
+  {
+    "title": "Portal: document requests and claiming",
+    "nodes": [
+      {
+        "id": "m0",
+        "text": "Start: student or alumni",
+        "row": 0,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "m1",
+        "text": "Select document type, copies and purpose",
+        "row": 1,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m2",
+        "text": "Submit request with server-calculated fee",
+        "row": 2,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m3",
+        "text": "Registrar assesses requirements and confirms fee",
+        "row": 3,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m4",
+        "text": "Assessment complete?",
+        "row": 4,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m5",
+        "text": "Request may enter processing / ready",
+        "row": 5,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m6",
+        "text": "Paid or zero fee?",
+        "row": 6,
+        "col": 1,
+        "type": "decision"
+      },
+      {
+        "id": "m7",
+        "text": "Pay walk-in or upload GCash proof; Cashier verifies",
+        "row": 7,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m8",
+        "text": "Receive document-ready notification",
+        "row": 8,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m9",
+        "text": "Choose walk-in or book claiming appointment",
+        "row": 9,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m10",
+        "text": "Attend; Registrar confirms exact physical handover",
+        "row": 10,
+        "col": 1,
+        "type": "process"
+      },
+      {
+        "id": "m11",
+        "text": "Mark released; end",
+        "row": 11,
+        "col": 1,
+        "type": "terminal"
+      },
+      {
+        "id": "b12",
+        "text": "Review requirements and contact Registrar",
+        "row": 4,
+        "col": 0,
+        "type": "process"
+      },
+      {
+        "id": "b13",
+        "text": "No payment required / already verified",
+        "row": 6,
+        "col": 2,
+        "type": "process"
+      },
+      {
+        "id": "proofRejected",
+        "text": "Read rejection reason; resubmit proof or pay at Cashier",
+        "row": 7,
+        "col": 0,
+        "type": "process"
+      }
+    ],
+    "edges": [
+      [
+        "m0",
+        "m1",
+        ""
+      ],
+      [
+        "m1",
+        "m2",
+        ""
+      ],
+      [
+        "m2",
+        "m3",
+        ""
+      ],
+      [
+        "m3",
+        "m4",
+        ""
+      ],
+      [
+        "m4",
+        "m5",
+        "Yes"
+      ],
+      [
+        "m5",
+        "m6",
+        ""
+      ],
+      [
+        "m6",
+        "m7",
+        "No"
+      ],
+      [
+        "m7",
+        "m8",
+        ""
+      ],
+      [
+        "m8",
+        "m9",
+        ""
+      ],
+      [
+        "m9",
+        "m10",
+        ""
+      ],
+      [
+        "m10",
+        "m11",
+        ""
+      ],
+      [
+        "m4",
+        "b12",
+        "No"
+      ],
+      [
+        "b12",
+        "m3",
+        ""
+      ],
+      [
+        "m6",
+        "b13",
+        "Yes"
+      ],
+      [
+        "b13",
+        "m8",
+        ""
+      ],
+      [
+        "m7",
+        "proofRejected",
+        "Rejected"
+      ],
+      [
+        "proofRejected",
+        "m7",
+        ""
+      ]
+    ],
+    "note": "Payment is required before handover, not necessarily before preparation. General requester cancellation is not exposed by the current routes; historical document appointments are read-only."
+  }
+]

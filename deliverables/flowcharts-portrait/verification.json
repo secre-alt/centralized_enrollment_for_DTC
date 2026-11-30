@@ -1,0 +1,134 @@
+﻿{
+    "pages":  22,
+    "figures":  21,
+    "orientation":  "portrait",
+    "word_version":  "12.0",
+    "results":  [
+                    {
+                        "height_points":  648,
+                        "figure":  1,
+                        "width_points":  457.5,
+                        "page":  2
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  2,
+                        "width_points":  457.5,
+                        "page":  3
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  3,
+                        "width_points":  457.5,
+                        "page":  4
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  4,
+                        "width_points":  457.5,
+                        "page":  5
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  5,
+                        "width_points":  457.5,
+                        "page":  6
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  6,
+                        "width_points":  457.5,
+                        "page":  7
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  7,
+                        "width_points":  457.5,
+                        "page":  8
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  8,
+                        "width_points":  457.5,
+                        "page":  9
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  9,
+                        "width_points":  457.5,
+                        "page":  10
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  10,
+                        "width_points":  457.5,
+                        "page":  11
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  11,
+                        "width_points":  457.5,
+                        "page":  12
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  12,
+                        "width_points":  457.5,
+                        "page":  13
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  13,
+                        "width_points":  457.5,
+                        "page":  14
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  14,
+                        "width_points":  457.5,
+                        "page":  15
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  15,
+                        "width_points":  457.5,
+                        "page":  16
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  16,
+                        "width_points":  457.5,
+                        "page":  17
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  17,
+                        "width_points":  457.5,
+                        "page":  18
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  18,
+                        "width_points":  457.5,
+                        "page":  19
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  19,
+                        "width_points":  457.5,
+                        "page":  20
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  20,
+                        "width_points":  457.5,
+                        "page":  21
+                    },
+                    {
+                        "height_points":  648,
+                        "figure":  21,
+                        "width_points":  457.5,
+                        "page":  22
+                    }
+                ]
+}

@@ -4,7 +4,7 @@
 @section('title', 'Settings')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:12px;">
+    <div class="dtc-page-header">
         <div>
             <h4 class="mb-0 font-weight-bold u-text" >Settings</h4>
             <nav aria-label="breadcrumb">
@@ -16,13 +16,13 @@
         </div>
 
         <button type="submit" form="general-settings-form" class="btn btn-primary">
-            <i data-lucide="save" class="mr-1"></i> Save Changes
+            <i data-lucide="save" class="mr-1"></i> Save changes
         </button>
     </div>
 @endsection
 
 @section('content')
-<div class="row">
+<div class="row admin-settings-page">
 
     {{-- ══ General Settings panels ═════════════════════════════ --}}
     <div class="col-12">
@@ -46,26 +46,30 @@
 
                             <div class="form-group">
                                 <label for="admin-settings-general-institution-name-1">Institution Name</label>
-                                <input id="admin-settings-general-institution-name-1" type="text" name="institution_name" class="form-control"
+                                <input id="admin-settings-general-institution-name-1" type="text" name="institution_name" class="form-control @error('institution_name') is-invalid @enderror" @error('institution_name') aria-invalid="true" aria-describedby="institution_name-error" @enderror
                                        value="{{ old('institution_name', $settings->institution_name ?? 'Danao Technological College') }}">
+                                @error('institution_name')<span class="invalid-feedback" id="institution_name-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="admin-settings-general-system-name-2">System Name</label>
-                                <input id="admin-settings-general-system-name-2" type="text" name="system_name" class="form-control"
+                                <input id="admin-settings-general-system-name-2" type="text" name="system_name" class="form-control @error('system_name') is-invalid @enderror" @error('system_name') aria-invalid="true" aria-describedby="system_name-error" @enderror
                                        value="{{ old('system_name', $settings->system_name ?? 'DTC Enrollment Management System (EMS)') }}">
+                                @error('system_name')<span class="invalid-feedback" id="system_name-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="admin-settings-general-tagline-3">Tagline</label>
-                                <input id="admin-settings-general-tagline-3" type="text" name="tagline" class="form-control"
+                                <input id="admin-settings-general-tagline-3" type="text" name="tagline" class="form-control @error('tagline') is-invalid @enderror" @error('tagline') aria-invalid="true" aria-describedby="tagline-error" @enderror
                                        value="{{ old('tagline', $settings->tagline ?? 'Excellence in Education, Service to the Community.') }}">
+                                @error('tagline')<span class="invalid-feedback" id="tagline-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="admin-settings-general-address-4">Address</label>
-                                <input id="admin-settings-general-address-4" type="text" name="address" class="form-control"
+                                <input id="admin-settings-general-address-4" type="text" name="address" class="form-control @error('address') is-invalid @enderror" @error('address') aria-invalid="true" aria-describedby="address-error" @enderror
                                        value="{{ old('address', $settings->address ?? 'Sta. Rosa St., Danao City, Cebu, Philippines') }}">
+                                @error('address')<span class="invalid-feedback" id="address-error">{{ $message }}</span>@enderror
                             </div>
                             <h4 class="h6 mt-4">Registrar contact</h4>
                             <p class="text-muted small">Shown to students and alumni who need help with their booking. Leave unavailable details blank.</p>
@@ -100,14 +104,14 @@
                                     <div style="font-size:12px; color:var(--dtc-text-muted); margin-bottom:8px;">
                                         Recommended size:<br>512 x 512px (PNG)
                                     </div>
-                                    <label class="btn btn-sm btn-secondary mb-1" style="cursor:pointer;">
+                                    <div class="d-flex flex-wrap u-gap-8"><label class="btn btn-secondary settings-upload-trigger" style="cursor:pointer;">
                                         <i data-lucide="arrow-up" class="mr-1"></i> Change Logo
-                                        <input type="file" id="settings-general-logo" name="logo" accept="image/png" hidden>
+                                        <input type="file" id="settings-general-logo" name="logo" accept="image/png" class="settings-file-input">
+                                        @error('logo')<span class="settings-upload-error" role="alert">{{ $message }}</span>@enderror
                                     </label>
-                                    <br>
-                                    <button type="button" class="btn btn-link btn-sm p-0 dtc-remove-logo" style="color:#DC2626; font-size:12px;">
+                                    <button type="button" class="btn btn-outline-danger dtc-remove-logo">
                                         <i data-lucide="trash-2" class="mr-1"></i> Remove
-                                    </button>
+                                    </button></div>
                                 </div>
                             </div>
 
@@ -120,14 +124,14 @@
                                     <div style="font-size:12px; color:var(--dtc-text-muted); margin-bottom:8px;">
                                         Recommended size:<br>32 x 32px (PNG)
                                     </div>
-                                    <label class="btn btn-sm btn-secondary mb-1" style="cursor:pointer;">
+                                    <div class="d-flex flex-wrap u-gap-8"><label class="btn btn-secondary settings-upload-trigger" style="cursor:pointer;">
                                         <i data-lucide="arrow-up" class="mr-1"></i> Change Favicon
-                                        <input type="file" id="settings-general-favicon" name="favicon" accept="image/png" hidden>
+                                        <input type="file" id="settings-general-favicon" name="favicon" accept="image/png" class="settings-file-input">
+                                        @error('favicon')<span class="settings-upload-error" role="alert">{{ $message }}</span>@enderror
                                     </label>
-                                    <br>
-                                    <button type="button" class="btn btn-link btn-sm p-0 dtc-remove-favicon" style="color:#DC2626; font-size:12px;">
+                                    <button type="button" class="btn btn-outline-danger dtc-remove-favicon">
                                         <i data-lucide="trash-2" class="mr-1"></i> Remove
-                                    </button>
+                                    </button></div>
                                 </div>
                             </div>
                         </div>
@@ -148,47 +152,52 @@
                             <div class="form-group">
                                 <label for="admin-settings-general-default-language-5">Default Language</label>
                                 <div  class="u-text-xs-hint">Select the default system language.</div>
-                                <select id="admin-settings-general-default-language-5" name="default_language" class="form-control">
+                                <select id="admin-settings-general-default-language-5" name="default_language" class="form-control @error('default_language') is-invalid @enderror" @error('default_language') aria-invalid="true" aria-describedby="default_language-error" @enderror>
                                     <option value="en" {{ ($settings->default_language ?? 'en') === 'en' ? 'selected' : '' }}>English</option>
                                     <option value="fil" {{ ($settings->default_language ?? '') === 'fil' ? 'selected' : '' }}>Filipino</option>
                                 </select>
+                                @error('default_language')<span class="invalid-feedback" id="default_language-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="admin-settings-general-default-timezone-6">Default Timezone</label>
                                 <div  class="u-text-xs-hint">Select the default timezone.</div>
-                                <select id="admin-settings-general-default-timezone-6" name="default_timezone" class="form-control">
+                                <select id="admin-settings-general-default-timezone-6" name="default_timezone" class="form-control @error('default_timezone') is-invalid @enderror" @error('default_timezone') aria-invalid="true" aria-describedby="default_timezone-error" @enderror>
                                     <option value="Asia/Manila" {{ ($settings->default_timezone ?? 'Asia/Manila') === 'Asia/Manila' ? 'selected' : '' }}>(GMT+08:00) Asia/Manila</option>
                                 </select>
+                                @error('default_timezone')<span class="invalid-feedback" id="default_timezone-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="admin-settings-general-date-format-7">Date Format</label>
                                 <div  class="u-text-xs-hint">Choose the default date format.</div>
-                                <select id="admin-settings-general-date-format-7" name="date_format" class="form-control">
+                                <select id="admin-settings-general-date-format-7" name="date_format" class="form-control @error('date_format') is-invalid @enderror" @error('date_format') aria-invalid="true" aria-describedby="date_format-error" @enderror>
                                     <option value="m/d/Y"  {{ ($settings->date_format ?? 'm/d/Y')  === 'm/d/Y'  ? 'selected' : '' }}>MM/DD/YYYY</option>
                                     <option value="d/m/Y"  {{ ($settings->date_format ?? '')        === 'd/m/Y'  ? 'selected' : '' }}>DD/MM/YYYY</option>
                                     <option value="Y-m-d"  {{ ($settings->date_format ?? '')        === 'Y-m-d'  ? 'selected' : '' }}>YYYY-MM-DD</option>
                                 </select>
+                                @error('date_format')<span class="invalid-feedback" id="date_format-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="admin-settings-general-time-format-8">Time Format</label>
                                 <div  class="u-text-xs-hint">Choose the default time format.</div>
-                                <select id="admin-settings-general-time-format-8" name="time_format" class="form-control">
+                                <select id="admin-settings-general-time-format-8" name="time_format" class="form-control @error('time_format') is-invalid @enderror" @error('time_format') aria-invalid="true" aria-describedby="time_format-error" @enderror>
                                     <option value="12" {{ ($settings->time_format ?? '12') === '12' ? 'selected' : '' }}>12-hour (AM/PM)</option>
                                     <option value="24" {{ ($settings->time_format ?? '')   === '24' ? 'selected' : '' }}>24-hour</option>
                                 </select>
+                                @error('time_format')<span class="invalid-feedback" id="time_format-error">{{ $message }}</span>@enderror
                             </div>
 
                             <div class="form-group mb-0">
                                 <label for="admin-settings-general-items-per-page-9">Items Per Page</label>
                                 <div  class="u-text-xs-hint">Set default number of items in tables.</div>
-                                <select id="admin-settings-general-items-per-page-9" name="items_per_page" class="form-control">
+                                <select id="admin-settings-general-items-per-page-9" name="items_per_page" class="form-control @error('items_per_page') is-invalid @enderror" @error('items_per_page') aria-invalid="true" aria-describedby="items_per_page-error" @enderror>
                                     @foreach (['10', '25', '50', '100'] as $n)
                                         <option value="{{ $n }}" {{ ($settings->items_per_page ?? '10') === $n ? 'selected' : '' }}>{{ $n }}</option>
                                     @endforeach
                                 </select>
+                                @error('items_per_page')<span class="invalid-feedback" id="items_per_page-error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                     </div>
@@ -236,7 +245,7 @@
                 {{-- Maintenance Mode --}}
                 <div class="col-12">
                     <div class="card">
-                        <div class="card-body d-flex align-items-center justify-content-between flex-wrap" style="gap:16px;">
+                        <div class="card-body settings-toggle-row d-flex align-items-center justify-content-between flex-wrap" style="gap:16px;">
                             <div class="d-flex align-items-center" style="gap:14px;">
                                 <div class="settings-section-icon is-warning">
                                     <i data-lucide="wrench"></i>
@@ -251,7 +260,7 @@
                             </div>
 
                             <label class="dtc-toggle">
-                                <input type="checkbox" name="maintenance_mode" value="1"
+                                <input type="checkbox" aria-label="Maintenance mode" name="maintenance_mode" value="1"
                                        {{ ($settings->maintenance_mode ?? '0') === '1' ? 'checked' : '' }}>
                                 <span class="slider"></span>
                             </label>
@@ -319,3 +328,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 @endpush
 @endsection
+
+@push('css')
+<link rel="stylesheet" href="{{ asset('css/admin-settings.css') }}?v={{ filemtime(public_path('css/admin-settings.css')) }}">
+@endpush
