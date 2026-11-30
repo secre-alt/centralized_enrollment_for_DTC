@@ -27,6 +27,7 @@ class DocumentAssessmentTest extends TestCase
     {
         $owner = $this->makeUserWithRole($role);
         $this->actingAs($owner)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements',
             'document_type' => 'tor', 'copies' => 2, 'payment_method' => 'walk_in',
             'assessment_status' => 'complete', 'assessment_required' => false, 'assessed_fee' => 0,
         ])->assertRedirect(route('portal.documents.index'))->assertSessionHasNoErrors();
@@ -38,6 +39,39 @@ class DocumentAssessmentTest extends TestCase
     {
         return $overrides + ['operation_key' => (string) Str::uuid(), 'assessment_version' => 0,
             'assessment_status' => 'complete', 'fee_confirmed' => '1'];
+    }
+
+    public function test_failed_assessment_restores_only_its_form_and_keeps_the_submitted_version(): void
+    {
+        $document = $this->submit();
+        $other = $this->submit();
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        $payload = $this->assessment([
+            'assessment_document_id' => (string) $document->id,
+            'requirements_notes' => '<script>Keep these notes</script>',
+            'fee_confirmed' => null,
+        ]);
+        $index = route('registrar.documents.index');
+        $this->from($index)->post(route('registrar.documents.assessment', $document), $payload)
+            ->assertRedirect($index)->assertSessionHasErrors('fee_confirmed');
+        // Another staff member changes the record before the failed form is rendered again.
+        $document->forceFill(['assessment_version' => 1])->save();
+        $response = $this->get($index)->assertOk()
+            ->assertSee('js/document-assessment.js', false);
+        $html = $response->getContent();
+        preg_match('/<div class="modal fade dq-assessment" id="assessmentModal'.$document->id.'".*?<\/form>/s', $html, $restored);
+        preg_match('/<div class="modal fade dq-assessment" id="assessmentModal'.$other->id.'".*?<\/form>/s', $html, $untouched);
+        $this->assertStringContainsString('data-assessment-reopen', $restored[0]);
+        $this->assertStringContainsString('name="assessment_version" value="0"', $restored[0]);
+        $this->assertStringContainsString($payload['operation_key'], $restored[0]);
+        $this->assertStringContainsString('&lt;script&gt;Keep these notes&lt;/script&gt;', $restored[0]);
+        $this->assertStringContainsString('The fee confirmed field is required.', $restored[0]);
+        $this->assertMatchesRegularExpression('/<option value="complete"\s+selected/', $restored[0]);
+        $this->assertStringNotContainsString('data-assessment-reopen', $untouched[0]);
+        $this->assertStringNotContainsString('Keep these notes', $untouched[0]);
+        $this->assertMatchesRegularExpression('/<option value="incomplete"\s+selected/', $untouched[0]);
+        $this->post(route('registrar.documents.assessment', $document), array_merge($payload, ['fee_confirmed' => '1']))
+            ->assertSessionHasErrors('assessment');
     }
 
     public function test_both_portals_require_registrar_assessment_and_preserve_the_saved_fee(): void

@@ -19,20 +19,41 @@ class AppointmentCancellationService
      */
     public function cancel(Appointment $appointment, User $actor, Request $request, ?string $remarks = null): array
     {
-        $isStaff = $actor->hasAnyRole(['registrar', 'admin']);
+        $isStaff = $actor->hasAnyRole(['registrar', 'admin'])
+            && ! str_starts_with((string) $request->route()?->getName(), 'portal.');
         abort_if(! $isStaff && $appointment->user_id !== $actor->id, 403);
         abort_if($appointment->visit_type === 'claiming', 422, 'Claiming cancellation requires a reservation-aware recovery workflow.');
 
-        $result = app(AppointmentLifecycle::class)->run($request, 'appointment.cancelled', $appointment, [], [], function () use ($appointment, $actor, $request, $remarks, $isStaff) {
+        $isConsultation = (bool) $appointment->appointment_service_id;
+        $result = app(AppointmentLifecycle::class)->run($request, 'appointment.cancelled', $appointment, [], [], function () use ($appointment, $actor, $request, $remarks, $isStaff, $isConsultation) {
             $lockedAppointment = Appointment::whereKey($appointment->id)->lockForUpdate()->firstOrFail();
+            abort_if(! $isStaff && $lockedAppointment->user_id !== $actor->id, 403);
 
             if ($lockedAppointment->status === 'cancelled') {
                 return ['result' => 'already_cancelled'];
             }
 
-            $allowedStatuses = $isStaff ? ['pending', 'confirmed'] : ['pending'];
+            $allowedStatuses = $isStaff || $isConsultation ? ['pending', 'confirmed'] : ['pending'];
             if (! in_array($lockedAppointment->status, $allowedStatuses, true)) {
                 return ['result' => 'invalid_status'];
+            }
+
+            if (! $isStaff) {
+                $slot = $lockedAppointment->slot()->lockForUpdate()->first();
+                if (! $slot || \Carbon\Carbon::parse($slot->date.' '.$slot->end_time, config('app.timezone'))->lte(now())) {
+                    return ['result' => 'schedule_passed'];
+                }
+            }
+
+            if ($lockedAppointment->appointment_service_id) {
+                $lockedAppointment->update(['status' => 'cancelled', 'cancellation_reason' => $remarks]);
+                AuditLog::create(['user_id' => $actor->id, 'action' => 'appointment.consultation_cancelled',
+                    'description' => "Cancelled consultation appointment #{$lockedAppointment->id}.",
+                    'ip_address' => $request->ip(), 'user_agent' => $request->userAgent(),
+                    'metadata' => ['appointment_id' => $lockedAppointment->id, 'reason' => $remarks]]);
+
+                return ['result' => 'cancelled', 'appointment' => $lockedAppointment->fresh(['user', 'slot']),
+                    'document_requests' => collect(), 'document_request' => null, 'request_disposition' => 'none'];
             }
 
             $legacyPayments = AppointmentPayment::where('appointment_id', $lockedAppointment->id)
@@ -118,10 +139,10 @@ class AppointmentCancellationService
         $requestDisposition = $result['request_disposition'];
         $result['user_message'] = $this->applicantMessage($documentRequests, $requestDisposition, $remarks);
         if ($request->attributes->get('lifecycle_replayed')) return $result;
-        $destination = $cancelledAppointment->user->hasRole('alumni')
-            ? route('portal.documents.index')
-            : route('portal.appointments.index');
-        if (!$cancelledAppointment->user->hasAnyRole(['student', 'alumni'])) $destination = route('portal.dashboard');
+        $destination = $cancelledAppointment->appointment_service_id
+            ? route('portal.advising.index', ['section' => 'appointments'])
+            : ($cancelledAppointment->user->hasRole('alumni') ? route('portal.documents.index') : route('portal.appointments.index'));
+        if (! $cancelledAppointment->appointment_service_id && ! $cancelledAppointment->user->hasAnyRole(['student', 'alumni'])) $destination = route('portal.dashboard');
 
         if ($isStaff) {
             $applicantMessage = $this->applicantMessage($documentRequests, $requestDisposition, $remarks);

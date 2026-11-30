@@ -57,7 +57,7 @@ class WalkInDocumentReleaseTest extends TestCase
         $registrar = $this->makeUserWithRole('admin');
         $document = $this->document($student, ['fee' => 20, 'payment_status' => 'verified', 'is_paid' => true]);
         $this->actingAs($student)->get(route('portal.documents.index'))->assertOk()
-            ->assertSee('Document progress: Ready')->assertSee('Ready for pickup');
+            ->assertSee('Document request timeline')->assertSee('Ready for pickup');
         $this->actingAs($registrar)->get(route('registrar.documents.index', ['claimant_id' => $student->id]))
             ->assertOk()->assertSee('data-release-form', false);
         $this->assertSame('ready', $document->fresh()->status);
@@ -69,7 +69,7 @@ class WalkInDocumentReleaseTest extends TestCase
         $this->assertSame('verified', $document->payment_status);
         $this->assertTrue($document->is_paid);
         $this->actingAs($student)->get(route('portal.documents.index'))->assertOk()
-            ->assertSee('Document progress: Released')->assertSee('Physically released')
+            ->assertSee('Document request timeline')->assertSee('Physically released')
             ->assertSee('data-group="released"', false)->assertDontSee('data-group="ready"', false);
     }
 

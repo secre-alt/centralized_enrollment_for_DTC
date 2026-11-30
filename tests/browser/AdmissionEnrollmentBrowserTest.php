@@ -21,7 +21,8 @@ class AdmissionEnrollmentBrowserTest extends TestCase
     public static function journeys(): array
     {
         return ['admission' => ['admission'], 'hold' => ['hold'], 'gcash' => ['gcash'],
-            'replacement' => ['replacement'], 'refund' => ['refund'], 'roles' => ['roles'], 'layout' => ['layout']];
+            'replacement' => ['replacement'], 'refund' => ['refund'], 'roles' => ['roles'], 'layout' => ['layout'],
+            'confirmations' => ['confirmations']];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('journeys')]
@@ -51,7 +52,7 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             'semester' => 1, 'capacity' => 1, 'is_active' => true, 'requires_irregular' => false,
             'day_pattern' => 'MWF', 'time_start' => '08:00', 'time_end' => '09:00', 'room' => '1T']);
         $paymentBefore = null;
-        if ($journey === 'roles') {
+        if (in_array($journey, ['roles', 'confirmations'], true)) {
             foreach (['admin', 'alumni', 'new_applicant'] as $role) {
                 $account = $this->makeUserWithRole($role, ['email' => 'browser-'.$role.'@example.test',
                     'password' => Hash::make($password), 'status' => 'active']);
@@ -82,6 +83,14 @@ class AdmissionEnrollmentBrowserTest extends TestCase
                 }
             }
         }
+        if ($journey === 'confirmations') {
+            $application = \App\Models\Application::create(['reference_no' => 'APP-BROWSER-CONFIRM',
+                'program_id' => $subject->program_id, 'first_name' => 'Dialog', 'last_name' => 'Applicant',
+                'email' => 'dialog-applicant@example.test', 'academic_status' => 'new_student', 'status' => 'submitted']);
+            $consultation = \App\Models\Appointment::factory()->create(['user_id' => $student->id,
+                'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->firstOrFail()->id,
+                'visit_type' => 'consultation', 'document_type' => 'consultation', 'status' => 'pending']);
+        }
         $directory = storage_path('framework/testing/browser-flow-'.bin2hex(random_bytes(6)));
         mkdir($directory.'/sessions', 0777, true);
         mkdir($directory.'/uploads', 0777, true);
@@ -98,6 +107,8 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             'BROWSER_OUTPUT' => $directory, 'BROWSER_PHP' => PHP_BINARY, 'BROWSER_JOURNEY' => $journey,
             'BROWSER_SUBJECT_ID' => (string) $subject->id, 'BROWSER_ORIGINAL_SECTION' => (string) $section->id,
             'BROWSER_ALTERNATIVE_SECTION' => isset($alternative) ? (string) $alternative->id : '',
+            'BROWSER_CONFIRM_APPLICATION' => isset($application) ? (string) $application->id : '',
+            'BROWSER_CONFIRM_ENROLLMENT' => isset($enrollment) ? (string) $enrollment->id : '',
             'BROWSER_UPLOAD_PATH' => $directory.'/uploads']);
         $process = proc_open([PHP_BINARY, '-S', $address, '-t', public_path(), base_path('tests/Support/browser-testing-router.php')],
             [0 => ['pipe', 'r'], 1 => ['file', $directory.'/server.out', 'w'], 2 => ['file', $directory.'/server.err', 'w']], $pipes, base_path(), $environment);
@@ -108,6 +119,7 @@ class AdmissionEnrollmentBrowserTest extends TestCase
                 'admission' => 'admission-enrollment.cjs',
                 'roles' => 'role-pages.cjs',
                 'layout' => 'admission-layout.cjs',
+                'confirmations' => 'confirmation-role-pages.cjs',
                 default => 'enrollment-journeys.cjs',
             };
             $browser = proc_open(['node', base_path('tests/browser/'.$script)],
@@ -128,6 +140,14 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             proc_close($browser);
             $this->assertFalse($status['running'], 'Browser flow timed out: '.$directory);
             $this->assertSame(0, $status['exitcode'], file_get_contents($directory.'/browser.out')."\n".file_get_contents($directory.'/browser.err')."\nArtifacts: ".$directory);
+            if ($journey === 'confirmations') {
+                $this->assertSame('submitted', $application->fresh()->status);
+                $this->assertSame('pending', $consultation->fresh()->status);
+                $this->assertFalse($enrollment->fresh()->is_paid);
+                $this->assertSame(0, $enrollment->payments()->count());
+
+                return;
+            }
             if (in_array($journey, ['roles', 'layout'], true)) {
                 return;
             }

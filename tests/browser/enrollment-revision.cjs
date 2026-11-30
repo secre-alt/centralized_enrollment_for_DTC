@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { spawnSync } = require('node:child_process');
+const { chromium } = require('@playwright/test');
 const root = path.resolve(__dirname, '../..');
 const directory = fs.mkdtempSync(path.join(root, 'storage/framework/testing/revision-browser-'));
 assert.equal(path.dirname(directory), path.join(root, 'storage/framework/testing'));
@@ -40,15 +40,17 @@ try {
     document.body.dataset.testResult = 'passed';
 } catch (error) { document.body.dataset.testResult = error.message; }
 </script>`);
-try {
-    const result = spawnSync(edge, ['--headless=new', '--no-first-run', '--disable-background-networking',
-        '--disable-extensions', '--disable-gpu', '--in-process-gpu', '--user-data-dir=' + path.join(directory, 'profile'),
-        '--dump-dom', pathToFileURL(fixture).href],
-    { windowsHide: true, timeout: 45000, encoding: 'utf8', maxBuffer: 1024 * 1024 });
-    assert.ifError(result.error);
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /data-test-result="passed"/, result.stdout.slice(-3000));
-    console.log('PASS: original/new review, confirmation reset, and safe text rendering in Edge.');
-} finally {
-    fs.rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
-}
+(async () => {
+    let browser;
+    try {
+        browser = await chromium.launch({ executablePath: edge, headless: true });
+        const page = await browser.newPage();
+        await page.goto(pathToFileURL(fixture).href);
+        const result = await page.locator('body').getAttribute('data-test-result');
+        assert.equal(result, 'passed');
+        console.log('PASS: original/new review, confirmation reset, and safe text rendering in Edge.');
+    } finally {
+        await browser?.close();
+        fs.rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

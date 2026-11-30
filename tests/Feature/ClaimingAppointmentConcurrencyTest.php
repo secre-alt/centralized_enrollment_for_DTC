@@ -161,8 +161,8 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
     public function test_competing_confirmations_have_one_versioned_outcome(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'visit_type' => 'submission']);
-        DocumentRequest::create(['user_id' => $owner->id, 'appointment_id' => $appointment->id, 'document_type' => 'tor', 'fee' => 0, 'status' => 'submitted']);
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'visit_type' => 'consultation',
+            'document_type' => 'consultation', 'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id]);
         $jobs = [];
         foreach ([1, 2] as $number) $jobs[] = ['action' => 'confirm', 'user' => $this->makeUserWithRole('registrar')->id,
             'appointment' => $appointment->id, 'lifecycle_version' => 0];
@@ -171,7 +171,7 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
         $this->assertStringContainsString('ValidationException', implode(' ', $results));
         $this->assertSame(1, $appointment->fresh()->lifecycle_version);
         $this->assertDatabaseCount('appointment_lifecycle_events', 1);
-        $this->assertDatabaseCount('document_requests', 1);
+        $this->assertDatabaseCount('document_requests', 0);
     }
 
     public function test_walk_in_registrars_cannot_release_legacy_alumni_document_twice(): void
@@ -223,8 +223,8 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
     public function test_edit_competing_with_confirmation_rejects_the_stale_command(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'visit_type' => 'submission', 'document_type' => 'transcript']);
-        DocumentRequest::create(['user_id' => $owner->id, 'appointment_id' => $appointment->id, 'document_type' => 'tor', 'fee' => 0, 'status' => 'submitted']);
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'visit_type' => 'consultation',
+            'document_type' => 'consultation', 'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id]);
         $results = $this->race([
             ['action' => 'edit', 'user' => $owner->id, 'appointment' => $appointment->id, 'lifecycle_version' => 0, 'slot' => AppointmentSlot::factory()->create()->id],
             ['action' => 'confirm', 'user' => $this->makeUserWithRole('registrar')->id, 'appointment' => $appointment->id, 'lifecycle_version' => 0],

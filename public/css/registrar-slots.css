@@ -1,40 +1,46 @@
-/* Keep appointment slot data, badges, and controls in separate grid tracks. */
-.dtc-slot-row {
-    grid-template-columns: minmax(130px, 1fr) minmax(180px, 1.25fr) minmax(145px, 1fr) max-content 132px;
-    gap: 14px;
+/* Slot management uses the shared Registrar table and system color tokens. */
+.dtc-slots-page .dtc-slot-section-title { margin:0; color:var(--dtc-text); font-size:15px; font-weight:600; line-height:1.5; }
+.dtc-slots-page .dtc-slot-add-form { display:grid; grid-template-columns:minmax(150px,1.2fr) repeat(2,minmax(110px,1fr)) minmax(150px,1.2fr) auto; gap:16px; margin-top:16px; align-items:start; }
+.dtc-slots-page .dtc-slot-field { min-width:0; }
+.dtc-slots-page .dtc-slot-input { width:100%; min-width:0; min-height:44px; }
+.dtc-slots-page .dtc-slot-add-submit { margin-top:26px; min-height:44px; }
+.dtc-slots-page .dtc-slot-hint { line-height:1.5; }
+.dtc-slots-page .dtc-slots-table { width:100%; color:var(--dtc-text); }
+.dtc-slots-page .dtc-slots-table th { background:var(--dtc-surface-soft); color:var(--dtc-text-secondary); font-size:12px; font-weight:600; }
+.dtc-slots-page .dtc-slots-table :is(th,td) { padding:12px 16px; vertical-align:middle; border-color:var(--dtc-border); }
+.dtc-slot-source { display:block; margin-top:2px; color:var(--dtc-text-muted); font-size:12px; }
+.dtc-slot-table-status, .dtc-slot-table-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.dtc-slot-table-actions form { margin:0; }
+.dtc-slot-table-actions .dtc-btn { min-height:40px; }
+.dtc-slot-table-actions .dtc-btn :is(svg,[data-lucide]), .dtc-slot-add-submit :is(svg,[data-lucide]) { width:16px; height:16px; }
+.dtc-slots-page .dtc-slot-empty { padding:32px; color:var(--dtc-text-secondary); text-align:center; }
+.dtc-slots-page .table-responsive { container-type:inline-size; }
+@container(min-width:1050px) {
+    .dtc-slots-page .dtc-slots-table { table-layout:fixed; }
+    .dtc-slots-page .dtc-slots-table th:nth-child(1) { width:20%; }
+    .dtc-slots-page .dtc-slots-table th:nth-child(2) { width:26%; }
+    .dtc-slots-page .dtc-slots-table th:nth-child(3) { width:14%; }
+    .dtc-slots-page .dtc-slots-table th:nth-child(4) { width:14%; }
+    .dtc-slots-page .dtc-slots-table th:nth-child(5) { width:26%; text-align:right; }
+    .dtc-slots-page .dtc-slots-table :is(th,td):nth-child(3),
+    .dtc-slots-page .dtc-slots-table :is(th,td):nth-child(4) { text-align:center; }
+    .dtc-slot-table-status { justify-content:center; }
+    .dtc-slot-table-actions { display:grid; grid-template-columns:repeat(3,76px); justify-content:end; gap:6px; }
+    .dtc-slot-table-actions .dtc-btn { width:100%; min-height:38px; padding:8px; gap:6px; }
+    .dtc-slot-table-actions .dtc-btn :is(svg,[data-lucide]) { width:14px; height:14px; }
 }
-
-.dtc-slot-row > * { min-width: 0; }
-.dtc-slot-status-block { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
-.dtc-slot-actions-block { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 6px; min-width: 132px; }
-.dtc-slot-actions-block form { margin: 0; }
-.dtc-slot-actions-block .dtc-icon-btn { flex: 0 0 36px; }
-
-@media (max-width: 1200px) {
-    .dtc-slot-row {
-        grid-template-columns: minmax(120px, 1fr) minmax(170px, 1.2fr) minmax(140px, 1fr) minmax(160px, max-content);
-        gap: 12px;
-    }
-    .dtc-slot-actions-block { grid-column: 1 / -1; justify-content: flex-end; }
+@media(max-width:1100px) {
+    .dtc-slots-page .dtc-slot-add-form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .dtc-slots-page .dtc-slot-add-submit { margin-top:0; justify-self:start; }
 }
-
-@media (max-width: 768px) {
-    .dtc-slot-row {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 10px 12px;
-    }
-    .dtc-slot-date-block { grid-column:1 / 2; grid-row:1; align-self:start; }
-    .dtc-slot-status-block { grid-column:2 / 3; grid-row:1; justify-content:flex-end; align-content:flex-start; }
-    .dtc-slot-time-block,
-    .dtc-slot-capacity-block,
-    .dtc-slot-actions-block { grid-column: 1 / -1; }
-    .dtc-slot-actions-block { justify-content:flex-end; min-width:0; border-top:1px solid var(--dtc-border); padding-top:10px; flex-wrap:wrap; gap:8px; }
-    .dtc-slot-actions-block .dtc-icon-btn { width:44px; height:44px; min-height:44px; flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; }
-    .dtc-slot-status-block .dtc-status-badge { white-space:normal; text-align:center; line-height:1.4; }
+@media(max-width:767.98px) {
+    .dtc-slots-page .rg-record-table td[data-reg-label="Time"],
+    .dtc-slots-page .rg-record-table td[data-reg-label="Booked / Max"],
+    .dtc-slots-page .rg-record-table td[data-reg-label="Actions"] { grid-column:1/-1; }
+    .dtc-slot-table-actions .dtc-btn { min-height:44px; }
 }
-
-@media (max-width: 420px) {
-    .dtc-slot-row { padding: 12px; }
-    .dtc-slot-status-block { gap: 4px; }
-    .dtc-slot-actions-block { gap: 8px; }
+@media(max-width:575.98px) {
+    .dtc-slots-page .dtc-slot-add-form { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .dtc-slots-page .dtc-slot-add-submit { justify-self:stretch; }
+    #editSlotModal .modal-dialog { height:calc(100% - 24px); }
 }

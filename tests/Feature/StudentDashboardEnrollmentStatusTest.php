@@ -370,7 +370,9 @@ class StudentDashboardEnrollmentStatusTest extends TestCase
                 ->assertSee('href="' . route('portal.profile.show') . '"', false)
                 ->assertSee('data-avatar-picker-trigger', false)
                 ->assertSee('id="dashboardAvatarCropModal"', false)
-                ->assertSee('id="dashboardAvatarConfirmModal"', false)
+                ->assertSee('id="dtcConfirmModal"', false)
+                ->assertSee('id="dtcConfirmPreview"', false)
+                ->assertDontSee('id="dashboardAvatarConfirmModal"', false)
                 ->assertSee('js/dashboard-avatar.js');
 
             $this->actingAs($user)->get(route('portal.profile.show'))

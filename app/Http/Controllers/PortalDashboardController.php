@@ -441,6 +441,7 @@ class PortalDashboardController extends Controller
             ->select('appointments.*')
             ->join('appointment_slots', 'appointment_slots.id', '=', 'appointments.appointment_slot_id')
             ->where('appointments.user_id', $userId)
+            ->whereNotNull('appointments.appointment_service_id')
             ->where('appointments.status', 'confirmed')
             ->whereNotNull('appointment_slots.date')
             ->whereNotNull('appointment_slots.start_time')
@@ -451,7 +452,7 @@ class PortalDashboardController extends Controller
                             ->where('appointment_slots.start_time', '>', $now->format('H:i:s'));
                     });
             })
-            ->with(['slot', 'documentRequests'])
+            ->with(['slot', 'service'])
             ->orderBy('appointment_slots.date')
             ->orderBy('appointment_slots.start_time')
             ->orderBy('appointments.id')

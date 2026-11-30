@@ -20,7 +20,7 @@ class AppointmentScheduleService
         return $schedule;
     }
 
-    public function isClosed(string $date, string $start, string $end): bool
+    public function isClosed(string $date, string $start, string $end, bool $lock = false): bool
     {
         return OfficeClosure::where('is_active', true)->where('is_confirmed', true)
             ->whereDate('start_date', '<=', $date)->whereDate('end_date', '>=', $date)
@@ -28,7 +28,23 @@ class AppointmentScheduleService
                 $query->whereNull('start_time')->orWhere(function ($q) use ($start, $end) {
                     $q->where('start_time', '<', $end)->where('end_time', '>', $start);
                 });
-            })->exists();
+            })->when($lock, fn ($query) => $query->lockForUpdate())->exists();
+    }
+
+    public function withSlotChanges(callable $operation)
+    {
+        $lock = Cache::lock('appointment-slot-changes', 300);
+        if (! $lock->get()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'slot' => 'Another slot change is in progress. Try again shortly.',
+            ]);
+        }
+
+        try {
+            return DB::transaction($operation, 3);
+        } finally {
+            $lock->release();
+        }
     }
 
     public function generate(?Carbon $from = null): int
@@ -40,7 +56,7 @@ class AppointmentScheduleService
         $created = 0;
         $fromDate = $from->toDateString();
         $throughDate = $through->toDateString();
-        $lock = Cache::lock('appointment-slot-generation', 300);
+        $lock = Cache::lock('appointment-slot-changes', 300);
         if (! $lock->get()) return 0;
         try {
         DB::transaction(function () use ($schedule, $from, $through, $fromDate, $throughDate, &$created) {

@@ -1,7 +1,7 @@
 // Real styles, representative filter structures, disposable browser profile; no database.
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const { chromium } = require('@playwright/test');
 const { pathToFileURL } = require('node:url');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
@@ -22,10 +22,16 @@ const fixture = path.join(directory, 'fixture.html');
 fs.writeFileSync(fixture, `<!doctype html><meta charset="utf-8">${frames.join('')}<script>${script}</script>`);
 const chrome = 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe';
 const browser = process.env.EDGE_BINARY || (fs.existsSync(chrome) ? chrome : 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe');
-const result = spawnSync(browser, ['--headless=new', '--no-first-run', '--disable-background-networking', '--disable-extensions', '--disable-gpu', '--in-process-gpu', '--user-data-dir='+path.join(directory, 'profile-'+Date.now()), '--dump-dom', pathToFileURL(fixture).href], { windowsHide: true, timeout: 45000, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
-assert.ifError(result.error);
-assert.equal(result.status, 0, result.stderr.slice(-1500));
-const actual = result.stdout.match(/data-result="([^"]*)"/);
-assert.ok(actual, 'Browser did not finish fixture verification');
-assert.equal(actual[1], 'passed');
-console.log('PASS: 40 filter fixtures; five page families, light/dark, four widths, control sizes and overflow.');
+(async () => {
+    const instance = await chromium.launch({ executablePath: browser, headless: true });
+    try {
+        const page = await instance.newPage({ viewport: { width: 1440, height: 1100 } });
+        await page.goto(pathToFileURL(fixture).href);
+        await page.waitForFunction(() => document.body.dataset.result !== undefined);
+        assert.equal(await page.locator('body').getAttribute('data-result'), 'passed');
+        await page.screenshot({ path: path.join(directory, 'preview.png') });
+        console.log('PASS: 40 filter fixtures; five page families, light/dark, four widths, control sizes and overflow.');
+    } finally {
+        await instance.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

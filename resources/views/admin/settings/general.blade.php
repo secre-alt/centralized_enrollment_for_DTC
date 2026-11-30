@@ -300,8 +300,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (logoBtn) {
         logoBtn.setAttribute('data-dtc-confirm', '');
         logoBtn.setAttribute('data-dtc-confirm-title', 'Remove logo?');
-        logoBtn.setAttribute('data-dtc-confirm-message', 'The system logo will be removed and reverted to the default. Are you sure?');
-        logoBtn.setAttribute('data-dtc-confirm-ok', 'Remove Logo');
+        logoBtn.setAttribute('data-dtc-confirm-message', 'The system logo will be removed and reverted to the default.');
+        logoBtn.setAttribute('data-dtc-confirm-ok', 'Remove');
         logoBtn.setAttribute('data-dtc-confirm-tone', 'danger');
         logoBtn.setAttribute('data-dtc-confirm-form', '#remove-logo-form');
     }
@@ -310,8 +310,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (faviconBtn) {
         faviconBtn.setAttribute('data-dtc-confirm', '');
         faviconBtn.setAttribute('data-dtc-confirm-title', 'Remove favicon?');
-        faviconBtn.setAttribute('data-dtc-confirm-message', 'The favicon will be removed and reverted to the default. Are you sure?');
-        faviconBtn.setAttribute('data-dtc-confirm-ok', 'Remove Favicon');
+        faviconBtn.setAttribute('data-dtc-confirm-message', 'The favicon will be removed and reverted to the default.');
+        faviconBtn.setAttribute('data-dtc-confirm-ok', 'Remove');
         faviconBtn.setAttribute('data-dtc-confirm-tone', 'danger');
         faviconBtn.setAttribute('data-dtc-confirm-form', '#remove-favicon-form');
     }

@@ -10,20 +10,20 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close contact details">&times;</button>
             </div>
             <div class="modal-body">
-                <p class="dr-edit-hint">Ask about rescheduling or the next pickup step. Your documents and payment records stay intact.</p>
+                <p class="dr-edit-hint">{{ ($documentRequestContact ?? false) ? 'Ask about requirements, payment status or collecting your documents.' : 'Ask about rescheduling or the next pickup step. Your documents and payment records stay intact.' }}</p>
                 <div class="dr-edit-documents my-3">
-                    <div><strong>Booking reference</strong><span data-contact-reference></span></div>
+                    <div><strong>{{ ($documentRequestContact ?? false) ? 'Request reference' : 'Booking reference' }}</strong><span data-contact-reference></span></div>
                     @if($registrarEmail)<div><strong>Email</strong><span class="text-break">{{ $registrarEmail }}</span></div>@endif
                     @foreach(['registrar_phone' => 'Phone', 'registrar_office' => 'Office', 'registrar_hours' => 'Office hours'] as $key => $label)
                         @if(filled($registrarContact->get($key)))<div><strong>{{ $label }}</strong><span class="text-break">{{ $registrarContact->get($key) }}</span></div>@endif
                     @endforeach
                 </div>
-                @if(!$registrarEmail)<p>Visit the Registrar’s Office to arrange another pickup time.</p>@endif
-                <p class="dr-edit-hint">Include your booking reference when you contact the office.</p>
+                @if(!$registrarEmail)<p>{{ ($documentRequestContact ?? false) ? 'Visit the Registrar during published office hours for assistance.' : 'Visit the Registrar’s Office to arrange another pickup time.' }}</p>@endif
+                <p class="dr-edit-hint">Include your {{ ($documentRequestContact ?? false) ? 'request' : 'booking' }} reference when you contact the office.</p>
             </div>
             <div class="modal-footer">
                 <div>
-                    <button type="button" class="btn btn-secondary" data-contact-copy data-copy-value="" data-copy-label="Booking reference">Copy reference</button>
+                    <button type="button" class="btn btn-secondary" data-contact-copy data-copy-value="" data-copy-label="{{ ($documentRequestContact ?? false) ? 'Request reference' : 'Booking reference' }}">Copy reference</button>
                     @if($registrarEmail)<a class="btn btn-primary" data-contact-email>Email Registrar</a>@endif
                 </div>
             </div>

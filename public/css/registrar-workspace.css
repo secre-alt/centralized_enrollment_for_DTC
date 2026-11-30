@@ -171,16 +171,15 @@ body.dtc-dark .rg-rejection-panel textarea.dtc-form-control { width:100%; min-he
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Status"] { grid-column:2; grid-row:1; align-self:center; justify-self:end; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Status"]::before { display:none; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Status"] .dtc-status-badge { max-width:100%; white-space:nowrap; }
-    .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Document"] { grid-column:1/-1; grid-row:2; padding-top:10px !important; border-top:1px solid var(--dtc-border) !important; }
+    .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Document"],
+    .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Service"] { grid-column:1/-1; grid-row:2; padding-top:10px !important; border-top:1px solid var(--dtc-border) !important; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Date & Time"] { grid-column:1/-1; grid-row:3; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Purpose"] { grid-column:1; grid-row:4; max-width:none !important; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Payment"] { grid-column:2; grid-row:4; }
     .registrar-workspace.rg-appointments #registrar-table-2 td[data-reg-label="Actions"] { grid-row:5; }
     .rg-appointments #registrar-table-2 .u-actions-gap { display:flex; width:100%; gap:10px; }
     .rg-appointments #registrar-table-2 .u-actions-gap > form { flex:1; }
-    .rg-appointments #registrar-table-2 .rg-booking-confirm,
-    .rg-appointments #registrar-table-2 .rg-booking-cancel { display:flex; align-items:center; justify-content:center; gap:7px; height:44px; width:100%; border-radius:8px; font-size:12px; font-weight:600; }
-    .rg-appointments #registrar-table-2 .rg-booking-cancel { flex:1; }
+    .rg-appointments #registrar-table-2 .rg-booking-confirm { display:flex; align-items:center; justify-content:center; gap:7px; height:44px; width:100%; border-radius:8px; font-size:12px; font-weight:600; }
     .rg-appointments #registrar-table-2 .rg-booking-confirm { background:var(--dtc-primary); color:#fff; border-color:var(--dtc-primary); }
     .rg-appointments .rg-appointment-action-label { display:inline; }
     .registrar-workspace.rg-appointments #registrar-table-2 tbody tr { position:relative; }
@@ -315,11 +314,24 @@ body.dtc-dark .rg-rejection-panel textarea.dtc-form-control { width:100%; min-he
     .registrar-workspace.rg-import-center .rg-record-table td[data-reg-label="Status"]::before { display:block; }
 }
 .rg-documents a.dq-chip { text-decoration:none; }
+.rg-documents .dq-row-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+.rg-documents .dq-row-actions > .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin:0; padding:8px 12px; font-size:13px; white-space:nowrap; }
+.rg-documents .dq-row-actions > .dq-sub { flex-basis:100%; }
 
-.dq-status-label { margin-bottom:8px; font-size:12px; font-weight:600; }
-.dq-status-change { display:flex; align-items:center; gap:10px; min-height:44px; padding:10px 12px; border:1px solid var(--dtc-border); border-radius:8px; background:var(--dtc-surface); color:var(--dtc-text-secondary); }
+.dq-document-dialog .modal-content > form { display:flex; flex-direction:column; min-height:0; max-height:calc(100vh - 3.5rem); }
+.dq-document-dialog .modal-body { min-height:0; overflow-y:auto; font-size:14px; line-height:1.6; }
+.dq-document-dialog .modal-header, .dq-document-dialog .modal-footer { flex-shrink:0; }
+@media(max-width:575.98px) {
+    .dq-document-dialog .modal-content > form { max-height:calc(100vh - 24px); }
+}
+.dq-status-change { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--dtc-text-secondary); font-size:13px; }
 .dq-status-change strong { color:var(--dtc-text); }
-.dq-status-arrow { color:var(--dtc-text-muted); }
+.dq-document-dialog .dq-document-note { padding:12px; margin-bottom:20px; border:1px solid var(--dtc-border); border-radius:6px; background:var(--dtc-surface-soft); color:var(--dtc-text-secondary); font-size:13px; }
+.dq-document-dialog .dq-document-note strong { display:block; margin-bottom:6px; color:var(--dtc-text); }
+.dq-assessment-choices { padding:0; border:0; }
+.dq-assessment-choices label { display:flex; align-items:baseline; gap:8px; margin-bottom:10px; font-weight:400; cursor:pointer; }
+.dq-document-dialog input:is([type="radio"], [type="checkbox"]) { accent-color:var(--dtc-primary); }
+.dq-document-dialog .modal-footer { justify-content:flex-start; }
 
 /* Physical handover stays in the request list. */
 .dq-release .modal-title { font-size:18px; font-weight:600; }

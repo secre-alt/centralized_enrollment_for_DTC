@@ -2,13 +2,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const { spawnSync } = require('node:child_process');
+const { chromium } = require('@playwright/test');
 const { pathToFileURL } = require('node:url');
 const root = path.resolve(__dirname, '../..');
 const directory = path.join(root, 'storage/framework/testing/portal-modals');
 fs.mkdirSync(directory, { recursive: true });
 const styles = ['vendor/adminlte/dist/css/adminlte.min.css', 'css/dtc-theme.css', 'css/admin-users.css',
-    'css/profile.css', 'css/student-welcome.css', 'css/cashier-payment-pages.css', 'css/portal-modals.css']
+    'css/profile.css', 'css/student-welcome.css', 'css/cashier-payment-pages.css', 'css/portal-modals.css', 'css/confirmation-dialogs.css']
     .map(file => `<link rel="stylesheet" href="${pathToFileURL(path.join(root, 'public', file)).href}">`).join('');
 const controls = '<label for="reason">Reason</label><textarea id="reason" class="form-control" rows="3">The selected section is unavailable.</textarea>';
 const footer = '<div class="modal-footer"><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save changes</button></div>';
@@ -17,7 +17,7 @@ const variants = {
     form: `<div class="modal show" style="display:block"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h2 class="modal-title">Update document request</h2><button class="close" aria-label="Close">×</button></div><div class="modal-body">${controls}</div>${footer}</div></div></div>`,
     review: `<div id="enrollmentReviewModal" class="modal show" style="display:block"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content dtc-review-modal-content rg-enrollment-review"><div class="dtc-review-header"><div class="dtc-review-identity"><span class="dtc-review-avatar">TT</span><div class="dtc-review-identity-copy"><h2 class="dtc-review-name">Trianne T. Sano</h2><p class="dtc-review-email">student@example.edu.ph</p></div></div><div class="dtc-review-header-right"><span class="dtc-status-badge is-warning">Sections required</span><button class="dtc-review-close" aria-label="Close">&times;</button></div></div><div class="dtc-review-body"><section class="dtc-review-section rg-enrollment-summary"><p class="rg-enrollment-program">BS Tourism Management</p><p class="rg-enrollment-meta"><span>Year 1</span><span>Semester 1</span><span>New student</span><span>Regular subjects</span></p><p class="rg-enrollment-submitted">Submitted Nov 25, 2026 &middot; 11:18 PM</p></section><div class="dtc-review-section"><div class="dtc-payment-info-notice"><strong>Assign sections before payment.</strong><p class="mb-0">Assign the full selected load. Cashier verification and enrollment review follow; assigning sections does not approve enrollment.</p></div><div class="dtc-review-section-title"><span>Selected subjects</span><span class="dtc-review-subject-count">7 subjects</span></div><div class="dtc-review-subject-list">${Array.from({length: 7}, (_, i) => '<div class="rg-enrollment-subject-row"><div class="dtc-review-subject-item"><span class="dtc-review-subject-code">TM10' + (i + 1) + '</span><span class="dtc-review-subject-name">Introduction to Tourism and Hospitality</span></div><div class="form-group dtc-review-section-choice"><label for="section-' + i + '">Section <span class="sr-only">for TM10' + (i + 1) + '</span></label><select id="section-' + i + '" name="section_choices[' + i + ']" form="fixture-assign" class="form-control" required><option value="">Select a recorded section</option><option value="1">BSTM 1A - MWF 08:00-09:00</option></select></div></div>').join('')}</div></div><p class="rg-enrollment-section-help">No section listed? Reconcile the offering first. Seats, term, subject identity and schedule conflicts are checked when you submit.</p></div><div class="dtc-review-footer rg-enrollment-decisions"><div class="dtc-review-footer-default"><form id="fixture-assign" class="dtc-review-footer-right"><button type="submit" class="btn-primary dtc-btn dtc-btn-primary">Assign sections</button></form></div></div></div></div></div>`,
     confirm: `<div class="modal dtc-confirm-modal is-danger show" style="display:block"><div class="modal-dialog"><div class="modal-content"><button class="dtc-confirm-close" aria-label="Close">×</button><div class="dtc-confirm-icon-wrap">!</div><div class="modal-body"><h2 class="dtc-confirm-title">Reject enrollment?</h2><p class="dtc-confirm-message">The student will be notified. The verified payment remains in the payment history.</p></div><div class="modal-footer"><button class="dtc-confirm-cancel">Cancel</button><button class="dtc-confirm-ok">Reject enrollment</button></div></div></div></div>`,
-    photo: `<div class="modal dtc-avatar-confirm-modal show" style="display:block"><div class="modal-dialog"><div class="modal-content dtc-avatar-confirm-card"><div class="modal-body text-center"><h2 class="dtc-avatar-confirm-title">Use this profile photo?</h2><p class="dtc-avatar-confirm-copy">This will replace your current profile photo.</p><div class="dtc-avatar-confirm-actions"><button class="dtc-confirm-cancel">Cancel</button><button class="dtc-confirm-ok">Save photo</button></div></div></div></div></div>`,
+    photo: `<div class="modal dtc-confirm-modal show" style="display:block"><div class="modal-dialog"><div class="modal-content"><img class="dtc-confirm-preview" alt="Cropped profile photo preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Crect width='72' height='72' fill='%2394a3b8'/%3E%3C/svg%3E"><div class="modal-body"><h2 class="dtc-confirm-title">Use this profile photo?</h2><p class="dtc-confirm-message">This will replace your current profile photo.</p></div><div class="modal-footer"><button class="dtc-confirm-cancel">Cancel</button><button class="dtc-confirm-ok">Save photo</button></div></div></div></div>`,
     user: `<div id="editUserModal" class="modal show" style="display:block"><div class="modal-dialog modal-lg"><div class="modal-content dtc-modal-content"><div class="dtc-modal-header"><div class="dtc-modal-header-text"><h5>Edit user</h5><p>Manage account details</p></div></div><div class="modal-body dtc-modal-body">${controls}</div>${footer}</div></div></div>`,
     welcome: '<div class="student-welcome"><section class="student-welcome-dialog"><div class="student-welcome-emblem"><span>✓</span></div><h2>Enrollment approved</h2><p>Your enrollment is complete.</p><button class="student-welcome-primary">Continue</button></section></div>',
 };
@@ -39,7 +39,17 @@ window.addEventListener('load', function () {
     check(style.backgroundImage === 'none', 'decorative surface');
     const primary = doc.querySelector('.btn-primary, .dtc-btn-success, .dtc-confirm-ok, .student-welcome-primary');
     check(primary.getBoundingClientRect().height >= 44, 'small primary control');
-    if (doc.querySelector('.dtc-confirm-modal')) check(style.textAlign === 'center', 'confirmation alignment');
+    if (doc.querySelector('.dtc-confirm-modal')) {
+      check(style.textAlign === 'center', 'confirmation alignment');
+      const cancel = doc.querySelector('.dtc-confirm-cancel');
+      primary.textContent = 'Confirm appointment';
+      const cancelRect = cancel.getBoundingClientRect(), okRect = primary.getBoundingClientRect();
+      check(Math.abs(cancelRect.width - okRect.width) < 1, 'confirmation button widths differ');
+      if (win.innerWidth > 360) {
+        check(Math.abs(cancelRect.height - okRect.height) < 1, 'confirmation button heights differ');
+        check(Math.abs(cancelRect.top - okRect.top) < 1, 'confirmation buttons misaligned');
+      }
+    }
     const title = doc.querySelector('h2, h5');
     check(parseFloat(win.getComputedStyle(title).fontSize) >= 18, 'title hierarchy');
     if (doc.querySelector('#enrollmentReviewModal')) {
@@ -74,13 +84,16 @@ window.addEventListener('load', function () {
 const fixture = path.join(directory, 'fixture.html');
 fs.writeFileSync(fixture, html);
 const browser = process.env.EDGE_BINARY || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const result = spawnSync(browser, ['--headless=new', '--no-first-run', '--disable-background-networking', '--disable-extensions',
-    '--disable-gpu', '--in-process-gpu', '--user-data-dir=' + path.join(directory, 'profile'), '--window-size=1440,1100',
-    '--screenshot=' + path.join(directory, 'preview.png'), '--dump-dom', pathToFileURL(fixture).href],
-{ windowsHide: true, timeout: 45000, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
-assert.ifError(result.error);
-assert.equal(result.status, 0, result.stderr.slice(-1500));
-const actual = result.stdout.match(/data-result="([^"]*)"/);
-assert.ok(actual, 'Browser did not finish fixture verification');
-assert.equal(actual[1], 'passed');
-console.log('PASS: 42 modal fixtures, seven dialog families, two themes, three widths. Preview: ' + path.join(directory, 'preview.png'));
+(async () => {
+    const instance = await chromium.launch({ executablePath: browser, headless: true });
+    try {
+        const page = await instance.newPage({ viewport: { width: 1440, height: 1100 } });
+        await page.goto(pathToFileURL(fixture).href);
+        await page.waitForFunction(() => document.body.dataset.result !== undefined);
+        assert.equal(await page.locator('body').getAttribute('data-result'), 'passed');
+        await page.screenshot({ path: path.join(directory, 'preview.png') });
+        console.log('PASS: 42 modal fixtures, seven dialog families, two themes, three widths. Preview: ' + path.join(directory, 'preview.png'));
+    } finally {
+        await instance.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

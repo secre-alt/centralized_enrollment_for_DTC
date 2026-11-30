@@ -8,7 +8,7 @@
     <summary>Filters</summary>
     @endif
     <label data-table-rows-field>Rows per page
-        <select data-table-rows-select aria-label="Rows per page" @if(!empty($fixedRows)) name="per_page" @endif>
+        <select data-table-rows-select aria-label="Rows per page" @if(!empty($fixedRows)) name="per_page" @endif @isset($formId) form="{{ $formId }}" @endisset>
             @unless(in_array($rowLimit, \App\Support\TablePagination::OPTIONS, true))
                 <option value="{{ $rowLimit }}" selected>{{ $rowLimit }}</option>
             @endunless

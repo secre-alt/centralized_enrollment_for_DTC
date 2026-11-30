@@ -100,6 +100,7 @@ class AppointmentFlowTest extends TestCase
     {
         $student = $this->makeUserWithRole('student');
         $response = $this->actingAs($student)->postJson(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'operation_key' => (string) \Illuminate\Support\Str::uuid(),
             'appointment_slot_id' => $this->makeSlot()->id,
             'documents' => [1 => ['document_type' => 'diploma']], 'payment_method' => 'walk_in',
@@ -111,7 +112,7 @@ class AppointmentFlowTest extends TestCase
     public function test_alumni_can_select_later_document_options_without_selecting_the_first_option(): void
     {
         $owner = $this->makeUserWithRole('alumni');
-        $this->actingAs($owner)->post(route('portal.documents.store'), ['documents' => [1 => ['document_type' => 'diploma', 'copies' => 2], 3 => ['document_type' => 'true_copy', 'copies' => 1]], 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [1 => ['document_type' => 'diploma', 'copies' => 2], 3 => ['document_type' => 'true_copy', 'copies' => 1]], 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $this->assertSame(['diploma', 'true_copy'], DocumentRequest::orderBy('id')->pluck('document_type')->all());
         $this->assertDatabaseCount('appointments', 0);
     }
@@ -151,7 +152,7 @@ class AppointmentFlowTest extends TestCase
     public function student_can_submit_a_walk_in_document_without_an_appointment(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['document_type' => 'transcript', 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'document_type' => 'transcript', 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $document = DocumentRequest::where('user_id', $owner->id)->sole();
         $this->assertSame('tor', $document->document_type);
         $this->assertSame('50.00', $document->fee);
@@ -164,7 +165,7 @@ class AppointmentFlowTest extends TestCase
     public function student_can_submit_multiple_standalone_documents_and_copies(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['documents' => [
+        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'documents' => [
             ['document_type' => 'transcript', 'copies' => 1], ['document_type' => 'diploma', 'copies' => 1], ['document_type' => 'certification', 'copies' => 2]],
             'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $requests = DocumentRequest::where('user_id', $owner->id)->orderBy('id')->get();
@@ -182,6 +183,7 @@ class AppointmentFlowTest extends TestCase
         $slot = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'documents' => [
                 ['document_type' => 'diploma', 'copies' => 1],
@@ -201,6 +203,7 @@ class AppointmentFlowTest extends TestCase
         $slot = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type' => 'diploma',
             'documents' => [['document_type' => 'tor', 'copies' => 1]],
@@ -350,9 +353,11 @@ class AppointmentFlowTest extends TestCase
 
         $this->actingAs($student)
             ->post(route('portal.appointments.cancel', $appointment))
-            ->assertRedirect(route('portal.appointments.index'));
-        $this->assertSame('cancelled', $appointment->fresh()->status);
-        $this->assertSame('cancelled', $documentRequest->fresh()->status);
+            ->assertStatus(410);
+        $this->assertSame('pending', $appointment->fresh()->status);
+        $this->assertSame('submitted', $documentRequest->fresh()->status);
+        $appointment->update(['status' => 'cancelled']);
+        $appointment->documentRequests()->update(['status' => 'cancelled']);
 
         $this->actingAs($cashier)
             ->get(route('cashier.document-payments.index', ['status' => 'pending_verification']))
@@ -382,7 +387,7 @@ class AppointmentFlowTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function confirming_a_new_document_appointment_takes_registrar_to_the_request_for_processing()
+    public function historical_confirmation_does_not_process_a_new_document_request()
     {
         $student = $this->makeUserWithRole('student');
         $registrar = $this->makeUserWithRole('registrar');
@@ -401,29 +406,18 @@ class AppointmentFlowTest extends TestCase
         $this->assertSame('walk_in', $documentRequest->payment_method);
         $this->assertSame('unpaid', $documentRequest->payment_status);
 
-        $this->actingAs($registrar)
-            ->post(route('registrar.appointments.confirm', $appointment))
-            ->assertRedirect(route('registrar.documents.index'));
-
-        $documentRequest = DocumentRequest::where('appointment_id', $appointment->id)->firstOrFail();
-        $this->assertSame('submitted', $documentRequest->status);
-
-        $confirmation = UserNotification::where('user_id', $student->id)
-            ->where('title', 'Appointment Confirmed')
-            ->latest('id')
-            ->firstOrFail();
-        $this->assertSame(route('portal.appointments.index'), $confirmation->link);
-        $this->assertStringContainsString('The Registrar will process your document requests.', $confirmation->message);
-
-        $this->actingAs($registrar)
-            ->get(route('registrar.documents.index'))
-            ->assertOk()
-            ->assertSee('Certification')
-            ->assertSee('Submitted')
-            ->assertSee('Update');
-
-        $this->assertSame('submitted', $documentRequest->fresh()->status);
-        $this->assertSame('confirmed', $appointment->fresh()->status);
+        $before = $appointment->fresh()->getAttributes();
+        $documentBefore = $documentRequest->fresh()->getAttributes();
+        $eventCount = $appointment->lifecycleEvents()->count();
+        $this->actingAs($registrar)->post(route('registrar.appointments.confirm', $appointment))->assertStatus(410);
+        $this->assertSame($before, $appointment->fresh()->getAttributes());
+        $this->assertSame($documentBefore, $documentRequest->fresh()->getAttributes());
+        $this->assertDatabaseMissing('user_notifications', ['title' => 'Appointment Confirmed']);
+        $this->assertSame($eventCount, $appointment->lifecycleEvents()->count());
+        $this->actingAs($registrar)->get(route('registrar.documents.index'))->assertOk()->assertSee('Certification')->assertSee('Submitted');
+        $this->post(route('portal.appointments.payment.gcash', $appointment), [
+            'reference_number' => '9999999999', 'proof_of_payment' => $this->fakeProof(),
+        ])->assertForbidden();
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -466,7 +460,7 @@ class AppointmentFlowTest extends TestCase
     {
         $owner = $this->makeUserWithRole('student');
         Setting::set('gcash_qr_path', 'qr.png'); Storage::disk('local')->put('qr.png', 'qr');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['document_type' => 'diploma', 'payment_method' => 'gcash', 'reference_number' => 'ONE', 'proof_of_payment' => $this->fakeProof()])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'document_type' => 'diploma', 'payment_method' => 'gcash', 'reference_number' => 'ONE', 'proof_of_payment' => $this->fakeProof()])->assertSessionHasNoErrors();
         $document = DocumentRequest::sole();
         $this->assertSame('pending_verification', $document->payment_status);
         $this->assertSame('100.00', $document->fee);
@@ -524,6 +518,7 @@ class AppointmentFlowTest extends TestCase
         $slot    = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'transcript',
             'payment_method'      => 'gcash',
@@ -574,6 +569,7 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $response = $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'transcript',
             'payment_method'      => 'walk_in',
@@ -596,6 +592,7 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $response = $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'transcript',
             'payment_method'      => 'walk_in',
@@ -612,6 +609,7 @@ class AppointmentFlowTest extends TestCase
         $slot    = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'fake_document',
             'payment_method'      => 'walk_in',
@@ -688,21 +686,20 @@ class AppointmentFlowTest extends TestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function student_can_cancel_their_own_pending_appointment()
     {
-        $student     = $this->makeUserWithRole('student');
-        $appointment = Appointment::factory()->create([
-            'user_id' => $student->id,
-            'status'  => 'pending',
-        ]);
-
-        $this->actingAs($student)
-            ->post(route('portal.appointments.cancel', $appointment))
-            ->assertRedirect(route('portal.appointments.index'));
-
+        $owner = $this->makeUserWithRole('student');
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id,
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id,
+            'visit_type' => 'consultation', 'document_type' => 'consultation']);
+        $this->actingAs($owner)->post(route('portal.appointments.cancel', $appointment))
+            ->assertRedirect(route('portal.advising.index', ['section' => 'appointments']));
         $this->assertSame('cancelled', $appointment->fresh()->status);
+        $this->assertSame(1, $appointment->fresh()->lifecycle_version);
+        $this->assertDatabaseCount('appointment_lifecycle_events', 1);
+        $this->assertDatabaseCount('document_requests', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function cancelling_an_appointment_cancels_only_a_submitted_linked_request_and_preserves_payment_history()
+    public function historical_cancellation_preserves_submitted_requests_and_payment_history()
     {
         $student = $this->makeUserWithRole('student');
         $appointment = Appointment::factory()->create(['user_id' => $student->id, 'status' => 'pending']);
@@ -720,22 +717,17 @@ class AppointmentFlowTest extends TestCase
 
         $this->actingAs($student)
             ->post(route('portal.appointments.cancel', $appointment))
-            ->assertRedirect(route('portal.appointments.index'));
+            ->assertStatus(410);
 
-        $this->assertSame('cancelled', $appointment->fresh()->status);
+        $this->assertSame('pending', $appointment->fresh()->status);
         $request->refresh();
-        $this->assertSame('cancelled', $request->status);
+        $this->assertSame('submitted', $request->status);
         $this->assertTrue($request->is_paid);
         $this->assertSame('verified', $request->payment_status);
         $this->assertSame('OR-KEEP-001', $request->receipt_no);
         $this->assertSame('50.00', $request->amount_received);
 
-        $registrar = $this->makeUserWithRole('registrar');
-        $this->actingAs($registrar)
-            ->get(route('registrar.documents.index'))
-            ->assertOk()
-            ->assertSee('Cancelled')
-            ->assertDontSee('Update Request Status');
+        $this->assertDatabaseCount('appointment_lifecycle_events', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -772,13 +764,12 @@ class AppointmentFlowTest extends TestCase
 
         $this->actingAs($student)->get(route('portal.appointments.index'))
             ->assertOk()
-            ->assertSee('The pickup appointment was cancelled, but your document request remains active.')
-            ->assertSee('Pickup slot no longer available.')
+            ->assertSee('The linked document request remains separate; check Document requests for its current status.')
             ->assertSee('Diploma')
             ->assertSee('Certification')
-            ->assertSee('Review payment')
-            ->assertSee('data-group="progress"', false)
-            ->assertSee('data-groups="progress cancelled"', false);
+            ->assertSee(route('portal.documents.index'), false)
+            ->assertSee('data-group="cancelled"', false);
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Diploma')->assertSee('Preparing');
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -807,7 +798,6 @@ class AppointmentFlowTest extends TestCase
             ->assertOk()
             ->assertSee('data-filter="cancelled"', false)
             ->assertSee('data-group="cancelled"', false)
-            ->assertSee('Cancelled by requester.')
             ->assertSee('Transcript of Records');
     }
 
@@ -828,9 +818,9 @@ class AppointmentFlowTest extends TestCase
 
             $this->actingAs($registrar)
                 ->post(route('registrar.appointments.cancel', $appointment), ['remarks' => 'Schedule changed.'])
-                ->assertRedirect(route('registrar.appointments.index'));
+                ->assertStatus(410);
 
-            $this->assertSame('cancelled', $appointment->fresh()->status);
+            $this->assertSame('confirmed', $appointment->fresh()->status);
             $this->assertSame($status, $request->fresh()->status);
         }
     }
@@ -850,24 +840,27 @@ class AppointmentFlowTest extends TestCase
             'fee' => 50,
         ]);
 
-        $this->actingAs($student)->post(route('portal.appointments.cancel', $appointment));
-        $this->actingAs($student)->post(route('portal.appointments.cancel', $appointment));
+        $this->actingAs($student)->post(route('portal.appointments.cancel', $appointment))->assertStatus(410);
+        $this->actingAs($student)->post(route('portal.appointments.cancel', $appointment))->assertStatus(410);
 
-        $this->assertSame(1, UserNotification::where('user_id', $registrar->id)->where('title', 'Appointment Cancelled')->count());
-        $this->assertSame(1, UserNotification::where('user_id', $cashier->id)->where('title', 'Appointment Cancelled for Document Request')->count());
+        $this->assertSame(0, UserNotification::where('user_id', $registrar->id)->where('title', 'Appointment Cancelled')->count());
+        $this->assertSame(0, UserNotification::where('user_id', $cashier->id)->where('title', 'Appointment Cancelled for Document Request')->count());
+        $this->assertSame('pending', $appointment->fresh()->status);
+        $this->assertSame('submitted', $appointment->documentRequests()->sole()->status);
+        $this->assertDatabaseCount('appointment_lifecycle_events', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function student_cannot_cancel_a_confirmed_appointment()
     {
-        $student     = $this->makeUserWithRole('student');
-        $appointment = Appointment::factory()->confirmed()->create(['user_id' => $student->id]);
-
-        $this->actingAs($student)
-            ->post(route('portal.appointments.cancel', $appointment))
-            ->assertSessionHasErrors('error');
-
-        $this->assertSame('confirmed', $appointment->fresh()->status);
+        $actor = $this->makeUserWithRole('student');
+        $appointment = Appointment::factory()->confirmed()->create(['user_id' => $actor->id]);
+        $before = $appointment->fresh()->getAttributes();
+        $this->actingAs($actor)->post(route('portal.appointments.cancel', $appointment), ['remarks' => 'Historical visit'])
+            ->assertStatus(410);
+        $this->assertSame($before, $appointment->fresh()->getAttributes());
+        $this->assertDatabaseCount('appointment_lifecycle_events', 0);
+        $this->assertDatabaseCount('document_requests', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -899,7 +892,7 @@ class AppointmentFlowTest extends TestCase
         $this->actingAs($student)
             ->from(route('portal.appointments.index'))
             ->post(route('portal.appointments.cancel', $appointment))
-            ->assertSessionHasErrors('error');
+            ->assertStatus(410);
 
         $this->assertSame('pending', $appointment->fresh()->status);
     }
@@ -925,19 +918,16 @@ class AppointmentFlowTest extends TestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function registrar_can_confirm_a_pending_appointment()
     {
-        $registrar   = $this->makeUserWithRole('registrar');
-        $appointment = Appointment::factory()->create(['status' => 'pending']);
-
-        $response = $this->actingAs($registrar)
-            ->post(route('registrar.appointments.confirm', $appointment));
-
-        $response->assertRedirect(route('registrar.documents.index'));
+        $owner = $this->makeUserWithRole('student');
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id,
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id,
+            'visit_type' => 'consultation', 'document_type' => 'consultation']);
+        $this->actingAs($this->makeUserWithRole('registrar'))->post(route('registrar.appointments.confirm', $appointment))
+            ->assertRedirect(route('registrar.appointments.index'));
         $this->assertSame('confirmed', $appointment->fresh()->status);
-        $this->assertDatabaseHas('document_requests', [
-            'appointment_id' => $appointment->id,
-            'user_id' => $appointment->user_id,
-            'status' => 'submitted',
-        ]);
+        $this->assertSame(1, $appointment->fresh()->lifecycle_version);
+        $this->assertDatabaseCount('appointment_lifecycle_events', 1);
+        $this->assertDatabaseCount('document_requests', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -956,12 +946,13 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index'))
+            ->get(route('registrar.appointments.index', ['kind' => 'historical']))
             ->assertOk()
-            ->assertSee('Unavailable')
+            ->assertSee('Historical document visits')
             ->assertDontSee('rg-booking-confirm');
 
-        $this->assertFalse($appointment->canBeConfirmed());
+        $this->post(route('registrar.appointments.confirm', $appointment))->assertStatus(410);
+        $this->assertSame('pending', $appointment->fresh()->status);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -988,20 +979,20 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index'))
+            ->get(route('registrar.appointments.index', ['kind' => 'historical']))
             ->assertOk()
-            ->assertSee('Unavailable')
+            ->assertSee('Historical document visits')
             ->assertDontSee('rg-booking-confirm');
 
         $this->actingAs($registrar)
             ->post(route('registrar.appointments.confirm', $appointment))
-            ->assertSessionHas('error', 'This appointment can be confirmed while the document request is being processed, or when a ready request has verified payment.');
+            ->assertStatus(410);
 
         $this->assertSame('pending', $appointment->fresh()->status);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function confirming_a_document_pickup_tells_the_alumnus_what_to_do_next()
+    public function historical_pickup_confirmation_preserves_ready_paid_request()
     {
         $registrar = $this->makeUserWithRole('registrar');
         $alumnus = $this->makeUserWithRole('alumni');
@@ -1021,27 +1012,13 @@ class AppointmentFlowTest extends TestCase
             'payment_status' => 'verified',
         ]);
 
-        $this->actingAs($registrar)
-            ->post(route('registrar.appointments.confirm', $appointment))
-            ->assertRedirect(route('registrar.documents.index'));
-
-        $notification = UserNotification::where('user_id', $alumnus->id)
-            ->where('title', 'Appointment Confirmed')
-            ->latest('id')
-            ->firstOrFail();
-
-        $this->assertSame(route('portal.documents.index'), $notification->link);
-        $this->assertStringContainsString('Bring a valid ID and your payment receipt.', $notification->message);
-        $this->assertStringContainsString('mark each request as released', $notification->message);
-
-        $this->actingAs($alumnus)
-            ->get(route('portal.documents.index'))
-            ->assertOk()
-            ->assertSee('Pickup:')
-            ->assertSee(\Carbon\Carbon::parse($appointment->slot->date)->format('M j, Y'))
-            ->assertSee('Confirmed.');
-
-        $this->assertSame($appointment->id, $request->fresh()->appointment_id);
+        $before = $appointment->fresh()->getAttributes();
+        $documentBefore = $request->fresh()->getAttributes();
+        $this->actingAs($registrar)->post(route('registrar.appointments.confirm', $appointment))->assertStatus(410);
+        $this->assertSame($before, $appointment->fresh()->getAttributes());
+        $this->assertSame($documentBefore, $request->fresh()->getAttributes());
+        $this->assertDatabaseMissing('user_notifications', ['title' => 'Appointment Confirmed']);
+        $this->assertDatabaseCount('appointment_lifecycle_events', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -1074,7 +1051,7 @@ class AppointmentFlowTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function confirming_a_legacy_booking_links_the_single_matching_ready_request()
+    public function historical_confirmation_does_not_attach_a_standalone_ready_request()
     {
         $registrar = $this->makeUserWithRole('registrar');
         $alumnus = $this->makeUserWithRole('alumni');
@@ -1094,47 +1071,42 @@ class AppointmentFlowTest extends TestCase
             'payment_status' => 'verified',
         ]);
 
-        $this->actingAs($registrar)
-            ->post(route('registrar.appointments.confirm', $appointment))
-            ->assertRedirect(route('registrar.documents.index'));
-
-        $this->assertSame($appointment->id, $request->fresh()->appointment_id);
-        $this->assertSame('confirmed', $appointment->fresh()->status);
-
-        $this->actingAs($registrar)
-            ->get(route('registrar.documents.index'))
-            ->assertOk()
-            ->assertSee('Confirmed');
+        $before = $appointment->fresh()->getAttributes();
+        $documentBefore = $request->fresh()->getAttributes();
+        $this->actingAs($registrar)->post(route('registrar.appointments.confirm', $appointment))->assertStatus(410);
+        $this->assertSame($before, $appointment->fresh()->getAttributes());
+        $this->assertSame($documentBefore, $request->fresh()->getAttributes());
+        $this->assertDatabaseMissing('user_notifications', ['title' => 'Appointment Confirmed']);
+        $this->assertDatabaseCount('appointment_lifecycle_events', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function registrar_can_cancel_an_appointment_with_a_reason()
     {
-        $registrar   = $this->makeUserWithRole('registrar');
-        $appointment = Appointment::factory()->create(['status' => 'pending']);
-
-        $response = $this->actingAs($registrar)
-            ->post(route('registrar.appointments.cancel', $appointment), [
-                'remarks' => 'Slot is no longer available.',
-            ]);
-
-        $response->assertRedirect(route('registrar.appointments.index'));
-        $appointment->refresh();
-        $this->assertSame('cancelled', $appointment->status);
-        $this->assertSame('Slot is no longer available.', $appointment->remarks);
+        $owner = $this->makeUserWithRole('student');
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id,
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id,
+            'visit_type' => 'consultation', 'document_type' => 'consultation']);
+        $this->actingAs($this->makeUserWithRole('registrar'))->post(route('registrar.appointments.cancel', $appointment), ['remarks' => 'Slot is no longer available.'])
+            ->assertRedirect(route('registrar.appointments.index'));
+        $this->assertSame('cancelled', $appointment->fresh()->status);
+        $this->assertSame('Slot is no longer available.', $appointment->fresh()->cancellation_reason);
+        $this->assertSame(1, $appointment->fresh()->lifecycle_version);
+        $this->assertDatabaseCount('appointment_lifecycle_events', 1);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function cancelling_an_appointment_requires_a_reason()
     {
-        $registrar   = $this->makeUserWithRole('registrar');
-        $appointment = Appointment::factory()->create(['status' => 'pending']);
-
-        $this->actingAs($registrar)
-            ->post(route('registrar.appointments.cancel', $appointment), ['remarks' => ''])
+        $owner = $this->makeUserWithRole('student');
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id,
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id,
+            'visit_type' => 'consultation', 'document_type' => 'consultation']);
+        $before = $appointment->fresh()->getAttributes();
+        $this->actingAs($this->makeUserWithRole('registrar'))->post(route('registrar.appointments.cancel', $appointment), ['remarks' => ''])
             ->assertSessionHasErrors('remarks');
-
-        $this->assertSame('pending', $appointment->fresh()->status);
+        $this->assertSame($before, $appointment->fresh()->getAttributes());
+        $this->assertDatabaseCount('appointment_lifecycle_events', 0);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -1299,7 +1271,7 @@ class AppointmentFlowTest extends TestCase
         $confirmed   = Appointment::factory()->confirmed()->create();
 
         $response = $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index'));
+            ->get(route('registrar.appointments.index', ['kind' => 'historical']));
 
         $response->assertOk();
         $response->assertSee($pending->user->name);
@@ -1313,14 +1285,14 @@ class AppointmentFlowTest extends TestCase
         $payment     = AppointmentPayment::factory()->create(['status' => 'pending']);
 
         $response = $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index'));
+            ->get(route('registrar.appointments.index', ['kind' => 'historical']));
 
         $response->assertOk();
         $response->assertSee($payment->reference_number);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function registrar_index_marks_bundle_gcash_as_waiting_for_cashier_without_blocking_processing_confirmation()
+    public function historical_bundle_payment_remains_cashier_work_without_confirmation_actions()
     {
         $registrar = $this->makeUserWithRole('registrar');
         $student = $this->makeUserWithRole('student');
@@ -1349,12 +1321,13 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index'))
+            ->get(route('registrar.appointments.index', ['kind' => 'historical']))
             ->assertOk()
-            ->assertSee('Awaiting Cashier')
-            ->assertSee('Total due')
-            ->assertSee('₱20.00')
-            ->assertSee('rg-booking-confirm');
+            ->assertSee('Historical document visits')
+            ->assertDontSee('rg-booking-confirm');
+        $this->post(route('registrar.appointments.confirm', $appointment))->assertStatus(410);
+        $this->actingAs($this->makeUserWithRole('cashier'))->get(route('cashier.document-payments.index'))->assertOk()->assertSee('20.00');
+        $this->assertSame('pending', $appointment->payments()->sole()->status);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -1365,7 +1338,7 @@ class AppointmentFlowTest extends TestCase
         $confirmed  = Appointment::factory()->confirmed()->create();
 
         $response = $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index', ['status' => 'confirmed']));
+            ->get(route('registrar.appointments.index', ['status' => 'confirmed', 'kind' => 'historical']));
 
         $response->assertOk();
         $response->assertSee($confirmed->user->name);

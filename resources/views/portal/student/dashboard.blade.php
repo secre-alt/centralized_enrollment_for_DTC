@@ -293,7 +293,7 @@
                     </div>
                     <div>
                         <div  class="u-text-sm-bold">
-                            {{ $nextAppointment->document_labels->join(', ') }}
+                            {{ $nextAppointment->service?->name ?? 'Registrar consultation' }}
                         </div>
                         <div style="font-size:12px; opacity:0.75; margin-top:2px;">
                             <i data-lucide="clock" class="mr-1"></i>
@@ -328,5 +328,5 @@
 
 @section('js')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
-<script src="{{ asset('js/dashboard-avatar.js') }}"></script>
+<script src="{{ asset('js/dashboard-avatar.js') }}?v={{ filemtime(public_path('js/dashboard-avatar.js')) }}"></script>
 @endsection

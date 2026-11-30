@@ -37,7 +37,7 @@ test('profile password buttons rebuild the icon and keep accessible state in syn
     assert.equal(button['aria-pressed'], 'false');
 });
 
-test('theme and confirmation icons replace rendered SVG nodes rather than reuse old paths', () => {
+test('theme icons replace rendered SVG nodes rather than reuse old paths', () => {
     let current = icon(); current.tag = 'svg';
     function install(node) { current = node; current.replaceWith = install; }
     install(current);
@@ -51,15 +51,18 @@ test('theme and confirmation icons replace rendered SVG nodes rather than reuse 
         context.theme = theme; vm.runInContext('applyDtcTheme(theme)', context);
         assert.equal(current['data-lucide'], glyph);
     }
+});
+
+test('confirmation icons switch glyphs repeatedly without depending on the CDN', () => {
     const feedback = fs.readFileSync('public/js/dtc-feedback.js', 'utf8');
     const start = feedback.indexOf("        var icon = confirmModal.querySelector('#dtcConfirmIcon')");
     const code = feedback.slice(start, feedback.indexOf('        confirmModal.style.display', start));
-    context.confirmModal = { querySelector: () => current };
-    context.iconNames = { success: 'check-circle', danger: 'alert-triangle' };
-    context.options = {};
-    for (const tone of ['success', 'danger', 'success']) {
-        context.tone = tone; vm.runInContext(code, context);
-        assert.equal(current['data-lucide'], context.iconNames[tone]);
+    const glyphs = ['help-circle', 'check-circle', 'alert-triangle', 'x-circle', 'info'].map(name => ({dataset:{confirmIcon:name},style:{}}));
+    const context = vm.createContext({confirmModal:{querySelector:()=>({querySelectorAll:()=>glyphs})},options:{},
+        iconNames:{neutral:'help-circle',success:'check-circle',warning:'alert-triangle',danger:'x-circle',info:'info'}});
+    for (const tone of ['neutral', 'success', 'warning', 'danger', 'info', 'success']) {
+        context.tone=tone;vm.runInContext(code,context);
+        assert.deepEqual(glyphs.filter(g=>g.style.display!=='none').map(g=>g.dataset.confirmIcon),[context.iconNames[tone]]);
     }
     context.confirmModal = { querySelector: () => null };
     vm.runInContext(code, context);

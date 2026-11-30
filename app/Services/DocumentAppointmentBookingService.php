@@ -42,10 +42,10 @@ class DocumentAppointmentBookingService
         ) {
             $slot = AppointmentSlot::whereKey($slotId)->lockForUpdate()->firstOrFail();
             $activeAppointments = Appointment::where('appointment_slot_id', $slot->id)
-                ->whereIn('status', ['pending', 'confirmed'])->orderBy('id')->lockForUpdate()->get();
+                ->occupyingCapacity()->orderBy('id')->lockForUpdate()->get();
             $schedule = app(AppointmentScheduleService::class);
             if (($slot->status ?? 'open') !== 'open' || $activeAppointments->count() >= $slot->max_bookings
-                || $schedule->isClosed($slot->date, $slot->start_time, $slot->end_time)
+                || $schedule->isClosed($slot->date, $slot->start_time, $slot->end_time, true)
                 || $slot->date < today()->toDateString()
                 || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))) {
                 throw ValidationException::withMessages([

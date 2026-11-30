@@ -5,7 +5,7 @@
  *   1. window.dtcToast  — programmatic toast API
  *   2. data-dtc-confirm — Bootstrap modal confirmation for destructive actions
  *
- * Dependencies: jQuery (for Bootstrap modal), Lucide (already loaded globally)
+ * Confirmation dialogs use native DOM APIs; Lucide and Bootstrap are optional.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
@@ -66,9 +66,11 @@
     function dismissToast(el) {
         if (el.classList.contains('is-leaving')) return;
         el.classList.add('is-leaving');
-        el.addEventListener('animationend', function () {
+        el.addEventListener('animationend', function onExitEnd(event) {
+            if (event.target !== el) return;
+            el.removeEventListener('animationend', onExitEnd);
             if (el.parentNode) el.parentNode.removeChild(el);
-        }, { once: true });
+        });
     }
 
     /**
@@ -117,7 +119,7 @@
             '  <i data-lucide="x" aria-hidden="true"></i>',
             '</button>',
             duration > 0
-              ? '<div class="dtc-toast-progress" style="animation-duration:' + duration + 'ms"></div>'
+              ? '<svg class="dtc-toast-progress" aria-hidden="true" focusable="false" style="animation-duration:' + duration + 'ms"><rect class="dtc-toast-progress-path" x="1" y="1" rx="11" pathLength="100"></rect></svg>'
               : '',
         ].join('');
 
@@ -165,21 +167,40 @@
      *
      * Trigger attributes (on any button, link, or form submit):
      *   data-dtc-confirm
-     *   data-dtc-confirm-title    (heading, defaults to "Are you sure?")
-     *   data-dtc-confirm-message  (body, defaults to "This action cannot be undone.")
+     *   data-dtc-confirm-title    (heading, defaults to "Confirm action?")
+     *   data-dtc-confirm-message  (body, defaults to "Please confirm that you want to continue.")
      *   data-dtc-confirm-ok       (confirm button label, defaults to "Confirm")
      *   data-dtc-confirm-cancel   (cancel button label, defaults to "Cancel")
-     *   data-dtc-confirm-type     ("danger" | "warning", defaults to "danger")
+     *   data-dtc-confirm-tone     ("neutral" | "success" | "warning" | "danger" | "info")
+     *   data-dtc-confirm-type     (legacy alias for tone)
      *   data-dtc-confirm-form     (CSS selector of <form> to submit on confirm)
      *   data-dtc-confirm-href     (URL to navigate to on confirm)
      */
-    var confirmState = { trigger: null, action: null, open: false, underlyingModal: null };
+    var confirmState = { trigger: null, action: null, onClose: null, open: false, busy: false, underlyingModal: null, closeTimer: null, inertElements: [] };
     var confirmModal = document.getElementById('dtcConfirmModal');
 
+    function setConfirmBusy(busy) {
+        confirmState.busy = busy;
+        confirmModal.setAttribute('aria-busy', busy ? 'true' : 'false');
+        confirmModal.querySelector('#dtcConfirmOk').disabled = busy;
+        confirmModal.querySelector('#dtcConfirmCancel').disabled = busy;
+    }
+
+    function setConfirmBackgroundInert() {
+        // Walk ancestors so dialogs remain accessible even when a layout nests the component.
+        for (var node = confirmModal; node && node !== document.body; node = node.parentElement) {
+            Array.prototype.forEach.call(node.parentElement.children, function (sibling) {
+                if (sibling !== node && !sibling.inert && !sibling.matches('script, style, link, .dtc-confirm-backdrop')) {
+                    sibling.inert = true;
+                    confirmState.inertElements.push(sibling);
+                }
+            });
+        }
+    }
+
     function closeConfirmModal() {
-        if (!confirmModal || !confirmState.open) return;
+        if (!confirmModal || !confirmState.open || confirmState.busy) return;
         confirmModal.classList.remove('show');
-        confirmModal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('dtc-confirm-open');
         var backdrop = document.querySelector('.dtc-confirm-backdrop');
         if (backdrop) backdrop.remove();
@@ -187,15 +208,26 @@
         var trigger = confirmState.trigger;
         var underlyingModal = confirmState.underlyingModal;
         confirmState.action = null;
+        var onClose = confirmState.onClose;
+        confirmState.onClose = null;
         confirmState.underlyingModal = null;
-        window.setTimeout(function () {
-            confirmModal.style.display = 'none';
-            if (trigger && typeof trigger.focus === 'function') trigger.focus();
-            if (underlyingModal && window.jQuery) {
-                var bootstrapModal = window.jQuery(underlyingModal).data('bs.modal');
-                if (bootstrapModal && typeof bootstrapModal._enforceFocus === 'function') bootstrapModal._enforceFocus();
-            }
+        confirmState.inertElements.forEach(function (element) { element.inert = false; });
+        confirmState.inertElements = [];
+        if (trigger && trigger.isConnected && !trigger.disabled && trigger.getClientRects().length) trigger.focus();
+        else if (underlyingModal && underlyingModal.isConnected) underlyingModal.focus();
+        if (confirmModal.contains(document.activeElement)) document.activeElement.blur();
+        confirmModal.setAttribute('aria-hidden', 'true');
+        var preview = confirmModal.querySelector('#dtcConfirmPreview');
+        preview.removeAttribute('src');
+        preview.hidden = true;
+        if (underlyingModal && window.jQuery) {
+            var bootstrapModal = window.jQuery(underlyingModal).data('bs.modal');
+            if (bootstrapModal && typeof bootstrapModal._enforceFocus === 'function') bootstrapModal._enforceFocus();
+        }
+        confirmState.closeTimer = window.setTimeout(function () {
+            if (!confirmState.open) confirmModal.style.display = 'none';
         }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+        if (onClose) onClose();
     }
 
     function renderConfirmMessage(message, subject) {
@@ -223,13 +255,16 @@
     }
 
     function openConfirmModal(options) {
-        if (!confirmModal) return false;
+        if (!confirmModal || confirmState.open) return false;
         options = options || {};
-        var tone = ['success', 'danger', 'neutral'].indexOf(options.tone) >= 0 ? options.tone : 'neutral';
-        var iconNames = { success: 'user-check', danger: 'x-circle', neutral: 'help-circle' };
+        var requestedTone = options.tone === 'informational' ? 'info' : options.tone;
+        var tone = ['success', 'warning', 'danger', 'neutral', 'info'].indexOf(requestedTone) >= 0 ? requestedTone : 'neutral';
+        var iconNames = { success: 'check-circle', warning: 'alert-triangle', danger: 'x-circle', neutral: 'help-circle', info: 'info' };
+        window.clearTimeout(confirmState.closeTimer);
         confirmState.trigger = options.trigger || document.activeElement;
         confirmState.underlyingModal = confirmState.trigger && confirmState.trigger.closest ? confirmState.trigger.closest('.modal.show') : null;
         confirmState.action = options.onConfirm || null;
+        confirmState.onClose = options.onClose || null;
         confirmState.open = true;
 
         confirmModal.className = 'modal dtc-confirm-modal is-' + tone;
@@ -238,16 +273,21 @@
         var ok = confirmModal.querySelector('#dtcConfirmOk');
         var cancel = confirmModal.querySelector('#dtcConfirmCancel');
         ok.textContent = options.okLabel || 'Confirm';
-        ok.disabled = false;
+        setConfirmBusy(false);
         cancel.textContent = options.cancelLabel || 'Cancel';
+        var error = confirmModal.querySelector('#dtcConfirmError');
+        error.hidden = true;
+        error.textContent = '';
+        var preview = confirmModal.querySelector('#dtcConfirmPreview');
+        preview.hidden = !options.previewSrc;
+        if (options.previewSrc) preview.src = options.previewSrc;
+        confirmModal.querySelector('.dtc-confirm-icon-wrap').hidden = !!options.previewSrc;
         var icon = confirmModal.querySelector('#dtcConfirmIcon');
         if (icon) {
-            var replacement = document.createElement('i');
-            replacement.id = 'dtcConfirmIcon';
-            replacement.setAttribute('data-lucide', options.icon || iconNames[tone]);
-            replacement.setAttribute('aria-hidden', 'true');
-            icon.replaceWith(replacement);
-            if (window.lucide) window.lucide.createIcons();
+            var iconName = ['help-circle', 'check-circle', 'alert-triangle', 'x-circle', 'info'].indexOf(options.icon) >= 0 ? options.icon : iconNames[tone];
+            Array.prototype.forEach.call(icon.querySelectorAll('[data-confirm-icon]'), function (glyph) {
+                glyph.style.display = glyph.dataset.confirmIcon === iconName ? '' : 'none';
+            });
         }
 
         confirmModal.style.display = 'block';
@@ -257,9 +297,10 @@
         backdrop.className = 'dtc-confirm-backdrop';
         backdrop.addEventListener('click', closeConfirmModal);
         document.body.appendChild(backdrop);
+        setConfirmBackgroundInert();
         if (window.jQuery) window.jQuery(document).off('focusin.bs.modal');
-        window.requestAnimationFrame(function () { confirmModal.classList.add('show'); });
-        (tone === 'danger' ? cancel : ok).focus();
+        window.requestAnimationFrame(function () { if (confirmState.open) confirmModal.classList.add('show'); });
+        (tone === 'danger' || tone === 'warning' ? cancel : ok).focus();
         return true;
     }
 
@@ -271,13 +312,14 @@
         var formSel = trigger.dataset.dtcConfirmForm;
         var form = formSel ? document.querySelector(formSel) : trigger.form;
         if (form && !form.checkValidity()) {
+            e.preventDefault();
             form.reportValidity();
             return;
         }
         e.preventDefault();
         e.stopPropagation();
         var legacyType = trigger.dataset.dtcConfirmType;
-        var tone = trigger.dataset.dtcConfirmTone || (legacyType === 'success' ? 'success' : (legacyType === 'danger' ? 'danger' : 'neutral'));
+        var tone = trigger.dataset.dtcConfirmTone || legacyType || 'neutral';
         openConfirmModal({
             trigger: trigger,
             tone: tone,
@@ -301,31 +343,61 @@
 
     if (confirmModal) {
         confirmModal.querySelector('#dtcConfirmCancel').addEventListener('click', closeConfirmModal);
-        confirmModal.querySelector('#dtcConfirmOk').addEventListener('click', function () {
-            if (this.disabled) return;
-            this.disabled = true;
+        confirmModal.querySelector('#dtcConfirmOk').addEventListener('click', async function () {
+            if (!confirmState.open || confirmState.busy) return;
             var action = confirmState.action;
-            closeConfirmModal();
-            if (action) action();
+            var label = this.textContent;
+            var error = confirmModal.querySelector('#dtcConfirmError');
+            error.hidden = true;
+            setConfirmBusy(true);
+            this.textContent = 'Processing…';
+            try {
+                var result = action ? action() : undefined;
+                if (result && typeof result.then === 'function') {
+                    confirmModal.focus();
+                    await result;
+                }
+                setConfirmBusy(false);
+                closeConfirmModal();
+            } catch (failure) {
+                setConfirmBusy(false);
+                error.textContent = 'The action could not be completed. Please try again.';
+                if (failure && failure.response && failure.response.status === 422) {
+                    var validation = failure.response.data || {};
+                    var fields = Object.keys(validation.errors || {});
+                    error.textContent = fields.length ? validation.errors[fields[0]][0] : (validation.message || 'Please correct the form errors.');
+                }
+                error.hidden = false;
+                this.focus();
+                if (failure && failure.response && window.dtcHandleAjaxError) window.dtcHandleAjaxError(failure);
+            } finally {
+                this.textContent = label;
+            }
         });
         confirmModal.addEventListener('click', function (event) {
             if (event.target === confirmModal) closeConfirmModal();
+        });
+        document.addEventListener('focusin', function (event) {
+            if (confirmState.open && !confirmModal.contains(event.target)) {
+                (confirmState.busy ? confirmModal : confirmModal.querySelector('#dtcConfirmCancel')).focus();
+            }
         });
         document.addEventListener('keydown', function (event) {
             if (!confirmState.open) return;
             if (event.key === 'Escape') {
                 event.preventDefault();
+                event.stopImmediatePropagation();
                 closeConfirmModal();
                 return;
             }
             if (event.key !== 'Tab') return;
             var focusable = Array.prototype.slice.call(confirmModal.querySelectorAll('button:not([disabled])'));
-            if (!focusable.length) return;
+            if (!focusable.length) { event.preventDefault(); confirmModal.focus(); return; }
             var first = focusable[0];
             var last = focusable[focusable.length - 1];
             if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
             else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-        });
+        }, true);
     }
 
 

@@ -40,6 +40,7 @@
     <script src="{{ asset('js/signin-modal.js') }}" defer></script>
     {{-- Page-specific styles --}}
     @yield('styles')
+    <link rel="stylesheet" href="{{ asset('css/confirmation-dialogs.css') }}?v={{ filemtime(public_path('css/confirmation-dialogs.css')) }}">
 
     {{-- DTC EMS theme preload: prevents light-mode flash on saved dark theme --}}
     <script>
@@ -80,7 +81,7 @@
 
     <script src="{{ asset('js/session-feedback.js') }}" defer></script>
     <script src="{{ asset('js/dtc-app.js') }}" defer></script>
-    <script src="{{ asset('js/dtc-feedback.js') }}" defer></script>
+    <script src="{{ asset('js/dtc-feedback.js') }}?v={{ filemtime(public_path('js/dtc-feedback.js')) }}" defer></script>
 
     {{-- DTC toast container (flash messages → toasts) --}}
     <x-dtc.toast />

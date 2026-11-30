@@ -521,7 +521,29 @@
                     <div class="wiz-divider"></div>
                     <div class="wiz-field">
                         <label for="shs_strand">Senior High School strand</label>
-                        <input type="text" name="shs_strand" id="shs_strand" class="wiz-input" value="{{ old('shs_strand') }}" maxlength="100" placeholder="e.g. HUMSS, STEM, TVL" autocomplete="off">
+                        @php
+                            $strandOptions = [
+                                'ABM' => 'ABM — Accountancy, Business and Management',
+                                'STEM' => 'STEM — Science, Technology, Engineering and Mathematics',
+                                'HUMSS' => 'HUMSS — Humanities and Social Sciences',
+                                'GAS' => 'GAS — General Academic Strand',
+                                'TVL' => 'TVL — Technical-Vocational-Livelihood',
+                                'Arts and Design' => 'Arts and Design',
+                                'Sports' => 'Sports',
+                                'Other' => 'Other / equivalent qualification',
+                            ];
+                            $selectedStrand = is_string(old('shs_strand')) ? old('shs_strand') : '';
+                        @endphp
+                        <select name="shs_strand" id="shs_strand" class="wiz-input @error('shs_strand') wiz-invalid @enderror" autocomplete="off">
+                            <option value="">Select strand</option>
+                            @foreach($strandOptions as $strand => $strandLabel)
+                                <option value="{{ $strand }}" {{ $selectedStrand === $strand ? 'selected' : '' }}>{{ $strandLabel }}</option>
+                            @endforeach
+                            @if($selectedStrand !== '' && !array_key_exists($selectedStrand, $strandOptions))
+                                <option value="{{ $selectedStrand }}" selected>{{ $selectedStrand }}</option>
+                            @endif
+                        </select>
+                        @error('shs_strand')<span class="wiz-err-msg">{{ $message }}</span>@enderror
                     </div>
                 </div>
                 <div class="education-section d-none" data-education-for="transferee,shiftee,returnee">

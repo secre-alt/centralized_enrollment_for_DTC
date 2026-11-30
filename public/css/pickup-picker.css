@@ -148,3 +148,36 @@ body.dtc-dark .dp-picked.has-value::before { color: #93C5FD; }
 @media (prefers-reduced-motion: reduce) {
     .dp *, .dp *::before, .dp *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Calendar layout for consultation booking and rescheduling. */
+.dp--calendar { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; }
+.dp--calendar .dp-calendar, .dp--calendar .dp-times {
+    padding: 14px; border: 1px solid var(--dr-line); border-radius: 5px; background: var(--dr-soft);
+}
+.dp--calendar .dp-head { margin-bottom: 0; }
+.dp--calendar .dp-label { margin: 0; color: var(--dr-ink); }
+.dp--calendar .dp-rail { display: block; overflow: visible; margin: 0; padding: 0; }
+.dp-month[hidden] { display: none; }
+.dp-month-title, .dp-slots-title { margin: 0 0 12px; color: var(--dr-ink); font-size: 15px; font-weight: 600; }
+.dp-week, .dp-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.dp-week { margin-bottom: 6px; color: var(--dr-ink-2); font-size: 11px; text-align: center; }
+.dp--calendar .dp-day { min-height: 44px; padding: 6px 0; border-radius: 2px; }
+.dp--calendar .dp-day-num { font-size: 14px; font-weight: 500; }
+.dp--calendar .dp-day.is-full .dp-day-num { text-decoration: none; opacity: .6; }
+.dp--calendar .dp-day:has(.dp-input:checked), .dp--calendar .dp-time:has(.dp-input:checked) { background: var(--dr-brand); border-color: var(--dr-brand); }
+.dp--calendar .dp-day:has(.dp-input:checked) .dp-day-num { color: #fff; }
+.dp--calendar .dp-day:has(.dp-input:checked)::after { display: none; }
+.dp-calendar-help { margin: 12px 0 0; color: var(--dr-ink-2); font-size: 12px; line-height: 1.5; }
+.dp--calendar .dp-panel-title { font-size: 13px; font-weight: 400; }
+.dp--calendar .dp-count { display: none; }
+.dp--calendar .dp-grid { grid-template-columns: minmax(0, 1fr); max-height: 360px; }
+.dp--calendar .dp-time { display: flex; flex-wrap: wrap; gap: 4px 6px; min-height: 52px; border-radius: 4px; }
+.dp--calendar .dp-time-start, .dp--calendar .dp-time-end { font-size: 13px; }
+.dp--calendar .dp-time-flag { margin: 0 0 0 auto; padding: 0; background: transparent; border-radius: 0; font-weight: 400; }
+.dp--calendar .dp-time:has(.dp-input:checked) .dp-time-flag { display: inline; color: #fff; background: transparent; }
+.dp--calendar .dp-time:has(.dp-input:checked) .dp-time-check { display: none; }
+.dp--calendar .dp-picked { grid-column: 1 / -1; }
+@media (max-width: 767.98px) {
+    .dp--calendar { grid-template-columns: minmax(0, 1fr); }
+    .dp--calendar .dp-calendar, .dp--calendar .dp-times { padding: 12px; }
+}

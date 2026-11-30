@@ -90,7 +90,7 @@ async function noOverflow(page, name) {
         await registrar.locator(`label[for="replacement-subject-${id}-${subject}"]`).click();
         await registrar.locator(`#unavailable-section-${id}-${subject}`).selectOption(original);
         await registrar.locator(`#replacement-reason-${id}`).fill('The assigned section is unavailable. Please choose another section.');
-        await confirm(registrar, `[data-dtc-confirm-form="#return-subject-replacement-${id}"]`, 'Return for replacement');
+        await confirm(registrar, `[data-dtc-confirm-form="#return-subject-replacement-${id}"]`, 'Return');
         assert.equal(state().revision_status, 'open');
         assert.equal(state().payments[0].refund_status, 'not_required');
         await goto(student, `/portal/enrollment/${id}/revise`);

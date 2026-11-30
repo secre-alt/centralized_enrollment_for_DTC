@@ -102,8 +102,8 @@
     <section class="dr-sec" data-request-step="1" hidden>
     <h2 class="dr-sec-title">What are the documents for?</h2>
     <div class="dr-field">
-        <label for="document-purpose">Purpose (optional)</label>
-        <textarea id="document-purpose" class="dr-textarea" name="purpose" maxlength="500">{{ old('purpose') }}</textarea>
+        <label for="document-purpose">Purpose (required)</label>
+        <textarea id="document-purpose" class="dr-textarea" name="purpose" maxlength="500" required>{{ old('purpose') }}</textarea>
         @error('purpose')<p class="dr-field-error">{{ $message }}</p>@enderror
     </div>
     </section>

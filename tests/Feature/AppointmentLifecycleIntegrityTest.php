@@ -114,7 +114,8 @@ class AppointmentLifecycleIntegrityTest extends TestCase
     public function test_edit_confirmation_and_supported_cancellation_increment_once_and_reject_stale_commands(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'document_type' => 'transcript']);
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'document_type' => 'consultation', 'visit_type' => 'consultation',
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id]);
         $document = DocumentRequest::create(['user_id' => $owner->id, 'appointment_id' => $appointment->id, 'document_type' => 'tor', 'fee' => 0, 'status' => 'submitted']);
         $edit = ['operation_key' => (string) Str::uuid(), 'lifecycle_version' => 0,
             'appointment_slot_id' => AppointmentSlot::factory()->create()->id, 'document_type' => 'transcript', 'purpose' => 'Updated purpose'];
@@ -130,7 +131,7 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         $this->post(route('registrar.appointments.cancel', $appointment), $cancel)->assertSessionHasNoErrors();
         $this->post(route('registrar.appointments.cancel', $appointment), $cancel)->assertSessionHasNoErrors();
         $this->assertSame(3, $appointment->fresh()->lifecycle_version);
-        $this->assertSame('cancelled', $document->fresh()->status);
+        $this->assertSame('submitted', $document->fresh()->status);
         $this->assertSame([1, 2, 3], $appointment->lifecycleEvents()->orderBy('id')->pluck('resulting_version')->all());
     }
 
@@ -265,6 +266,7 @@ class AppointmentLifecycleIntegrityTest extends TestCase
     public function test_malformed_upload_cannot_crash_command_fingerprinting(): void
     {
         $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in',
             'proof_of_payment' => [\Illuminate\Http\UploadedFile::fake()->image('nested.png')],
@@ -276,10 +278,10 @@ class AppointmentLifecycleIntegrityTest extends TestCase
     public function test_operation_fingerprint_distinguishes_null_from_false(): void
     {
         $this->actingAs($this->makeUserWithRole('student'));
-        $payload = ['operation_key' => (string) Str::uuid(), 'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
-            'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in', 'purpose' => null];
+        $payload = ['purpose' => 'Employment requirements', 'operation_key' => (string) Str::uuid(), 'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
+            'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in', 'extra_note' => null];
         $this->post(route('portal.appointments.store'), $payload)->assertSessionHasNoErrors();
-        $payload['purpose'] = false;
+        $payload['extra_note'] = false;
         $this->post(route('portal.appointments.store'), $payload)->assertSessionHasErrors('operation_key');
         $this->assertDatabaseCount('document_workflow_events', 1);
         $this->assertDatabaseCount('appointments', 0);
@@ -304,7 +306,7 @@ class AppointmentLifecycleIntegrityTest extends TestCase
     public function test_an_input_hash_cannot_masquerade_as_the_original_uploaded_file_on_replay(): void
     {
         $file = \Illuminate\Http\UploadedFile::fake()->image('proof.png');
-        $payload = ['operation_key' => (string) Str::uuid(), 'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
+        $payload = ['purpose' => 'Employment requirements', 'operation_key' => (string) Str::uuid(), 'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in', 'proof_of_payment' => $file];
         $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.appointments.store'), $payload)->assertSessionHasNoErrors();
         $payload['proof_of_payment'] = ['sha256' => hash_file('sha256', $file->getRealPath())];

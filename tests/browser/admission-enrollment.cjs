@@ -126,7 +126,7 @@ async function noOverflow(page, name) {
     const cashier = await pageFor();
     await login(cashier, process.env.BROWSER_CASHIER_EMAIL);
     await goto(cashier, `/cashier/payments/${enrollmentId}`);
-    await confirm(cashier, `[data-dtc-confirm-form="#walkinForm-${enrollmentId}"]`, 'Confirm');
+    await confirm(cashier, `[data-dtc-confirm-form="#walkinForm-${enrollmentId}"]`, 'Record');
     assert.equal(state().paid, true);
     assert.equal(state().enrollment_status, 'pending');
     await goto(registrar, `/registrar/enrollments/${enrollmentId}`);

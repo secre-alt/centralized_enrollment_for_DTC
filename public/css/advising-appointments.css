@@ -1,0 +1,116 @@
+.dtc-advising-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dtc-section-gap, 24px);
+}
+
+.dtc-advising-page > * { margin: 0 !important; }
+.dtc-advising-header { max-width: none; width: 100%; margin: 0 0 4px; }
+.dtc-advising-header h1 { font-weight: 600; }
+.dtc-advising-header--history, .dtc-advising-page--history { max-width: 1120px; }
+.dtc-advising-history-book svg { width: 17px; height: 17px; }
+.dtc-advising-page .dr-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.dtc-advising-page .dr-form { min-width: 0; }
+.dtc-advising-page [hidden] { display: none !important; }
+.dtc-advising-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 840px; margin-bottom: 24px; }
+.dtc-advising-steps li::before { display: none; }
+.dtc-advising-steps button { display: flex; align-items: center; justify-items: initial; justify-content: flex-start; gap: 10px; min-height: 44px; text-align: left; }
+.dtc-advising-steps .dr-steps-name { text-align: left; font-size: 14px; }
+.dtc-advising-steps button:disabled { cursor: default; }
+.dtc-advising-steps .dr-steps-name { line-height: 1.35; }
+.dtc-advising-form .dr-optional { color: var(--dr-ink-2); font-size: 12px; font-weight: 400; }
+.dtc-advising-form { margin: 0; }
+.dtc-advising-page .dr-sec + .dr-sec { border-top: 1px solid var(--dr-line); }
+.dtc-advising-services .dr-opt { grid-template-columns: 22px minmax(0, 1fr); min-height: 68px; }
+.dtc-advising-services .dr-opt-mark { grid-column: 1; grid-row: 1; }
+.dtc-advising-services .dr-opt-text { grid-column: 2; }
+.dtc-advising-walk-in { margin-top: 16px !important; color: var(--dr-ink-2); font-size: 13px; }
+.dtc-advising-empty { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--dr-line); border-radius: 12px; background: var(--dr-soft); }
+.dtc-advising-empty > svg { width: 20px; height: 20px; flex: 0 0 20px; margin-top: 2px; color: var(--dr-brand); }
+.dtc-advising-empty .dr-sec-title { margin: 0 0 4px; }
+.dtc-advising-empty p { color: var(--dr-ink-2); font-size: 13px; }
+.dtc-advising-page .dr-slip-note { margin-bottom: 0; }
+.dtc-advising-panel, .dtc-advising-appointment { border: 1px solid var(--dtc-border, #dce3ed); border-radius: 12px; box-shadow: 0 1px 2px rgb(16 24 40 / 4%); }
+.dtc-advising-panel .card-body, .dtc-advising-appointment .card-body { padding: var(--dtc-panel-padding, 24px); }
+.dtc-advising-intro { margin-bottom: 20px; }
+.dtc-advising-intro h2, .dtc-advising-section-heading h2 { margin: 0; color: var(--dtc-text, #172b4d); font-size: 18px; font-weight: 600; line-height: 26px; }
+.dtc-advising-intro p, .dtc-advising-section-heading p { max-width: 76ch; margin: 6px 0 0; color: var(--dtc-text-secondary, #52657e); font-size: 14px; line-height: 22px; }
+.dtc-advising-intro .dtc-advising-note { margin-top: 8px; font-size: 13px; }
+.dtc-advising-page .alert { margin: 0 0 16px; }
+.dtc-advising-page form.row { margin-bottom: -16px; }
+.dtc-advising-page .form-group { margin-bottom: 16px; }
+.dtc-advising-page .form-control { min-height: 44px; border-radius: 8px; }
+.dtc-advising-page textarea.form-control { min-height: 96px; }
+.dtc-advising-empty { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--dtc-border, #dce3ed); border-radius: 8px; background: var(--dtc-surface-soft, #f7f9fc); color: var(--dtc-text-secondary, #52657e); }
+.dtc-advising-empty > svg { width: 20px; height: 20px; flex: 0 0 20px; color: var(--dtc-primary, #1455d9); }
+.dtc-advising-empty strong { color: var(--dtc-text, #172b4d); font-size: 14px; line-height: 20px; }
+.dtc-advising-empty p { margin: 4px 0 0; font-size: 13px; line-height: 20px; }
+.dtc-advising-history { min-width: 0; }
+.dtc-advising-history-count { margin: 0 0 10px; color: var(--dr-ink-2); font-size: 13px; font-weight: 600; }
+.dtc-advising-appointment { margin-bottom: 12px !important; }
+.dtc-advising-appointment:last-child { margin-bottom: 0 !important; }
+.dtc-advising-appointment .card-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 24px; padding: 18px 20px; }
+.dtc-advising-appointment-main { min-width: 0; }
+.dtc-advising-appointment-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.dtc-advising-appointment-heading h2 { margin: 0; color: var(--dr-ink); font-size: 16px; font-weight: 600; line-height: 1.4; }
+.dtc-advising-status { display: inline-flex; align-items: center; min-height: 26px; padding: 3px 10px; border-radius: 999px; background: var(--dr-soft); color: var(--dr-ink-2); font-size: 12px; font-weight: 600; line-height: 1.3; text-transform: capitalize; }
+.dtc-advising-status--pending { background: #fff4d6; color: #76510a; }
+.dtc-advising-status--confirmed, .dtc-advising-status--checked-in { background: var(--dr-brand-soft); color: var(--dr-brand); }
+.dtc-advising-status--completed { background: #e8f6ee; color: #24633e; }
+.dtc-advising-status--rejected, .dtc-advising-status--cancelled, .dtc-advising-status--no-show { background: #fcebea; color: #9b3030; }
+.dtc-advising-reference, .dtc-advising-when, .dtc-advising-purpose, .dtc-advising-reason { margin: 8px 0 0; color: var(--dr-ink-2); font-size: 13px; line-height: 1.5; }
+.dtc-advising-reference { font-size: 12px; }
+.dtc-advising-purpose, .dtc-advising-reason { max-width: 72ch; overflow-wrap: anywhere; }
+.dtc-advising-purpose strong, .dtc-advising-reason strong { margin-right: 6px; color: var(--dr-ink); }
+.dtc-advising-reference span { margin-left: 4px; color: var(--dr-ink-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dtc-advising-when { display: flex; align-items: flex-start; gap: 8px; color: var(--dr-ink); font-size: 14px; font-weight: 600; }
+.dtc-advising-when svg { width: 17px; height: 17px; flex: 0 0 17px; color: var(--dr-brand); }
+.dtc-advising-appointment-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.dtc-advising-appointment-actions form { margin: 0; }
+.dtc-advising-appointment-actions .dr-btn { min-height: 40px; }
+.dtc-advising-history-empty { display: grid; justify-items: start; gap: 8px; padding: 24px; border: 1px solid var(--dtc-border, #dce3ed); border-radius: 12px; background: var(--dtc-surface, #fff); }
+.dtc-advising-history-empty svg { width: 22px; height: 22px; color: var(--dr-brand); }
+.dtc-advising-history-empty h2 { margin: 0; color: var(--dr-ink); font-size: 18px; font-weight: 600; }
+.dtc-advising-history-empty p { margin: 0 0 8px; color: var(--dr-ink-2); font-size: 14px; }
+.dtc-advising-reschedule { max-width: none; width: 100%; margin: 0; }
+.dtc-advising-reschedule-time { margin-bottom: 24px; }
+.dtc-advising-reschedule [hidden] { display: none !important; }
+.dtc-advising-reschedule-summary { display: grid; gap: 8px; margin-bottom: 24px; padding: 16px; border: 1px solid var(--dr-line); border-radius: 8px; background: var(--dr-soft); font-size: 13px; color: var(--dr-ink-2); overflow-wrap: anywhere; }
+.dtc-advising-reschedule-summary h2 { color: var(--dr-ink); font-size: 16px; font-weight: 600; line-height: 1.5; }
+.dtc-advising-reschedule-summary .dtc-advising-reference { margin: 0; }
+.dtc-advising-reschedule-current { display: flex; align-items: flex-start; gap: 8px; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--dr-line); }
+.dtc-advising-reschedule-current > [data-lucide], .dtc-advising-reschedule-current > svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 4px; }
+.dtc-advising-reschedule-current strong { display: block; margin-top: 4px; color: var(--dr-ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dtc-advising-reschedule .form-group { margin-bottom: 20px; }
+.dtc-advising-reschedule .form-group > label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.dtc-advising-reschedule-hint { margin: 0 0 8px !important; color: var(--dr-ink-2); font-size: 13px; line-height: 20px; }
+.dtc-advising-reschedule .form-control { min-height: 44px; border-radius: 8px; }
+.dtc-advising-reschedule .form-control:focus-visible { outline: 2px solid var(--dr-brand); outline-offset: 2px; }
+.dtc-advising-reschedule textarea.form-control { min-height: 92px; }
+.dtc-advising-optional { color: var(--dr-ink-2); font-weight: 400; }
+.dtc-advising-reschedule-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid var(--dr-line); }
+
+@media (min-width: 992px) {
+    .dtc-advising-page .dr-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+}
+
+@media (max-width: 767.98px) {
+    .dtc-advising-page .dr-grid { gap: 16px; }
+    .dtc-advising-page .dr-slip-body, .dtc-advising-page .dr-slip-tear, .dtc-advising-page .dr-slip-note { display: none; }
+    .dtc-advising-page .dr-slip-foot { position: fixed; z-index: 1035; inset: auto 0 0; display: flex; justify-content: stretch; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.2); background: var(--dr-slip); box-shadow: 0 -4px 16px rgba(15,23,42,.12); }
+    .dtc-advising-page .dr-slip-foot .dr-btn { width: 100%; max-width: none; min-height: 48px; }
+    .dtc-advising-panel .card-body, .dtc-advising-appointment .card-body { padding: 16px; }
+    .dtc-advising-appointment .card-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .dtc-advising-appointment-actions { justify-content: flex-start; padding-top: 12px; border-top: 1px solid var(--dr-line); }
+    .dtc-advising-appointment-actions .dr-btn { width: 100%; min-height: 44px; }
+    .dtc-advising-appointment-actions > * { flex: 1 1 160px; }
+    .dtc-advising-reschedule-actions > * { flex: 1 1 100%; }
+    .dtc-advising-page form.row { margin-inline: -8px; }
+    .dtc-advising-page form.row > [class*="col-"] { padding-inline: 8px; }
+}
+
+@media (max-width: 420px) {
+    .dtc-advising-steps { gap: 6px; }
+    .dtc-advising-steps button { gap: 6px; }
+    .dtc-advising-steps .dr-steps-name { font-size: 12px; }
+}

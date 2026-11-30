@@ -3,9 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const input = document.getElementById('dashboardAvatarInput');
     const form = document.getElementById('dashboardAvatarForm');
     const cropModal = $('#dashboardAvatarCropModal');
-    const confirmModal = $('#dashboardAvatarConfirmModal');
     const cropImage = document.getElementById('dashboardCropImage');
-    const confirmPreview = document.getElementById('dashboardAvatarConfirmPreview');
     let cropper = null;
     let croppedFile = null;
     let previewUrl = null;
@@ -52,8 +50,26 @@ document.addEventListener('DOMContentLoaded', function () {
             input.value = '';
         } else {
             previewUrl = URL.createObjectURL(croppedFile);
-            confirmPreview.src = previewUrl;
-            confirmModal.modal('show');
+            window.dtcConfirm.open({
+                trigger: trigger,
+                title: 'Use this profile photo?',
+                message: 'This will replace your current profile photo.',
+                okLabel: 'Save photo',
+                previewSrc: previewUrl,
+                onConfirm: function () {
+                    const transfer = new DataTransfer();
+                    transfer.items.add(croppedFile);
+                    input.files = transfer.files;
+                    if (form.requestSubmit) form.requestSubmit();
+                    else form.submit();
+                },
+                onClose: function () {
+                    if (previewUrl) URL.revokeObjectURL(previewUrl);
+                    previewUrl = null;
+                    croppedFile = null;
+                    input.value = '';
+                }
+            });
         }
     });
 
@@ -77,19 +93,4 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 'image/jpeg', .92);
     });
 
-    confirmModal.on('hidden.bs.modal', function () {
-        if (previewUrl) URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-        confirmPreview.removeAttribute('src');
-        croppedFile = null;
-        input.value = '';
-    });
-    document.getElementById('dashboardAvatarConfirmApply').addEventListener('click', function () {
-        if (!croppedFile) return;
-        const transfer = new DataTransfer();
-        transfer.items.add(croppedFile);
-        input.files = transfer.files;
-        if (form.requestSubmit) form.requestSubmit();
-        else form.submit();
-    });
 });

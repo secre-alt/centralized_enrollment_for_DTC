@@ -45,8 +45,8 @@
                             class="btn btn-primary btn-block"
                             data-dtc-confirm
                             data-dtc-confirm-title="Create backup now?"
-                            data-dtc-confirm-message="This will export a full copy of the database. Continue?"
-                            data-dtc-confirm-ok="Backup Now"
+                            data-dtc-confirm-message="This exports a full copy of the database."
+                            data-dtc-confirm-ok="Create backup"
                             data-dtc-confirm-tone="neutral"
                             data-dtc-confirm-form="#backup-create-form">
                         <i data-lucide="download" class="mr-2"></i> Backup Now
@@ -131,8 +131,8 @@
                                         class="backup-btn backup-btn-delete" aria-label="Delete {{ $backup->filename }}"
                                         data-dtc-confirm
                                         data-dtc-confirm-title="Delete backup?"
-                                        data-dtc-confirm-message="Are you sure you want to permanently delete this backup file? This cannot be undone."
-                                        data-dtc-confirm-ok="Delete Backup"
+                                        data-dtc-confirm-message="This backup file will be permanently deleted. This cannot be undone."
+                                        data-dtc-confirm-ok="Delete"
                                         data-dtc-confirm-tone="danger"
                                         data-dtc-confirm-form="#del-backup-{{ $backup->id }}">
                                     <i data-lucide="trash-2" aria-hidden="true"></i><span>Delete</span>

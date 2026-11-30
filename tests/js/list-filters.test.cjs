@@ -31,9 +31,11 @@ test('filter counts ignore the default status and track dates and actor changes'
 test('application AJAX URLs retain both date filters when changing pages', () => {
     const template = fs.readFileSync(path.join(root, 'resources/views/registrar/applications/index.blade.php'), 'utf8');
     const build = template.match(/function buildUrl\(extra\) \{[\s\S]*?\n    \}/)[0];
+    assert.match(template, /<select[^>]*name="duplicate_review"/);
     const sandbox = {
         URLSearchParams, baseUrl: '/registrar/applications',
         searchInput: { value: ' Applicant ' }, typeSelect: { value: 'new_student' }, statusSelect: { value: 'submitted' }, programSelect: { value: '7' },
+        duplicateReviewSelect: { value: 'pending' },
         document: { querySelector: selector => ({ value: selector.includes('date_from') ? '2026-01-01' : selector.includes('date_to') ? '2026-01-31' : '20' }) },
     };
     vm.runInNewContext(build + '\nresult = buildUrl({ page: 2 });', sandbox);
@@ -43,4 +45,8 @@ test('application AJAX URLs retain both date filters when changing pages', () =>
     assert.equal(params.get('page'), '2');
     assert.equal(params.get('program_id'), '7');
     assert.equal(params.get('search'), 'Applicant');
+    assert.equal(params.get('duplicate_review'), 'pending');
+    sandbox.duplicateReviewSelect.value = '';
+    vm.runInNewContext('result = buildUrl({ page: 3 });', sandbox);
+    assert.equal(new URL(sandbox.result, 'http://localhost').searchParams.get('duplicate_review'), '');
 });

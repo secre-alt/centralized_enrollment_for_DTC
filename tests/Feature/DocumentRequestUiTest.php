@@ -15,6 +15,30 @@ class DocumentRequestUiTest extends TestCase
 {
     use RefreshDatabase, SeedsRoles;
 
+    public function test_timeline_uses_owned_audit_dates_in_manila_without_exposing_staff_notes(): void
+    {
+        foreach (['student', 'alumni'] as $role) {
+            $owner = $this->makeUserWithRole($role);
+            $document = DocumentRequest::create(['user_id' => $owner->id, 'document_type' => 'tor',
+                'copies' => 1, 'fee' => 0, 'status' => 'ready', 'purpose' => '<script>privatePurpose()</script>']);
+            $foreign = DocumentRequest::create(['user_id' => $this->makeUserWithRole($role)->id,
+                'document_type' => 'tor', 'copies' => 1, 'fee' => 0, 'status' => 'ready']);
+            foreach ([$document, $foreign] as $record) {
+                \App\Models\AuditLog::create(['action' => 'document_request.status_changed',
+                    'description' => 'Private audit description', 'metadata' => ['document_request_id' => $record->id,
+                        'new_status' => 'processing', 'remarks' => 'Private audit remarks']])
+                    ->forceFill(['created_at' => $record->id === $document->id ? '2026-11-01 00:30:00' : '2030-01-01 00:00:00'])->save();
+            }
+            $this->actingAs($owner)->get(route('portal.documents.index'))->assertOk()
+                ->assertSee('Nov 1, 2026 8:30 AM')
+                ->assertSee('Date not recorded')
+                ->assertSee('No payment action needed')
+                ->assertSee('&lt;script&gt;privatePurpose()&lt;/script&gt;', false)
+                ->assertDontSee('<script>privatePurpose()</script>', false)
+                ->assertDontSee('2030')->assertDontSee('Private audit remarks')->assertDontSee('Private audit description');
+        }
+    }
+
     public function test_charter_guidance_and_next_actions_are_visible_to_both_requester_roles(): void
     {
         foreach (['student', 'alumni'] as $role) {
@@ -34,7 +58,7 @@ class DocumentRequestUiTest extends TestCase
                     'copies' => 1, 'fee' => 0, 'status' => $status]);
             }
             $historyPage = $this->get(route('portal.documents.index'))->assertOk()
-                ->assertSee('Document progress: Assessment')
+                ->assertSee('Document request timeline')
                 ->assertSee('dr-document-track', false)
                 ->assertSee('Pay at the Cashier or review')
                 ->assertSee('Wait for the Cashier to verify')
@@ -45,10 +69,14 @@ class DocumentRequestUiTest extends TestCase
             $directory = storage_path('framework/testing');
             if (! is_dir($directory)) mkdir($directory, 0755, true);
             file_put_contents($directory.'/document-history-'.$role.'.html', $historyPage->getContent());
-            $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('No appointments yet')
-                ->assertSee('Claiming history')
+            $appointmentHistory = $this->get(route('portal.appointments.index'))->assertOk()
+                ->assertSee('No document appointments')
+                ->assertSee('Past claiming bookings')
+                ->assertSee('Book a Registrar consultation')
+                ->assertSee('dr-history-empty-actions', false)
+                ->assertDontSee('class="dr-history-intro"', false)
                 ->assertDontSee('Historical submission appointments appear below.');
+            file_put_contents($directory.'/document-appointment-history-'.$role.'.html', $appointmentHistory->getContent());
             $this->get(route('portal.claiming-appointments.index'))->assertOk()
                 ->assertSee('No claiming history')->assertSee('Back to appointments')
                 ->assertDontSee('Historical records remain below.');
@@ -62,7 +90,7 @@ class DocumentRequestUiTest extends TestCase
             $this->get(route('registrar.documents.index'))->assertOk()
                 ->assertSee('Assess requirements and saved fees');
             $this->get(route('registrar.appointments.index'))->assertOk()
-                ->assertSee('Scheduled visits')->assertSee('Open document requests');
+                ->assertSee('Consultations are free. Document requests and walk-in collection are handled separately.')->assertSee('Document requests');
         }
         foreach (['cashier', 'admin'] as $role) {
             $this->actingAs($this->makeUserWithRole($role))->get(route('cashier.document-payments.index'))->assertOk()
@@ -89,15 +117,14 @@ class DocumentRequestUiTest extends TestCase
                 'purpose' => 'My visible request', 'remarks' => 'Staff-only confidential note']);
             $foreign = DocumentRequest::create(['user_id' => $other->id, 'document_type' => 'tor', 'copies' => 1,
                 'fee' => 50, 'status' => 'submitted', 'purpose' => 'Foreign confidential purpose']);
-            $this->actingAs($owner)->get(route('portal.documents.index'))->assertOk()
+            $history = $this->actingAs($owner)->get(route('portal.documents.index'))->assertOk()
                 ->assertSee('My visible request')->assertSee('Awaiting collection')
                 ->assertSee(route('portal.transactions.receipt', 'D-'.$own->id), false)
                 ->assertDontSee('Staff-only confidential note')->assertDontSee('Foreign confidential purpose');
-            $menu = collect(config('adminlte.menu'));
-            $documents = $menu->firstWhere('icon', 'folder-open');
-            $this->assertSame(route('portal.documents.create'), $documents['submenu'][0]['url']);
-            $this->assertSame(route('portal.documents.index'), $documents['submenu'][1]['url']);
-            $this->assertSame(route('portal.appointments.index'), $menu->firstWhere('icon', 'calendar')['url']);
+            $history->assertSee('href="'.route('portal.documents.create').'"', false)
+                ->assertSee('href="'.route('portal.documents.index').'"', false)
+                ->assertSee('href="'.route('portal.advising.index', ['section' => 'booking']).'"', false)
+                ->assertSee('href="'.route('portal.appointments.index').'"', false);
             $this->get(route('portal.appointments.index'))->assertOk();
             $owner->assignRole('cashier');
             $this->get(route('portal.payments.document', $foreign))->assertForbidden();
@@ -120,7 +147,7 @@ class DocumentRequestUiTest extends TestCase
                 if (! is_dir($directory)) mkdir($directory, 0777, true);
                 file_put_contents($directory.'/document-request-ui.html', $page->getContent());
             }
-            $this->post(route('portal.documents.store'), ['documents' => [
+            $this->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [
                 ['document_type' => 'tor', 'copies' => 2, 'payment_method' => 'walk_in'],
                 ['document_type' => 'certification', 'copies' => 1],
             ], 'fee' => 1, 'is_paid' => true])->assertRedirect(route('portal.documents.index'))->assertSessionHasNoErrors();
@@ -128,7 +155,7 @@ class DocumentRequestUiTest extends TestCase
             $this->assertSame('24.50', $records->firstWhere('document_type', 'tor')->fee);
             $this->assertFalse($records->firstWhere('document_type', 'tor')->is_paid);
             $this->assertTrue($records->firstWhere('document_type', 'certification')->paymentNotRequired());
-            $this->post(route('portal.documents.store'), ['documents' => [
+            $this->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [
                 ['document_type' => 'tor', 'copies' => 11, 'payment_method' => 'walk_in'],
             ]])->assertSessionHasErrors('documents.0.copies');
         }
@@ -165,7 +192,7 @@ class DocumentRequestUiTest extends TestCase
         Setting::set('gcash_qr_path', 'qr.png');
         Storage::disk('local')->put('qr.png', 'qr');
         $this->actingAs($this->makeUserWithRole('student'))
-            ->from(route('portal.documents.create'))->post(route('portal.documents.store'), ['documents' => [
+            ->from(route('portal.documents.create'))->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [
                 1 => ['document_type' => 'diploma', 'copies' => 1, 'payment_method' => 'gcash_qr'],
             ]])->assertSessionHasErrors(['documents.1.reference_number', 'documents.1.proof_of_payment']);
         $this->get(route('portal.documents.create'))->assertOk()

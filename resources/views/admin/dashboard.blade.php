@@ -173,7 +173,7 @@
                     <div>
                         <div  class="u-text-sm-bold">{{ $appt->user->name }}</div>
                         <div  class="u-text-xs-secondary">
-                            {{ ucfirst($appt->document_type) }} •
+                            {{ $appt->service?->name ?? 'Registrar consultation' }} •
                             {{ \Carbon\Carbon::parse($appt->slot->start_time)->format('h:i A') }}
                         </div>
                     </div>
@@ -225,6 +225,14 @@
 @section('js')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Chart === 'undefined') {
+        document.querySelectorAll('#enrollmentChart, #paymentChart').forEach(function (canvas) {
+            const message = document.createElement('p');
+            message.textContent = 'Chart unavailable. Summary figures remain available on this page.';
+            canvas.replaceWith(message);
+        });
+        return;
+    }
 
     const chartTheme = getDtcChartTheme();
 
