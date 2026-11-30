@@ -112,6 +112,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         Setting::set('gcash_qr_path', 'gcash/official-qr.png');
 
         $response = $this->actingAs($alumni)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements',
             'document_type' => 'tor',
             'copies' => 2,
             'payment_method' => 'gcash_qr',
@@ -193,6 +194,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         $alumni = $this->makeUserWithRole('alumni');
 
         $this->actingAs($alumni)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements',
             'document_type' => 'tor',
             'copies' => 1,
             'documents' => [['document_type' => 'diploma', 'copies' => 1]],
@@ -200,6 +202,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         ])->assertSessionHasErrors('documents');
 
         $this->actingAs($alumni)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements',
             'documents' => [
                 ['document_type' => 'tor', 'copies' => 1],
                 ['document_type' => 'diploma', 'copies' => 1],
@@ -217,6 +220,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
 
         $this->actingAs($alumni)->from(route('portal.documents.create'))
             ->post(route('portal.documents.store'), [
+                'purpose' => 'Employment requirements',
                 'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'document_type' => 'tor',
                 'copies' => 1,
@@ -238,6 +242,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
 
         $this->actingAs($alumni)->from(route('portal.documents.create'))
             ->post(route('portal.documents.store'), [
+                'purpose' => 'Employment requirements',
                 'document_type' => 'tor',
                 'copies' => 1,
                 'payment_method' => 'gcash_qr',
@@ -623,6 +628,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         $alumni = $this->makeUserWithRole('alumni');
 
         $this->actingAs($alumni)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'document_type' => 'tor',
             'copies' => 1,

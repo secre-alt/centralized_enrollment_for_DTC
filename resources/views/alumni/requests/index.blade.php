@@ -18,8 +18,6 @@
 @php
     $items = method_exists($requests, 'getCollection') ? $requests->getCollection() : collect($requests);
 
-    $stageOf   = ['submitted' => 1, 'processing' => 2, 'ready' => 3, 'released' => 4];
-    $stageName = ['Submitted', 'Assessment', 'Preparing', 'Ready', 'Released'];
     $groupOf   = fn ($request) => $request->status === 'cancelled'
         ? 'cancelled'
         : ($request->status === 'ready' ? 'ready' : ($request->status === 'released' ? 'released' : 'progress'));
@@ -97,7 +95,6 @@
         <ul class="dr-list">
             @foreach ($items as $req)
                 @php
-                    $stage    = $stageOf[$req->status] ?? 0;
                     $paid     = $req->paymentSatisfied();
                     $rejected = $req->payment_status === 'rejected';
                     $collect  = $req->status === 'ready' && $paid;
@@ -105,7 +102,7 @@
                     $bundlePayment = $req->paymentAppointment?->payments->first(fn ($payment) => $payment->is_document_bundle);
                     $cancelled = $req->status === 'cancelled';
                     $schedulePassed = $req->appointment?->scheduleHasPassed() ?? false;
-                    $hasPaymentAction = !$cancelled
+                    $hasPaymentAction = !$cancelled && $req->status !== 'released'
                         && !$req->paymentNotRequired()
                         && !$req->is_paid
                         && (float) $req->fee > 0
@@ -128,16 +125,11 @@
                         @endif
                     </div>
 
-                    @if (! $cancelled)
-                        <ol class="dr-track dr-document-track" aria-label="Document progress: {{ $stageName[$stage] }}">
-                            @foreach ($stageName as $i => $name)
-                                <li class="{{ $i < $stage || ($i === $stage && $req->status === 'released') ? 'is-done' : '' }} {{ $i === $stage ? 'is-current' : '' }}"
-                                    @if ($i === $stage) aria-current="step" @endif>{{ $name }}</li>
-                            @endforeach
-                        </ol>
-                    @else
-                        <p class="dr-step-note">This document request was cancelled and is kept here for your records.</p>
-                    @endif
+                    <div class="dr-request-grid">
+                    <section class="dr-request-panel" aria-labelledby="request-details-{{ $req->id }}">
+                    <h3 id="request-details-{{ $req->id }}">Request details</h3>
+                    <p class="dr-req-purpose">Document: {{ $req->document_label }} &times; {{ $req->copies }}</p>
+                    @if ($cancelled)<p class="dr-step-note">This document request was cancelled and is kept here for your records.</p>@endif
 
                     @if ($req->status === 'ready')
                     <p class="dr-step-note">{{ $paid ? 'Ready for collection at the Registrar during published office hours. Bring a valid ID. No appointment is required.' : 'Prepared; collection is available after payment requirements are satisfied.' }}</p>
@@ -177,9 +169,6 @@
                                 Historical appointment; no new pickup booking is required.
                             </span>
                         </div>
-                        @if (in_array($req->appointment->status, ['pending', 'confirmed'], true))
-                            <button type="button" class="dr-btn dr-btn--ghost dr-btn--sm mt-2" data-toggle="modal" data-target="#registrarContactModal" data-booking-reference="{{ $req->appointment->id }}">Contact Registrar</button>
-                        @endif
                         @if ($req->appointment->documentRequests->count() > 1)
                             @php
                                 $releasedInAppointment = $req->appointment->documentRequests->where('status', 'released')->count();
@@ -199,8 +188,7 @@
                         @endif
                     @endif
 
-                    <details class="dr-request-details">
-                        <summary>Request details</summary>
+                    <div class="dr-request-details">
                         @if ($req->purpose)<p class="dr-req-purpose">Purpose: {{ $req->purpose }}</p>@endif
                         @if ($req->assessment_required)
                             <p>Assessment: {{ ucfirst($req->assessment_status ?? 'pending') }}</p>
@@ -212,7 +200,7 @@
                         <p>Collection: {{ $req->status === 'released' ? 'Collected' : ($collect ? 'Awaiting collection' : ($cancelled ? 'Not available' : 'Awaiting processing or payment')) }}</p>
                         @if ($req->payment_submitted_at)<p>Payment submitted: {{ $req->payment_submitted_at->timezone('Asia/Manila')->format('M j, Y g:i A') }}</p>@endif
                         @if ($paid && $req->verified_at)<p>Payment verified: {{ $req->verified_at->timezone('Asia/Manila')->format('M j, Y g:i A') }}</p>@endif
-                    </details>
+                    </div>
 
                     <div class="dr-pay">
                         <div class="dr-pay-line"><span class="dtc-status-badge is-{{ $payTone[$req->payment_status] ?? 'neutral' }}">{{ $req->paymentNotRequired() ? 'No Payment Required' : ($payLabel[$req->payment_status] ?? ucfirst(str_replace('_', ' ', $req->payment_status))) }}</span></div>
@@ -225,6 +213,10 @@
                         @if ($hasPaymentAction)
                             <div class="dr-actions"><a href="{{ route('portal.payments.document', $req) }}" class="dr-btn dr-btn--primary dr-btn--sm">{{ $paymentActionLabel }}</a></div>
                         @endif
+                    </div>
+                    <button type="button" class="dr-btn dr-btn--ghost dr-btn--sm" data-toggle="modal" data-target="#registrarContactModal" data-document-reference="{{ $req->id }}">Contact Registrar</button>
+                    </section>
+                    @include('alumni.requests._timeline')
                     </div>
                 </li>
             @endforeach
@@ -239,7 +231,7 @@
         @endif
     @endif
 </div>
-@include('portal.partials.registrar-contact')
+@include('portal.partials.registrar-contact', ['documentRequestContact' => true])
 @endsection
 
 @section('css')

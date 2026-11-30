@@ -245,6 +245,7 @@ if (app()->environment('ui-testing')) {
 
     Route::get('/appointments/slots', [RegistrarAppointmentController::class, 'slots'])->name('appointments.slots');
     Route::post('/appointments/slots', [RegistrarAppointmentController::class, 'storeSlot'])->name('appointments.slots.store');
+    Route::delete('/appointments/slots/cleanup', [RegistrarAppointmentController::class, 'cleanupSlots'])->name('appointments.slots.cleanup');
     Route::put('/appointments/slots/{slot}', [RegistrarAppointmentController::class, 'updateSlot'])->name('appointments.slots.update');
     Route::delete('/appointments/slots/{slot}', [RegistrarAppointmentController::class, 'deleteSlot'])->name('appointments.slots.delete');
     Route::put('/appointments/slots/{slot}/status', [RegistrarAppointmentController::class, 'setSlotStatus'])->name('appointments.slots.status');

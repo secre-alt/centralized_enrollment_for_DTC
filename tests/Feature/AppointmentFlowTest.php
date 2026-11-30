@@ -100,6 +100,7 @@ class AppointmentFlowTest extends TestCase
     {
         $student = $this->makeUserWithRole('student');
         $response = $this->actingAs($student)->postJson(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'operation_key' => (string) \Illuminate\Support\Str::uuid(),
             'appointment_slot_id' => $this->makeSlot()->id,
             'documents' => [1 => ['document_type' => 'diploma']], 'payment_method' => 'walk_in',
@@ -111,7 +112,7 @@ class AppointmentFlowTest extends TestCase
     public function test_alumni_can_select_later_document_options_without_selecting_the_first_option(): void
     {
         $owner = $this->makeUserWithRole('alumni');
-        $this->actingAs($owner)->post(route('portal.documents.store'), ['documents' => [1 => ['document_type' => 'diploma', 'copies' => 2], 3 => ['document_type' => 'true_copy', 'copies' => 1]], 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [1 => ['document_type' => 'diploma', 'copies' => 2], 3 => ['document_type' => 'true_copy', 'copies' => 1]], 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $this->assertSame(['diploma', 'true_copy'], DocumentRequest::orderBy('id')->pluck('document_type')->all());
         $this->assertDatabaseCount('appointments', 0);
     }
@@ -151,7 +152,7 @@ class AppointmentFlowTest extends TestCase
     public function student_can_submit_a_walk_in_document_without_an_appointment(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['document_type' => 'transcript', 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'document_type' => 'transcript', 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $document = DocumentRequest::where('user_id', $owner->id)->sole();
         $this->assertSame('tor', $document->document_type);
         $this->assertSame('50.00', $document->fee);
@@ -164,7 +165,7 @@ class AppointmentFlowTest extends TestCase
     public function student_can_submit_multiple_standalone_documents_and_copies(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['documents' => [
+        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'documents' => [
             ['document_type' => 'transcript', 'copies' => 1], ['document_type' => 'diploma', 'copies' => 1], ['document_type' => 'certification', 'copies' => 2]],
             'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $requests = DocumentRequest::where('user_id', $owner->id)->orderBy('id')->get();
@@ -182,6 +183,7 @@ class AppointmentFlowTest extends TestCase
         $slot = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'documents' => [
                 ['document_type' => 'diploma', 'copies' => 1],
@@ -201,6 +203,7 @@ class AppointmentFlowTest extends TestCase
         $slot = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type' => 'diploma',
             'documents' => [['document_type' => 'tor', 'copies' => 1]],
@@ -457,7 +460,7 @@ class AppointmentFlowTest extends TestCase
     {
         $owner = $this->makeUserWithRole('student');
         Setting::set('gcash_qr_path', 'qr.png'); Storage::disk('local')->put('qr.png', 'qr');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['document_type' => 'diploma', 'payment_method' => 'gcash', 'reference_number' => 'ONE', 'proof_of_payment' => $this->fakeProof()])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'document_type' => 'diploma', 'payment_method' => 'gcash', 'reference_number' => 'ONE', 'proof_of_payment' => $this->fakeProof()])->assertSessionHasNoErrors();
         $document = DocumentRequest::sole();
         $this->assertSame('pending_verification', $document->payment_status);
         $this->assertSame('100.00', $document->fee);
@@ -515,6 +518,7 @@ class AppointmentFlowTest extends TestCase
         $slot    = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'transcript',
             'payment_method'      => 'gcash',
@@ -565,6 +569,7 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $response = $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'transcript',
             'payment_method'      => 'walk_in',
@@ -587,6 +592,7 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $response = $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'transcript',
             'payment_method'      => 'walk_in',
@@ -603,6 +609,7 @@ class AppointmentFlowTest extends TestCase
         $slot    = $this->makeSlot();
 
         $this->actingAs($student)->post(route('portal.appointments.store'), [
+            'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'fake_document',
             'payment_method'      => 'walk_in',

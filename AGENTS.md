@@ -16,9 +16,22 @@ This is the existing Danao Technological College Enrollment Management System. P
 - Laravel 9, PHP compatible with `composer.json` (currently `^8.0.2`), MySQL, Blade, AdminLTE and Spatie roles/permissions.
 - Reuse controllers under `app/Http/Controllers`, domain services under `app/Services`, Eloquent models, existing request validation and `routes/web.php` route groups.
 - Reuse shared Blade components, responsive styles, notifications and existing portal navigation. Assets include directly served files in `public/css` and `public/js`; inspect whether a change actually uses Vite before rebuilding.
+- For active, selected and checked UI states, use the applicable shared DTC color token (such as `--dtc-primary` or a local token derived from it) rather than hard-coded page-specific colors. Preserve accessible contrast and verify the rendered state in a focused UI check when practical.
 - Use additive migrations for schema changes. Preserve historical records and avoid guessing ambiguous backfills.
 - Read the configured academic year and semester from existing settings. Preserve the distinction between an enrollment's own term and the currently configured term. Use Asia/Manila for user-facing academic/payment dates, following existing storage conventions.
 - Render untrusted text with escaped Blade expressions or DOM text APIs. Enforce permissions, ownership, eligibility and state transitions on the server; client-side controls are supplementary.
+
+## Confirmation dialogs
+
+- Reuse `<x-dtc.confirm-modal />`, `public/css/confirmation-dialogs.css` and `window.dtcConfirm` in `public/js/dtc-feedback.js` for every confirmation on public pages and authenticated portals. Do not add page-specific confirmation markup, geometry, button sizing or CSS overrides.
+- Keep dialog sizing and actions consistent: the shared component owns the 400px maximum width, 12px radius, 24px padding, equal action columns, 44px minimum action height, narrow-screen stacking, dark-mode treatment and reduced-motion behavior.
+- Use only the supported tones: `neutral`, `success`, `warning`, `danger` and `info` (`informational` remains a legacy alias). Choose the tone for the consequence; keep payment, refund, permanent-deletion and academic warnings explicit.
+- Write titles and action labels in sentence case. Prefer a concise specific primary action such as Delete, Approve, Reject, Submit, Reset, Remove, Verify or Record. Preserve meaningful exceptions where the alternatives clarify the outcome, including Keep appointment / Cancel appointment, Save photo, Mark no-show, Create backup and appointment Confirm.
+- Use a message for the affected record and consequence. Do not repeat the title or replace an action-specific warning with a generic confirmation. Insert dynamic dialog text with the component/controller DOM-text paths, never HTML.
+- Preserve native validation, asynchronous loading, duplicate-submission prevention and failure handling. Promise-returning actions must remain busy until they settle; failures must restore the action and announce the error.
+- Preserve accessible behavior: the dialog needs its existing ARIA labels, focus trap, background inerting, Escape behavior, and focus restoration. A nested confirmation must restore focus to its visible underlying modal or trigger.
+- Reuse the shared preview flow for profile-photo confirmation; cancellation must clear the preview and not upload the photo. Do not reintroduce a separate avatar confirmation modal.
+- When changing confirmation behavior or styling, update the source inventory and run the relevant checks: `node tests/browser/confirmation-inventory.cjs`, `node tests/browser/portal-modals.cjs`, `node tests/browser/confirmation-dialogs.cjs`, relevant `node --test tests/js/*.test.cjs`, and role browser checks when a real portal flow is affected. Do not claim cross-role consistency without browser evidence for the changed scope.
 
 ## References
 

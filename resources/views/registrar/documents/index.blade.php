@@ -320,45 +320,7 @@
     @php
         $nextStatus = ['submitted' => 'processing', 'processing' => 'ready'][$req->status];
     @endphp
-    <div class="modal fade" id="statusModal{{ $req->id }}" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <form method="POST" action="{{ route('registrar.documents.status', $req) }}">
-                    @csrf
-                    <input type="hidden" name="operation_key" value="{{ (string) \Illuminate\Support\Str::uuid() }}">
-                    <input type="hidden" name="status" value="{{ $nextStatus }}">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Update Request Status</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
-                    </div>
-                    <div class="modal-body">
-                        <p style="font-size:13px; color:var(--dtc-text-secondary); margin-bottom:16px;">
-                            <strong>{{ $req->user->name }}</strong> —
-                            {{ $req->document_label }}
-                            ({{ $req->copies }} cop{{ $req->copies > 1 ? 'ies' : 'y' }})
-                        </p>
-                        <div class="form-group">
-                            <p class="dq-status-label">Status change</p>
-                            <div class="dq-status-change" aria-label="Status will change from {{ ucfirst($req->status) }} to {{ ucfirst($nextStatus) }}">
-                                <span>{{ ucfirst($req->status) }}</span>
-                                <span class="dq-status-arrow" aria-hidden="true">&rarr;</span>
-                                <strong>{{ ucfirst($nextStatus) }}</strong>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="remarks-{{ $req->id }}">Remarks <span style="color:var(--dtc-text-muted); font-weight:400;">(optional)</span></label>
-                            <textarea id="remarks-{{ $req->id }}" name="remarks" class="form-control" rows="3"
-                                      maxlength="500" placeholder="Notes for the requester">{{ $req->remarks }}</textarea>
-                        </div>
-                    </div>
-                    <div class="modal-footer dtc-balanced-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Mark as {{ ucfirst($nextStatus) }}</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+    @include('registrar.documents._status')
     @endif
 @endforeach
 

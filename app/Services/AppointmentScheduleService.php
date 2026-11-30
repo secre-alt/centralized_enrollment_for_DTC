@@ -31,6 +31,22 @@ class AppointmentScheduleService
             })->when($lock, fn ($query) => $query->lockForUpdate())->exists();
     }
 
+    public function withSlotChanges(callable $operation)
+    {
+        $lock = Cache::lock('appointment-slot-changes', 300);
+        if (! $lock->get()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'slot' => 'Another slot change is in progress. Try again shortly.',
+            ]);
+        }
+
+        try {
+            return DB::transaction($operation, 3);
+        } finally {
+            $lock->release();
+        }
+    }
+
     public function generate(?Carbon $from = null): int
     {
         $schedule = $this->schedule();
@@ -40,7 +56,7 @@ class AppointmentScheduleService
         $created = 0;
         $fromDate = $from->toDateString();
         $throughDate = $through->toDateString();
-        $lock = Cache::lock('appointment-slot-generation', 300);
+        $lock = Cache::lock('appointment-slot-changes', 300);
         if (! $lock->get()) return 0;
         try {
         DB::transaction(function () use ($schedule, $from, $through, $fromDate, $throughDate, &$created) {

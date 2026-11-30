@@ -35,6 +35,11 @@ class DocumentRequestController extends Controller
         }
         \App\Support\ListDateRange::apply($query, $filters, 'document_requests.created_at');
         $requests = $query->latest()->get();
+        $statusTimes = AuditLog::where('action', 'document_request.status_changed')
+            ->whereIn('metadata->document_request_id', $requests->pluck('id'))
+            ->orderBy('id')->get(['metadata', 'created_at'])
+            ->groupBy('metadata.document_request_id')
+            ->map(fn ($events) => $events->keyBy('metadata.new_status')->map->created_at);
 
         $totalRequests  = $requests->count();
         $readyRequests  = $requests->filter(fn ($item) => $item->status === 'ready' && $item->paymentSatisfied())->count();
@@ -49,7 +54,7 @@ class DocumentRequestController extends Controller
             ->whereIn('transaction_key', $receiptKeys)->get()->filter(fn ($record) => $history->receiptEligible($record))->keyBy('transaction_key');
 
         return view('alumni.requests.index', compact(
-            'requests', 'totalRequests', 'readyRequests',
+            'requests', 'statusTimes', 'totalRequests', 'readyRequests',
             'releasedDocs', 'totalFees', 'receipts'
         ));
     }
@@ -96,7 +101,7 @@ class DocumentRequestController extends Controller
             'documents.*.reference_number' => ['nullable', 'string', 'max:100'],
             'documents.*.proof_of_payment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'mimetypes:image/jpeg,image/png,application/pdf', 'max:5120'],
             'payment_method'      => ['nullable', 'in:walk_in,gcash_qr'],
-            'purpose'             => ['nullable', 'string', 'max:500'],
+            'purpose'             => ['required', 'string', 'max:500'],
             'reference_number'    => ['nullable', 'string', 'max:100'],
             'proof_of_payment'    => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'mimetypes:image/jpeg,image/png,application/pdf', 'max:5120'],
         ], [], [
@@ -131,7 +136,7 @@ class DocumentRequestController extends Controller
             'documents.*.payment_method' => ['nullable', 'in:walk_in,gcash,gcash_qr'],
             'documents.*.reference_number' => ['nullable', 'string', 'max:100'],
             'documents.*.proof_of_payment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'mimetypes:image/jpeg,image/png,application/pdf', 'max:5120'],
-            'purpose'             => ['nullable', 'string', 'max:500'],
+            'purpose'             => ['required', 'string', 'max:500'],
             'payment_method'      => ['nullable', 'in:walk_in,gcash'],
             'reference_number'    => ['nullable', 'string', 'max:100'],
             'proof_of_payment'    => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'mimetypes:image/jpeg,image/png,application/pdf', 'max:5120'],

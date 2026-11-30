@@ -6,7 +6,9 @@
             form.elements.requirements_notes.required = !complete;
             form.elements.fee_confirmed.required = complete;
         }
-        form.elements.assessment_status.addEventListener('change', sync);
+        form.querySelectorAll('[name="assessment_status"]').forEach(function (input) {
+            input.addEventListener('change', sync);
+        });
         sync();
     });
     if (window.jQuery) {

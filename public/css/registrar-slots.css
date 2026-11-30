@@ -42,4 +42,5 @@
 @media(max-width:575.98px) {
     .dtc-slots-page .dtc-slot-add-form { grid-template-columns:minmax(0,1fr); gap:12px; }
     .dtc-slots-page .dtc-slot-add-submit { justify-self:stretch; }
+    #editSlotModal .modal-dialog { height:calc(100% - 24px); }
 }

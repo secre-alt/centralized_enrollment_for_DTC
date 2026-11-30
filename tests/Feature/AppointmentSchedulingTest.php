@@ -93,12 +93,17 @@ class AppointmentSchedulingTest extends TestCase
     public function test_registrar_can_open_schedule_and_slot_management_pages(): void
     {
         $registrar = $this->makeUserWithRole('registrar');
-        $this->actingAs($registrar)->get(route('registrar.appointments.schedule'))->assertOk()->assertSee('Recurring schedule');
+        $schedulePage = $this->actingAs($registrar)->get(route('registrar.appointments.schedule'))->assertOk()
+            ->assertSee('Recurring schedule')->assertSee('Office hours')->assertSee('Review and confirm')
+            ->assertSee('data-table-rows-options', false)->assertDontSee('data-fixed-placement="true"', false);
+        $this->get(route('registrar.appointments.schedule', ['per_page' => 20]))->assertOk()
+            ->assertViewHas('closures', fn ($closures) => $closures->perPage() === 20);
         $page = $this->actingAs($registrar)->get(route('registrar.appointments.slots'))->assertOk()
             ->assertSee('Manage Appointment Slots')->assertSee('No slots yet.')
             ->assertSee('dtc-slot-add-form', false)->assertDontSee('addSlotModal');
         $directory = storage_path('framework/testing');
         if (! is_dir($directory)) mkdir($directory, 0755, true);
+        file_put_contents($directory.'/registrar-office-schedule.html', $schedulePage->getContent());
         file_put_contents($directory.'/registrar-slots-empty.html', $page->getContent());
     }
 

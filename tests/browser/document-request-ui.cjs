@@ -26,6 +26,8 @@ const css = ['dtc-theme.css', 'document-request-flow.css', 'booking-create.css']
             assert.match(await page.locator('[data-document-summary]').textContent(), /36.75/);
             await page.locator('.dr-document-choice').nth(2).click();
             assert.match(await page.locator('[data-document-summary]').textContent(), /No payment required/);
+            assert.equal(await page.locator('#document-purpose').evaluate(el => el.validity.valueMissing), true);
+            await page.locator('#document-purpose').evaluate(el => { el.value = 'Employment requirements'; });
             await page.evaluate(() => {
                 const form = document.querySelector('form');
                 const data = new FormData(form);

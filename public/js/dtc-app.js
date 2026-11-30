@@ -26,15 +26,16 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
     if (!window.jQuery) return;
     window.jQuery(document).on('show.bs.modal', '[data-registrar-contact]', function (event) {
-        const id = event.relatedTarget && event.relatedTarget.getAttribute('data-booking-reference');
+        const documentId = event.relatedTarget && event.relatedTarget.getAttribute('data-document-reference');
+        const id = documentId || (event.relatedTarget && event.relatedTarget.getAttribute('data-booking-reference'));
         if (!id || !/^\d+$/.test(id)) { event.preventDefault(); return; }
-        const reference = 'Appointment #' + id;
+        const reference = documentId ? 'Document request D-' + id : 'Appointment #' + id;
         this.querySelector('[data-contact-reference]').textContent = reference;
         this.querySelector('[data-contact-copy]').setAttribute('data-copy-value', reference);
         const emailLink = this.querySelector('[data-contact-email]');
         if (emailLink) {
             emailLink.href = 'mailto:' + encodeURIComponent(this.getAttribute('data-email'))
-                + '?subject=' + encodeURIComponent('Pickup rescheduling — ' + reference);
+                + '?subject=' + encodeURIComponent((documentId ? 'Document request inquiry — ' : 'Pickup rescheduling — ') + reference);
         }
     });
 });

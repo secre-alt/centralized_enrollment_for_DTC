@@ -318,16 +318,20 @@ body.dtc-dark .rg-rejection-panel textarea.dtc-form-control { width:100%; min-he
 .rg-documents .dq-row-actions > .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin:0; padding:8px 12px; font-size:13px; white-space:nowrap; }
 .rg-documents .dq-row-actions > .dq-sub { flex-basis:100%; }
 
-.dq-assessment .modal-content > form { display:flex; flex-direction:column; min-height:0; max-height:calc(100vh - 3.5rem); }
-.dq-assessment .modal-body { min-height:0; overflow-y:auto; font-size:14px; line-height:1.6; }
-.dq-assessment .modal-header, .dq-assessment .modal-footer { flex-shrink:0; }
+.dq-document-dialog .modal-content > form { display:flex; flex-direction:column; min-height:0; max-height:calc(100vh - 3.5rem); }
+.dq-document-dialog .modal-body { min-height:0; overflow-y:auto; font-size:14px; line-height:1.6; }
+.dq-document-dialog .modal-header, .dq-document-dialog .modal-footer { flex-shrink:0; }
 @media(max-width:575.98px) {
-    .dq-assessment .modal-content > form { max-height:calc(100vh - 24px); }
+    .dq-document-dialog .modal-content > form { max-height:calc(100vh - 24px); }
 }
-.dq-status-label { margin-bottom:8px; font-size:12px; font-weight:600; }
-.dq-status-change { display:flex; align-items:center; gap:10px; min-height:44px; padding:10px 12px; border:1px solid var(--dtc-border); border-radius:8px; background:var(--dtc-surface); color:var(--dtc-text-secondary); }
+.dq-status-change { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--dtc-text-secondary); font-size:13px; }
 .dq-status-change strong { color:var(--dtc-text); }
-.dq-status-arrow { color:var(--dtc-text-muted); }
+.dq-document-dialog .dq-document-note { padding:12px; margin-bottom:20px; border:1px solid var(--dtc-border); border-radius:6px; background:var(--dtc-surface-soft); color:var(--dtc-text-secondary); font-size:13px; }
+.dq-document-dialog .dq-document-note strong { display:block; margin-bottom:6px; color:var(--dtc-text); }
+.dq-assessment-choices { padding:0; border:0; }
+.dq-assessment-choices label { display:flex; align-items:baseline; gap:8px; margin-bottom:10px; font-weight:400; cursor:pointer; }
+.dq-document-dialog input:is([type="radio"], [type="checkbox"]) { accent-color:var(--dtc-primary); }
+.dq-document-dialog .modal-footer { justify-content:flex-start; }
 
 /* Physical handover stays in the request list. */
 .dq-release .modal-title { font-size:18px; font-weight:600; }

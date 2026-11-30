@@ -52,7 +52,7 @@ class DocumentRequestRemediationTest extends TestCase
         Setting::set('document_fee_tor', '0');
         $owner = $this->makeUserWithRole('alumni');
         $slot = $this->slot();
-        $this->actingAs($owner)->post(route('portal.documents.store'), ['document_type' => 'tor', 'copies' => 2, 'appointment_slot_id' => $slot->id])
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'document_type' => 'tor', 'copies' => 2, 'appointment_slot_id' => $slot->id])
             ->assertRedirect(route('portal.documents.index'))->assertSessionHasNoErrors();
         $document = DocumentRequest::where('user_id', $owner->id)->firstOrFail();
         $this->assertTrue($document->paymentNotRequired());
@@ -82,7 +82,7 @@ class DocumentRequestRemediationTest extends TestCase
     {
         Setting::set('document_fee_diploma', '0'); Setting::set('document_fee_certification', '0');
         $owner = $this->makeUserWithRole('student');
-        $payload = ['operation_key' => (string) \Illuminate\Support\Str::uuid(), 'documents' => [1 => ['document_type' => 'diploma', 'copies' => 2], 3 => ['document_type' => 'certification', 'copies' => 3]], 'payment_method' => 'gcash'];
+        $payload = ['purpose' => 'Employment requirements', 'operation_key' => (string) \Illuminate\Support\Str::uuid(), 'documents' => [1 => ['document_type' => 'diploma', 'copies' => 2], 3 => ['document_type' => 'certification', 'copies' => 3]], 'payment_method' => 'gcash'];
         $this->actingAs($owner)->post(route('portal.appointments.store'), $payload)->assertSessionHasNoErrors();
         $this->post(route('portal.appointments.store'), $payload)->assertSessionHasNoErrors();
         $this->assertDatabaseCount('document_workflow_events', 1);
@@ -129,7 +129,7 @@ class DocumentRequestRemediationTest extends TestCase
     {
         Setting::set('document_fee_diploma', '100');
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['appointment_slot_id' => $this->slot()->id,
+        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'appointment_slot_id' => $this->slot()->id,
             'documents' => [['document_type' => 'diploma', 'copies' => 2, 'fee' => 0]], 'payment_method' => 'walk_in',
             'total' => 0, 'fee' => 0, 'is_paid' => true, 'payment_status' => 'verified', 'payment_exempt' => true])->assertSessionHasNoErrors();
         $document = DocumentRequest::where('user_id', $owner->id)->firstOrFail();
@@ -144,7 +144,7 @@ class DocumentRequestRemediationTest extends TestCase
         $owner = $this->makeUserWithRole('student'); $slot = $this->slot();
         foreach (['-1', 'invalid', 'NaN', '0.001'] as $price) {
             Setting::set('document_fee_diploma', $price);
-            $this->actingAs($owner)->post(route('portal.appointments.store'), ['appointment_slot_id' => $slot->id,
+            $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'appointment_slot_id' => $slot->id,
                 'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in'])->assertSessionHasErrors('payment');
         }
         $this->assertSame(0, DocumentRequest::count()); $this->assertSame(0, AppointmentPayment::count());

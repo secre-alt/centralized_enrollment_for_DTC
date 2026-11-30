@@ -164,7 +164,7 @@ body.dtc-dark .dp-picked.has-value::before { color: #93C5FD; }
 .dp--calendar .dp-day { min-height: 44px; padding: 6px 0; border-radius: 2px; }
 .dp--calendar .dp-day-num { font-size: 14px; font-weight: 500; }
 .dp--calendar .dp-day.is-full .dp-day-num { text-decoration: none; opacity: .6; }
-.dp--calendar .dp-day:has(.dp-input:checked), .dp--calendar .dp-time:has(.dp-input:checked) { background: #374151; border-color: #374151; }
+.dp--calendar .dp-day:has(.dp-input:checked), .dp--calendar .dp-time:has(.dp-input:checked) { background: var(--dr-brand); border-color: var(--dr-brand); }
 .dp--calendar .dp-day:has(.dp-input:checked) .dp-day-num { color: #fff; }
 .dp--calendar .dp-day:has(.dp-input:checked)::after { display: none; }
 .dp-calendar-help { margin: 12px 0 0; color: var(--dr-ink-2); font-size: 12px; line-height: 1.5; }

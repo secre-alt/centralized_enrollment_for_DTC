@@ -45,7 +45,7 @@ const css = ['vendor/adminlte/dist/css/adminlte.min.css', 'css/dtc-theme.css', '
                     }), true, 'Add uses the system primary color');
                     if (state === 'empty') await expect(page.locator('.dtc-slot-empty')).toHaveText('No slots yet.');
                     if (state === 'add-errors') {
-                        await expect(page.locator('[role="alert"]')).toBeVisible();
+                        await expect(page.locator('[role="alert"]:visible')).toBeVisible();
                         await expect(form.locator('[name="start_time"]')).toHaveValue('09:00');
                         await expect(form.locator('[name="max_bookings"]')).toHaveValue('0');
                     }
@@ -60,7 +60,8 @@ const css = ['vendor/adminlte/dist/css/adminlte.min.css', 'css/dtc-theme.css', '
                     }
                     if (state === 'populated') {
                         assert.equal(await page.locator('.dtc-slots-table tbody tr').count(), 3);
-                        assert.equal(await page.locator('.dtc-slot-table-actions [data-dtc-confirm]').count(), 6);
+                        assert.equal(await page.locator('.dtc-slot-table-actions [data-dtc-confirm]').count(), 5);
+                        await expect(page.getByText('History retained')).toBeVisible();
                         const trigger = page.locator('.dtc-slot-edit-btn').nth(1);
                         await trigger.click();
                         await expect(page.locator('#editSlotModal')).toBeVisible();
@@ -72,9 +73,18 @@ const css = ['vendor/adminlte/dist/css/adminlte.min.css', 'css/dtc-theme.css', '
                         await expect(page.locator('#edit_max_bookings')).toHaveAttribute('min', '1');
                         assert.match(await page.locator('#edit_max_hint').textContent(), /1 student already booked/);
                         assert.equal(await page.locator('#editSlotForm').getAttribute('action'), await trigger.getAttribute('data-slot-url'));
+                        await page.setViewportSize({ width, height: 540 });
+                        const footer = await page.locator('#editSlotModal .modal-footer').boundingBox();
+                        assert.ok(footer.y >= 0 && footer.y + footer.height <= 540, 'Modal actions fit short screens');
+                        const close = await page.locator('#editSlotModal [aria-label="Close"]').boundingBox();
+                        assert.ok(close.width >= 40 && close.height >= 40, 'Dismiss control remains easy to reach');
+                        await page.locator('#edit_max_bookings').scrollIntoViewIfNeeded();
+                        await expect(page.locator('#edit_max_bookings')).toBeInViewport();
+                        await page.screenshot({ path: path.join(fixtures, `registrar-slot-modal-${width}-${dark ? 'dark' : 'light'}.png`), animations: 'disabled' });
                         await page.locator('#editSlotModal [data-dismiss="modal"]').first().click();
                         await expect(page.locator('#editSlotModal')).toBeHidden();
                         await expect(trigger).toBeFocused();
+                        await page.setViewportSize({ width, height: 1000 });
                     }
                     assert.equal(await form.evaluate(form => form.checkValidity()), false);
                     await form.locator('[name="date"]').fill('2026-10-23');

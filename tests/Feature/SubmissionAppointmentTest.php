@@ -19,17 +19,37 @@ class SubmissionAppointmentTest extends TestCase
         $this->seedRoles();
     }
 
+    public function test_document_purpose_is_required_on_both_submission_routes_for_both_roles(): void
+    {
+        foreach (['student', 'alumni'] as $role) {
+            $owner = $this->makeUserWithRole($role);
+            $this->actingAs($owner)->get(route('portal.documents.create'))->assertOk()
+                ->assertSee('Purpose (required)')
+                ->assertSee('name="purpose" maxlength="500" required', false);
+            foreach (['portal.documents.store', 'portal.appointments.store'] as $route) {
+                $body = ['document_type' => 'diploma', 'copies' => 1, 'payment_method' => 'walk_in'];
+                foreach ([[], ['purpose' => ''], ['purpose' => '   '], ['purpose' => str_repeat('a', 501)]] as $invalid) {
+                    $this->post(route($route), $body + $invalid)->assertSessionHasErrors('purpose');
+                    $this->assertDatabaseCount('document_requests', 0);
+                }
+            }
+        }
+        $this->assertDatabaseCount('document_payment_proofs', 0);
+    }
+
     public function test_both_portals_create_owned_standalone_requests_without_visit_items(): void
     {
         foreach (['student', 'alumni'] as $role) {
             $owner = $this->makeUserWithRole($role);
             $this->actingAs($owner)->post(route($role === 'alumni' ? 'portal.documents.store' : 'portal.appointments.store'), [
+                'purpose' => 'Employment requirements',
                 'documents' => [['document_type' => 'diploma', 'copies' => 2], ['document_type' => 'certification', 'copies' => 1]],
                 'payment_method' => 'walk_in', 'user_id' => 999999, 'pending_claim_appointment_id' => 999999,
             ])->assertSessionHasNoErrors();
             $documents = DocumentRequest::where('user_id', $owner->id)->get();
             $this->assertCount(2, $documents);
             foreach ($documents as $document) {
+                $this->assertSame('Employment requirements', $document->purpose);
                 $this->assertNull($document->appointment_id);
                 $this->assertNull($document->payment_appointment_id);
                 $this->assertNull($document->pending_claim_appointment_id);
@@ -81,6 +101,7 @@ class SubmissionAppointmentTest extends TestCase
             Appointment::factory()->create(['appointment_slot_id' => $slot->id, 'status' => 'confirmed']);
             foreach ([null, 999999, $slot->id] as $slotId) {
                 $this->actingAs($owner)->post(route($role === 'alumni' ? 'portal.documents.store' : 'portal.appointments.store'), [
+                    'purpose' => 'Employment requirements',
                     'appointment_slot_id' => $slotId, 'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in',
                 ])->assertSessionHasNoErrors();
             }

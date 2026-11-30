@@ -69,6 +69,7 @@ function render(selectedSlotId) {
             await page.locator('.dp-time').filter({ has: page.locator('input[value="1"]') }).click();
             assert.match(await page.locator('[data-advising-picked]').textContent(), /9:00 AM to 9:30 AM/);
             assert.equal(await page.locator('form').evaluate(form => form.checkValidity()), true);
+            assert.equal(await page.locator('.dp-time:has(input:checked)').evaluate(slot => getComputedStyle(slot).backgroundColor), 'rgb(15, 76, 219)');
             assert.equal(await page.locator('.dp-day:has(input:checked) .dp-day-num').evaluate(day => getComputedStyle(day).color), 'rgb(255, 255, 255)');
             if (booking) {
                 await page.locator('[data-appointment-next]').click();

@@ -27,6 +27,7 @@ class DocumentAssessmentTest extends TestCase
     {
         $owner = $this->makeUserWithRole($role);
         $this->actingAs($owner)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements',
             'document_type' => 'tor', 'copies' => 2, 'payment_method' => 'walk_in',
             'assessment_status' => 'complete', 'assessment_required' => false, 'assessed_fee' => 0,
         ])->assertRedirect(route('portal.documents.index'))->assertSessionHasNoErrors();

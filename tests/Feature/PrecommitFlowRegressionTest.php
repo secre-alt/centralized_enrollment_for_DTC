@@ -84,7 +84,7 @@ class PrecommitFlowRegressionTest extends TestCase
             ->assertSee('Confirmed')->assertDontSee('class="dr-track"', false)->assertDontSee('Preparing');
         $this->document($student, ['appointment_id' => $appointment->id, 'status' => 'processing']);
         $this->get(route('portal.appointments.index'))->assertOk()->assertDontSee('class="dr-track"', false)->assertSee(route('portal.documents.index'), false);
-        $this->get(route('portal.documents.index'))->assertOk()->assertSee('dr-document-track')->assertSee('Preparing');
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('dr-document-track')->assertSee('Processing');
     }
 
     public function test_retired_pickup_booking_preserves_cancelled_history_and_prevents_duplicates(): void

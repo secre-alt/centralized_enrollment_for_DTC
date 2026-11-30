@@ -24,6 +24,15 @@ const css = ['dtc-theme.css', 'document-request-flow.css', 'dtc-filters.css', 'a
                     await page.addScriptTag({ path: path.join(root, 'public/js/document-request.js') });
                     assert.equal(await page.locator('.dr-req-top > .dtc-status-badge:visible').count(), 6);
                     assert.equal(await page.locator('.dr-document-track li:visible').count(), 30);
+                    assert.equal(await page.locator('.dr-request-grid').first().evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width < 768 ? 1 : 2);
+                    assert.equal(await page.locator('.dr-document-track time').count() > 0, true);
+                    const milestone = page.locator('.dr-document-track .is-done').first();
+                    assert.equal(await milestone.evaluate(el => {
+                        const probe = document.createElement('span'); probe.style.color = 'var(--dtc-primary)'; el.after(probe);
+                        const primary = getComputedStyle(probe).color; probe.remove();
+                        return getComputedStyle(el, '::before').backgroundColor === primary;
+                    }), true, 'Completed milestones use the system primary color');
+                    assert.equal(await milestone.evaluate(el => getComputedStyle(el, '::before').height), '14px', 'Timeline keeps circular markers on mobile');
                     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'History must fit the viewport');
                     await page.locator('[data-filter="ready"]').click();
                     await expect(page.locator('.dr-req:visible')).toHaveCount(4);
@@ -33,6 +42,22 @@ const css = ['dtc-theme.css', 'document-request-flow.css', 'dtc-filters.css', 'a
                     await page.locator('[data-filter="all"]').click();
                     await expect(page.locator('.dr-req:visible')).toHaveCount(6);
                     await page.screenshot({ path: path.join(testing, `document-history-${role}-${width}-${dark ? 'dark' : 'light'}.png`), fullPage: true });
+                    await page.locator('.dr-req').first().screenshot({ path: path.join(testing, `document-timeline-${role}-${width}-${dark ? 'dark' : 'light'}.png`) });
+                    await page.evaluate(source => {
+                        const doc = new DOMParser().parseFromString(source, 'text/html');
+                        document.body.append(doc.querySelector('#registrarContactModal'));
+                    }, source);
+                    for (const file of ['public/vendor/jquery/jquery.min.js', 'public/vendor/bootstrap/js/bootstrap.bundle.min.js']) {
+                        await page.addScriptTag({ path: path.join(root, file) });
+                    }
+                    const app = fs.readFileSync(path.join(root, 'public/js/dtc-app.js'), 'utf8');
+                    await page.addScriptTag({ content: app.slice(0, app.indexOf('const DTC_THEME_KEY')) });
+                    await page.evaluate(() => document.dispatchEvent(new Event('DOMContentLoaded')));
+                    const contact = page.locator('[data-document-reference]').first();
+                    const requestId = await contact.getAttribute('data-document-reference');
+                    await contact.click();
+                    assert.equal(await page.locator('[data-contact-reference]').textContent(), 'Document request D-' + requestId);
+                    assert.equal(await page.locator('[data-contact-copy]').getAttribute('data-copy-value'), 'Document request D-' + requestId);
                     await page.close();
                 }
             }

@@ -24,6 +24,8 @@ const html = execFileSync('php', ['-r', `
     $errors = (new Illuminate\\Support\\ViewErrorBag)->put('default',
         new Illuminate\\Support\\MessageBag(['fee_confirmed'=>'Confirm the saved fee.']));
     echo view('registrar.documents._assessment', compact('document', 'errors'))->render();
+    $document->status = 'submitted';
+    echo view('registrar.documents._status', ['req'=>$document, 'nextStatus'=>'processing'])->render();
 `], { encoding: 'utf8' });
 
 (async () => {
@@ -43,14 +45,14 @@ const html = execFileSync('php', ['-r', `
                 }
                 await page.locator('#assessmentModal13').waitFor({ state: 'visible' });
                 assert.equal(await page.locator('[name="requirements_notes"]').inputValue(), 'Retain these notes');
-                const result = await page.locator('form').evaluate(form => {
+                const result = await page.locator('[data-assessment-form]').evaluate(form => {
                     const notes = form.elements.requirements_notes;
                     const fee = form.elements.fee_confirmed;
                     const completeRequiresFee = !notes.required && fee.required && !form.checkValidity();
                     fee.checked = true;
                     const completeValid = form.checkValidity();
                     form.elements.assessment_status.value = 'incomplete';
-                    form.elements.assessment_status.dispatchEvent(new Event('change'));
+                    form.querySelector('[value="incomplete"]').dispatchEvent(new Event('change'));
                     fee.checked = false;
                     notes.value = '';
                     const incompleteRequiresNotes = notes.required && !fee.required && !form.checkValidity();
@@ -69,6 +71,23 @@ const html = execFileSync('php', ['-r', `
                 for (const [check, passed] of Object.entries(result)) {
                     assert.equal(passed, true, `${viewport.width}x${viewport.height} dark=${dark}: ${check}`);
                 }
+                assert.equal(await page.locator('#assessmentModal13 .modal-footer button').first().textContent(), 'Save assessment');
+                assert.equal(await page.locator('[name="assessment_status"]:checked').inputValue(), 'incomplete');
+                const accent = await page.locator('[name="assessment_status"]').first().evaluate(el => ({
+                    actual: getComputedStyle(el).accentColor,
+                    expected: (() => { const probe = document.createElement('span'); probe.style.color = 'var(--dtc-primary)'; el.after(probe); const color = getComputedStyle(probe).color; probe.remove(); return color; })(),
+                }));
+                assert.equal(accent.actual, accent.expected, 'Selected assessment uses the system primary color');
+                fs.mkdirSync('storage/framework/testing', { recursive: true });
+                await page.screenshot({ path: `storage/framework/testing/document-assessment-${viewport.width}-${dark ? 'dark' : 'light'}.png` });
+                await page.evaluate(() => { window.jQuery('#assessmentModal13').modal('hide'); window.jQuery('#statusModal13').modal('show'); });
+                await page.locator('#statusModal13').waitFor({ state: 'visible' });
+                assert.equal(await page.locator('#statusModal13 .modal-footer button').count(), 2);
+                assert.equal(await page.locator('#statusModal13 .modal-footer button').first().textContent(), 'Mark as processing');
+                assert.ok(await page.locator('#statusModal13').getByText(/Status moves one step/).isVisible());
+                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow');
+                fs.mkdirSync('storage/framework/testing', { recursive: true });
+                await page.screenshot({ path: `storage/framework/testing/document-status-${viewport.width}-${dark ? 'dark' : 'light'}.png` });
                 await page.close();
             }
         }

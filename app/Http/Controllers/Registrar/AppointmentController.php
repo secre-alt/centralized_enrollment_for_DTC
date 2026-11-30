@@ -17,34 +17,47 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Contracts\Encryption\DecryptException;
+use Illuminate\Support\Facades\Crypt;
 
 class AppointmentController extends Controller
 {
     // ── Slot Management ───────────────────────────────────────────────────
 
-    public function slots()
+    public function slots(Request $request)
     {
-        $activeCount = fn ($query) => $query->occupyingCapacity();
-        $slots = AppointmentSlot::withCount(['appointments as appointments_count' => $activeCount])
+        $filters = $request->validate([
+            'period' => ['nullable', 'in:upcoming,past,all'],
+            'from' => ['nullable', 'date_format:Y-m-d', 'required_with:preview_cleanup'],
+            'to' => ['nullable', 'date_format:Y-m-d', 'required_with:preview_cleanup', 'after_or_equal:from'],
+            'preview_cleanup' => ['nullable', 'in:1'],
+        ]);
+        $period = $filters['period'] ?? 'upcoming';
+        $query = AppointmentSlot::query()
+            ->when($period === 'upcoming', fn ($slots) => $slots->notStarted())
+            ->when($period === 'past', fn ($slots) => $slots->past())
+            ->when($filters['from'] ?? null, fn ($slots, $from) => $slots->where('date', '>=', $from))
+            ->when($filters['to'] ?? null, fn ($slots, $to) => $slots->where('date', '<=', $to));
+        $cleanup = null;
+        if ($request->boolean('preview_cleanup')) {
+            $reviewed = (clone $query)->past()->withHistoryProtection()->orderBy('id')->get();
+            $eligible = $reviewed->filter(fn ($slot) => ! $slot->history_count && ! $slot->lifecycle_history_id)->count();
+            $cleanup = ['eligible' => $eligible, 'protected' => $reviewed->count() - $eligible,
+                'token' => Crypt::encryptString(json_encode([$request->user()->id, $filters['from'], $filters['to'], $reviewed->modelKeys()]))];
+        }
+        $slots = $query->withCount(['appointments as appointments_count' => fn ($bookings) => $bookings->occupyingCapacity()])
+            ->withHistoryProtection()
             ->orderBy('date')
             ->orderBy('start_time')
             ->paginate(\App\Support\TablePagination::perPage(10))->withQueryString();
-
-        $allSlots = AppointmentSlot::withCount(['appointments as appointments_count' => $activeCount])->get();
-        $scheduleService = app(\App\Services\AppointmentScheduleService::class);
-        $now = now();
-        $availableCount = $allSlots->filter(fn ($slot) => $slot->isAvailable() && ! $scheduleService->isClosed($slot->date, $slot->start_time, $slot->end_time) && ($slot->date > $now->toDateString() || ($slot->date === $now->toDateString() && $slot->start_time > $now->format('H:i:s'))))->count();
-        $fullCount = $allSlots->filter(fn ($slot) => $slot->status === 'open' && $slot->availableSlots() <= 0)->count();
-        $pastCount = $allSlots->filter(fn ($slot) => $slot->date < $now->toDateString() || ($slot->date === $now->toDateString() && $slot->end_time <= $now->format('H:i:s')))->count();
-
-        $appointmentSchedule = $scheduleService->schedule();
-        return view('registrar.appointments.slots', compact('slots', 'availableCount', 'fullCount', 'pastCount', 'appointmentSchedule'));
+        $appointmentSchedule = app(AppointmentScheduleService::class)->schedule();
+        return view('registrar.appointments.slots', compact('slots', 'period', 'filters', 'cleanup', 'appointmentSchedule'));
     }
 
     public function storeSlot(Request $request)
     {
         $validated = $request->validate([
-            'date'         => ['required', 'date', 'after_or_equal:today'],
+            'date'         => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'start_time'   => ['required', 'date_format:H:i'],
             'end_time'     => ['required', 'date_format:H:i', 'after:start_time'],
             'max_bookings' => ['required', 'integer', 'min:1', 'max:50'],
@@ -57,11 +70,12 @@ class AppointmentController extends Controller
             return back()->withErrors(['date' => 'The Registrar’s Office is closed during this time.'])->withInput();
         }
 
-        if ($this->slotConflicts($validated['date'], $validated['start_time'], $validated['end_time'])) {
-            return back()->withErrors(['start_time' => 'This time overlaps an existing slot.'])->withInput();
-        }
-
-        AppointmentSlot::create($validated);
+        app(AppointmentScheduleService::class)->withSlotChanges(function () use ($validated) {
+            if ($this->slotConflicts($validated['date'], $validated['start_time'], $validated['end_time'])) {
+                throw ValidationException::withMessages(['start_time' => 'This time overlaps an existing slot.']);
+            }
+            AppointmentSlot::create($validated);
+        });
 
         return redirect()->route('registrar.appointments.slots')
             ->with('success', 'Appointment slot added.');
@@ -71,7 +85,7 @@ class AppointmentController extends Controller
     {
         $request->merge(['edit_slot_id' => $slot->id]);
         $validated = $request->validate([
-            'date'         => ['required', 'date', 'after_or_equal:today'],
+            'date'         => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'start_time'   => ['required', 'date_format:H:i'],
             'end_time'     => ['required', 'date_format:H:i', 'after:start_time'],
             'max_bookings' => ['required', 'integer', 'min:1', 'max:50'],
@@ -84,12 +98,12 @@ class AppointmentController extends Controller
             return back()->withErrors(['date' => 'The Registrar’s Office is closed during this time.'])->withInput();
         }
 
-        if ($this->slotConflicts($validated['date'], $validated['start_time'], $validated['end_time'], $slot->id)) {
-            return back()->withErrors(['start_time' => 'This time overlaps an existing slot.'])->withInput();
-        }
-
-        DB::transaction(function () use ($slot, $validated) {
+        app(AppointmentScheduleService::class)->withSlotChanges(function () use ($slot, $validated) {
             $lockedSlot = AppointmentSlot::whereKey($slot->id)->lockForUpdate()->firstOrFail();
+            $this->assertSlotNotStarted($lockedSlot);
+            if ($this->slotConflicts($validated['date'], $validated['start_time'], $validated['end_time'], $slot->id)) {
+                throw ValidationException::withMessages(['start_time' => 'This time overlaps an existing slot.']);
+            }
             $history = Appointment::where('appointment_slot_id', $lockedSlot->id)->orderBy('id')->lockForUpdate()->get();
             $booked = $history->whereIn('status', Appointment::CAPACITY_STATUSES)->count();
             if ($booked > $validated['max_bookings']) {
@@ -100,7 +114,7 @@ class AppointmentController extends Controller
                 throw ValidationException::withMessages(['date' => 'This slot has appointment history. Its date and times cannot change. Create a replacement slot instead.']);
             }
             $lockedSlot->update(array_merge($validated, ['source' => 'manual']));
-        }, 3);
+        });
 
         return redirect()->route('registrar.appointments.slots')
             ->with('success', 'Appointment slot updated.');
@@ -117,7 +131,7 @@ class AppointmentController extends Controller
             return true;
         }, 3);
         if (! $deleted) {
-            return back()->withErrors(['slot' => 'This slot has appointment history and cannot be deleted. Close it instead to preserve records.']);
+            return back()->withErrors(['slot' => 'This slot has appointment history and cannot be deleted. Its records must be retained.']);
         }
 
         return redirect()->route('registrar.appointments.slots')
@@ -129,16 +143,60 @@ class AppointmentController extends Controller
         $data = $request->validate(['status' => ['required', 'in:open,closed']]);
         DB::transaction(function () use ($slot, $data, $request) {
             $lockedSlot = AppointmentSlot::whereKey($slot->id)->lockForUpdate()->firstOrFail();
+            $this->assertSlotNotStarted($lockedSlot);
+            if ($data['status'] === 'open' && app(AppointmentScheduleService::class)->isClosed($lockedSlot->date, $lockedSlot->start_time, $lockedSlot->end_time, true)) {
+                throw ValidationException::withMessages(['slot' => 'An active office closure prevents reopening this slot.']);
+            }
             $lockedSlot->update(['status' => $data['status']]);
             \App\Models\AuditLog::create(['user_id' => Auth::id(), 'action' => 'appointment.slot.status_changed', 'description' => "Changed appointment slot #{$lockedSlot->id} status to {$data['status']}.", 'ip_address' => $request->ip(), 'user_agent' => $request->userAgent()]);
-        });
+        }, 3);
         return back()->with('success', 'Slot status updated. Existing appointment and payment history was preserved.');
+    }
+
+    public function cleanupSlots(Request $request)
+    {
+        $data = $request->validate(['review_token' => ['required', 'string'], 'confirmed' => ['required', 'accepted']]);
+        try {
+            $review = json_decode(Crypt::decryptString($data['review_token']), true);
+        } catch (DecryptException $exception) {
+            throw ValidationException::withMessages(['review_token' => 'Preview the cleanup again before confirming.']);
+        }
+        if (! is_array($review) || count($review) !== 4 || $review[0] !== $request->user()->id || ! is_array($review[3])) {
+            throw ValidationException::withMessages(['review_token' => 'Preview the cleanup again before confirming.']);
+        }
+        [$deleted, $protected] = DB::transaction(function () use ($review, $request) {
+            $slots = AppointmentSlot::whereIn('id', $review[3])->whereBetween('date', [$review[1], $review[2]])
+                ->past()->orderBy('id')->lockForUpdate()->get();
+            $deletedIds = [];
+            $protected = 0;
+            foreach ($slots as $slot) {
+                if ($slot->appointments()->lockForUpdate()->exists() || $slot->hasLifecycleHistory()) {
+                    $protected++;
+                    continue;
+                }
+                $slot->delete();
+                $deletedIds[] = $slot->id;
+            }
+            \App\Models\AuditLog::create(['user_id' => $request->user()->id, 'action' => 'appointment.slots.cleaned',
+                'description' => "Unused past slot cleanup {$review[1]} to {$review[2]}; deleted IDs: ".json_encode($deletedIds)."; protected: {$protected}.",
+                'ip_address' => $request->ip(), 'user_agent' => $request->userAgent()]);
+            return [count($deletedIds), $protected];
+        }, 3);
+        return redirect()->route('registrar.appointments.slots', ['period' => 'past', 'from' => $review[1], 'to' => $review[2]])
+            ->with('success', "Deleted {$deleted} unused past slot(s). Preserved {$protected} slot(s) with appointment history. Slots changed or removed since preview were skipped.");
+    }
+
+    private function assertSlotNotStarted(AppointmentSlot $slot): void
+    {
+        if ($slot->hasStarted()) {
+            throw ValidationException::withMessages(['slot' => 'This slot has already started. Its schedule, capacity and availability are read-only.']);
+        }
     }
 
     private function slotConflicts(string $date, string $start, string $end, ?int $except = null): bool
     {
         return AppointmentSlot::whereDate('date', $date)->when($except, fn ($q) => $q->where('id', '!=', $except))
-            ->where('start_time', '<', $end)->where('end_time', '>', $start)->exists();
+            ->where('start_time', '<', $end)->where('end_time', '>', $start)->lockForUpdate()->exists();
     }
 
     // ── Appointment Requests ──────────────────────────────────────────────
