@@ -1,5 +1,7 @@
 /* Shared cashier payment lists; desktop keeps the existing tables. */
 .cashier-payment-page .dtc-fl { margin-bottom: 16px; }
+.cashier-payment-page .dtc-docpay-guidance { padding:16px 20px; font-size:14px; line-height:1.6; }
+.cashier-payment-page .dtc-docpay-table .dtc-pay-fee { color:var(--dtc-text); }
 .cashier-payment-page .dtc-fl-toolbar { display:flex; align-items:center; gap:8px; }
 .cashier-payment-page .dtc-fl-toolbar .dtc-fl-search { position:relative; flex:1; min-width:0; max-width:none; margin:0; }
 .cashier-payment-page .dtc-pay-search-icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); width:16px; height:16px; pointer-events:none; }

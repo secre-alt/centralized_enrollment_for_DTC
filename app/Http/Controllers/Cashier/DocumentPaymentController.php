@@ -45,7 +45,7 @@ class DocumentPaymentController extends Controller
                 });
             })
             ->latest();
-        if (isset($filters['method'])) $query->where('payment_method', $filters['method']);
+        if (isset($filters['method'])) $query->whereIn('payment_method', $filters['method'] === 'gcash' ? ['gcash', 'gcash_qr'] : ['walk_in', 'cash']);
         if (isset($filters['document_type'])) $query->where('document_type', $filters['document_type']);
         \App\Support\ListDateRange::apply($query, $filters, 'document_requests.created_at');
         $countQuery = clone $query;
@@ -79,12 +79,14 @@ class DocumentPaymentController extends Controller
                     $userQuery->where('name', 'like', '%' . $search . '%')
                         ->orWhere('email', 'like', '%' . $search . '%');
                 })->orWhere('reference_number', 'like', '%' . $search . '%');
+                if (ctype_digit(ltrim($search, '#'))) $query->orWhere('appointment_id', (int) ltrim($search, '#'));
             });
         }
         if ($search !== '') {
             $bundleCountQuery->where(function ($query) use ($search) {
                 $query->whereHas('appointment.user', fn ($users) => $users->where('name', 'like', '%'.$search.'%')->orWhere('email', 'like', '%'.$search.'%'))
                     ->orWhere('reference_number', 'like', '%'.$search.'%');
+                if (ctype_digit(ltrim($search, '#'))) $query->orWhere('appointment_id', (int) ltrim($search, '#'));
             });
         }
         $bundles = $bundlesQuery->latest()->paginate(\App\Support\TablePagination::perPage(10), ['*'], 'bundles_page')->withQueryString();
@@ -116,7 +118,29 @@ class DocumentPaymentController extends Controller
         $documentRequests = $bundlePayment
             ? $documentRequest->paymentAppointment->paymentDocuments()->get()
             : collect([$documentRequest]);
-        return view('cashier.document-payments.show', compact('documentRequest', 'bundlePayment', 'documentRequests'));
+        $receiptTransaction = $this->receiptTransaction($documentRequest);
+        return view('cashier.document-payments.show', compact('documentRequest', 'bundlePayment', 'documentRequests', 'receiptTransaction'));
+    }
+
+    private function receiptTransaction(DocumentRequest $documentRequest): ?object
+    {
+        $bundle = $documentRequest->paymentAppointment?->payments()->where('is_document_bundle', true)->latest()->first();
+        $history = app(\App\Services\TransactionHistory::class);
+        $record = $history->find(Auth::id(), 'cashier', $bundle ? 'A-'.$bundle->id : 'D-'.$documentRequest->id);
+
+        return $record && $history->receiptEligible($record) ? $record : null;
+    }
+
+    public function receipt(DocumentRequest $documentRequest)
+    {
+        $transaction = $this->receiptTransaction($documentRequest);
+        abort_unless($transaction, 404);
+
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('transactions.receipt', [
+            'transaction' => $transaction,
+            'amountCents' => app(\App\Services\TransactionHistory::class)->centavos($transaction->receipt_amount),
+        ])->setPaper('a4')->download('DTC_Receipt_'.$transaction->transaction_key.'.pdf')
+            ->header('Cache-Control', 'private, no-store');
     }
 
     public function viewProof(Request $request, DocumentRequest $documentRequest)

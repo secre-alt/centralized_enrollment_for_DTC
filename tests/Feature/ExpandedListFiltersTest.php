@@ -64,7 +64,7 @@ class ExpandedListFiltersTest extends TestCase
     {
         $cashier = $this->makeUserWithRole('cashier');
         $owner = $this->makeUserWithRole('alumni', ['name' => 'Specific Requester']);
-        $standalone = $this->document($owner, ['payment_method' => 'gcash', 'payment_status' => 'pending_verification']);
+        $standalone = $this->document($owner, ['payment_method' => 'gcash_qr', 'payment_status' => 'pending_verification']);
         $this->document($owner, ['document_type' => 'diploma']);
         $appointment = Appointment::factory()->create(['user_id' => $owner->id]);
         $this->document($owner, ['appointment_id' => $appointment->id]);
@@ -75,6 +75,10 @@ class ExpandedListFiltersTest extends TestCase
         $this->assertSame([$standalone->id], $response->viewData('requests')->pluck('id')->all());
         $this->assertSame([$bundle->id], $response->viewData('bundles')->pluck('id')->all());
         $this->assertSame(2, $response->viewData('counts')['pending_verification']);
+        foreach ([(string) $appointment->id, '#'.$appointment->id] as $search) {
+            $this->get(route('cashier.document-payments.index', ['search' => $search]))->assertOk()
+                ->assertViewHas('bundles', fn ($rows) => $rows->pluck('id')->all() === [$bundle->id]);
+        }
         $this->get(route('cashier.document-payments.index', $params + ['status' => 'verified']))->assertOk()
             ->assertViewHas('requests', fn ($rows) => $rows->isEmpty())
             ->assertViewHas('bundles', fn ($rows) => $rows->isEmpty())

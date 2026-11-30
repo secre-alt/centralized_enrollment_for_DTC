@@ -96,7 +96,7 @@ class DocumentRequestUiTest extends TestCase
         foreach (['cashier', 'admin'] as $role) {
             $this->actingAs($this->makeUserWithRole($role))->get(route('cashier.document-payments.index'))->assertOk()
                 ->assertSee('Document payment review')
-                ->assertSee('Historical appointment bundles retain one payment and receipt.');
+                ->assertSee('Historical bundles keep one payment and receipt.');
         }
     }
 

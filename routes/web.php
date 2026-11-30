@@ -314,6 +314,7 @@ if (app()->environment('ui-testing')) {
 
     Route::get('/document-payments', [CashierDocumentPaymentController::class, 'index'])->name('document-payments.index');
     Route::get('/document-payments/{documentRequest}', [CashierDocumentPaymentController::class, 'show'])->name('document-payments.show');
+    Route::get('/document-payments/{documentRequest}/receipt', [CashierDocumentPaymentController::class, 'receipt'])->name('document-payments.receipt');
     Route::get('/document-payments/{documentRequest}/proof', [CashierDocumentPaymentController::class, 'viewProof'])->name('document-payments.proof');
     Route::get('/document-payments/proofs/{proof}', [CashierDocumentPaymentController::class, 'viewHistoricalProof'])->name('document-payments.proofs.show');
     Route::post('/document-payments/{documentRequest}/verify-walk-in', [CashierDocumentPaymentController::class, 'verifyWalkIn'])->name('document-payments.verify-walk-in');

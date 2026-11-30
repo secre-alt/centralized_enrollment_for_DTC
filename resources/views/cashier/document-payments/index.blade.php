@@ -15,9 +15,9 @@
 @push('js')<script src="{{ asset('js/dtc-filters.js') }}"></script>@endpush
 @section('content')
 <div class="cashier-payment-page">
-<div class="card card-body mb-3">
+<div class="card card-body mb-3 dtc-docpay-guidance">
     <strong>Document payment review</strong>
-    <p class="mb-0">Record received cash or verify GCash against received funds. Registrar assessment, preparation and physical release are separate steps. Historical appointment bundles retain one payment and receipt.</p>
+    <p class="mb-0">Record cash received or verify GCash funds. Registrar assessment and document release are separate. Historical bundles keep one payment and receipt.</p>
 </div>
 @php
     $listFilterCount = collect(['method', 'document_type', 'date_from', 'date_to'])->filter(fn ($key) => request()->filled($key))->count() + ($filter !== 'all' ? 1 : 0);
@@ -62,7 +62,7 @@
     </div>
     <div class="card-body p-0 table-responsive">
         <table class="table dtc-table dtc-docpay-table dtc-docpay-bundle-table mb-0">
-            <thead><tr><th>Requester</th><th>Appointment</th><th>Method</th><th>Documents</th><th>Total</th><th>Payment status</th><th></th></tr></thead>
+            <thead><tr><th>Requester</th><th>Appointment</th><th>Method</th><th>Documents</th><th>Total</th><th>Payment status</th><th><span class="sr-only">Actions</span></th></tr></thead>
             <tbody>
             @foreach ($bundles as $bundle)
                 @php
@@ -82,13 +82,13 @@
                         </div>
                     </td>
                     <td>#{{ $bundle->appointment_id }} · {{ optional($bundle->appointment->slot)->date }}</td>
-                    <td>{{ $bundle->payment_method === 'gcash' ? 'GCash QR' : 'Walk-in' }}</td>
+                    <td>{{ in_array($bundle->payment_method, ['gcash', 'gcash_qr'], true) ? 'GCash' : 'Cash at Cashier' }}</td>
                     <td class="dtc-bundle-document-count">{{ $documentCount }} {{ $documentCount === 1 ? 'document' : 'documents' }}</td>
                     <td class="dtc-pay-fee">₱{{ number_format($bundle->amount, 2) }}</td>
-                    <td><span class="dtc-status-badge is-{{ $bundleTone }}"><span class="dtc-status-dot"></span>{{ $bundleStatus === 'pending_verification' ? 'Pending' : ucfirst($bundleStatus) }}</span></td>
+                    <td><span class="dtc-status-badge is-{{ $bundleTone }}"><span class="dtc-status-dot"></span>{{ ['unpaid' => 'Payment due', 'pending_verification' => 'Under verification', 'verified' => 'Verified', 'rejected' => 'Payment not verified'][$bundleStatus] ?? ucfirst($bundleStatus) }}</span></td>
                     <td>
                         @if ($firstRequest)
-                            <a class="btn btn-sm btn-primary dtc-docpay-action" href="{{ route('cashier.document-payments.show', $firstRequest) }}">{{ $bundleStatus === 'verified' ? 'Details' : ($bundleStatus === 'unpaid' ? 'Record' : 'Review') }}</a>
+                            <a class="btn btn-sm {{ $bundleStatus === 'verified' ? 'btn-secondary' : 'btn-primary' }} dtc-docpay-action" href="{{ route('cashier.document-payments.show', $firstRequest) }}">{{ $bundleStatus === 'verified' ? 'Details' : ($bundleStatus === 'unpaid' ? 'Record' : 'Review') }}</a>
                         @else
                             <span class="u-text-muted">No linked requests</span>
                         @endif
@@ -110,7 +110,7 @@
     <div class="card-body p-0 table-responsive">
 
 <table id="document-payments-table" class="table dtc-table dtc-docpay-table mb-0">
-            <thead><tr><th>Requester</th><th>Document</th><th>Method</th><th>Fee</th><th>Payment status</th><th>Request status</th><th></th></tr></thead>
+            <thead><tr><th>Requester</th><th>Document</th><th>Method</th><th>Fee</th><th>Payment status</th><th>Request status</th><th><span class="sr-only">Actions</span></th></tr></thead>
             <tbody>
             @forelse ($requests as $item)
                 @php $tone = ['unpaid' => 'warning', 'pending_verification' => 'info', 'verified' => 'success', 'rejected' => 'danger'][$item->payment_status] ?? 'neutral'; @endphp
@@ -125,11 +125,11 @@
                         </div>
                     </td>
                     <td>{{ $item->document_label }} <span class="u-text-xs-secondary">× {{ $item->copies }}</span><div class="u-text-xs-secondary">D-{{ $item->id }}</div></td>
-                    <td>{{ $item->payment_method === 'gcash_qr' ? 'GCash' : 'Cash at Cashier' }}</td>
+                    <td>{{ in_array($item->payment_method, ['gcash', 'gcash_qr'], true) ? 'GCash' : 'Cash at Cashier' }}</td>
                     <td class="dtc-pay-fee">₱{{ number_format($item->fee, 2) }}</td>
                     <td><span class="dtc-status-badge is-{{ $tone }}"><span class="dtc-status-dot"></span>{{ ['unpaid' => 'Payment due', 'pending_verification' => 'Under verification', 'verified' => 'Verified', 'rejected' => 'Payment not verified'][$item->payment_status] ?? ucfirst($item->payment_status) }}</span></td>
                     <td>{{ ucfirst($item->status) }}</td>
-                    <td><a class="btn btn-sm btn-primary dtc-docpay-action" href="{{ route('cashier.document-payments.show', $item) }}">{{ $item->payment_status === 'verified' ? 'Details' : ($item->payment_status === 'unpaid' ? 'Record' : 'Review') }}</a></td>
+                    <td><a class="btn btn-sm {{ $item->payment_status === 'verified' ? 'btn-secondary' : 'btn-primary' }} dtc-docpay-action" href="{{ route('cashier.document-payments.show', $item) }}">{{ $item->payment_status === 'verified' ? 'Details' : ($item->payment_status === 'unpaid' ? 'Record' : 'Review') }}</a></td>
                 </tr>
             @empty
                 <tr><td colspan="7" class="text-center py-4 u-text-muted">No document payments match this filter.</td></tr>

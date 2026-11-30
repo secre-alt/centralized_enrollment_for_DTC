@@ -4,10 +4,15 @@ Source inventory captured before implementation and reconciled after consolidati
 
 All active confirmations now use the shared Blade component and stylesheet. The old dashboard photo confirmation maps to the programmatic preview caller below. For dynamic labels, translation keys and defaults, this table preserves the source expression rather than guessing the rendered value. “Cancel” is the default secondary label; appointment cancellation deliberately uses “Keep appointment”.
 
+Document fee payment review adds three declarative confirmations (standalone and bundle forms share these triggers): Record cash payment? / Record (warning), Verify GCash payment? / Verify (warning), and Reject payment? / Reject (danger). Each identifies the request or appointment and its payment consequence. Native form validation runs before opening the shared dialog. The current source scan inventories 48 entry points; the opening count describes the original consolidation snapshot.
+
 The declarative controls also pass through the legacy DELETE handler only after explicit confirmation has marked their form confirmed. The two hidden media-removal forms are runtime-trigger targets, not extra user-facing dialogs. The generic programmatic handlers cover automatic DELETE forms and any legacy data-confirm attribute; their default text remains a fallback for future callers.
 
 | Source | Entry type | Current title | Previous primary label | Current primary label | Secondary label |
 | --- | --- | --- | --- | --- | --- |
+| [resources/views/cashier/document-payments/show.blade.php](../resources/views/cashier/document-payments/show.blade.php) | declarative | Record cash payment? | Record and verify payment | Record | Cancel |
+| [resources/views/cashier/document-payments/show.blade.php](../resources/views/cashier/document-payments/show.blade.php) | declarative | Verify GCash payment? | Confirm funds received | Verify | Cancel |
+| [resources/views/cashier/document-payments/show.blade.php](../resources/views/cashier/document-payments/show.blade.php) | declarative | Reject payment? | Reject and notify requester | Reject | Cancel |
 | [resources/views/admin/programs/index.blade.php:79](../resources/views/admin/programs/index.blade.php#L79) | declarative | Delete program? | Delete Program | Delete | Cancel |
 | [resources/views/admin/programs/partials/subjects-card.blade.php:149](../resources/views/admin/programs/partials/subjects-card.blade.php#L149) | declarative | Remove subject? | Remove Subject | Remove | Cancel |
 | [resources/views/admin/programs/subjects.blade.php:136](../resources/views/admin/programs/subjects.blade.php#L136) | declarative | Remove subject? | Remove Subject | Remove | Cancel |

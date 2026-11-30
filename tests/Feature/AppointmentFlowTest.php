@@ -365,8 +365,8 @@ class AppointmentFlowTest extends TestCase
             ->assertSee('Appointment payments')
             ->assertSee('#' . $appointment->id)
             ->assertSee('Review')
-            ->assertSee('GCash QR')
-            ->assertSee('Pending')
+            ->assertSee('GCash')
+            ->assertSee('Under verification')
             ->assertSee('dtc-bundle-requester')
             ->assertSee('2 documents');
         $this->get(route('cashier.document-payments.show', $documentRequest))
@@ -498,8 +498,8 @@ class AppointmentFlowTest extends TestCase
             ->get(route('cashier.document-payments.show', $documentRequest))
             ->assertOk()
             ->assertSee('The uploaded proof file is unavailable.')
-            ->assertSee('Reject and notify requester')
-            ->assertDontSee('Confirm funds received');
+            ->assertSee('Reject payment')
+            ->assertDontSee('data-dtc-confirm-title="Verify GCash payment?"', false);
 
         $this->post(route('cashier.document-payments.bundles.verify', $payment), [
             'amount_received' => '100.00',

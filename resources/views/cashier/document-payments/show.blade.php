@@ -18,7 +18,7 @@
     $tone      = ['unpaid' => 'warning', 'pending_verification' => 'info', 'verified' => 'success', 'rejected' => 'danger'][$bundleStatus] ?? 'neutral';
     $statusTxt = ['unpaid' => 'Payment due', 'pending_verification' => 'Under verification', 'verified' => 'Verified', 'rejected' => 'Payment not verified'][$bundleStatus] ?? ucwords(str_replace('_', ' ', $bundleStatus));
     $isGcash   = $isBundle ? $bundlePayment->payment_method === 'gcash' : $dr->payment_method === 'gcash_qr';
-    $methodTxt = $isGcash ? 'GCash QR' : 'Walk-in';
+    $methodTxt = $isGcash ? 'GCash' : 'Cash at Cashier';
     $canWalkIn = $isBundle
         ? $bundleStatus === 'unpaid'
         : ! $dr->is_paid && $dr->payment_status === 'unpaid' && ! $isGcash;
@@ -123,6 +123,10 @@
                     <dt>Receipt / reference</dt>
                     <dd>{{ $isBundle ? $bundlePayment->receipt_no : $dr->receipt_no }}</dd>
                 @endif
+                @if($receiptTransaction ?? null)
+                    <dt>Receipt PDF</dt>
+                    <dd><a class="btn btn-secondary" href="{{ route('cashier.document-payments.receipt', $dr) }}">Download PDF</a></dd>
+                @endif
                 @if ($dr->verified_at)
                     <dt>Verified</dt>
                     <dd>{{ $dr->verified_at->format('M d, Y · g:i A') }}@if($dr->verifier)<span class="dpr-sub">by {{ $dr->verifier->name }}</span>@endif</dd>
@@ -158,7 +162,7 @@
                         <label for="walkin-receipt">Official receipt / reference</label>
                         <input id="walkin-receipt" class="form-control" name="receipt_no" maxlength="100" required>
                     </div>
-                    <button class="btn btn-primary dpr-action-btn" type="submit">Record and verify payment</button>
+                    <button class="btn btn-primary dpr-action-btn" type="submit" data-loading-text="Processing…" data-dtc-confirm data-dtc-confirm-title="Record cash payment?" data-dtc-confirm-message="Record received cash for {{ $isBundle ? 'appointment #'.$bundlePayment->appointment_id : 'request #'.$dr->id }} and mark the payment verified. Confirm the amount and official receipt before continuing." data-dtc-confirm-ok="Record" data-dtc-confirm-tone="warning">Record payment</button>
                 </form>
             </div>
 
@@ -192,7 +196,7 @@
                         <label for="gcash-receipt">Official receipt / reference <span class="u-text-muted" style="font-weight:400;">(optional)</span></label>
                         <input id="gcash-receipt" class="form-control" name="receipt_no" maxlength="100">
                     </div>
-                    <button class="btn btn-success dpr-action-btn" type="submit">Confirm funds received</button>
+                    <button class="btn btn-success dpr-action-btn" type="submit" data-loading-text="Processing…" data-dtc-confirm data-dtc-confirm-title="Verify GCash payment?" data-dtc-confirm-message="Verify funds received for {{ $isBundle ? 'appointment #'.$bundlePayment->appointment_id : 'request #'.$dr->id }}. Confirm the actual GCash funds and entered amount; a screenshot alone is not proof of received funds." data-dtc-confirm-ok="Verify" data-dtc-confirm-tone="warning">Verify payment</button>
                 </form>
                 @endif
 
@@ -203,7 +207,7 @@
                             <label for="gcash-reason">Reason (the requester will be notified)</label>
                             <textarea id="gcash-reason" class="form-control" name="rejection_reason" maxlength="500" rows="3" required></textarea>
                         </div>
-                        <button class="btn btn-outline-danger dpr-action-btn" type="submit">Reject and notify requester</button>
+                        <button class="btn btn-outline-danger dpr-action-btn" type="submit" data-loading-text="Processing…" data-dtc-confirm data-dtc-confirm-title="Reject payment?" data-dtc-confirm-message="Reject the payment claim for {{ $isBundle ? 'appointment #'.$bundlePayment->appointment_id : 'request #'.$dr->id }} and notify the requester with the entered reason. This does not issue a refund." data-dtc-confirm-ok="Reject" data-dtc-confirm-tone="danger">Reject payment</button>
                     </form>
                 </details>
             </div>
