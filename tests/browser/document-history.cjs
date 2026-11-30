@@ -33,6 +33,12 @@ const css = ['dtc-theme.css', 'document-request-flow.css', 'dtc-filters.css', 'a
                         return getComputedStyle(el, '::before').backgroundColor === primary;
                     }), true, 'Completed milestones use the system primary color');
                     assert.equal(await milestone.evaluate(el => getComputedStyle(el, '::before').height), '14px', 'Timeline keeps circular markers on mobile');
+                    const actions = await page.locator('.dr-request-actions').first().locator('.dr-btn').evaluateAll(buttons => buttons.map(button => {
+                        const box = button.getBoundingClientRect();
+                        return { width: box.width, height: box.height };
+                    }));
+                    assert.equal(actions.length, 2);
+                    assert.ok(actions.every(box => Math.abs(box.width - actions[0].width) < 1 && box.height >= 44), 'Request actions have equal widths and accessible heights');
                     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'History must fit the viewport');
                     await page.locator('[data-filter="ready"]').click();
                     await expect(page.locator('.dr-req:visible')).toHaveCount(4);

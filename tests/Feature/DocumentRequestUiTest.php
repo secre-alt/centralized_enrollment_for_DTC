@@ -30,7 +30,8 @@ class DocumentRequestUiTest extends TestCase
                     ->forceFill(['created_at' => $record->id === $document->id ? '2026-11-01 00:30:00' : '2030-01-01 00:00:00'])->save();
             }
             $this->actingAs($owner)->get(route('portal.documents.index'))->assertOk()
-                ->assertSee('Nov 1, 2026 8:30 AM')
+                ->assertSee('Nov 1, 2026 12:30 AM')
+                ->assertSee('2026-11-01T00:30:00+08:00', false)
                 ->assertSee('Date not recorded')
                 ->assertSee('No payment action needed')
                 ->assertSee('&lt;script&gt;privatePurpose()&lt;/script&gt;', false)
