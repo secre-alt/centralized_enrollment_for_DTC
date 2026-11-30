@@ -27,10 +27,7 @@
                 <p>The Registrar approved your cancellation request. Your application record remains on file.</p>
             </header>
         @else
-            <header class="application-success-hero is-compact">
-                <p class="application-success-eyebrow">Admissions application</p>
-                <h1>Your application</h1>
-            </header>
+            <h1 class="visually-hidden">Your application</h1>
         @endif
 
         <section class="application-reference-card" aria-labelledby="application-reference-title">
@@ -38,7 +35,7 @@
             <div class="application-reference-value">{{ $application->reference_no }}</div>
             <div class="application-reference-footer">
                 <p>Copy this number, then enter it with your email on the status page.</p>
-                <div class="application-reference-actions">
+                <div class="application-reference-actions u-gap-8">
                     <button type="button" class="application-copy-reference" data-reference-copy="{{ $application->reference_no }}">
                         <i data-lucide="copy" aria-hidden="true"></i><span>Copy reference</span>
                     </button>
@@ -93,8 +90,10 @@
             </section>
 
             <aside class="application-next-steps" aria-labelledby="application-next-steps-title">
-                <div class="application-success-card-icon"><i data-lucide="list-checks" aria-hidden="true"></i></div>
-                <h2 id="application-next-steps-title">What happens next</h2>
+                <div class="application-success-card-heading">
+                    <div class="application-success-card-icon"><i data-lucide="list-checks" aria-hidden="true"></i></div>
+                    <h2 id="application-next-steps-title">What happens next</h2>
+                </div>
                 @if($application->status === 'cancelled')
                     <p>Your application will not proceed to enrollment. Contact the Registrar if you need guidance about applying again.</p>
                 @else
@@ -142,7 +141,7 @@
             <div><h2 id="screening-notice-title">Preliminary screening only</h2><p>Uploaded documents support preliminary screening. Original or physical documents are still required for Registrar verification before official enrollment.</p></div>
         </section>
 
-        <div class="application-success-actions">
+        <div class="application-success-actions u-gap-8">
             <a href="{{ route('public.application.status.form') }}" class="application-success-button application-success-button--primary"><i data-lucide="search" aria-hidden="true"></i> Check application status</a>
             <a href="{{ route('public.application.create') }}" class="application-success-button application-success-button--secondary"><i data-lucide="plus" aria-hidden="true"></i> Submit another application</a>
             <a href="{{ route('password.activation.request') }}" class="application-success-button application-success-button--secondary">Request account activation link</a>
