@@ -2,6 +2,10 @@
 
 The Registrar and Admin role group can manage academic-only student/alumni records at `/registrar/students` and upload CSV files at `/registrar/imports`. Academic records do not create, activate, or link portal accounts. Existing linked profiles remain linked; existing records are matched by student number and skipped rather than overwritten.
 
+## Record detail layout
+
+The existing record detail page shows academic details beside portal-account status on desktop and stacks them on mobile. The header includes the record name/number and Edit record / Back to records actions. Enrollment and document-request histories remain visible with explicit empty messages. History tables reuse shared status badges and responsive table styling. Existing provisioning, invitation confirmations and Registrar/Admin access rules are retained.
+
 ## Import format and limits
 
 The import center provides header-only CSV templates. Student rows use `Student ID no., First Name, Middle Name, Last Name, Suffix, Email, Program, Year Level, School Year`. Alumni rows use `Student ID no., First Name, Middle Name, Last Name, Suffix, Email, Program Completed, Graduation Year, Graduation Date`. Student ID no. and first/last names are required. Program must exactly identify one existing program when provided. School year is `YYYY-YYYY`; graduation date is `YYYY-MM-DD`.

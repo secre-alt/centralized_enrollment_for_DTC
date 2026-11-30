@@ -3,23 +3,6 @@
 
 @section('title', 'Academic Record')
 
-@section('content_header')
-    <div class="ar-page-heading academic-record-heading">
-        <div>
-            <h1>Academic Record</h1>
-            <p>Record {{ $record->student_number }}</p>
-        </div>
-        <a class="btn btn-primary" href="{{ route('registrar.students.edit', $record) }}">Edit Record</a>
-    </div>
-@endsection
-
-@push('css')
-<link rel="stylesheet" href="{{ asset('css/registrar-workspace.css') }}">
-<link rel="stylesheet" href="{{ asset('css/academic-record-show.css') }}">
-@endpush
-@section('content')
-<div class="registrar-workspace academic-record-page">
-
     @php
         $fullName = trim(implode(' ', array_filter([
             $record->first_name,
@@ -41,6 +24,28 @@
         ];
     @endphp
 
+
+@section('content_header')
+    <div class="ar-page-heading academic-record-heading">
+        <div>
+            <h1>{{ $fullName ?: ($record->user->name ?? 'Academic record') }}</h1>
+            <p>Academic record &middot; {{ $record->student_number }}</p>
+        </div>
+        <div class="record-heading-actions">
+            <a class="btn btn-primary" href="{{ route('registrar.students.edit', $record) }}">Edit record</a>
+            <a class="btn btn-outline-secondary record-back" href="{{ route('registrar.students.index', ['type' => $record->academic_status === 'alumni' ? 'alumni' : 'students']) }}">Back to records</a>
+        </div>
+    </div>
+@endsection
+
+@push('css')
+<link rel="stylesheet" href="{{ asset('css/registrar-workspace.css') }}">
+<link rel="stylesheet" href="{{ asset('css/academic-record-show.css') }}">
+@endpush
+@section('content')
+<div class="registrar-workspace academic-record-page">
+
+
     <section class="card ar-record-card" aria-label="Student academic details">
         <div class="card-body">
             @if (session('success'))<div class="record-notice record-notice-success" role="status">{{ session('success') }}</div>@endif
@@ -51,6 +56,23 @@
                 $invite = $record->portalInvitation;
                 $portalState = ! $linkedUser ? 'No portal account' : ($linkedUser->status === 'locked' ? 'Disabled' : ($linkedUser->email_verified_at ? ucfirst($linkedUser->status) : ($invite ? ucfirst(str_replace('_', ' ', $invite->status)) : 'Account pending')));
             @endphp
+            <div class="record-overview">
+            <section class="record-information" aria-labelledby="record-information-heading">
+                <div class="record-person">
+                    <div>
+                        <h2 id="record-information-heading">Academic details</h2>
+                    </div>
+                    <span class="record-academic-status is-{{ \Illuminate\Support\Str::slug($record->academic_status) }}">{{ ucfirst($record->academic_status) }}</span>
+                </div>
+            <dl class="ar-record-grid">
+                @foreach ($details as $label => $value)
+                    <div class="ar-record-field ar-record-field--{{ \Illuminate\Support\Str::slug($label) }}">
+                        <dt>{{ $label }}</dt>
+                        <dd>{{ $value }}</dd>
+                    </div>
+                @endforeach
+            </dl>
+            </section>
             <section class="record-portal" aria-labelledby="portal-account-heading">
                 <div class="record-account-heading">
                     <span class="record-account-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
@@ -79,66 +101,51 @@
                 @endif
                 </div>
             </section>
-            <section class="record-information" aria-labelledby="record-information-heading">
-                <div class="record-person">
-                    <div>
-                        <h2 id="record-information-heading">{{ $fullName ?: ($record->user->name ?? 'Not recorded') }}</h2>
-                        <p>Academic details</p>
-                    </div>
-                    <span class="record-academic-status is-{{ \Illuminate\Support\Str::slug($record->academic_status) }}">{{ ucfirst($record->academic_status) }}</span>
-                </div>
-            <dl class="ar-record-grid">
-                @foreach ($details as $label => $value)
-                    <div class="ar-record-field ar-record-field--{{ \Illuminate\Support\Str::slug($label) }}">
-                        <dt>{{ $label }}</dt>
-                        <dd>{{ $value }}</dd>
-                    </div>
-                @endforeach
-            </dl>
-            </section>
+            </div>
 
-            @if ($enrollments->isNotEmpty())
+
                 <section class="ar-history-section">
                     <h2>Enrollment History</h2>
                     <div class="table-responsive">
 <table id="registrar-table-1" class="rg-record-table dtc-mobile-records table table-sm ar-history-table">
                             <thead><tr><th>School Year</th><th>Semester</th><th>Program</th><th>Status</th></tr></thead>
                             <tbody>
-                                @foreach ($enrollments as $enrollment)
+                                @forelse ($enrollments as $enrollment)
                                     <tr>
                                         <td data-reg-label="School Year" data-mobile-label="School Year">{{ $enrollment->school_year }}</td>
                                         <td data-reg-label="Semester" data-mobile-label="Semester">{{ ucfirst($enrollment->semester) }}</td>
                                         <td data-reg-label="Program" data-mobile-label="Program">{{ $enrollment->program->name ?? '—' }}</td>
-                                        <td data-reg-label="Status" data-mobile-label="Status">{{ ucfirst($enrollment->status) }}</td>
+                                        <td data-reg-label="Status" data-mobile-label="Status"><x-dtc.status-badge :status="$enrollment->status" /></td>
                                     </tr>
-                                @endforeach
+                                @empty
+                                    <tr><td colspan="4" class="record-history-empty">No enrollments yet.</td></tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
                 </section>
-            @endif
 
-            @if ($documentRequests->isNotEmpty())
                 <section class="ar-history-section">
                     <h2>Certificate and Document Requests</h2>
                     <div class="table-responsive">
 <table id="registrar-table-2" class="rg-record-table dtc-mobile-records table table-sm ar-history-table">
                             <thead><tr><th>Document</th><th>Requested</th><th>Status</th></tr></thead>
                             <tbody>
-                                @foreach ($documentRequests as $documentRequest)
+                                @forelse ($documentRequests as $documentRequest)
                                     <tr>
                                         <td data-reg-label="Document" data-mobile-label="Document">{{ $documentRequest->document_label }}</td>
                                         <td data-reg-label="Requested" data-mobile-label="Requested">{{ $documentRequest->created_at->format('M j, Y') }}</td>
-                                        <td data-reg-label="Status" data-mobile-label="Status">{{ ucfirst($documentRequest->status) }}</td>
+                                        <td data-reg-label="Status" data-mobile-label="Status"><x-dtc.status-badge :status="$documentRequest->status" /></td>
                                     </tr>
-                                @endforeach
+                                @empty
+                                    <tr><td colspan="3" class="record-history-empty">No document requests yet.</td></tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
                 </section>
-            @endif
 
-            <a class="btn btn-outline-secondary record-back" href="{{ route('registrar.students.index', ['type' => $record->academic_status === 'alumni' ? 'alumni' : 'students']) }}">Back to records</a>
+
         </div>
     </section>
 

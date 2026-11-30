@@ -31,6 +31,37 @@ class AcademicRecordManagementTest extends TestCase
             'academic_status' => 'active', 'email' => 'ana@example.test', 'enrolled_ay' => '2025-2026'];
     }
 
+    public function test_record_overview_and_histories_render_for_both_staff_roles(): void
+    {
+        foreach (['registrar', 'admin'] as $role) {
+            $record = StudentProfile::create(array_replace($this->recordPayload(), ['student_number' => 'LAYOUT-'.$role]));
+            $this->actingAs($this->staff($role));
+            $empty = $this->get(route('registrar.students.show', $record))->assertOk()
+                ->assertSee('Ana Santos')->assertSee('No portal account')
+                ->assertSee('No enrollments yet.')->assertSee('No document requests yet.');
+            $directory = storage_path('framework/testing');
+            if (! is_dir($directory)) mkdir($directory, 0755, true);
+            file_put_contents($directory.'/academic-record-'.$role.'-empty.html', $empty->getContent());
+            $owner = $this->makeUserWithRole('student');
+            $record->update(['user_id' => $owner->id]);
+            Enrollment::factory()->create(['user_id' => $owner->id, 'status' => 'approved']);
+            \App\Models\DocumentRequest::create(['user_id' => $owner->id, 'document_type' => 'certification',
+                'copies' => 1, 'fee' => 0, 'status' => 'submitted']);
+            $populated = $this->get(route('registrar.students.show', $record))->assertOk()
+                ->assertSee('Approved')->assertSee('Certification')->assertSee('Submitted')
+                ->assertDontSee('No enrollments yet.')->assertDontSee('No document requests yet.');
+            file_put_contents($directory.'/academic-record-'.$role.'-populated.html', $populated->getContent());
+        }
+    }
+
+    public function test_record_details_are_denied_to_non_academic_staff_and_requesters(): void
+    {
+        $record = StudentProfile::create($this->recordPayload());
+        foreach (['cashier', 'student', 'alumni', 'new_applicant'] as $role) {
+            $this->actingAs($this->makeUserWithRole($role))->get(route('registrar.students.show', $record))->assertForbidden();
+        }
+    }
+
     public function test_school_year_order_is_enforced_on_creation_and_update(): void
     {
         $this->actingAs($this->staff('registrar'));

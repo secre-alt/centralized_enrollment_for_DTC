@@ -1,4 +1,22 @@
 .academic-record-page { max-width: 1080px; margin: 0 auto; }
+.record-overview { display:grid; grid-template-columns:minmax(0, 3fr) minmax(280px, 2fr); align-items:start; gap:20px; }
+.record-overview > section { min-width:0; margin-bottom:0; border-radius:8px; }
+.record-overview .record-portal { grid-template-columns:minmax(0, 1fr); }
+.record-overview .record-account-state { justify-self:start; white-space:normal; }
+.record-heading-actions { display:flex; flex-shrink:0; gap:10px; }
+.content-wrapper .academic-record-heading .record-heading-actions .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 14px; border-radius:8px; font-size:12px; white-space:normal; box-shadow:none; }
+.academic-record-heading .record-back { border:1px solid var(--dtc-border); background:var(--dtc-surface); color:var(--dtc-text-secondary); }
+.academic-record-heading > div:first-child { min-width:0; }
+.academic-record-heading h1 { overflow-wrap:anywhere; }
+.academic-record-page .ar-history-section { padding:20px; border:1px solid var(--dtc-border); border-radius:8px; background:var(--dtc-surface); }
+.academic-record-page .ar-history-section h2 { margin:0 0 16px; font-size:15px; font-weight:600; color:var(--dtc-text); }
+.academic-record-page .record-history-empty { padding:24px 12px; text-align:center; color:var(--dtc-text-secondary); }
+@media(max-width:767.98px) {
+    .record-overview { grid-template-columns:minmax(0, 1fr); gap:16px; }
+    .content-wrapper .content-header .academic-record-heading { flex-direction:column; align-items:stretch !important; gap:16px; }
+    .record-heading-actions { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .academic-record-page .ar-history-section { padding:16px; }
+}
 .content-wrapper .content-header .academic-record-heading { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center !important; }
 .content-wrapper .academic-record-heading > .btn { width: auto; min-height: 44px; padding: 10px 18px; border-radius: 9px; box-shadow: none; font-size: 12px; }
 .academic-record-page .ar-record-card { border: 0; background: transparent; box-shadow: none; }
@@ -34,9 +52,9 @@
 .record-notice { padding: 12px 16px; margin-bottom: 16px; border: 1px solid var(--dtc-border); border-left: 3px solid var(--dtc-primary); border-radius: 8px; background: var(--dtc-surface); color: var(--dtc-text); font-size: 12px; line-height: 1.7; }
 .record-notice-error { border-left-color: var(--dtc-danger); }
 .academic-record-page .record-back { min-height: 44px; padding: 10px 16px; border: 1px solid var(--dtc-border); border-radius: 8px; color: var(--dtc-text-secondary); font-size: 12px; }
-.academic-record-page .btn:focus-visible { outline: 2px solid var(--dtc-primary); outline-offset: 3px; }
+.academic-record-page .btn:focus-visible, .academic-record-heading .btn:focus-visible { outline: 2px solid var(--dtc-primary); outline-offset: 3px; }
 @media (max-width: 575.98px) {
-    .content-wrapper .content-header .academic-record-heading { flex-direction: row; align-items: center !important; }
+    .content-wrapper .content-header .academic-record-heading { flex-direction: column; align-items: stretch !important; }
     .content-wrapper .content-header .academic-record-heading h1 { font-size:19px; line-height:1.25; }
     .content-wrapper .content-header .academic-record-heading p { font-size:12px; }
     .content-wrapper .content-header .academic-record-heading > .btn { flex:0 0 auto; min-height:40px; padding:8px 12px; }
