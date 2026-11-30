@@ -6,7 +6,7 @@
 @section('title', 'Backup & Restore')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:12px;">
+    <div class="dtc-page-header">
         <div>
             <h4 class="mb-0 font-weight-bold u-text">Backup &amp; Restore</h4>
             <nav aria-label="breadcrumb">
@@ -24,17 +24,17 @@
 
 
 
-<div class="row admin-records-page backup-page">
+<div class="admin-records-page backup-page">
 
     {{-- ── Create Backup & Restore ───────────────────────────────────────── --}}
-    <div class="col-lg-4 mb-3 order-1">
+    <div class="backup-tools">
 
-        <div class="card mb-3">
+        <div class="card">
             <div class="card-body backup-action-card">
                 <div class="backup-action-icon">
                     <i data-lucide="database"></i>
                 </div>
-                <h5 class="backup-action-title">Create Backup</h5>
+                <h2 class="backup-action-title">Create backup</h2>
                 <p class="backup-action-text">
                     Download a full database copy as a <code>.sql</code> file.
 
@@ -59,7 +59,7 @@
         <div class="card">
             <div class="card-header font-weight-bold u-text">
                 <i data-lucide="upload" class="mr-2" style="color:var(--dtc-warning);"></i>
-                Restore from Backup
+                Offline recovery
             </div>
             <div class="card-body">
                 <div class="backup-warning">
@@ -73,13 +73,13 @@
 
     </div>
 
-    {{-- ── Backup History ───────────────────────────────────────── --}}
-    <div class="col-lg-8 mb-3 order-2">
+    {{-- ── Backup history ───────────────────────────────────────── --}}
+    <div class="backup-history">
         <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center flex-wrap" style="gap:8px;">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap u-gap-8">
                 <span class="font-weight-bold u-text">
                     <i data-lucide="history" class="mr-2 u-link"></i>
-                    Backup History
+                    Backup history
                 </span>
                 <span class="u-text-secondary-sm">
                     {{ $backups->count() }} backup{{ $backups->count() !== 1 ? 's' : '' }}
@@ -115,7 +115,7 @@
                         </span>
 
                         {{-- Actions --}}
-                        <div class="backup-row-actions">
+                        <div class="backup-row-actions u-gap-8">
                             @if($backup->status === 'completed')
                             <a href="{{ route('admin.settings.backup.download', $backup) }}"
                                class="backup-btn backup-btn-download" aria-label="Download {{ $backup->filename }}">

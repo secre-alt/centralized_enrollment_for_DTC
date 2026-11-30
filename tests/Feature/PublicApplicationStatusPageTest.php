@@ -149,7 +149,7 @@ class PublicApplicationStatusPageTest extends TestCase
             ->assertSee('Application not approved')
             ->assertSee('Review the stated admission decision.')
             ->assertSee('contact the Registrar')
-            ->assertSee('This page does not offer an appeal or resubmission process.');
+            ->assertSee('Review the Registrar remarks. You may submit a new application once the issues are addressed, or contact the Registrar with your reference number.');
     }
 
     public function test_approved_application_does_not_claim_enrollment_is_complete_without_real_records(): void

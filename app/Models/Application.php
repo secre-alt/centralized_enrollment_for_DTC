@@ -478,7 +478,7 @@ class Application extends Model
             'under_review' => 'Your application is being reviewed. Monitor this status and follow any instructions from the Registrar.',
             'revision_required' => 'Review the Registrar remarks. If the requested correction is your email address, update it below and verify the new address. Contact the Registrar for other corrections.',
             'approved' => $this->approvedApplicationNextStep($enrollment),
-            'rejected' => 'Review the Registrar remarks and contact the Registrar using your reference number if you need clarification. This page does not offer an appeal or resubmission process.',
+            'rejected' => 'Review the Registrar remarks. You may submit a new application once the issues are addressed, or contact the Registrar with your reference number.',
             'cancelled' => 'This application is cancelled and cannot proceed to enrollment. Contact the Registrar if you need guidance about applying again.',
             default => 'Contact the Registrar and provide your application reference number for guidance.',
         };

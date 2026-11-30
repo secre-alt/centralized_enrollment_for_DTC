@@ -4,7 +4,7 @@
 @section('title', 'Audit Logs')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:12px;">
+    <div class="dtc-page-header">
         <div>
             <h4 class="mb-0 font-weight-bold u-text">Audit Logs</h4>
             <nav aria-label="breadcrumb">
@@ -28,8 +28,8 @@
 @endpush
 
 @section('content')
-<div class="row admin-records-page">
-    <div class="col-12">
+<div class="admin-records-page audit-page">
+    <div>
 
         {{-- Filters --}}
         @php
@@ -87,8 +87,8 @@
 
         {{-- Logs Table --}}
         <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span class="font-weight-bold u-text">Activity History</span>
+            <div class="card-header d-flex justify-content-between align-items-center u-gap-8">
+                <h2 class="admin-records-title">Activity history</h2>
                 <span class="u-text-secondary-sm">{{ $logs->total() }} total</span>
             </div>
 
