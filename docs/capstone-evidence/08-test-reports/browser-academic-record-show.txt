@@ -1,0 +1,1 @@
+PASS: system alignment, record overview, empty/populated histories and actions across 32 role/viewport/theme cases.

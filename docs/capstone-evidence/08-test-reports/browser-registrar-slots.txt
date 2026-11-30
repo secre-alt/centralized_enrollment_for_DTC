@@ -1,0 +1,1 @@
+Passed: inline add, native validation, table actions, edit restoration/focus, primary colors and responsive light/dark layouts (24 cases).

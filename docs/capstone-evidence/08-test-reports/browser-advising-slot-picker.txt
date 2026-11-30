@@ -1,0 +1,2 @@
+Reschedule and current selection: calendar months, unavailable dates, day switching, required time, summary and responsive light/dark layouts passed
+Booking steps and restored selection: calendar months, unavailable dates, day switching, required time, summary and responsive light/dark layouts passed

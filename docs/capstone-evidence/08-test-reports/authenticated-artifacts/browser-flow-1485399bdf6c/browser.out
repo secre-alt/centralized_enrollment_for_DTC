@@ -1,0 +1,7 @@
+PASS: admin confirmation checks
+PASS: registrar confirmation checks
+PASS: cashier confirmation checks
+PASS: student confirmation checks
+PASS: alumni confirmation checks
+PASS: new_applicant confirmation checks
+PASS: 84 actual dialog/theme/viewport checks across six authenticated roles and public admission. No destructive confirmation was submitted. Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/browser-flow-1485399bdf6c

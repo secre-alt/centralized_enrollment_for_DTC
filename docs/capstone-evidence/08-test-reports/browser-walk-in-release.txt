@@ -1,0 +1,1 @@
+Edge rendered walk-in form: payment controls, exact selection, command identity and required physical confirmation passed.

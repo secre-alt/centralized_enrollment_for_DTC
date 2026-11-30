@@ -1,0 +1,1 @@
+PASS: full-shell page/column alignment, protected fields, return links and footer clearance at four widths in light/dark mode.

@@ -1,0 +1,1 @@
+Passed: document table stays readable without a pickup column at 320, 390, 767 and 1280px.

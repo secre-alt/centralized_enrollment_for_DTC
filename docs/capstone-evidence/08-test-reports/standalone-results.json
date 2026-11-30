@@ -1,0 +1,198 @@
+[
+  {
+    "script": "confirmation-inventory",
+    "started_at": "2026-11-30T06:26:47.697Z",
+    "duration_ms": 941,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "portal-modals",
+    "started_at": "2026-11-30T06:26:48.643Z",
+    "duration_ms": 9596,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "confirmation-dialogs",
+    "started_at": "2026-11-30T06:26:58.242Z",
+    "duration_ms": 57680,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "enrollment-revision",
+    "started_at": "2026-11-30T06:27:55.926Z",
+    "duration_ms": 3751,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "local-icons",
+    "started_at": "2026-11-30T06:27:59.679Z",
+    "duration_ms": 3718,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "pdf-downloads",
+    "started_at": "2026-11-30T06:28:03.398Z",
+    "duration_ms": 3837,
+    "status": 1,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "academic-record-show",
+    "started_at": "2026-11-30T06:28:07.236Z",
+    "duration_ms": 29330,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "academic-record-edit",
+    "started_at": "2026-11-30T06:28:36.567Z",
+    "duration_ms": 15755,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "document-assessment",
+    "started_at": "2026-11-30T06:28:52.326Z",
+    "duration_ms": 9187,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "document-payment-review",
+    "started_at": "2026-11-30T06:29:01.515Z",
+    "duration_ms": 32017,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "document-release-modal",
+    "started_at": "2026-11-30T06:29:33.537Z",
+    "duration_ms": 14844,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "walk-in-release",
+    "started_at": "2026-11-30T06:29:48.383Z",
+    "duration_ms": 3954,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "advising-slot-picker",
+    "started_at": "2026-11-30T06:29:52.338Z",
+    "duration_ms": 6171,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "registrar-slots",
+    "started_at": "2026-11-30T06:29:58.510Z",
+    "duration_ms": 29912,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "standalone-review-layout",
+    "started_at": "2026-11-30T06:30:28.424Z",
+    "duration_ms": 21112,
+    "status": 0,
+    "kind": "standalone fixture/source check; not authenticated acceptance"
+  },
+  {
+    "script": "document-history",
+    "started_at": "2026-11-30T06:50:33.889Z",
+    "duration_ms": 24747,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "document-picker",
+    "started_at": "2026-11-30T06:50:58.645Z",
+    "duration_ms": 23334,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "document-request-ui",
+    "started_at": "2026-11-30T06:51:21.982Z",
+    "duration_ms": 5541,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "list-filters",
+    "started_at": "2026-11-30T06:51:27.524Z",
+    "duration_ms": 5349,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "page-container-layout",
+    "started_at": "2026-11-30T06:51:32.874Z",
+    "duration_ms": 22049,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "promotion-review",
+    "started_at": "2026-11-30T06:51:54.926Z",
+    "duration_ms": 21257,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "registrar-document-cards",
+    "started_at": "2026-11-30T06:52:16.186Z",
+    "duration_ms": 5823,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "registrar-office-schedule",
+    "started_at": "2026-11-30T06:52:22.010Z",
+    "duration_ms": 195,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "registrar-record-filters",
+    "started_at": "2026-11-30T06:52:22.215Z",
+    "duration_ms": 22036,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "registrar-schedule-layout",
+    "started_at": "2026-11-30T06:52:44.256Z",
+    "duration_ms": 12471,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "timetables",
+    "started_at": "2026-11-30T06:52:56.732Z",
+    "duration_ms": 4617,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "toast-countdown",
+    "started_at": "2026-11-30T06:53:01.351Z",
+    "duration_ms": 6551,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  },
+  {
+    "script": "toasts",
+    "started_at": "2026-11-30T06:53:07.903Z",
+    "duration_ms": 2906,
+    "status": 0,
+    "kind": "standalone fixture/source; not authenticated acceptance"
+  }
+]

@@ -1,0 +1,3 @@
+Edge rendered form: 1280px light passed.
+Edge rendered form: 390px light passed.
+Edge rendered form: 390px dark passed.

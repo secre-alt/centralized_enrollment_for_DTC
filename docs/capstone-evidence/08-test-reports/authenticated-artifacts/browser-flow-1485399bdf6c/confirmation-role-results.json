@@ -1,0 +1,1223 @@
+{
+  "results": [
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "light",
+      "width": 1366
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "photo-preview",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "registrar",
+      "name": "logout",
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "role": "registrar",
+      "name": "logout",
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "role": "registrar",
+      "name": "logout",
+      "theme": "light",
+      "width": 1366
+    },
+    {
+      "role": "registrar",
+      "name": "logout",
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "role": "registrar",
+      "name": "logout",
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "role": "registrar",
+      "name": "logout",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "registrar",
+      "name": "start-review",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 514.171875
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 514.171875
+        }
+      ],
+      "title": "Start review?",
+      "label": "Start"
+    },
+    {
+      "role": "registrar",
+      "name": "start-review",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        }
+      ],
+      "title": "Start review?",
+      "label": "Start"
+    },
+    {
+      "role": "registrar",
+      "name": "start-review",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        }
+      ],
+      "title": "Start review?",
+      "label": "Start"
+    },
+    {
+      "role": "registrar",
+      "name": "start-review",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 514.171875
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 514.171875
+        }
+      ],
+      "title": "Start review?",
+      "label": "Start"
+    },
+    {
+      "role": "registrar",
+      "name": "start-review",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        }
+      ],
+      "title": "Start review?",
+      "label": "Start"
+    },
+    {
+      "role": "registrar",
+      "name": "start-review",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 514.171875
+        }
+      ],
+      "title": "Start review?",
+      "label": "Start"
+    },
+    {
+      "role": "registrar",
+      "name": "confirm-appointment",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Confirm appointment?",
+      "label": "Confirm"
+    },
+    {
+      "role": "registrar",
+      "name": "confirm-appointment",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Confirm appointment?",
+      "label": "Confirm"
+    },
+    {
+      "role": "registrar",
+      "name": "confirm-appointment",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Confirm appointment?",
+      "label": "Confirm"
+    },
+    {
+      "role": "registrar",
+      "name": "confirm-appointment",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Confirm appointment?",
+      "label": "Confirm"
+    },
+    {
+      "role": "registrar",
+      "name": "confirm-appointment",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Confirm appointment?",
+      "label": "Confirm"
+    },
+    {
+      "role": "registrar",
+      "name": "confirm-appointment",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Confirm appointment?",
+      "label": "Confirm"
+    },
+    {
+      "role": "registrar",
+      "name": "photo-preview",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "cashier",
+      "name": "logout",
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "role": "cashier",
+      "name": "logout",
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "role": "cashier",
+      "name": "logout",
+      "theme": "light",
+      "width": 1366
+    },
+    {
+      "role": "cashier",
+      "name": "logout",
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "role": "cashier",
+      "name": "logout",
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "role": "cashier",
+      "name": "logout",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment-nested",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment-nested",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment-nested",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment-nested",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 536.5625
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment-nested",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "record-payment-nested",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 525.375
+        }
+      ],
+      "title": "Confirm cash payment?",
+      "label": "Record"
+    },
+    {
+      "role": "cashier",
+      "name": "photo-preview",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "student",
+      "name": "logout",
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "role": "student",
+      "name": "logout",
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "role": "student",
+      "name": "logout",
+      "theme": "light",
+      "width": 1366
+    },
+    {
+      "role": "student",
+      "name": "logout",
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "role": "student",
+      "name": "logout",
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "role": "student",
+      "name": "logout",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "student",
+      "name": "cancel-appointment",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 62,
+          "top": 493.984375
+        },
+        {
+          "width": 150,
+          "height": 62,
+          "top": 493.984375
+        }
+      ],
+      "title": "Cancel appointment?",
+      "label": "Cancel appointment"
+    },
+    {
+      "role": "student",
+      "name": "cancel-appointment",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        },
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        }
+      ],
+      "title": "Cancel appointment?",
+      "label": "Cancel appointment"
+    },
+    {
+      "role": "student",
+      "name": "cancel-appointment",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        },
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        }
+      ],
+      "title": "Cancel appointment?",
+      "label": "Cancel appointment"
+    },
+    {
+      "role": "student",
+      "name": "cancel-appointment",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 62,
+          "top": 493.984375
+        },
+        {
+          "width": 150,
+          "height": 62,
+          "top": 493.984375
+        }
+      ],
+      "title": "Cancel appointment?",
+      "label": "Cancel appointment"
+    },
+    {
+      "role": "student",
+      "name": "cancel-appointment",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        },
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        }
+      ],
+      "title": "Cancel appointment?",
+      "label": "Cancel appointment"
+    },
+    {
+      "role": "student",
+      "name": "cancel-appointment",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        },
+        {
+          "width": 171,
+          "height": 62,
+          "top": 493.984375
+        }
+      ],
+      "title": "Cancel appointment?",
+      "label": "Cancel appointment"
+    },
+    {
+      "role": "student",
+      "name": "photo-preview",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "alumni",
+      "name": "logout",
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "role": "alumni",
+      "name": "logout",
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "role": "alumni",
+      "name": "logout",
+      "theme": "light",
+      "width": 1366
+    },
+    {
+      "role": "alumni",
+      "name": "logout",
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "role": "alumni",
+      "name": "logout",
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "role": "alumni",
+      "name": "logout",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "alumni",
+      "name": "photo-preview",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "new_applicant",
+      "name": "logout",
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "role": "new_applicant",
+      "name": "logout",
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "role": "new_applicant",
+      "name": "logout",
+      "theme": "light",
+      "width": 1366
+    },
+    {
+      "role": "new_applicant",
+      "name": "logout",
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "role": "new_applicant",
+      "name": "logout",
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "role": "new_applicant",
+      "name": "logout",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "new_applicant",
+      "name": "photo-preview",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "public",
+      "name": "submit-application",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Submit application?",
+      "label": "Submit"
+    },
+    {
+      "role": "public",
+      "name": "submit-application",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Submit application?",
+      "label": "Submit"
+    },
+    {
+      "role": "public",
+      "name": "submit-application",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Submit application?",
+      "label": "Submit"
+    },
+    {
+      "role": "public",
+      "name": "submit-application",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Submit application?",
+      "label": "Submit"
+    },
+    {
+      "role": "public",
+      "name": "submit-application",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Submit application?",
+      "label": "Submit"
+    },
+    {
+      "role": "public",
+      "name": "submit-application",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Submit application?",
+      "label": "Submit"
+    }
+  ],
+  "errors": []
+}

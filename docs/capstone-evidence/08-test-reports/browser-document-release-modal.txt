@@ -1,0 +1,1 @@
+Passed: release modal, preselection, eligibility, counts, confirmation, cancel/reset and repeat submission (4 viewport/theme cases).

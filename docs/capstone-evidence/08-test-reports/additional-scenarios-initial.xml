@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\CapstoneAdditionalScenariosTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\capstone-tools\CapstoneAdditionalScenariosTest.php" tests="4" assertions="26" errors="0" failures="2" skipped="0" time="12.996848">
+    <testcase name="test_missing_document_purpose_creates_no_request" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\capstone-tools\CapstoneAdditionalScenariosTest.php" line="23" class="Tests\Feature\CapstoneAdditionalScenariosTest" classname="Tests.Feature.CapstoneAdditionalScenariosTest" assertions="6" time="11.566102"/>
+    <testcase name="test_admin_dashboard_counts_and_student_boundary" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\capstone-tools\CapstoneAdditionalScenariosTest.php" line="32" class="Tests\Feature\CapstoneAdditionalScenariosTest" classname="Tests.Feature.CapstoneAdditionalScenariosTest" assertions="11" time="1.192704"/>
+    <testcase name="test_student_cannot_modify_academic_record" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\capstone-tools\CapstoneAdditionalScenariosTest.php" line="46" class="Tests\Feature\CapstoneAdditionalScenariosTest" classname="Tests.Feature.CapstoneAdditionalScenariosTest" assertions="4" time="0.106467">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\CapstoneAdditionalScenariosTest::test_student_cannot_modify_academic_record&#13;
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
++    'id' =&gt; 1,
++    'user_id' =&gt; null,
+     'student_number' =&gt; 'CAPSTONE-ONLY-01',
++    'lrn' =&gt; null,
++    'admission_type' =&gt; 'new_student',
++    'gender' =&gt; null,
++    'birthdate' =&gt; null,
++    'phone' =&gt; null,
++    'address' =&gt; null,
++    'program_id' =&gt; null,
++    'enrolled_ay' =&gt; null,
++    'graduation_year' =&gt; null,
++    'created_at' =&gt; '2026-11-30 14:52:37',
++    'updated_at' =&gt; '2026-11-30 14:52:37',
+     'first_name' =&gt; 'Ari',
++    'middle_name' =&gt; null,
+     'last_name' =&gt; 'Reyes',
++    'suffix' =&gt; null,
++    'email' =&gt; null,
++    'year_level' =&gt; null,
+     'academic_status' =&gt; 'active',
+-    'updated_at' =&gt; '2026-11-30 14:52:37',
+-    'created_at' =&gt; '2026-11-30 14:52:37',
+-    'id' =&gt; 1,
++    'graduation_date' =&gt; null,
+ ]
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\capstone-tools\CapstoneAdditionalScenariosTest.php:52</failure>
+    </testcase>
+    <testcase name="test_foreign_document_payment_details_are_private" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\capstone-tools\CapstoneAdditionalScenariosTest.php" line="55" class="Tests\Feature\CapstoneAdditionalScenariosTest" classname="Tests.Feature.CapstoneAdditionalScenariosTest" assertions="5" time="0.131575">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\CapstoneAdditionalScenariosTest::test_foreign_document_payment_details_are_private&#13;
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
++    'id' =&gt; 1,
+     'user_id' =&gt; 6,
++    'appointment_id' =&gt; null,
+     'document_type' =&gt; 'certification',
+     'copies' =&gt; 1,
+     'purpose' =&gt; 'Synthetic capstone evidence',
+     'status' =&gt; 'submitted',
+-    'fee' =&gt; 20,
+-    'is_paid' =&gt; false,
++    'fee' =&gt; '20.00',
++    'is_paid' =&gt; 0,
++    'payment_method' =&gt; 'walk_in',
+     'payment_status' =&gt; 'unpaid',
+-    'payment_method' =&gt; 'walk_in',
++    'amount_received' =&gt; null,
++    'reference_number' =&gt; null,
++    'proof_of_payment' =&gt; null,
++    'receipt_no' =&gt; null,
++    'remarks' =&gt; null,
++    'created_at' =&gt; '2026-11-30 14:52:38',
++    'updated_at' =&gt; '2026-11-30 14:52:38',
++    'verified_by' =&gt; null,
++    'verified_at' =&gt; null,
++    'payment_submitted_at' =&gt; null,
++    'payment_rejection_reason' =&gt; null,
++    'rejected_by' =&gt; null,
++    'rejected_at' =&gt; null,
+     'payment_appointment_id' =&gt; null,
+-    'updated_at' =&gt; '2026-11-30 14:52:38',
+-    'created_at' =&gt; '2026-11-30 14:52:38',
+-    'id' =&gt; 1,
++    'pending_claim_appointment_id' =&gt; null,
++    'released_at' =&gt; null,
++    'released_by' =&gt; null,
++    'assessment_required' =&gt; 0,
++    'assessment_status' =&gt; null,
++    'requirements_notes' =&gt; null,
++    'assessed_fee' =&gt; null,
++    'assessed_by' =&gt; null,
++    'assessed_at' =&gt; null,
++    'assessment_version' =&gt; 0,
+ ]
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\capstone-tools\CapstoneAdditionalScenariosTest.php:62</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

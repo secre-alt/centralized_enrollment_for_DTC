@@ -1,0 +1,49 @@
+48 confirmation entry points inventoried (after).
+resources/views/admin/programs/index.blade.php:79 [declarative] Delete program? | Delete
+resources/views/admin/programs/partials/subjects-card.blade.php:149 [declarative] Remove subject? | Remove
+resources/views/admin/programs/subjects.blade.php:136 [declarative] Remove subject? | Remove
+resources/views/admin/settings/backup.blade.php:44 [declarative] Create backup now? | Create backup
+resources/views/admin/settings/backup.blade.php:130 [declarative] Delete backup? | Delete
+resources/views/admin/settings/general.blade.php:266 [automatic delete form]  | 
+resources/views/admin/settings/general.blade.php:270 [automatic delete form]  | 
+resources/views/admin/settings/general.blade.php:302 [runtime attributes]  | 
+resources/views/admin/settings/general.blade.php:312 [runtime attributes]  | 
+resources/views/admin/users/index.blade.php:198 [declarative] Delete user? | Delete
+resources/views/cashier/document-payments/show.blade.php:165 [declarative] Record cash payment? | Record
+resources/views/cashier/document-payments/show.blade.php:199 [declarative] Verify GCash payment? | Verify
+resources/views/cashier/document-payments/show.blade.php:210 [declarative] Reject payment? | Reject
+resources/views/cashier/payments/_payment-content.blade.php:203 [declarative] Verify GCash payment? | Verify
+resources/views/cashier/payments/_payment-content.blade.php:218 [declarative] Confirm cash payment? | Record
+resources/views/cashier/payments/_payment-content.blade.php:235 [declarative] Reject payment? | Reject
+resources/views/portal/profile/show.blade.php:166 [automatic delete form]  | 
+resources/views/public/application/success.blade.php:75 [declarative] Request application cancellation? | Send
+resources/views/registrar/applications/show.blade.php:454 [declarative] Approve cancellation? | Approve
+resources/views/registrar/applications/show.blade.php:460 [declarative] Decline cancellation request? | Decline
+resources/views/registrar/applications/show.blade.php:507 [declarative] Start review? | Start
+resources/views/registrar/applications/show.blade.php:533 [declarative] Approve application? | Approve
+resources/views/registrar/applications/show.blade.php:625 [declarative] Reject application? | Reject
+resources/views/registrar/appointments/claiming.blade.php:68 [declarative] Record physical handover? | Record
+resources/views/registrar/appointments/index.blade.php:188 [declarative] Verify GCash payment? | Verify
+resources/views/registrar/appointments/index.blade.php:247 [declarative] Reject payment? | Reject
+resources/views/registrar/appointments/index.blade.php:406 [declarative] Confirm appointment? | Confirm
+resources/views/registrar/appointments/index.blade.php:479 [declarative] Mark appointment no-show? | Mark no-show
+resources/views/registrar/appointments/slots.blade.php:85 [declarative] Delete unused past slots? | Delete slots
+resources/views/registrar/appointments/slots.blade.php:139 [declarative] {{ ($slot->status ?? 'open') === 'open' ? 'Close appointment slot?' : 'Reopen appointment slot?' }} | {{ ($slot->status ?? 'open') === 'open' ? 'Close' : 'Reopen' }}
+resources/views/registrar/appointments/slots.blade.php:165 [declarative] Delete appointment slot? | Delete
+resources/views/registrar/enrollments/_promotion-review.blade.php:32 [declarative] Promote to alumni? | Promote
+resources/views/registrar/enrollments/_review-content.blade.php:205 [declarative] Return enrollment for subject replacement? | Return
+resources/views/registrar/enrollments/_review-content.blade.php:326 [declarative] Remove credited subject? | Remove
+resources/views/registrar/enrollments/_review-content.blade.php:430 [declarative] Promote to alumni? | Promote
+resources/views/registrar/enrollments/_review-content.blade.php:492 [declarative] Approve enrollment? | Approve
+resources/views/registrar/enrollments/_review-content.blade.php:512 [declarative] Reject paid enrollment? | Reject
+resources/views/registrar/imports/show.blade.php:62 [declarative] Cancel this import preview? | Cancel preview
+resources/views/registrar/students/show.blade.php:97 [declarative] Send portal invitation? | Send
+resources/views/registrar/students/show.blade.php:102 [declarative] Revoke invitation? | Revoke
+resources/views/student/appointments/advising.blade.php:172 [declarative] Cancel appointment? | Cancel appointment
+resources/views/vendor/adminlte/partials/sidebar/left-sidebar.blade.php:83 [declarative] Log out? | Log out
+public/js/application-wizard.js:355 [programmatic] Submit application? | Submit
+public/js/dashboard-avatar.js:53 [programmatic] Use this profile photo? | Save photo
+public/js/dtc-app.js:199 [programmatic]  | 
+public/js/dtc-app.js:222 [programmatic]  | 
+public/js/notifications.js:118 [programmatic] Delete notification | Delete
+public/js/password-guidance.js:130 [programmatic] Reset user password? | Reset

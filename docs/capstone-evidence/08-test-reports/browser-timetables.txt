@@ -1,0 +1,1 @@
+PASS: timetable fields and action spacing at six widths in light and dark themes. Preview: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\testing\timetables-layout\preview.png

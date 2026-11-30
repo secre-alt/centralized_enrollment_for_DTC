@@ -1,0 +1,12 @@
+locator.boundingBox: Error: strict mode violation: getByRole('link', { name: 'Download summary PDF' }) resolved to 2 elements:
+    1) <a class="btn btn-outline-secondary" href="http://localhost/registrar/students/12/pdf">Download summary PDF</a> aka getByRole('link', { name: 'Download summary PDF' }).first()
+    2) <a href="/summary.pdf" class="btn btn-outline-secondary">Download summary PDF</a> aka getByRole('link', { name: 'Download summary PDF' }).nth(1)
+
+Call log:
+[2m  - waiting for getByRole('link', { name: 'Download summary PDF' })[22m
+
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\pdf-downloads.cjs:41:37 {
+  log: [
+    "  - waiting for getByRole('link', { name: 'Download summary PDF' })"
+  ]
+}

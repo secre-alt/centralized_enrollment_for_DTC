@@ -1,0 +1,1 @@
+Passed: both portals, desktop/mobile, light/dark, compact copies and three-step navigation (8 cases).

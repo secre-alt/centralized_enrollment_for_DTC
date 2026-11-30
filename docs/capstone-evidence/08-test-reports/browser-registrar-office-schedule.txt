@@ -1,0 +1,1 @@
+Office closure script checks passed: stale responses, changed input, failure, missing dates, invalid partial closure, and submit guard.

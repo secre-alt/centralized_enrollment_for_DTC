@@ -56,9 +56,9 @@
         <div class="card-header">
             <div class="d-flex justify-content-between align-items-center flex-wrap u-gap-15">
                 <h2 id="slot-list-title" class="dtc-slot-section-title mb-0">Appointment Slots <span class="u-text-secondary-sm">({{ $slots->total() }})</span></h2>
-                <div class="btn-group" role="group" aria-label="Slot period">
+                <div class="d-flex flex-wrap u-gap-8" role="group" aria-label="Slot period">
                     @foreach(['upcoming' => 'Upcoming', 'past' => 'Past', 'all' => 'All'] as $value => $label)
-                        <a href="{{ route('registrar.appointments.slots', array_filter(['period' => $value, 'from' => $filters['from'] ?? null, 'to' => $filters['to'] ?? null])) }}" class="dtc-btn {{ $period === $value ? 'dtc-btn-primary' : 'dtc-btn-secondary' }}">{{ $label }}</a>
+                        <a href="{{ route('registrar.appointments.slots', array_filter(['period' => $value, 'from' => $filters['from'] ?? null, 'to' => $filters['to'] ?? null])) }}" class="dtc-btn {{ $period === $value ? 'dtc-btn-primary' : 'dtc-btn-secondary' }}" @if($period === $value) aria-current="page" @endif>{{ $label }}</a>
                     @endforeach
                 </div>
             </div>

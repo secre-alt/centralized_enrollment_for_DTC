@@ -1,0 +1,5 @@
+{
+    "db": "dtc_testing",
+    "version": "10.4.32-MariaDB",
+    "isolation_level": "REPEATABLE-READ"
+}

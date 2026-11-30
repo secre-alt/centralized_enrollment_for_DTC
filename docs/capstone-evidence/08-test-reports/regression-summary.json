@@ -1,0 +1,12 @@
+{
+  "commit": "af2691c617fc8539736bede239df73275abd408c",
+  "date": "2026-11-30",
+  "working_tree_at_start": "clean",
+  "tests": 857,
+  "passed": 857,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "assertions": 10619,
+  "duration_seconds": 1269.704167000002
+}

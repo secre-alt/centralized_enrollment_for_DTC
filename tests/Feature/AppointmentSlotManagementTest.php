@@ -39,9 +39,14 @@ class AppointmentSlotManagementTest extends TestCase
         $ongoing = $this->slot(['start_time' => '09:15:00', 'end_time' => '09:30:00']);
         $future = $this->slot();
         $url = route('registrar.appointments.slots');
-        $this->get($url.'?period=all')->assertOk()->assertSee('In progress')
+        $response = $this->get($url.'?period=all')->assertOk()->assertSee('In progress')
             ->assertDontSee('slot-status-'.$past->id, false)->assertDontSee('slot-status-'.$ongoing->id, false)
             ->assertSee('slot-status-'.$future->id, false);
+        $response->assertSee('class="d-flex flex-wrap u-gap-8" role="group" aria-label="Slot period"', false)
+            ->assertSee('aria-current="page"', false);
+        $directory = storage_path('framework/testing');
+        if (! is_dir($directory)) mkdir($directory, 0755, true);
+        file_put_contents($directory.'/appointment-slot-buttons.html', $response->getContent());
         $this->get($url.'?period=past')->assertOk()->assertSee('Past')
             ->assertDontSee('slot-status-'.$future->id, false);
         $this->get($url.'?period=all')->assertOk()->assertViewHas('slots', fn ($slots) => $slots->total() === 3);

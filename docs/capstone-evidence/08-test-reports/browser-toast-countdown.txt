@@ -1,0 +1,1 @@
+PASS: perimeter countdown, responsive themes, timed/manual dismissal and reduced motion.

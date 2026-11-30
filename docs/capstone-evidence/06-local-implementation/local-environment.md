@@ -1,0 +1,9 @@
+# Local implementation
+
+Windows host, PHP 8.4.28, Laravel 13.44.1, MariaDB 10.4.32, Node v24.21.0. Hardware: hardware.json. Application is local; the evidence harness binds an ephemeral http://127.0.0.1 port with real Laravel middleware, synthetic dtc_testing records, array mail, isolated sessions/private uploads and no cloud services. Capture-results.json retains paths; transient URLs are not a permanent deployment address.
+
+Reproduction: use current composer.lock/package-lock.json with compatible runtimes; composer install and npm.cmd ci are installation commands, not commands executed in this collection. Configure a local .env without publishing its contents; generate an application key for a new install; configure a separate disposable dtc_testing schema. Verify phpunit.xml and absence of cached configuration before php vendor/phpunit/phpunit/phpunit --no-coverage. Run browser tests explicitly via tests/browser/AdmissionEnrollmentBrowserTest.php; they are outside the default suites. Direct public/css and public/js assets do not require a Vite rebuild. No application migration or asset rebuild is required for this evidence package.
+
+Architecture: Browser → Laravel routes/middleware → controllers/services → Eloquent → MariaDB. Dompdf generates authorized downloads. Laravel mail/notifications provide supporting delivery; test mail is not external delivery evidence. GCash is an externally performed payment with manual system verification, not an integrated gateway.
+
+Recovery procedure: docs/security/backup-restore.md. Web restore rejects arbitrary uploaded SQL. Admin export is an unsigned convenience export without a consistent cross-table snapshot; independent authenticated backup and restore rehearsal remain necessary. No recovery rehearsal was conducted. No cloud hosting, production HTTPS, institutional turnover, training or operational acceptance is claimed.

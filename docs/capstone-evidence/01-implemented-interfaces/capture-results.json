@@ -1,0 +1,446 @@
+[
+  {
+    "id": "UI-01-requester-login",
+    "role": "Public",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:47:56.954Z",
+    "file": "required/UI-01-requester-login.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-02-requester-dashboard",
+    "role": "Student",
+    "url": "/portal/dashboard",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:47:59.829Z",
+    "file": "required/UI-02-requester-dashboard.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-03-new-document-request",
+    "role": "Student",
+    "url": "/portal/documents/create",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:02.855Z",
+    "file": "required/UI-03-new-document-request.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-04-enrollment-initiation",
+    "role": "Student",
+    "url": "/portal/enrollment/create",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:08.768Z",
+    "file": "required/UI-04-enrollment-initiation.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-06-enrollment-status",
+    "role": "Student",
+    "url": "/portal/enrollment",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:10.702Z",
+    "file": "required/UI-06-enrollment-status.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-07-consultation-slot-selection",
+    "role": "Student",
+    "url": "/portal/advising",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:12.354Z",
+    "file": "required/UI-07-consultation-slot-selection.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-08-payment-proof-submission",
+    "role": "Student",
+    "url": "/portal/enrollment/1/payment-info",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:14.832Z",
+    "file": "required/UI-08-payment-proof-submission.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-09-document-details-timeline",
+    "role": "Student",
+    "url": "/portal/documents",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:20.564Z",
+    "file": "required/UI-09-document-details-timeline.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-05-enrollment-review",
+    "role": "Registrar",
+    "url": "/registrar/enrollments/1",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:29.971Z",
+    "file": "required/UI-05-enrollment-review.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-10-document-request-queue",
+    "role": "Registrar",
+    "url": "/registrar/documents",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:32.774Z",
+    "file": "required/UI-10-document-request-queue.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-11-document-assessment",
+    "role": "Registrar",
+    "url": "/registrar/documents",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:34.033Z",
+    "file": "required/UI-11-document-assessment.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-13-appointment-slot-management",
+    "role": "Registrar",
+    "url": "/registrar/appointments/slots",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T08:16:28.833Z",
+    "file": "required/UI-13-appointment-slot-management.png",
+    "status": "Verified by fresh execution",
+    "commit": "af2691c617fc8539736bede239df73275abd408c",
+    "working_tree": "Includes current uncommitted appointment-slot interface changes",
+    "previous_file": "supplementary/UI-13-before-recapture-20261130T064836028Z.png"
+  },
+  {
+    "id": "UI-14-academic-record-management",
+    "role": "Registrar",
+    "url": "/registrar/students",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:38.999Z",
+    "file": "required/UI-14-academic-record-management.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-15-administrative-monitoring",
+    "role": "Admin",
+    "url": "/admin/dashboard",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:55.895Z",
+    "file": "required/UI-15-administrative-monitoring.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-payment-reports",
+    "role": "Admin",
+    "url": "/reports/payments",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:48:58.339Z",
+    "file": "supplementary/SUP-payment-reports.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-appointment-services",
+    "role": "Registrar",
+    "url": "/registrar/appointments/services",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:02.778Z",
+    "file": "supplementary/SUP-appointment-services.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-consultation-lifecycle",
+    "role": "Registrar",
+    "url": "/registrar/appointments",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:04.273Z",
+    "file": "supplementary/SUP-consultation-lifecycle.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-historical-appointments",
+    "role": "Registrar",
+    "url": "/registrar/appointments?kind=historical",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:06.365Z",
+    "file": "supplementary/SUP-historical-appointments.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-academic-record-details",
+    "role": "Registrar",
+    "url": "/registrar/students/1",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:09.451Z",
+    "file": "supplementary/SUP-academic-record-details.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-document-walk-in-release",
+    "role": "Registrar",
+    "url": "/registrar/documents",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:12.038Z",
+    "file": "supplementary/SUP-document-walk-in-release.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-portal-account-provisioning",
+    "role": "Registrar",
+    "url": "/registrar/students/2/provision",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:15.872Z",
+    "file": "supplementary/SUP-portal-account-provisioning.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-ready-document-and-receipt",
+    "role": "Student",
+    "url": "/portal/documents",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:18.038Z",
+    "file": "supplementary/SUP-ready-document-and-receipt.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-receipt.pdf",
+    "role": "Student",
+    "url": "/portal/transactions/D-3/receipt",
+    "file": "supplementary/SUP-receipt.pdf",
+    "status": "Verified by fresh execution",
+    "executed_at": "2026-11-30T06:49:24.444Z"
+  },
+  {
+    "id": "SUP-appointment-booking.pdf",
+    "role": "Student",
+    "url": "/portal/appointments/1/pdf",
+    "file": "supplementary/SUP-appointment-booking.pdf",
+    "status": "Verified by fresh execution",
+    "executed_at": "2026-11-30T06:49:25.216Z"
+  },
+  {
+    "id": "SUP-unofficial-academic-record.pdf",
+    "role": "Registrar",
+    "url": "/registrar/students/1/pdf",
+    "file": "supplementary/SUP-unofficial-academic-record.pdf",
+    "status": "Verified by fresh execution",
+    "executed_at": "2026-11-30T06:49:26.006Z"
+  },
+  {
+    "id": "SUP-saved-timetable.pdf",
+    "role": "Admin",
+    "url": "/admin/timetables/1/pdf",
+    "file": "supplementary/SUP-saved-timetable.pdf",
+    "status": "Verified by fresh execution",
+    "executed_at": "2026-11-30T06:49:27.080Z"
+  },
+  {
+    "id": "SUP-document-payment-filters",
+    "role": "Cashier",
+    "url": "/cashier/document-payments",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:27.080Z",
+    "file": "supplementary/SUP-document-payment-filters.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-enrollment-payment-queue",
+    "role": "Cashier",
+    "url": "/cashier/payments",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:29.332Z",
+    "file": "supplementary/SUP-enrollment-payment-queue.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-public-admission",
+    "role": "Public",
+    "url": "/apply",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T06:49:31.029Z",
+    "file": "supplementary/SUP-public-admission.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "UI-12-payment-verification",
+    "role": "Cashier",
+    "url": "/cashier/document-payments/2",
+    "viewport": "1366x768",
+    "theme": "light",
+    "file": "required/UI-12-payment-verification.png",
+    "executed_at": "2026-11-30T06:59:37.903Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-payment-verification-dialog",
+    "role": "Cashier",
+    "url": "/cashier/document-payments/2",
+    "viewport": "1366x768",
+    "theme": "light",
+    "file": "supplementary/SUP-payment-verification-dialog.png",
+    "executed_at": "2026-11-30T06:59:38.025Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-payment-rejection-dialog",
+    "role": "Cashier",
+    "url": "/cashier/document-payments/2",
+    "viewport": "1366x768",
+    "theme": "light",
+    "file": "supplementary/SUP-payment-rejection-dialog.png",
+    "executed_at": "2026-11-30T06:59:38.382Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-section-assignment-hold",
+    "role": "Registrar",
+    "url": "/registrar/enrollments/2",
+    "file": "supplementary/SUP-section-assignment-hold.png",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:06:07.483Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-paid-subject-replacement",
+    "role": "Student",
+    "url": "/portal/enrollment/1/revise",
+    "file": "supplementary/SUP-paid-subject-replacement.png",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:06:42.218Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-certificate-of-registration",
+    "role": "Registrar",
+    "url": "/registrar/enrollments/1/cor",
+    "file": "supplementary/SUP-certificate-of-registration.png",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:06:51.113Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-refund-pending",
+    "role": "Student",
+    "url": "/portal/enrollment/1/payment-info",
+    "file": "supplementary/SUP-refund-pending.png",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:07:26.474Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-refund-confirmed",
+    "role": "Student",
+    "url": "/portal/enrollment/1/payment-info",
+    "file": "supplementary/SUP-refund-confirmed.png",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:07:36.570Z",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-duplicate-application-review",
+    "role": "Registrar",
+    "url": "/registrar/applications/2",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:18:58.375Z",
+    "file": "supplementary/SUP-duplicate-application-review.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-consultation-checked_in",
+    "role": "Registrar",
+    "url": "/registrar/appointments?status=checked_in",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:19:00.412Z",
+    "file": "supplementary/SUP-consultation-checked_in.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-consultation-completed",
+    "role": "Registrar",
+    "url": "/registrar/appointments?status=completed",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:19:02.823Z",
+    "file": "supplementary/SUP-consultation-completed.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-consultation-no_show",
+    "role": "Registrar",
+    "url": "/registrar/appointments?status=no_show",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:19:05.819Z",
+    "file": "supplementary/SUP-consultation-no_show.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-curriculum-subject-catalog",
+    "role": "Admin",
+    "url": "/admin/programs/1/subjects",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:19:10.420Z",
+    "file": "supplementary/SUP-timetable-management.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-application-status-tracking",
+    "role": "New applicant",
+    "url": "/portal/application",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:19:15.864Z",
+    "file": "supplementary/SUP-application-status-tracking.png",
+    "status": "Verified by fresh execution"
+  },
+  {
+    "id": "SUP-selected-timetable-draft-blocked",
+    "role": "Admin",
+    "url": "/admin/programs?timetable=1#timetable-workspace",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:37:32.057Z",
+    "status": "Blocked",
+    "error": "Expected values to be strictly equal:\n\n500 !== 200\n"
+  },
+  {
+    "id": "SUP-timetable-workspace",
+    "role": "Admin",
+    "url": "/admin/programs#timetable-workspace",
+    "viewport": "1366x768",
+    "theme": "light",
+    "executed_at": "2026-11-30T07:39:11.002Z",
+    "file": "supplementary/SUP-timetable-workspace.png",
+    "status": "Verified by fresh execution"
+  }
+]

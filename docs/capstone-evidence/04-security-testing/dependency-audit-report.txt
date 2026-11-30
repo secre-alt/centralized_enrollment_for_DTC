@@ -1,0 +1,4 @@
+Executed 2026-11-30, commit af2691c617fc8539736bede239df73275abd408c.
+Composer: composer audit --locked --format=json; successful retry after sandbox network restriction. See composer-audit.json.
+npm: npm.cmd audit --json; successful retry after sandbox network restriction and PowerShell npm.ps1 policy restriction. See npm-audit.json.
+Scope: lockfile advisory services only. Copied assets and external CDN resources are not covered. No dependency versions were changed.

@@ -1,0 +1,1 @@
+Passed: grouped forms, balanced weekday controls, responsive light/dark layouts, saved schedule and closure review gating (6 cases).

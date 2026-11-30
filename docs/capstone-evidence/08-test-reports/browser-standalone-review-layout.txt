@@ -1,0 +1,1 @@
+PASS: 12 standalone full-shell fixture cases; aligned edges, no overflow, final action clickable above footer.

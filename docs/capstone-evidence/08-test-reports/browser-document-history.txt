@@ -1,0 +1,1 @@
+Passed: document history filters and appointment empty-state spacing, both roles, desktop/mobile, light/dark (24 cases).

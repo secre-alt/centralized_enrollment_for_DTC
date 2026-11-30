@@ -1,0 +1,16 @@
+[
+  {
+    "name": "complete-physical-erd",
+    "width": 2700,
+    "height": 5400,
+    "tables": 51,
+    "edges": 88
+  },
+  {
+    "name": "core-modules-erd",
+    "width": 2100,
+    "height": 2178,
+    "tables": 27,
+    "edges": 38
+  }
+]
