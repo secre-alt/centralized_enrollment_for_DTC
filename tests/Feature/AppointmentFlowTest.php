@@ -451,7 +451,7 @@ class AppointmentFlowTest extends TestCase
         $this->actingAs($student)
             ->get($notification->link)
             ->assertOk()
-            ->assertSee('Preparing')
+            ->assertSee('Processing')
             ->assertSee('Transcript of Records');
     }
 
@@ -769,7 +769,7 @@ class AppointmentFlowTest extends TestCase
             ->assertSee('Certification')
             ->assertSee(route('portal.documents.index'), false)
             ->assertSee('data-group="cancelled"', false);
-        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Diploma')->assertSee('Preparing');
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Diploma')->assertSee('Processing');
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

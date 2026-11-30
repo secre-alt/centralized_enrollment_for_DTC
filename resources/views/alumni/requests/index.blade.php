@@ -207,14 +207,16 @@
                         @php
                             $receiptKey = $bundlePayment ? 'A-'.$bundlePayment->id : 'D-'.$req->id;
                         @endphp
+                        <div class="dr-request-actions">
+                        @if ($hasPaymentAction)
+                            <a href="{{ route('portal.payments.document', $req) }}" class="dr-btn dr-btn--primary dr-btn--sm">{{ $paymentActionLabel }}</a>
+                        @endif
                         @if ($receipts->has($receiptKey))
                             <a class="dr-btn dr-btn--ghost dr-btn--sm" href="{{ route('portal.transactions.receipt', $receiptKey) }}">{{ $bundlePayment ? 'Bundle receipt' : 'View receipt' }}</a>
                         @endif
-                        @if ($hasPaymentAction)
-                            <div class="dr-actions"><a href="{{ route('portal.payments.document', $req) }}" class="dr-btn dr-btn--primary dr-btn--sm">{{ $paymentActionLabel }}</a></div>
-                        @endif
+                        <button type="button" class="dr-btn dr-btn--ghost dr-btn--sm" data-toggle="modal" data-target="#registrarContactModal" data-document-reference="{{ $req->id }}">Contact Registrar</button>
+                        </div>
                     </div>
-                    <button type="button" class="dr-btn dr-btn--ghost dr-btn--sm" data-toggle="modal" data-target="#registrarContactModal" data-document-reference="{{ $req->id }}">Contact Registrar</button>
                     </section>
                     @include('alumni.requests._timeline')
                     </div>
