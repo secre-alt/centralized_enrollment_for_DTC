@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Registrar;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application;
+use App\Models\AuditLog;
 use App\Models\Enrollment;
 use App\Models\EnrollmentReplacementRequest;
 use App\Models\Payment;
@@ -522,27 +523,36 @@ class EnrollmentController extends Controller
 
     public function promoteToAlumni(Request $request, \App\Models\User $user)
     {
-        // The target must currently be a student — guard against double-promotion
-        // and against promoting cashiers/registrars/admins via this endpoint.
-        if (! $user->hasRole('student')) {
+        // Reject repeated promotion and accounts without the student role.
+        if (! $user->hasRole('student') || $user->hasRole('alumni')) {
             return redirect()->back()
-                ->with('error', 'This action is only available for active students.');
+                ->with('error', 'This action is only available for student accounts awaiting promotion.');
         }
 
         $validated = $request->validate([
             'graduation_year' => ['required', 'integer', 'min:1990', 'max:' . (date('Y') + 1)],
         ]);
 
-        // Update or create the StudentProfile row.
-        // updateOrCreate so that existing profile rows (which always exist for
-        // paid students) are updated in place rather than duplicated.
-        $profile = $user->studentProfile()->updateOrCreate(
-            ['user_id' => $user->id],
-            ['graduation_year' => $validated['graduation_year'], 'academic_status' => 'alumni']
-        );
-
-        // Role swap — atomic, using Spatie's syncRoles to prevent dual-role state.
-        $user->syncRoles(['alumni']);
+        // Serialize repeated promotions and keep profile, roles and audit atomic.
+        DB::transaction(function () use ($user, $validated) {
+            $lockedUser = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
+            if (! $lockedUser->hasRole('student') || $lockedUser->hasRole('alumni')) {
+                throw ValidationException::withMessages(['promotion' => 'This account is no longer a student awaiting promotion.']);
+            }
+            $profile = $lockedUser->studentProfile()->lockForUpdate()->first();
+            $enrollment = $lockedUser->enrollments()->forAlumniReview()->orderByDesc('id')->lockForUpdate()->first();
+            if (! $profile || $profile->academic_status === 'alumni' || ! $enrollment) {
+                throw ValidationException::withMessages(['promotion' => 'Promotion requires an existing student record and an approved, paid enrollment.']);
+            }
+            $before = ['academic_status' => $profile->academic_status, 'graduation_year' => $profile->graduation_year];
+            $profile->update(['graduation_year' => $validated['graduation_year'], 'academic_status' => 'alumni']);
+            $lockedUser->removeRole('student');
+            $lockedUser->assignRole('alumni');
+            AuditLog::create(['user_id' => auth()->id(), 'action' => 'academic_record.promoted',
+                'description' => 'Academic record #'.$profile->id.' promoted to alumni',
+                'metadata' => ['record_id' => $profile->id, 'enrollment_id' => $enrollment->id, 'before' => $before,
+                    'after' => ['academic_status' => 'alumni', 'graduation_year' => $validated['graduation_year']]]]);
+        }, 3);
 
         // Notify the newly promoted alumni.
         NotificationService::send(

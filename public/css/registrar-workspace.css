@@ -1,4 +1,13 @@
 /* Registrar workspaces only. Dashboard templates deliberately do not opt in. */
+.rg-student-records .dtc-fl-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.rg-student-records .dtc-fl-panel .form-control { height: 44px; }
+body .rg-student-records .dtc-fl-panel [data-table-rows-field] { width: 100%; gap: 6px !important; margin: 0; color: var(--dtc-text-secondary); font-size: 12px; font-weight: 600; line-height: 18px; }
+body .rg-student-records .dtc-fl-panel select[name="per_page"] { width: 100%; }
+.rg-student-records .dtc-fl-actions { grid-column: 1 / -1; justify-content: flex-end; }
+.rg-student-records .dtc-fl-clear { white-space: nowrap; }
+.rg-student-records .rg-promotion-help { font-size: 12px; line-height: 1.6; margin: 12px 0 16px; }
+@media (max-width: 1199.98px) { .rg-student-records .dtc-fl-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .rg-student-records .dtc-fl-panel { grid-template-columns: minmax(0, 1fr); } }
 .dtc-review-reject-panel.rg-rejection-panel,
 body.dtc-dark .dtc-review-reject-panel.rg-rejection-panel { padding:18px; border:1px solid var(--dtc-border); border-left:3px solid var(--dtc-danger); background:var(--dtc-surface); border-radius:10px; }
 .rg-rejection-panel .dtc-form-label { font-size:13px; font-weight:600; margin-bottom:9px; }

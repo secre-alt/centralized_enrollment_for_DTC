@@ -3,7 +3,7 @@
 @section('title', 'Review Enrollment')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap u-gap-10" >
+    <div class="dtc-page-header d-flex justify-content-between align-items-center flex-wrap u-gap-10" >
         <div>
             <h4 class="mb-0 font-weight-bold u-text" >Review Enrollment</h4>
             <p class="mb-0 u-text-secondary-sm" >

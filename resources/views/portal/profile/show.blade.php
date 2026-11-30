@@ -29,7 +29,7 @@
 @endif
 
 <div class="row">
-<div class="col-12" style="max-width:820px;">
+<div class="col-12">
 
 {{-- ══════════════════════════════════════════════════════════════════════ --}}
 {{-- HERO CARD                                                              --}}

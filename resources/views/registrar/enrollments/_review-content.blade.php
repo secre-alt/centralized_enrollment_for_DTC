@@ -381,7 +381,7 @@
 
         {{-- ── Promote to Alumni ─────────────────────────────────────────── --}}
         {{-- Only shown when: enrollment approved + paid + user still has student role --}}
-        @if($enrollment->status === 'approved' && $enrollment->is_paid && $enrollment->user->hasRole('student'))
+        @if($enrollment->status === 'approved' && $enrollment->is_paid && $enrollment->user->hasRole('student') && !$enrollment->user->hasRole('alumni') && $enrollment->user->studentProfile && $enrollment->user->studentProfile->academic_status !== 'alumni')
         <div class="dtc-review-section" id="promote-alumni-section-{{ $enrollment->id }}">
             <div class="dtc-review-section-title">
                 <span><i data-lucide="user-check"></i> Graduate Promotion</span>
@@ -390,7 +390,7 @@
             {{-- Collapsed trigger row --}}
             <div id="promote-alumni-trigger-{{ $enrollment->id }}">
                 <p style="font-size:12.5px; color:var(--dtc-text-secondary); margin-bottom:10px;">
-                    Mark this student as a graduate and activate their Alumni portal access.
+                    Verify curriculum completion and institutional graduation requirements before marking this student as a graduate. An approved, paid enrollment alone does not establish graduation eligibility.
                 </p>
                 <button type="button"
                         class="dtc-btn dtc-btn-outline-primary js-promote-trigger"

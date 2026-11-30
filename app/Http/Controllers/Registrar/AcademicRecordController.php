@@ -25,8 +25,8 @@ class AcademicRecordController extends Controller
         $promotionEligible = $type === 'students' && $request->boolean('promotion_eligible');
         $query = StudentProfile::with(['user', 'program'])->when($type === 'alumni', fn ($q) => $q->where('academic_status', 'alumni'), fn ($q) => $q->where('academic_status', '!=', 'alumni'));
         if ($promotionEligible) {
-            $eligibleEnrollments = fn ($enrollments) => $enrollments->where('status', 'approved')->where('is_paid', true)->orderByDesc('id');
-            $query->whereHas('user', fn ($user) => $user->role('student'))
+            $eligibleEnrollments = fn ($enrollments) => $enrollments->forAlumniReview()->orderByDesc('id');
+            $query->whereHas('user', fn ($user) => $user->role('student')->whereDoesntHave('roles', fn ($roles) => $roles->where('name', 'alumni')))
                 ->whereHas('user.enrollments', $eligibleEnrollments)
                 ->with(['user.enrollments' => $eligibleEnrollments]);
         }

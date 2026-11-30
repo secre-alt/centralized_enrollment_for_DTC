@@ -179,6 +179,8 @@ body.dtc-dark .dtc-term-empty {
 .dtc-enrollment-card .dtc-enrollment-step[data-step-state="rejected"] .dtc-enrollment-step-copy strong { color: var(--dtc-danger); }
 .dtc-enrollment-card .dtc-enrollment-notice { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding: 18px; border: 1px solid var(--dtc-border); border-radius: 14px; background: var(--dtc-primary-soft); color: var(--dtc-primary); }
 .dtc-enrollment-card .dtc-enrollment-notice > svg { box-sizing: content-box; width: 19px; height: 19px; flex: 0 0 19px; padding: 11px; border-radius: 50%; background: var(--journey-blue); color: #fff; }
+.dtc-enrollment-card .dtc-enrollment-notice.is-active { background: var(--dtc-surface-soft); color: var(--dtc-text-secondary); border-radius: 8px; }
+.dtc-enrollment-card .dtc-enrollment-notice.is-active > svg { padding: 0; border-radius: 0; background: transparent; color: var(--dtc-text-secondary); }
 .dtc-enrollment-notice > div { display: grid; gap: 4px; min-width: 0; }
 .dtc-enrollment-card .dtc-enrollment-notice strong { color: var(--dtc-text); font-size: 14px; font-weight:600; }
 .dtc-enrollment-card .dtc-enrollment-notice span { color: var(--dtc-text-secondary); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }

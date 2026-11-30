@@ -16,6 +16,9 @@ class RegistrarWorkspaceLayoutTest extends TestCase
         $this->actingAs($this->makeUserWithRole('registrar'));
         foreach (['students', 'alumni'] as $type) {
             $response = $this->get(route('registrar.students.index', ['type' => $type, 'per_page' => 5]))->assertOk();
+            $directory = storage_path('framework/testing');
+            if (!is_dir($directory)) mkdir($directory, 0755, true);
+            file_put_contents($directory.'/registrar-record-filters-'.$type.'.html', $response->getContent());
             $dom = new \DOMDocument();
             $previous = libxml_use_internal_errors(true);
             $dom->loadHTML($response->getContent());

@@ -4372,11 +4372,24 @@ body.dtc-dark .dtc-file-upload-icon { background:#1E3A8A; color:#93C5FD; }
 
 /* ── Standalone fallback page (direct link, no JS) ──────────── */
 .dtc-review-standalone {
-    max-width: 760px;
-    margin: 0 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
 }
 
-.dtc-review-standalone .dtc-review-body { max-height: none; }
+.dtc-review-standalone .dtc-review-body { max-height: none; overflow: visible; }
+.dtc-review-standalone .dtc-review-close { display: none; }
+.dtc-review-standalone .dtc-review-header { background: var(--dtc-primary); flex-wrap: wrap; }
+.dtc-review-standalone .dtc-review-identity { flex: 1 1 240px; }
+.dtc-review-standalone .dtc-review-header-right { display: flex; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.dtc-review-standalone .dtc-status-badge { white-space: normal; }
+.dtc-review-standalone .dtc-review-header-right .btn { min-height: 44px; }
+@media (max-width: 767.98px) {
+    .dtc-review-standalone .dtc-review-header-right { order: 2; align-self: auto; }
+    .dtc-review-standalone .dtc-review-header-right .dtc-status-badge { order: 0; margin: 0; }
+    .dtc-review-standalone .dtc-review-body { padding: 16px; }
+}
 
 /* ── Dark mode ───────────────────────────────────────────── */
 body.dtc-dark .dtc-review-info-grid,

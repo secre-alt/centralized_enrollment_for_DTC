@@ -9,8 +9,8 @@
 
 @section('content')
 @php($term = $term ?? null)
-<div class="row justify-content-center dtc-enrollment-create">
-    <div class="col-lg-8 dtc-enrollment-create-main">
+<div class="dtc-enrollment-create">
+    <div class="dtc-enrollment-create-main">
         <div class="card dtc-enrollment-create-card">
             <div class="card-header dtc-enrollment-create-header">
                 <a href="{{ route('portal.dashboard') }}" class="dtc-enrollment-create-back" aria-label="Return to dashboard">
@@ -158,7 +158,7 @@
     </div>
 
     {{-- Info Panel --}}
-    <div class="col-lg-4 dtc-enrollment-guide-column">
+    <div class="dtc-enrollment-guide-column">
         <div class="card dtc-enrollment-guide-card"
              >
             <div class="card-body p-4">

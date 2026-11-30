@@ -78,7 +78,7 @@ class StudentDashboardEnrollmentStatusTest extends TestCase
             ->assertSee('Enrollment progress')
             ->assertSee('2nd semester')
             ->assertSee('0 of 5 complete')
-            ->assertSee('Current Step: Submit Application')
+            ->assertSee('Next step: Submit Application')
             ->assertDontSee('First enrollment progress')
             ->assertDontSee('All steps completed! You are officially enrolled.');
     }
@@ -168,7 +168,7 @@ class StudentDashboardEnrollmentStatusTest extends TestCase
             ->assertSee('Not Started')
             ->assertSee('Not Required')
             ->assertSee('Submit Application')
-            ->assertSee('Current Step: Submit Application')
+            ->assertSee('Next step: Submit Application')
             ->assertSee(route('portal.enrollment.create'));
     }
 

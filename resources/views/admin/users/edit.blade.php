@@ -4,7 +4,7 @@
 @section('title', 'Edit User')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
+    <div class="dtc-page-header d-flex justify-content-between align-items-center flex-wrap">
         <div>
             <h4 class="mb-0 font-weight-bold u-text">Edit User</h4>
             <p class="mb-0 u-text-secondary-sm">Update account details and role</p>
@@ -16,8 +16,8 @@
 @endsection
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-lg-7">
+<div class="row">
+    <div class="col-12">
 
         {{-- User Profile Card --}}
         <div class="card mb-3"

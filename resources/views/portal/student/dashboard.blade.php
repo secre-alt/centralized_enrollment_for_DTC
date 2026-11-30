@@ -164,8 +164,8 @@
                 @php $activeStep = collect($timeline)->firstWhere('active', true); @endphp
                 @if($activeStep)
                     <div class="dtc-enrollment-notice is-active" role="status">
-                        <i data-lucide="arrow-right" aria-hidden="true"></i>
-                        <div><strong>Current Step: {{ $activeStep['label'] }}</strong><span>{{ $activeStep['sublabel'] }}</span></div>
+                        <i data-lucide="info" aria-hidden="true"></i>
+                        <div><strong>Next step: {{ $activeStep['label'] }}</strong><span>{{ $activeStep['sublabel'] }}</span></div>
                     </div>
                 @elseif($latestEnrollment && $latestEnrollment->status === 'approved' && $latestEnrollment->is_paid)
                     <div class="dtc-enrollment-notice is-complete" role="status">

@@ -37,6 +37,11 @@ class Enrollment extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function scopeForAlumniReview($query)
+    {
+        return $query->where('status', 'approved')->where('is_paid', true);
+    }
+
     public function program()
     {
         return $this->belongsTo(Program::class);

@@ -129,6 +129,13 @@ class AcademicRecordManagementTest extends TestCase
         Enrollment::factory()->create(['user_id' => $unpaid->id]);
 
         $noPortalAccount = StudentProfile::create(array_replace($this->recordPayload(), ['student_number' => 'PROMO-UNLINKED']));
+        $pending = $this->makeUserWithRole('student');
+        StudentProfile::create(array_replace($this->recordPayload(), ['student_number' => 'PROMO-PENDING', 'user_id' => $pending->id]));
+        Enrollment::factory()->create(['user_id' => $pending->id, 'status' => 'pending', 'is_paid' => true]);
+        $dualRole = $this->makeUserWithRole('student');
+        $dualRole->assignRole('alumni');
+        StudentProfile::create(array_replace($this->recordPayload(), ['student_number' => 'PROMO-DUAL', 'user_id' => $dualRole->id]));
+        Enrollment::factory()->paid()->create(['user_id' => $dualRole->id]);
 
         $this->actingAs($this->staff('registrar'))
             ->get(route('registrar.students.index', ['promotion_eligible' => 1]))
@@ -137,6 +144,9 @@ class AcademicRecordManagementTest extends TestCase
             ->assertSee('Review promotion')
             ->assertSee(route('registrar.enrollments.show', $eligibleEnrollment))
             ->assertDontSee('PROMO-UNPAID')
+            ->assertDontSee('PROMO-PENDING')
+            ->assertDontSee('PROMO-DUAL')
+            ->assertSee('does not establish graduation eligibility')
             ->assertDontSee($noPortalAccount->student_number);
     }
 

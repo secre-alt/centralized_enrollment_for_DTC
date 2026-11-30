@@ -55,6 +55,74 @@ class PromoteToAlumniTest extends TestCase
         return route('registrar.students.promote-alumni', $user);
     }
 
+    public function test_direct_request_rejects_unpaid_or_unapproved_enrollments(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        foreach ([['approved', false], ['pending', true], ['rejected', true]] as [$status, $paid]) {
+            $student = $this->makeUserWithRole('student');
+            $profile = StudentProfile::create(['user_id' => $student->id, 'student_number' => 'PROMO-'.$student->id]);
+            Enrollment::factory()->create(['user_id' => $student->id, 'status' => $status, 'is_paid' => $paid]);
+            $this->post($this->promoteRoute($student), ['graduation_year' => 2026])->assertSessionHasErrors('promotion');
+            $this->assertTrue($student->fresh()->hasRole('student'));
+            $this->assertNull($profile->fresh()->graduation_year);
+        }
+    }
+
+    public function test_promotion_preserves_other_roles_and_records_audit_and_rejects_repeat(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        $student = $this->paidStudentWithProfile();
+        $enrollment = $student->enrollments()->firstOrFail();
+        $payment = \App\Models\Payment::factory()->create(['enrollment_id' => $enrollment->id, 'status' => 'verified']);
+        $originalPayment = $payment->fresh()->getRawOriginal();
+        $originalEnrollment = $enrollment->fresh()->getRawOriginal();
+        $student->assignRole('cashier');
+        $this->post($this->promoteRoute($student), ['graduation_year' => 2026])->assertSessionHas('success');
+        $this->assertTrue($student->fresh()->hasAllRoles(['alumni', 'cashier']));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'academic_record.promoted']);
+        $this->assertSame($originalPayment, $payment->fresh()->getRawOriginal());
+        $this->assertSame($originalEnrollment, $enrollment->fresh()->getRawOriginal());
+        $this->post($this->promoteRoute($student), ['graduation_year' => 2025])->assertSessionHas('error');
+        $this->assertSame(2026, $student->studentProfile()->first()->graduation_year);
+    }
+
+    public function test_missing_or_already_alumni_profile_cannot_be_promoted(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        $student = $this->makeUserWithRole('student');
+        Enrollment::factory()->paid()->create(['user_id' => $student->id]);
+        $this->post($this->promoteRoute($student), ['graduation_year' => 2026])->assertSessionHasErrors('promotion');
+        $this->assertDatabaseMissing('student_profiles', ['user_id' => $student->id]);
+        StudentProfile::create(['user_id' => $student->id, 'student_number' => 'ALREADY-ALUMNI', 'academic_status' => 'alumni']);
+        $this->post($this->promoteRoute($student), ['graduation_year' => 2026])->assertSessionHasErrors('promotion');
+        $this->assertTrue($student->fresh()->hasRole('student'));
+    }
+
+    public function test_audit_failure_rolls_back_profile_and_roles(): void
+    {
+        $this->actingAs($this->makeUserWithRole('registrar'));
+        $student = $this->paidStudentWithProfile();
+        $this->withoutExceptionHandling();
+        $event = 'eloquent.creating: '.\App\Models\AuditLog::class;
+        \Illuminate\Support\Facades\Event::listen($event, function ($audit) {
+            if ($audit->action === 'academic_record.promoted') throw new \RuntimeException('Audit unavailable');
+        });
+        try {
+            try {
+                $this->post($this->promoteRoute($student), ['graduation_year' => 2026]);
+                $this->fail('Expected audit failure');
+            } catch (\RuntimeException $exception) {
+                $this->assertSame('Audit unavailable', $exception->getMessage());
+            }
+        } finally {
+            \Illuminate\Support\Facades\Event::forget($event);
+        }
+        $this->assertTrue($student->fresh()->hasRole('student'));
+        $this->assertFalse($student->fresh()->hasRole('alumni'));
+        $this->assertSame('active', $student->studentProfile()->first()->academic_status);
+        $this->assertNull($student->studentProfile()->first()->graduation_year);
+    }
+
     // ── happy path ────────────────────────────────────────────────────────
 
     #[\PHPUnit\Framework\Attributes\Test]

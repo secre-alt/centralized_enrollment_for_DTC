@@ -4,7 +4,7 @@
 @section('title', 'Process Payment')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
+    <div class="dtc-page-header d-flex justify-content-between align-items-center flex-wrap">
         <div>
             <h4 class="mb-0 font-weight-bold u-text" >Process Payment</h4>
             <p class="mb-0 u-text-secondary-sm" >
@@ -22,11 +22,7 @@
 @endpush
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-lg-7">
-        <div class="card">
-            @include('cashier.payments._payment-content', ['enrollment' => $enrollment, 'latestPayment' => $latestPayment])
-        </div>
-    </div>
+<div class="card dtc-review-standalone">
+    @include('cashier.payments._payment-content', ['enrollment' => $enrollment, 'latestPayment' => $latestPayment])
 </div>
 @endsection
