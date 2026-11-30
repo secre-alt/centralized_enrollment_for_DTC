@@ -94,6 +94,15 @@ class AcademicRecordController extends Controller
         ]);
     }
 
+    public function pdf(StudentProfile $student)
+    {
+        $student->load(['user', 'program']);
+
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('registrar.students.pdf', ['record' => $student])
+            ->setPaper('a4')->download('DTC_Academic_Record_'.$student->id.'.pdf')
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function edit(StudentProfile $student)
     {
         $student->load('user');

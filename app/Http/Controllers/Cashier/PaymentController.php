@@ -502,6 +502,7 @@ class PaymentController extends Controller
             ->first();
 
         if (! $payment) {
+            abort_if($request->routeIs('cashier.payments.receipt.pdf'), 404);
             $message = 'No verified payment found for this enrollment.';
 
             if ($request->ajax() || $request->wantsJson()) {
@@ -510,6 +511,17 @@ class PaymentController extends Controller
 
             return redirect()->route('cashier.payments.show', $enrollment)
                 ->with('error', $message);
+        }
+
+        if ($request->routeIs('cashier.payments.receipt.pdf')) {
+            $history = app(\App\Services\TransactionHistory::class);
+            $transaction = $history->find($request->user()->id, 'cashier', 'E-'.$payment->id);
+            abort_unless($transaction && $history->receiptEligible($transaction), 404);
+
+            return \Barryvdh\DomPDF\Facade\Pdf::loadView('transactions.receipt', [
+                'transaction' => $transaction, 'amountCents' => $history->centavos($transaction->receipt_amount),
+            ])->setPaper('a4')->download('DTC_Receipt_E-'.$payment->id.'.pdf')
+                ->header('Cache-Control', 'private, no-store');
         }
 
         if ($request->ajax()) {

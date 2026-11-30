@@ -74,8 +74,11 @@ class EnrollmentController extends Controller
         return view('registrar.enrollments.index', compact('enrollments', 'reviewEnrollment', 'programs', 'academicFilters'));
     }
 
-    public function show(Enrollment $enrollment, EnrollmentSubjectReplacementService $replacementService)
+    public function show(Request $request, Enrollment $enrollment, EnrollmentSubjectReplacementService $replacementService)
     {
+        $promotionReview = $request->boolean('promotion');
+        $candidateFilters = \App\Support\PromotionReviewContext::filters($request);
+        $candidateUrl = \App\Support\PromotionReviewContext::url($request);
         $enrollment->load([
             'user',
             'program',
@@ -114,7 +117,10 @@ class EnrollmentController extends Controller
             'programSubjects',
             'equivalentSubjects',
             'replacementRequest',
-            'replacementOptions'
+            'replacementOptions',
+            'promotionReview',
+            'candidateFilters',
+            'candidateUrl'
         ));
     }
 
@@ -564,7 +570,8 @@ class EnrollmentController extends Controller
             route('portal.dashboard')
         );
 
-        return redirect()->route('registrar.enrollments.index')
+        return redirect()->route('registrar.students.show', ['student' => $user->studentProfile()->firstOrFail(),
+            'candidates' => \App\Support\PromotionReviewContext::filters($request), 'promotion_complete' => 1])
             ->with('success', $user->name . ' has been promoted to Alumni (Batch ' . $validated['graduation_year'] . ').');
     }
 

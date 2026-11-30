@@ -32,7 +32,9 @@
             <p>Academic record &middot; {{ $record->student_number }}</p>
         </div>
         <div class="record-heading-actions">
+            @if(request()->boolean('promotion_complete'))<a class="btn btn-outline-secondary record-back" data-candidate-return href="{{ \App\Support\PromotionReviewContext::url(request()) }}">Back to candidates</a>@endif
             <a class="btn btn-primary" href="{{ route('registrar.students.edit', $record) }}">Edit record</a>
+            <a class="btn btn-outline-secondary" href="{{ route('registrar.students.pdf', $record) }}">Download summary PDF</a>
             <a class="btn btn-outline-secondary record-back" href="{{ route('registrar.students.index', ['type' => $record->academic_status === 'alumni' ? 'alumni' : 'students']) }}">Back to records</a>
         </div>
     </div>
@@ -81,6 +83,7 @@
                 <span class="record-account-state is-{{ \Illuminate\Support\Str::slug(strtolower($portalState)) }}">{{ $portalState }}</span>
                 @if ($linkedUser)
                     <p class="record-account-email">{{ $linkedUser->email }}</p>
+                    @if($linkedUser->hasRole('alumni'))<p class="record-account-help">Portal role: Alumni</p>@endif
                     <p class="record-account-help">{{ $linkedUser->email_verified_at ? 'Email verified.' : 'The recipient must verify their email before accessing the portal.' }}</p>
                 @else
                     <p class="record-account-help">Set up access separately. The recipient verifies their email and chooses a password.</p>

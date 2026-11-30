@@ -79,6 +79,7 @@
                                 </div>
                                 <span class="dtc-status-badge is-{{ $appointment->status === 'confirmed' || $appointment->status === 'completed' ? 'success' : ($appointment->status === 'pending' ? 'warning' : 'neutral') }}">{{ ucfirst(str_replace('_', ' ', $appointment->status)) }}</span>
                             </div>
+                            <a class="dr-visit-link" href="{{ route('portal.appointments.pdf', $appointment) }}">Download booking PDF</a>
                             <dl class="dr-visit-facts">
                                 <div><dt>Scheduled time</dt><dd>{{ $slot ? \Carbon\Carbon::parse($slot->start_time)->format('g:i A').'–'.\Carbon\Carbon::parse($slot->end_time)->format('g:i A') : 'Not available' }}</dd></div>
                                 @if ($appointment->purpose)<div><dt>Purpose</dt><dd>{{ $appointment->purpose }}</dd></div>@endif

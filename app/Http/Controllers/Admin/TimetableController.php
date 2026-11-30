@@ -16,6 +16,18 @@ class TimetableController extends Controller
 {
     private const CSV_COLUMNS = ['subject_id', 'instructor_id', 'room_id', 'pattern', 'minutes', 'facility', 'start', 'end'];
 
+    public function pdf(TimetableDraft $draft)
+    {
+        $draft->load('program');
+        $rows = collect($draft->proposals ?? []);
+        $subjects = CourseSubject::whereIn('id', $rows->pluck('subject_id'))->get()->keyBy('id');
+        $resources = TimetableResource::whereIn('id', $rows->pluck('room_id')->merge($rows->pluck('instructor_id')))->get()->keyBy('id');
+
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.programs.timetable-pdf', compact('draft', 'rows', 'subjects', 'resources'))
+            ->setPaper('a4', 'landscape')->download('DTC_Timetable_'.$draft->id.'.pdf')
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function export(TimetableDraft $draft, TimetableService $service)
     {
         $rows = $service->locked(function () use ($draft, $service) {

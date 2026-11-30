@@ -156,6 +156,7 @@
                                 <p class="dtc-advising-when">Schedule unavailable</p>
                             @endif
                             <p class="dtc-advising-reference">Reference <span>{{ $appointment->reference_number ?? 'Historical record' }}</span></p>
+                            <a class="dr-btn dr-btn--sm" href="{{ route('portal.appointments.pdf', $appointment) }}">Download booking PDF</a>
                             @if($appointment->purpose)<p class="dtc-advising-purpose"><strong>Purpose</strong> {{ $appointment->purpose }}</p>@endif
                             @if($appointment->rejection_reason)<p class="dtc-advising-reason"><strong>Rejection reason</strong> {{ $appointment->rejection_reason }}</p>@endif
                             @if($appointment->cancellation_reason)<p class="dtc-advising-reason"><strong>Cancellation reason</strong> {{ $appointment->cancellation_reason }}</p>@endif

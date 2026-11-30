@@ -134,7 +134,7 @@ class PromoteToAlumniTest extends TestCase
         $response = $this->actingAs($registrar)
             ->post($this->promoteRoute($student), ['graduation_year' => 2026]);
 
-        $response->assertRedirect(route('registrar.enrollments.index'));
+        $response->assertRedirect(route('registrar.students.show', ['student' => $student->studentProfile()->first(), 'promotion_complete' => 1]));
         $response->assertSessionHas('success');
 
         // Role must have flipped
@@ -156,7 +156,7 @@ class PromoteToAlumniTest extends TestCase
 
         $this->actingAs($admin)
             ->post($this->promoteRoute($student), ['graduation_year' => 2025])
-            ->assertRedirect(route('registrar.enrollments.index'))
+            ->assertRedirect(route('registrar.students.show', ['student' => $student->studentProfile()->first(), 'promotion_complete' => 1]))
             ->assertSessionHas('success');
 
         $student->refresh();

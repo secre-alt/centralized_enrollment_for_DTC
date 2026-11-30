@@ -70,7 +70,7 @@
             <details class="tt-section">
                 <summary>CSV and draft tools</summary>
                 <p class="tt-help">Export the saved assignments as a CSV template for Excel. Keep the column headings and subject IDs unchanged. Use the instructor and room IDs shown in the editor. Days use MWF, TTH or a single-day code; times use HH:MM (24-hour format).</p>
-                <div class="tt-actions"><a class="dtc-btn dtc-btn-secondary" href="{{ route('admin.timetables.export', $draft) }}">Export CSV</a></div>
+                <div class="tt-actions"><a class="dtc-btn dtc-btn-secondary" href="{{ route('admin.timetables.export', $draft) }}">Export CSV</a><a class="dtc-btn dtc-btn-secondary" href="{{ route('admin.timetables.pdf', $draft) }}">Download PDF</a></div>
                 @if($draft->status === 'draft')
                     <form method="POST" action="{{ route('admin.timetables.update', $draft) }}" enctype="multipart/form-data" class="mt-3">
                         @csrf @method('PUT')

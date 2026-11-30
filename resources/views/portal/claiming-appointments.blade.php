@@ -22,6 +22,7 @@
             <div class="card-header"><h2 class="card-title">Claiming appointment #{{ $appointment->id }}</h2></div>
             <div class="card-body">
                 <p>Purpose: Document claiming. Status: {{ ucfirst($appointment->status) }}.</p>
+                <a class="btn btn-outline-secondary" href="{{ route('portal.appointments.pdf', $appointment) }}">Download booking PDF</a>
                 <p>{{ $appointment->documentItems->whereNotNull('released_at')->count() }} of {{ $appointment->documentItems->count() }} released.</p>
                 @if ($appointment->slot)
                     <p>{{ \Carbon\Carbon::parse($appointment->slot->date)->format('M d, Y') }}, {{ \Carbon\Carbon::parse($appointment->slot->start_time)->format('g:i A') }}–{{ \Carbon\Carbon::parse($appointment->slot->end_time)->format('g:i A') }}</p>

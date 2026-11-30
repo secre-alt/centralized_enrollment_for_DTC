@@ -1,17 +1,17 @@
 @extends('adminlte::page')
 
-@section('title', 'Review Enrollment')
+@section('title', $promotionReview ? 'Review alumni promotion' : 'Review Enrollment')
 
 @section('content_header')
     <div class="dtc-page-header d-flex justify-content-between align-items-center flex-wrap u-gap-10" >
         <div>
-            <h4 class="mb-0 font-weight-bold u-text" >Review Enrollment</h4>
+            <h4 class="mb-0 font-weight-bold u-text" >{{ $promotionReview ? 'Review alumni promotion' : 'Review Enrollment' }}</h4>
             <p class="mb-0 u-text-secondary-sm" >
-                Review the applicant's details and selected subjects before making a decision.
+                {{ $promotionReview ? 'Verify graduation requirements before recording alumni status.' : "Review the applicant's details and selected subjects before making a decision." }}
             </p>
         </div>
-        <a href="{{ route('registrar.enrollments.index') }}" class="btn btn-secondary btn-sm">
-            <i data-lucide="arrow-left"></i> Back to List
+        <a href="{{ $promotionReview ? $candidateUrl : route('registrar.enrollments.index') }}" class="btn btn-secondary btn-sm" @if($promotionReview) data-candidate-return @endif>
+            <i data-lucide="arrow-left"></i> {{ $promotionReview ? 'Back to candidates' : 'Back to List' }}
         </a>
     </div>
 @endsection
@@ -26,7 +26,11 @@
 
 
 <div class="dtc-card dtc-review-standalone">
+    @if($promotionReview)
+    @include('registrar.enrollments._promotion-review')
+    @else
     @include('registrar.enrollments._review-content', ['enrollment' => $enrollment, 'subjects' => $subjects])
+    @endif
 </div>
 
 @push('js')

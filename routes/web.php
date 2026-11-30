@@ -189,6 +189,7 @@ if (app()->environment('ui-testing')) {
     Route::post('/timetables', [\App\Http\Controllers\Admin\TimetableController::class, 'store'])->name('timetables.store');
     Route::get('/timetables/sample.csv', [\App\Http\Controllers\Admin\TimetableController::class, 'sample'])->name('timetables.sample');
     Route::get('/timetables/{draft}/csv', [\App\Http\Controllers\Admin\TimetableController::class, 'export'])->name('timetables.export');
+    Route::get('/timetables/{draft}/pdf', [\App\Http\Controllers\Admin\TimetableController::class, 'pdf'])->name('timetables.pdf');
     Route::put('/timetables/{draft}', [\App\Http\Controllers\Admin\TimetableController::class, 'update'])->name('timetables.update');
     Route::post('/programs', [ProgramController::class, 'store'])->name('programs.store');
     Route::delete('/programs/{program}', [ProgramController::class, 'destroy'])->name('programs.destroy');
@@ -215,6 +216,7 @@ if (app()->environment('ui-testing')) {
     Route::get('/students/create', [AcademicRecordController::class, 'create'])->name('students.create');
     Route::post('/students', [AcademicRecordController::class, 'store'])->name('students.store');
     Route::get('/students/{student}', [AcademicRecordController::class, 'show'])->name('students.show');
+    Route::get('/students/{student}/pdf', [AcademicRecordController::class, 'pdf'])->name('students.pdf');
     Route::get('/students/{student}/edit', [AcademicRecordController::class, 'edit'])->name('students.edit');
     Route::put('/students/{student}', [AcademicRecordController::class, 'update'])->name('students.update');
     Route::get('/students/{student}/provision', [PortalAccountProvisioningController::class, 'confirm'])->name('students.provision');
@@ -303,6 +305,7 @@ if (app()->environment('ui-testing')) {
     Route::get('/payments/{enrollment}', [CashierPaymentController::class, 'show'])->name('payments.show');
     Route::post('/payments/{enrollment}', [CashierPaymentController::class, 'store'])->name('payments.store');
     Route::get('/payments/{enrollment}/receipt', [CashierPaymentController::class, 'receipt'])->name('payments.receipt');
+    Route::get('/payments/{enrollment}/receipt/pdf', [CashierPaymentController::class, 'receipt'])->name('payments.receipt.pdf');
     Route::get('/payments/{payment}/proof', [CashierPaymentController::class, 'viewProof'])->name('payments.proof'); 
 
     Route::post('/payments/{payment}/verify', [CashierPaymentController::class, 'verify'])->name('payments.verify');
@@ -339,6 +342,7 @@ if (app()->environment('ui-testing')) {
     Route::post('/enrollment/{enrollment}/revise', [EnrollmentController::class, 'submitReplacement'])->name('enrollment.revise.submit');
     Route::post('/enrollment/replacement-requests/{replacementRequest}/refund', [EnrollmentController::class, 'requestEnrollmentRefund'])->name('enrollment.replacement.refund');
     Route::middleware('role:student|alumni|new_applicant')->group(function () {
+        Route::get('/appointments/{appointment}/pdf', [StudentAppointmentController::class, 'pdf'])->name('appointments.pdf');
         Route::get('/advising', [StudentAppointmentController::class, 'advising'])->name('advising.index');
         Route::post('/advising', [StudentAppointmentController::class, 'bookAdvising'])->middleware('appointment.lifecycle:advising.booked')->name('advising.store');
         Route::post('/appointments/{appointment}/cancel', [StudentAppointmentController::class, 'cancel'])->middleware('appointment.lifecycle:appointment.cancelled')->name('appointments.cancel');

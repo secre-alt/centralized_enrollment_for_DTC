@@ -23,6 +23,16 @@ use App\Support\PrivateFilePreview;
 
 class AppointmentController extends Controller
 {
+    public function pdf(Request $request, Appointment $appointment)
+    {
+        abort_unless((int) $appointment->user_id === (int) $request->user()->id, 404);
+        $appointment->load(['user', 'slot', 'service']);
+
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('student.appointments.pdf', compact('appointment'))
+            ->setPaper('a4')->download('DTC_Appointment_'.$appointment->id.'.pdf')
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function advising()
     {
         abort_unless(Auth::user()->hasAnyRole(['student', 'alumni', 'new_applicant']), 403);

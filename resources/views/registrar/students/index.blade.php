@@ -10,13 +10,14 @@
 
 @push('js')
     <script src="{{ asset('js/dtc-filters.js') }}"></script>
+    <script src="{{ asset('js/promotion-review.js') }}" defer></script>
 @endpush
 
 @push('css')
 <link rel="stylesheet" href="{{ asset('css/registrar-workspace.css') }}">
 @endpush
 @section('content')
-<div class="registrar-workspace rg-student-records">
+<div class="registrar-workspace rg-student-records" @if($promotionEligible) data-candidate-directory @endif>
 
 
 @php
@@ -55,13 +56,15 @@
                     @foreach(['active'=>'Active','inactive'=>'Inactive','alumni'=>'Alumni'] as $value=>$label)<option value="{{ $value }}" @selected(request('academic_status') === $value)>{{ $label }}</option>@endforeach
                 </select>
             </div>
+            @if($type === 'alumni')
             <div class="dtc-fl-field">
                 <label for="year">Graduation year</label>
                 <input class="form-control" id="year" name="year" value="{{ request('year') }}" inputmode="numeric" data-dtc-filter>
             </div>
+            @endif
             <div class="dtc-fl-field">
-                <label for="school_year">School year</label>
-                <input class="form-control" id="school_year" name="school_year" value="{{ request('school_year') }}" placeholder="2025-2026" data-dtc-filter>
+                <label for="school_year">First enrollment year</label>
+                <input class="form-control" id="school_year" name="school_year" value="{{ request('school_year') }}" placeholder="YYYY-YYYY" data-dtc-filter>
             </div>
             @if($type === 'students')
             <div class="dtc-fl-field">
@@ -80,10 +83,10 @@
         </div>
     </div>
 </form>
-@if($promotionEligible)<p class="text-muted rg-promotion-help">Review candidates have a student account and an approved, paid enrollment. This does not establish graduation eligibility. The Registrar must verify curriculum completion and institutional graduation requirements before promotion.</p>@endif
-<div class="card rg-student-record-card"><div class="card-header d-flex justify-content-between flex-wrap"><div class="btn-group"><a class="btn btn-sm {{ $type === 'students' ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ route('registrar.students.index') }}">Students</a><a class="btn btn-sm {{ $type === 'alumni' ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ route('registrar.students.index', ['type' => 'alumni']) }}">Alumni</a></div><span class="rg-student-record-count">{{ $records->total() }} {{ \Illuminate\Support\Str::plural('record', $records->total()) }}</span></div><div class="card-body">
+@if($promotionEligible)<p class="text-muted rg-promotion-help">Approved and paid enrollment found. This does not establish graduation eligibility; graduation requirements still require Registrar verification.</p>@endif
+<div class="card rg-student-record-card"><div class="card-header d-flex justify-content-between flex-wrap"><div class="btn-group"><a class="btn btn-sm {{ $type === 'students' ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ route('registrar.students.index') }}">Students</a><a class="btn btn-sm {{ $type === 'alumni' ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ route('registrar.students.index', ['type' => 'alumni']) }}">Alumni</a></div><span class="rg-student-record-count" tabindex="-1" data-candidate-summary>{{ $records->total() }} {{ \Illuminate\Support\Str::plural($promotionEligible ? 'review candidate' : 'record', $records->total()) }}</span></div><div class="card-body">
 <div class="table-responsive">
-<table id="registrar-table-1" class="rg-record-table rg-student-directory dtc-mobile-records table table-hover"><thead><tr><th>Student No.</th><th>Name</th><th>Program</th><th>Status</th><th></th></tr></thead><tbody>@forelse($records as $record)<tr><td data-reg-label="Student No." data-mobile-label="Student No.">{{ $record->student_number ?: '—' }}</td><td data-reg-label="Name" data-mobile-label="Name">{{ trim(($record->first_name ?: '').' '.($record->middle_name ?: '').' '.($record->last_name ?: '').' '.($record->suffix ?: '')) ?: ($record->user->name ?? 'Name not recorded') }}</td><td data-reg-label="Program" data-mobile-label="Program">{{ $record->program->name ?? '—' }}</td><td data-reg-label="Status" data-mobile-label="Status"><span class="badge badge-{{ $record->academic_status === 'alumni' ? 'info' : ($record->academic_status === 'active' ? 'success' : 'secondary') }}">{{ ucfirst($record->academic_status) }}</span></td><td data-reg-label="Actions" data-mobile-label="Actions" class="text-right">@if($promotionEligible && $record->user?->enrollments->isNotEmpty())<a class="btn btn-sm btn-primary mb-1" href="{{ route('registrar.enrollments.show', $record->user->enrollments->first()) }}">Review promotion</a>@endif <a class="btn btn-sm btn-outline-primary" href="{{ route('registrar.students.show', $record) }}"><span>View record</span><i data-lucide="arrow-right" aria-hidden="true"></i></a></td></tr>@empty<tr><td colspan="5" class="text-center text-muted py-4">No records found. Try changing your search or add an academic record.</td></tr>@endforelse</tbody></table></div>{{ $records->links('pagination::bootstrap-4') }}
+<table id="registrar-table-1" class="rg-record-table rg-student-directory dtc-mobile-records table table-hover"><thead><tr><th>Student No.</th><th>Name</th><th>Program</th><th>Status</th><th></th></tr></thead><tbody>@forelse($records as $record)<tr><td data-reg-label="Student No." data-mobile-label="Student No.">{{ $record->student_number ?: '—' }}</td><td data-reg-label="Name" data-mobile-label="Name">{{ trim(($record->first_name ?: '').' '.($record->middle_name ?: '').' '.($record->last_name ?: '').' '.($record->suffix ?: '')) ?: ($record->user->name ?? 'Name not recorded') }}</td><td data-reg-label="Program" data-mobile-label="Program">{{ $record->program->name ?? '—' }}</td><td data-reg-label="Status" data-mobile-label="Status"><span class="badge badge-{{ $record->academic_status === 'alumni' ? 'info' : ($record->academic_status === 'active' ? 'success' : 'secondary') }}">{{ ucfirst($record->academic_status) }}</span></td><td data-reg-label="Actions" data-mobile-label="Actions" class="text-right">@if($promotionEligible && $record->user?->enrollments->isNotEmpty())<a class="btn btn-sm btn-primary mb-1" data-promotion-review="{{ $record->id }}" href="{{ route('registrar.enrollments.show', ['enrollment' => $record->user->enrollments->first(), 'promotion' => 1, 'candidates' => request()->only(['q', 'program_id', 'academic_status', 'year', 'school_year', 'per_page', 'page'])]) }}">Review promotion</a>@endif <a class="btn btn-sm btn-outline-primary" href="{{ route('registrar.students.show', $record) }}"><span>View record</span><i data-lucide="arrow-right" aria-hidden="true"></i></a></td></tr>@empty<tr><td colspan="5" class="text-center text-muted py-4">No records found. Try changing your search or add an academic record.</td></tr>@endforelse</tbody></table></div>{{ $records->links('pagination::bootstrap-4') }}
 </div></div>
 </div>
 @endsection

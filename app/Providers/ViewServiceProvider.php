@@ -30,6 +30,7 @@ class ViewServiceProvider extends ServiceProvider
             ];
 
             $sidebar = [];
+            $promotionReview = request()->routeIs('registrar.enrollments.show') && request()->boolean('promotion');
 
             // ── ADMIN ─────────────────────────────────────────────────────────
             if ($user->hasRole('admin')) {
@@ -73,8 +74,8 @@ class ViewServiceProvider extends ServiceProvider
                         ['header' => 'REGISTRAR'],
                         ['text' => 'Registrar Dashboard',  'url' => route('registrar.dashboard'),          'icon' => 'gauge'],
                         ['text' => 'Applications',         'url' => route('registrar.applications.index'), 'icon' => 'user-plus'],
-                        ['text' => 'Review Enrollments',   'url' => route('registrar.enrollments.index'),  'icon' => 'file-text'],
-                        ['text' => 'Students & Alumni',    'url' => route('registrar.students.index'),     'icon' => 'users'],
+                        ['text' => 'Review Enrollments',   'url' => route('registrar.enrollments.index'),  'icon' => 'file-text', 'active' => $promotionReview ? false : ['registrar/enrollments*']],
+                        ['text' => 'Students & Alumni',    'url' => route('registrar.students.index'),     'icon' => 'users', 'active' => $promotionReview ? true : ['registrar/students*']],
                         ['text' => 'Academic Import Center','url' => route('registrar.imports.index'),      'icon' => 'upload'],
                         ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                             ['text' => 'Consultation requests', 'url' => route('registrar.appointments.index'), 'icon' => 'calendar-check'],
@@ -103,8 +104,8 @@ class ViewServiceProvider extends ServiceProvider
                     ['header' => 'REGISTRAR PANEL'],
                     ['text' => 'Dashboard',            'url' => route('registrar.dashboard'),          'icon' => 'gauge'],
                     ['text' => 'Applications',         'url' => route('registrar.applications.index'), 'icon' => 'user-plus'],
-                    ['text' => 'Review Enrollments',   'url' => route('registrar.enrollments.index'),  'icon' => 'file-text'],
-                    ['text' => 'Students & Alumni',    'url' => route('registrar.students.index'),     'icon' => 'users'],
+                    ['text' => 'Review Enrollments',   'url' => route('registrar.enrollments.index'),  'icon' => 'file-text', 'active' => $promotionReview ? false : ['registrar/enrollments*']],
+                    ['text' => 'Students & Alumni',    'url' => route('registrar.students.index'),     'icon' => 'users', 'active' => $promotionReview ? true : ['registrar/students*']],
                     ['text' => 'Academic Import Center','url' => route('registrar.imports.index'),      'icon' => 'upload'],
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                         ['text' => 'Consultation requests', 'url' => route('registrar.appointments.index'), 'icon' => 'calendar-check'],

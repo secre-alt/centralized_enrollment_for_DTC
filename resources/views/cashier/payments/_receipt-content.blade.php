@@ -103,6 +103,9 @@
     <div class="dtc-review-footer dtc-receipt-footer">
         <div class="dtc-review-footer-default">
             <div class="dtc-review-footer-right">
+                @if($payment->verified_at && trim((string) $payment->receipt_no) !== '' && app(\App\Services\TransactionHistory::class)->centavos((string) $payment->amount) > 0)
+                    <a class="dtc-btn dtc-btn-secondary" href="{{ route('cashier.payments.receipt.pdf', $enrollment) }}">Download PDF</a>
+                @endif
                 <button type="button" class="dtc-btn dtc-btn-primary" onclick="window.printReceiptModal()">
                     <i data-lucide="printer"></i> Print Receipt
                 </button>
