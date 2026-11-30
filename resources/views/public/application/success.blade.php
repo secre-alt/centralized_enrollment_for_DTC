@@ -26,8 +26,6 @@
                 <h1>Application cancelled</h1>
                 <p>The Registrar approved your cancellation request. Your application record remains on file.</p>
             </header>
-        @else
-            <h1 class="visually-hidden">Your application</h1>
         @endif
 
         <section class="application-reference-card" aria-labelledby="application-reference-title">
