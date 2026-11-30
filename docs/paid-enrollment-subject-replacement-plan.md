@@ -31,6 +31,10 @@ Every replacement must also pass the normal unit, prerequisite, schedule-conflic
 
 ### Irregular enrollment
 
+Example: if the BSTM 1A offering is full, the Registrar may assign the same curriculum subject's available BSTM 2A offering, subject to active status, the enrollment's term, capacity and complete-load schedule checks. Different days, times and instructors are expected for separate offerings. The student retains their official program and year level; this section change alone does not make the student Irregular. Matching names are insufficient if the offerings reference different curriculum subjects: an approved directed equivalency is required. This example does not authorize an unrelated second-year subject or establish prerequisite eligibility. Approved school rules remain necessary where prerequisite and load policies are not configured.
+
+For new unpaid submissions, use the existing Registrar section-assignment hold when automatic complete-group assignment cannot resolve the load. For paid returns, preserve the student-confirmed replacement and resubmission process described below; do not bypass it with a direct assignment.
+
 - Moving to another section of the same subject in the student's original program does not by itself change Regular/Irregular status.
 - Moving a minor/general education subject to another program's section is marked Irregular only when the approved academic mapping explicitly records that requirement.
 - A major subject's transfer to another section of the same course is not automatically Irregular.

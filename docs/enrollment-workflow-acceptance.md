@@ -22,6 +22,12 @@ Automatic-assignment follow-up verification (November 18, 2026): the final full 
 
 ## Repository audit and implementation map
 
+### Same subject in another section: documentation clarification
+
+When BSTM 1A is full, an available BSTM 2A offering of the same curriculum subject may resolve that subject's assignment despite a different day, time or instructor. Preserve the student's official program, year level and curriculum selection. A section change alone must not introduce Irregular treatment or clear an existing Irregular baseline. Different curriculum subjects require an approved directed equivalency; similar names are insufficient. This does not establish permission to take unrelated higher-year subjects or claim automated prerequisite enforcement.
+
+Manual acceptance should cover one and multiple full offerings, a valid alternative section, a conflicting schedule, a full or inactive alternative, a wrong-term offering and preservation of program/year/classification. Cover unpaid Registrar assignment separately from paid student-confirmed replacement, including original payment preservation. These are acceptance scenarios, not newly executed test results.
+
 ### Additional concurrency regression checks (November 19, 2026)
 
 `EnrollmentTransitionConcurrencyTest` runs real independent PHP controller workers against committed fixtures in `dtc_testing`. Before releasing a parent-held row lock, every case requires both worker connection IDs to appear in `information_schema.innodb_trx` with `LOCK WAIT`. It covers competing manual prepayment section assignments for one seat, duplicate approval, duplicate rejection recovery, recovery versus new same-term submission, recovery versus full-refund confirmation, and duplicate full-refund confirmation. Assertions check the surviving academic state, assignment/revision counts, and original verified payment identity and collection details. These are controlled simultaneous requests, not exhaustive proofs of every possible interleaving or HTTP middleware acceptance checks.
