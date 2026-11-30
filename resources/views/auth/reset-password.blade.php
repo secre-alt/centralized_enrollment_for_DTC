@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('ui.auth.reset_title') }} — DTC EMS</title>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="{{ asset('vendor/lucide/lucide.min.js') }}"></script>
     @include('partials.auth-appearance')
 </head>
 <body class="auth-activation-page">

@@ -50,7 +50,7 @@
 
             @default
                 {{-- Lucide Icons (replaces Font Awesome) --}}
-                <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+                <script src="{{ asset('vendor/lucide/lucide.min.js') }}"></script>
                 <link rel="stylesheet" href="{{ asset('vendor/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
                 <link rel="stylesheet" href="{{ asset('vendor/adminlte/dist/css/adminlte.min.css') }}">
 
