@@ -37,6 +37,23 @@ Capacity belongs to each subject offering, not just the group label. BSTM 1B nee
 
 Assigned pending and approved enrollments occupy seats. An explicit unpaid section-assignment hold does not. Legacy active enrollments with unknown section assignments require reconciliation before the system can confirm availability. There is no configured automatic seat-expiry period.
 
+## Full sections and Irregular subject selection
+
+A full section is a capacity issue. It does not automatically make a student Irregular, and selecting an Irregular load does not bypass section capacity or authorize unrelated subjects.
+
+| Example | Appropriate handling |
+| --- | --- |
+| BSTM 1A is full, but BSTM 1B offers the same selected subjects with seats | Use the available offerings. A same-subject section change alone does not require Irregular status; preserve existing academic load treatment. |
+| A new unpaid student needs a different subject load | The irregular-selection path permits a nonstandard load within the existing subject-selection rules. Registrar must review academic eligibility, prerequisites and permitted units. Every subject still needs a valid available offering; if no complete published group fits, hold payment until Registrar assigns the complete load. |
+| A paid student needs to replace an unavailable subject | Use Registrar's revision request. The student can replace only the affected subjects with the same curriculum subjects or approved directed equivalents, subject to all offering checks. This does not reopen unrestricted irregular subject selection. |
+| Every eligible offering for a required subject is full | Irregular selection cannot create a seat. Staff must open another valid offering or resolve the case through the existing academic or refund process. Do not silently drop the subject or invent reduced-load approval. |
+
+Choosing a different load is reasonable when the student's academic circumstances and school policy support it. Using Irregular status merely to get around a full section is not a valid capacity solution. Prerequisites and unit limits remain Registrar policy checks because approved rules are not configured for automatic enforcement.
+
+Suggested panel answer:
+
+> We resolve full sections through available offerings or a newly opened section. Regular or Irregular classification follows the student's academic load and recorded treatment, rather than section availability alone. An irregular load still requires available seats and Registrar academic review; it cannot bypass capacity or allow arbitrary substitute subjects.
+
 ## Demo rehearsal
 
 Use a separate demonstration environment with fictional records. Do not fill sections or alter payments in the operational database just to prepare the presentation. The capacity in this example is a demonstration value, not a school policy.
