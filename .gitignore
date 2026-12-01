@@ -9,6 +9,10 @@
 .env.production
 .env.testing
 .env.ui-testing
+.env.docker
+.env.docker.*
+/dtc-backup.sql
+/dtc-storage-app.tar.gz
 .phpunit.result.cache
 /.phpunit.cache
 Homestead.json

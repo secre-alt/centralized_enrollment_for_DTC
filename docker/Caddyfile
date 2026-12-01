@@ -1,0 +1,9 @@
+{
+    email {$TLS_EMAIL}
+    admin off
+}
+
+{$DTC_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy app:80
+}

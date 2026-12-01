@@ -1,0 +1,52 @@
+# Docker Compose 2.24.4+ supports !reset, which removes the local HTTP port.
+x-production: &production
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://${DTC_DOMAIN:?Set DTC_DOMAIN}
+  APP_TRUSTED_HOSTS: ${DTC_DOMAIN:?Set DTC_DOMAIN}
+  SESSION_SECURE_COOKIE: "true"
+
+services:
+  app:
+    ports: !reset []
+    environment:
+      <<: *production
+      TRUSTED_PROXIES: "172.30.90.2"
+    networks:
+      default:
+      proxy:
+
+  queue:
+    environment: *production
+
+  scheduler:
+    environment: *production
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DTC_DOMAIN: ${DTC_DOMAIN:?Set DTC_DOMAIN}
+      TLS_EMAIL: ${TLS_EMAIL:?Set TLS_EMAIL}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      proxy:
+        ipv4_address: 172.30.90.2
+    depends_on:
+      - app
+
+networks:
+  proxy:
+    ipam:
+      config:
+        - subnet: 172.30.90.0/24
+
+volumes:
+  caddy_data:
+  caddy_config:
