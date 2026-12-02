@@ -32,15 +32,19 @@
             <summary>Manage resources <span class="tt-help">{{ $timetableResources->count() }} configured</span></summary>
             <p class="tt-help">Rooms are shared across programs. Use one consistent room name (for example 1T) and one record per instructor. No rooms are created automatically. Resources used by published timetables are protected from changes.</p>
             @foreach(['room', 'instructor'] as $resourceKind)
-                <h6 class="mt-4">{{ $resourceKind === 'room' ? 'Rooms' : 'Instructors' }}</h6>
-                @foreach($timetableResources->where('kind', $resourceKind) as $resource)
-                    <details class="tt-resource"><summary>{{ $resource->name }} <span class="tt-help">{{ ($resource->configuration['active'] ?? false) ? 'Active' : 'Inactive' }}</span></summary>
-                        @include('admin.programs.partials.timetable-resource')
-                    </details>
-                @endforeach
+                <div class="tt-resource-group" data-resource-group>
+                <h6 class="mt-4">{{ $resourceKind === 'room' ? 'Rooms' : 'Instructors' }} <span class="tt-help">({{ $timetableResources->where('kind', $resourceKind)->count() }})</span></h6>
+                <div class="tt-resource-filters"><label>Search {{ $resourceKind === 'room' ? 'rooms' : 'instructors' }}<input type="search" class="form-control" data-resource-search></label><label>Status<select class="form-control" data-resource-status><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label></div>
                 <details class="tt-resource"><summary>Add {{ $resourceKind }}</summary>
                     @include('admin.programs.partials.timetable-resource', ['resource' => null])
                 </details>
+                @foreach($timetableResources->where('kind', $resourceKind) as $resource)
+                    <details class="tt-resource" data-resource-name="{{ $resource->name }}" data-resource-active="{{ ($resource->configuration['active'] ?? false) ? 'active' : 'inactive' }}"><summary>{{ $resource->name }} <span class="tt-help">{{ ($resource->configuration['active'] ?? false) ? 'Active' : 'Inactive' }}</span></summary>
+                        @include('admin.programs.partials.timetable-resource')
+                    </details>
+                @endforeach
+                <p class="tt-help" data-resource-empty hidden>No matching resources.</p>
+                </div>
             @endforeach
         </details>
 

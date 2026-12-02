@@ -23,12 +23,15 @@
 #tt-import-form > label[for="tt-import-mode"] { margin-top:16px; }
 #tt-import-stale { margin:12px 0; }
 .tt-workspace [hidden] { display:none !important; }
-.tt-resource { border-top:1px solid var(--dtc-border); padding:8px 0; }
+.tt-resource { border-top:1px solid var(--dtc-border); padding:0; }
+.tt-resource-filters { display:flex; flex-wrap:wrap; gap:16px; margin:16px 0; }
+.tt-resource-filters label { flex:1 1 200px; }
 .tt-resource-form { padding:16px 0; }
-.tt-availability { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; }
+.tt-availability { display:grid; gap:16px; }
 .tt-availability fieldset { min-width:0; border:1px solid var(--dtc-border); padding:12px; border-radius:8px; }
 .tt-availability legend { font-size:13px; width:auto; padding:0 4px; margin-bottom:8px; }
-.tt-availability label + label { margin-top:12px; }
+.tt-availability-range { display:grid; grid-template-columns:1fr 1fr auto; align-items:end; gap:8px; margin-bottom:8px; }
+.tt-availability-range .dtc-btn, .tt-add-range { min-height:44px; }
 .tt-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px; margin-top:20px; }
 .tt-actions .dtc-btn { min-height:44px; }
 .tt-list { margin:8px 0 16px; }
@@ -66,6 +69,8 @@
     .tt-help { font-size:14px; line-height:1.55; }
     .tt-section > summary .tt-help, .tt-resource > summary .tt-help { display:block; margin:4px 0 0 16px; }
     .tt-grid, .tt-availability { grid-template-columns:1fr; }
+    .tt-availability-range { grid-template-columns:1fr 1fr; }
+    .tt-availability-range button { grid-column:1 / -1; }
     .tt-actions { flex-direction:column; }
     .tt-actions .dtc-btn { width:100%; }
     .tt-list-row { flex-direction:column; gap:4px; }

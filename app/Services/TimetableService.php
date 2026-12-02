@@ -219,10 +219,16 @@ class TimetableService
             return 'Set valid meeting times within the teaching day, outside the noon–1 PM lunch break, matching the required duration.';
         }
         foreach ($days as $day) {
-            $window = $instructor['configuration']['availability'][$day] ?? [];
-            $availableStart = $this->minutes($window['start'] ?? null);
-            $availableEnd = $this->minutes($window['end'] ?? null);
-            if ($availableStart === null || $availableEnd === null || $start < $availableStart || $end > $availableEnd) {
+            $windows = $instructor['configuration']['availability'][$day] ?? [];
+            $windows = isset($windows['start']) || isset($windows['end']) ? [$windows] : $windows;
+            $fits = false;
+            foreach ($windows as $window) {
+                if (! is_array($window)) continue;
+                $availableStart = $this->minutes($window['start'] ?? null);
+                $availableEnd = $this->minutes($window['end'] ?? null);
+                if ($availableStart !== null && $availableEnd !== null && $start >= $availableStart && $end <= $availableEnd) { $fits = true; break; }
+            }
+            if (! $fits) {
                 return 'The instructor is unavailable during one or more meetings.';
             }
         }

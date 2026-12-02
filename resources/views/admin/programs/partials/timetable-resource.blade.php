@@ -35,13 +35,26 @@
         </label>
     </div>
     @if($resourceKind === 'instructor')
-        <p class="tt-help">Enter availability for each day. Leave both times blank when unavailable. The generator always preserves the noon–1 PM lunch break.</p>
+        <p class="tt-help">Add available time ranges for each day. Leave a day blank when unavailable. The generator preserves the noon–1 PM lunch break.</p>
         <div class="tt-availability">
             @foreach(\App\Services\TimetableService::DAYS as $day)
-                <fieldset>
+                @php
+                    $windows = $resourceConfig['availability'][$day] ?? [];
+                    $windows = isset($windows['start']) || isset($windows['end']) ? [$windows] : $windows;
+                    $windows = $windows ?: [['start' => '', 'end' => '']];
+                @endphp
+                <fieldset data-availability-day="{{ $day }}">
                     <legend>{{ ['MO'=>'Monday','TU'=>'Tuesday','WE'=>'Wednesday','TH'=>'Thursday','FR'=>'Friday','SA'=>'Saturday','SU'=>'Sunday'][$day] }}</legend>
-                    <label for="tt-start-{{ $resourceKey }}-{{ $day }}">From<input id="tt-start-{{ $resourceKey }}-{{ $day }}" type="time" class="form-control" name="availability[{{ $day }}][start]" value="{{ $resourceConfig['availability'][$day]['start'] ?? '' }}"></label>
-                    <label for="tt-end-{{ $resourceKey }}-{{ $day }}">Until<input id="tt-end-{{ $resourceKey }}-{{ $day }}" type="time" class="form-control" name="availability[{{ $day }}][end]" value="{{ $resourceConfig['availability'][$day]['end'] ?? '' }}"></label>
+                    <div data-availability-ranges>
+                    @foreach($windows as $index => $window)
+                        <div class="tt-availability-range" data-availability-range>
+                            <label>From<input type="time" class="form-control" name="availability[{{ $day }}][{{ $index }}][start]" value="{{ $window['start'] ?? '' }}"></label>
+                            <label>Until<input type="time" class="form-control" name="availability[{{ $day }}][{{ $index }}][end]" value="{{ $window['end'] ?? '' }}"></label>
+                            <button type="button" class="dtc-btn dtc-btn-secondary" data-remove-range>Remove<span class="sr-only"> {{ $day }} time range</span></button>
+                        </div>
+                    @endforeach
+                    </div>
+                    <button type="button" class="dtc-btn dtc-btn-secondary tt-add-range" data-add-range>Add time range</button>
                 </fieldset>
             @endforeach
         </div>

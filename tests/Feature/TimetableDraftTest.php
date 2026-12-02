@@ -462,6 +462,25 @@ class TimetableDraftTest extends TestCase
             'facility' => 'classroom', 'active' => 1])->assertSessionHasErrors('name');
     }
 
+    public function test_instructor_multiple_availability_ranges_are_validated_and_used(): void
+    {
+        [$room, $instructor] = $this->resources();
+        [$draft, $subject] = $this->setupDraft();
+        $data = ['id' => $instructor->id, 'kind' => 'instructor', 'name' => $instructor->name, 'active' => 1,
+            'availability' => ['MO' => [['start' => '08:00', 'end' => '10:00'], ['start' => '09:00', 'end' => '11:00']]]];
+        $this->post(route('admin.timetables.resources'), $data)->assertSessionHasErrors('availability');
+        $data['availability'] = array_fill_keys(['MO', 'WE', 'FR'], [['start' => '08:00', 'end' => '09:00'], ['start' => '10:00', 'end' => '11:00']]);
+        $this->post(route('admin.timetables.resources'), $data)->assertSessionHasNoErrors();
+        $this->assertCount(2, $instructor->fresh()->configuration['availability']['MO']);
+        $row = $this->row($subject, $room, $instructor);
+        $row['start'] = '10:00'; $row['end'] = '11:00';
+        $this->save($draft, [$row])->assertSessionHasNoErrors();
+        $this->assertEmpty($draft->fresh()->proposals[0]['issue'] ?? null);
+        $row['start'] = '09:00'; $row['end'] = '10:00';
+        $this->save($draft, [$row])->assertSessionHasNoErrors();
+        $this->assertNotEmpty($draft->fresh()->proposals[0]['issue'] ?? null);
+    }
+
     public function test_stale_draft_rechecks_inactive_resources_and_does_not_create_offerings(): void
     {
         [$room, $instructor] = $this->resources();

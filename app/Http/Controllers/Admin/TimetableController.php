@@ -90,9 +90,7 @@ class TimetableController extends Controller
             'facility' => ['required_if:kind,room', 'nullable', Rule::in(TimetableService::FACILITIES)],
             'active' => ['required', 'boolean'],
             'availability' => ['nullable', 'array:MO,TU,WE,TH,FR,SA,SU'],
-            'availability.*' => ['array:start,end'],
-            'availability.*.start' => ['nullable', 'date_format:H:i'],
-            'availability.*.end' => ['nullable', 'date_format:H:i'],
+            'availability.*' => ['array'],
         ]);
         $service->locked(function () use ($data) {
             $resource = ! empty($data['id']) ? TimetableResource::findOrFail($data['id']) : new TimetableResource;
@@ -102,11 +100,26 @@ class TimetableController extends Controller
             $configuration = $data['kind'] === 'room'
                 ? ['active' => (bool) $data['active'], 'capacity' => $data['capacity'], 'facility' => $data['facility']]
                 : ['active' => (bool) $data['active'], 'availability' => $data['availability'] ?? []];
-            foreach ($configuration['availability'] ?? [] as $window) {
-                if ((! empty($window['start']) || ! empty($window['end']))
-                    && (empty($window['start']) || empty($window['end']) || $window['end'] <= $window['start'])) {
-                    throw ValidationException::withMessages(['availability' => 'Each available day needs a start and a later end time. Leave both blank for unavailable days.']);
+            foreach ($configuration['availability'] ?? [] as $day => $windows) {
+                $windows = array_key_exists('start', $windows) || array_key_exists('end', $windows) ? [$windows] : $windows;
+                $valid = [];
+                foreach ($windows as $window) {
+                    if (! is_array($window) || array_diff(array_keys($window), ['start', 'end'])) {
+                        throw ValidationException::withMessages(['availability' => 'Invalid availability range.']);
+                    }
+                    $start = $window['start'] ?? null;
+                    $end = $window['end'] ?? null;
+                    if (($start === null || $start === '') && ($end === null || $end === '')) continue;
+                    if (! is_string($start) || ! is_string($end) || ! preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $start) || ! preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $end) || $end <= $start) {
+                        throw ValidationException::withMessages(['availability' => 'Each range needs a valid start and a later end time.']);
+                    }
+                    $valid[] = ['start' => $start, 'end' => $end];
                 }
+                usort($valid, fn ($a, $b) => strcmp($a['start'], $b['start']));
+                for ($i = 1; $i < count($valid); $i++) {
+                    if ($valid[$i]['start'] < $valid[$i - 1]['end']) throw ValidationException::withMessages(['availability' => 'Availability ranges on the same day cannot overlap.']);
+                }
+                $configuration['availability'][$day] = $valid;
             }
             $name = trim($data['name']);
             if ($name === '' || TimetableResource::where('kind', $data['kind'])->where('name', $name)->where('id', '!=', $resource->id ?? 0)->exists()) {

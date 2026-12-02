@@ -1,4 +1,40 @@
 document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-resource-group]').forEach(group => {
+        const search = group.querySelector('[data-resource-search]');
+        const status = group.querySelector('[data-resource-status]');
+        const filter = () => {
+            let visible = 0;
+            group.querySelectorAll('[data-resource-name]').forEach(row => {
+                row.hidden = !row.dataset.resourceName.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase()) || (status.value && row.dataset.resourceActive !== status.value);
+                if (!row.hidden) visible++;
+            });
+            group.querySelector('[data-resource-empty]').hidden = visible > 0;
+        };
+        search.addEventListener('input', filter);
+        status.addEventListener('change', filter);
+    });
+    document.querySelectorAll('[data-availability-day]').forEach(day => {
+        const ranges = day.querySelector('[data-availability-ranges]');
+        day.dataset.nextRange = ranges.children.length;
+        day.querySelector('[data-add-range]').addEventListener('click', () => {
+            const row = ranges.querySelector('[data-availability-range]').cloneNode(true);
+            const index = Number(day.dataset.nextRange);
+            day.dataset.nextRange = index + 1;
+            row.querySelectorAll('input').forEach(input => {
+                input.value = '';
+                input.name = input.name.replace(/\[\d+\]\[(start|end)\]$/, '[' + index + '][$1]');
+            });
+            ranges.appendChild(row);
+            row.querySelector('input').focus();
+        });
+        ranges.addEventListener('click', event => {
+            const button = event.target.closest('[data-remove-range]');
+            if (!button) return;
+            const row = button.closest('[data-availability-range]');
+            if (ranges.children.length === 1) row.querySelectorAll('input').forEach(input => { input.value = ''; });
+            else { row.remove(); day.querySelector('[data-add-range]').focus(); }
+        });
+    });
     const programFields = document.querySelectorAll('[data-timetable-program]');
     const sampleLink = document.getElementById('tt-sample-csv');
     const sampleProgram = document.getElementById('tt-import-program');
