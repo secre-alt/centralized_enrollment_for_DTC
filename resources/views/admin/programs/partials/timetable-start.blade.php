@@ -84,6 +84,7 @@
                     <input type="hidden" name="intent" value="import">
                     <input type="hidden" name="action" value="create">
                     <input type="hidden" name="creation_preview" value="1">
+                    <input type="hidden" name="save_token" value="{{ old('save_token') }}">
                     @foreach(['program_id', 'year_level', 'group_code', 'capacity', 'is_demo', 'closing_hour', 'preview_school_year', 'preview_semester'] as $field)
                         <input type="hidden" name="{{ $field }}" value="{{ old($field) }}">
                     @endforeach

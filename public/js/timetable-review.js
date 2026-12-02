@@ -25,19 +25,29 @@ document.addEventListener('DOMContentLoaded', function () {
     const importSave = document.getElementById('tt-import-save');
     const importSnapshot = importForm && importSave ? new URLSearchParams(new FormData(importForm)).toString() : null;
     let fileChanged = false;
+    let importSaving = false;
     function checkImportPreview(event) {
         if (importSnapshot === null) return true;
         if (event?.target?.type === 'file') fileChanged = true;
         const stale = fileChanged || new URLSearchParams(new FormData(importForm)).toString() !== importSnapshot;
         document.getElementById('tt-import-stale').hidden = !stale;
-        importSave.querySelector('button[type="submit"]').disabled = stale;
-        return !stale;
+        importSave.querySelector('button[type="submit"]').disabled = stale || importSaving;
+        return !stale && !importSaving;
     }
     if (importForm && importSave) {
         importForm.addEventListener('input', checkImportPreview);
         importForm.addEventListener('change', checkImportPreview);
         importSave.addEventListener('submit', function (event) {
-            if (!checkImportPreview()) event.preventDefault();
+            if (!checkImportPreview()) {
+                event.preventDefault();
+                return;
+            }
+            importSaving = true;
+            checkImportPreview();
+        });
+        window.addEventListener('pageshow', function () {
+            importSaving = false;
+            checkImportPreview();
         });
         checkImportPreview();
     }

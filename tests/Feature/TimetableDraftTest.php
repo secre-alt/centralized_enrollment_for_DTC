@@ -11,6 +11,7 @@ use App\Models\TimetableResource;
 use App\Services\TimetableService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 use Tests\SeedsRoles;
 use Tests\TestCase;
 
@@ -61,6 +62,42 @@ class TimetableDraftTest extends TestCase
     private function publish(TimetableDraft $draft, array $extra = [])
     {
         return $this->put(route('admin.timetables.update', $draft), $extra + ['action' => 'publish', 'reviewed' => 1]);
+    }
+
+    public function test_import_save_token_reuses_the_draft_and_survives_failed_validation(): void
+    {
+        $program = Program::factory()->create();
+        $subject = CourseSubject::factory()->create(['program_id' => $program->id, 'year_level' => 1, 'semester' => 1]);
+        $csv = "subject_id,instructor_id,room_id,pattern,minutes,facility,start,end\n{$subject->id},demo-instructor,demo-room,MWF,60,classroom,08:00,09:00\n";
+        $this->post(route('admin.timetables.store'), ['intent' => 'import', 'action' => 'preview',
+            'program_id' => $program->id, 'year_level' => 1, 'group_code' => 'CUSTOM GROUP', 'capacity' => 30,
+            'is_demo' => 1, 'csv' => UploadedFile::fake()->createWithContent('schedule.csv', $csv)])->assertSessionHasNoErrors();
+        $preview = session()->getOldInput();
+        $this->assertNotEmpty($preview['save_token'] ?? null);
+        $payload = array_merge($preview, ['action' => 'create']);
+        $this->post(route('admin.timetables.store'), array_merge($payload, ['rows' => []]))->assertSessionHasErrors();
+        $this->assertSame(0, TimetableDraft::count());
+        $first = $this->post(route('admin.timetables.store'), $payload)->assertSessionHasNoErrors();
+        $second = $this->post(route('admin.timetables.store'), $payload)->assertSessionHasNoErrors();
+        $this->assertSame($first->headers->get('Location'), $second->headers->get('Location'));
+        $this->assertSame(1, TimetableDraft::count());
+        $this->assertSame(0, ClassSchedule::count());
+    }
+
+    public function test_recognized_group_labels_match_program_and_year_but_custom_names_remain_valid(): void
+    {
+        $program = Program::factory()->create(['code' => 'BSIS']);
+        Program::factory()->create(['code' => 'BSTM']);
+        CourseSubject::factory()->create(['program_id' => $program->id, 'year_level' => 1, 'semester' => 1]);
+        $payload = ['program_id' => $program->id, 'year_level' => 1, 'capacity' => 30, 'is_demo' => 0, 'closing_hour' => 17];
+        foreach (['BSTM 1A', 'BSIS 2A'] as $label) {
+            $this->post(route('admin.timetables.store'), $payload + ['group_code' => $label])->assertSessionHasErrors('group_code');
+        }
+        $this->assertSame(0, TimetableDraft::count());
+        foreach (['bsis 1b', 'Evening group', 'CUSTOM 1A'] as $label) {
+            $this->post(route('admin.timetables.store'), $payload + ['group_code' => $label])->assertSessionHasNoErrors();
+        }
+        $this->assertSame(3, TimetableDraft::count());
     }
 
     public function test_workspace_shows_saved_assignments_and_published_resource_locks(): void
@@ -217,7 +254,7 @@ class TimetableDraftTest extends TestCase
             'pattern' => 'MWF', 'minutes' => 60, 'facility' => 'classroom', 'start' => '08:00', 'end' => '09:00'];
         $data = ['intent' => 'import', 'action' => 'create', 'program_id' => $program->id, 'year_level' => 1,
             'group_code' => 'IMPORT DEMO', 'capacity' => 30, 'is_demo' => 1, 'rows' => [$row],
-            'preview_school_year' => '2025-2026', 'preview_semester' => 1];
+            'preview_school_year' => '2025-2026', 'preview_semester' => 1, 'save_token' => (string) Str::uuid()];
         $this->post(route('admin.timetables.store'), $data)->assertSessionHasErrors('timetable');
         $data['preview_school_year'] = '2026-2027';
         $data['rows'][0]['subject_id'] = CourseSubject::factory()->create()->id;

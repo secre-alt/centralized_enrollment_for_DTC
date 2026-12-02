@@ -19,7 +19,8 @@ function fixture({ ready = '1', restored = false, programs = [], hasEditor = tru
         querySelectorAll: () => programs, querySelector: () => publication,
         addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') fn(); else events[name] = fn; } };
     vm.runInNewContext(fs.readFileSync('public/js/timetable-review.js', 'utf8'), {
-        document, URLSearchParams, FormData: function (form) { return [['choice', form.value]]; },
+        document, window: { addEventListener: (name, fn) => { events[name] = fn; } },
+        URLSearchParams, FormData: function (form) { return [['choice', form.value]]; },
     });
     return { events, checkbox, button, notice, editor, importForm, importButton, importNotice };
 }
@@ -81,4 +82,16 @@ test('changed import details block saving the earlier preview, including program
     assert.equal(f.importButton.disabled, true);
     f.events['import-change']();
     assert.equal(f.importButton.disabled, true);
+});
+
+test('saving an import blocks repeated submission and recovers when returning to the page', () => {
+    const f = fixture({hasImport: true, hasEditor: false});
+    let prevented = false;
+    f.events['save-submit']({preventDefault() { prevented = true; }});
+    assert.equal(prevented, false);
+    assert.equal(f.importButton.disabled, true);
+    f.events['save-submit']({preventDefault() { prevented = true; }});
+    assert.equal(prevented, true);
+    f.events.pageshow();
+    assert.equal(f.importButton.disabled, false);
 });

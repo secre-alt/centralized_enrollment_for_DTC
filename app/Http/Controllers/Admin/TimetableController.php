@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\CourseSubject;
+use App\Models\Program;
 use App\Models\Setting;
 use App\Models\TimetableDraft;
 use App\Models\TimetableResource;
 use App\Services\TimetableService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -147,7 +149,8 @@ class TimetableController extends Controller
                 $importIssues = collect($rows)->mapWithKeys(fn ($row) => [$row['subject_id'] => $row['_import_issue'] ?? null])->all();
                 $request->merge(['rows' => $rows]);
             } else {
-                $request->validate(['preview_school_year' => ['required', 'string'], 'preview_semester' => ['required', 'integer']]);
+                $request->validate(['preview_school_year' => ['required', 'string'], 'preview_semester' => ['required', 'integer'],
+                    'save_token' => ['required', 'uuid']]);
             }
         }
         $data = $request->validate([
@@ -161,6 +164,19 @@ class TimetableController extends Controller
             $data += $request->validate(['rows' => ['required', 'array', 'max:100']] + $this->rowRules());
         }
         $draft = $service->locked(function () use ($data, $request, $service, $intent, $importIssues) {
+            if ($intent === 'import' && $request->input('action') === 'create') {
+                $existing = TimetableDraft::where('created_by', $request->user()->id)
+                    ->where('configuration->save_token', $request->input('save_token'))->first();
+                if ($existing) {
+                    return $existing;
+                }
+            }
+            if (preg_match('/^(.+?)\s+([1-4])([A-Z]+)$/i', trim($data['group_code']), $label)) {
+                $namedProgram = Program::whereRaw('UPPER(code) = ?', [strtoupper($label[1])])->first();
+                if ($namedProgram && ((int) $namedProgram->id !== (int) $data['program_id'] || (int) $label[2] !== (int) $data['year_level'])) {
+                    throw ValidationException::withMessages(['group_code' => 'The student group program and year must match the selected program and year level.']);
+                }
+            }
             $schoolYear = trim((string) Setting::get('current_school_year', ''));
             $semester = ['1st' => 1, '2nd' => 2, 'Summer' => 3][Setting::get('current_semester', '')] ?? null;
             if ($schoolYear === '' || ! $semester) {
@@ -194,6 +210,7 @@ class TimetableController extends Controller
             $draft->save();
             if ($intent === 'import') {
                 $config = $draft->configuration;
+                $config['save_token'] = $request->input('save_token');
                 $config['requirements'] = collect($data['rows'])->mapWithKeys(fn ($row) => [$row['subject_id'] => collect($row)->only(['instructor_id', 'pattern', 'minutes', 'facility'])->all()])->all();
                 $draft->update(['configuration' => $config, 'proposals' => $service->review($draft, $data['rows'])]);
             } elseif (! empty($data['source_id'])) {
@@ -225,6 +242,7 @@ class TimetableController extends Controller
         if (! $draft->exists) {
             return redirect()->to(route('admin.programs.index', ['program' => $draft->program_id]).'#tt-import-preview')
                 ->withInput(array_merge($data, ['intent' => 'import', 'creation_preview' => 1,
+                    'save_token' => (string) Str::uuid(),
                     'preview_school_year' => $draft->school_year, 'preview_semester' => $draft->semester, 'rows' => $draft->proposals]));
         }
         if ($intent === 'import' || ! empty($data['source_id'])) {

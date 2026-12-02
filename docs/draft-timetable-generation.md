@@ -8,6 +8,12 @@ Rooms (for example 1T, 1C, COMPLAB) are shared physical resources, not student g
 
 ## Operation
 
+### Import save protection and group labels December 2 2026
+
+Each new CSV preview carries a save token. Saving records that token on the draft under the existing scheduling lock; repeating the same save as the same Admin returns the original draft instead of creating another. Validation failures do not consume the token. The Save draft button stays disabled during submission and becomes available again when returning to the page. Previews opened before this change must be generated again. No migration or asset build is required.
+
+For group names in the form `BSTM 1A`, a prefix matching a stored program code must agree with the selected program and year. This check applies to manual creation, copy and import. Custom names and prefixes that do not match a stored program code remain supported; this is not a universal section-naming policy. Existing drafts and published offerings are unchanged.
+
 ### Quick entry (November 26, 2026)
 
 The workspace starts with **Try demo**, **Copy timetable** and **Import CSV**. The selected program prefills untouched start forms, including after switching programs without reloading. Staff edits take priority. The configured academic term is shown and applied automatically; a saved draft always retains its own recorded term.
