@@ -1,8 +1,41 @@
-/* DTC shared filter toolbar: keeps the "Filters" count badge and "Clear all" link in sync
-   while the user changes fields (needed on pages that filter live via AJAX, no reload). */
+/* Shared GET filters: automatic submission, loading feedback and active counts. */
 (function () {
     'use strict';
     if (window.dtcSetFilterLoading) return;
+    var filterSelector = 'form.dtc-fl, form.ph-filters';
+    var pending = new Map();
+    var submitting = new Set();
+
+    function isAutomatic(form) {
+        return form && form.matches(filterSelector) && (form.getAttribute('method') || 'get').toLowerCase() === 'get'
+            && !form.hasAttribute('data-dtc-filter-live');
+    }
+
+    function validDates(form) {
+        [['from', 'to'], ['date_from', 'date_to'], ['submitted_from', 'submitted_to'], ['pickup_from', 'pickup_to']].forEach(function (pair) {
+            var from = form.elements.namedItem(pair[0]);
+            var to = form.elements.namedItem(pair[1]);
+            if (from && to && from.type === 'date' && to.type === 'date') {
+                to.setCustomValidity(from.value && to.value && from.value > to.value ? 'End date must be on or after the start date.' : '');
+            }
+        });
+        return form.checkValidity();
+    }
+
+    document.addEventListener('change', function (event) {
+        var field = event.target;
+        var form = field.form;
+        if (!isAutomatic(form) || !field.matches('select, input:not([type="hidden"])') || field.disabled) return;
+        // Collection-backed row limits already filter locally without navigating.
+        if (field.matches('[data-table-rows-select]') && field.dataset.tableRowsServer !== 'true') return;
+        clearTimeout(pending.get(form));
+        if (submitting.has(form)) return;
+        if (!validDates(form)) { form.reportValidity(); return; }
+        pending.set(form, setTimeout(function () {
+            pending.delete(form);
+            if (!submitting.has(form) && validDates(form)) form.requestSubmit();
+        }, 350));
+    });
 
     window.dtcSetFilterLoading = function (form, loading) {
         if (!form) return;
@@ -31,6 +64,21 @@
     };
 
     document.addEventListener('submit', function (event) {
+        if (isAutomatic(event.target) && !event.defaultPrevented) {
+            var form = event.target;
+            clearTimeout(pending.get(form));
+            pending.delete(form);
+            if (submitting.has(form) || !validDates(form)) {
+                event.preventDefault();
+                if (!submitting.has(form)) form.reportValidity();
+                return;
+            }
+            // A changed filter starts at the first page, including named paginators.
+            form.querySelectorAll('input[type="hidden"]').forEach(function (input) {
+                if (input.name !== 'per_page' && (input.name === 'page' || input.name.endsWith('_page'))) input.remove();
+            });
+            submitting.add(form);
+        }
         if (!event.defaultPrevented && event.target.matches('.dtc-fl, .ph-filters')) {
             window.dtcSetFilterLoading(event.target, true);
         }
@@ -42,6 +90,13 @@
         window.dtcSetFilterLoading(form, true);
     });
     window.addEventListener('pageshow', function () {
+        pending.forEach(function (timer) { clearTimeout(timer); });
+        pending.clear();
+        submitting.clear();
+        document.querySelectorAll(filterSelector).forEach(function (form) {
+            if (isAutomatic(form)) { form.reset(); validDates(form); }
+            form.dispatchEvent(new Event('input'));
+        });
         document.querySelectorAll('[data-filter-loading]').forEach(function (status) {
             window.dtcSetFilterLoading(status.parentElement, false);
         });
@@ -78,5 +133,14 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-dtc-filters]').forEach(init);
+        document.querySelectorAll(filterSelector).forEach(function (form) {
+            if ((form.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
+            Array.from(form.elements).forEach(function (field) {
+                if (field.matches('[data-dtc-filter-submit], .dtc-fl-actions button[type="submit"], .ph-advanced-actions button[type="submit"]')) {
+                    field.setAttribute('data-dtc-filter-submit', '');
+                    field.hidden = true;
+                }
+            });
+        });
     });
 })();

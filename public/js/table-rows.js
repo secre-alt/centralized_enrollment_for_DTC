@@ -8,10 +8,11 @@
         control.dataset.rowsReady = 'true';
         const select = control.querySelector('[data-table-rows-select]');
         const server = control.dataset.server === 'true';
+        select.dataset.tableRowsServer = String(server);
         if (control.dataset.fixedPlacement !== 'true') {
             const filter = Array.from(document.forms || []).reverse().find(form =>
-                form.method.toLowerCase() === 'get' &&
-                new URL(form.action || location.href, location.href).pathname === location.pathname &&
+                (form.getAttribute('method') || 'get').toLowerCase() === 'get' &&
+                new URL(form.getAttribute('action') || location.href, location.href).pathname === location.pathname &&
                 (form.compareDocumentPosition(control) & Node.DOCUMENT_POSITION_FOLLOWING)
             );
             const field = control.querySelector('[data-table-rows-field]');
@@ -56,11 +57,13 @@
                 } else update();
                 return;
             }
+            // The shared toolbar submits its full form once after rapid changes.
+            if (select.form && select.form.matches('form.dtc-fl, form.ph-filters') && !select.form.hasAttribute('data-dtc-filter-live')) return;
             const url = new URL(location.href);
             // Include current filter values, even if the user has not applied them yet.
             document.querySelectorAll('form').forEach(form => {
-                if (form.method.toLowerCase() !== 'get') return;
-                const action = new URL(form.action || location.href, location.href);
+                if ((form.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
+                const action = new URL(form.getAttribute('action') || location.href, location.href);
                 if (action.pathname !== url.pathname) return;
                 new FormData(form).forEach((value, key) => { if (typeof value === 'string') url.searchParams.set(key, value); });
             });

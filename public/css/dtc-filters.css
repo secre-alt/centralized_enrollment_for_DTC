@@ -4,7 +4,7 @@
 
 .dtc-fl { min-width: 0; margin-bottom: 16px; }
 .dtc-filter-loading { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--dtc-text-secondary); font-size: 13px; }
-.dtc-filter-loading[hidden] { display: none; }
+.dtc-filter-loading[hidden], [data-dtc-filter-submit][hidden] { display: none !important; }
 .dtc-filter-loading::before { content: ''; width: 16px; height: 16px; border: 2px solid var(--dtc-border); border-top-color: var(--dtc-primary); border-radius: 50%; animation: dtc-filter-spin .8s linear infinite; }
 @keyframes dtc-filter-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .dtc-filter-loading::before { animation: none; } }

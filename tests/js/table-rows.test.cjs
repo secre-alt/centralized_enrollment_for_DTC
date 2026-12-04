@@ -6,7 +6,7 @@ const path = require('node:path');
 
 test('collection tables show 5 or 10 rows, navigate, and reset on a limit change', () => {
     const element = () => ({ listeners: {}, addEventListener(name, fn) { this.listeners[name] = fn; } });
-    const select = Object.assign(element(), { value: '5' });
+    const select = Object.assign(element(), { value: '5', dataset: {} });
     const prev = element(); const next = element(); const status = {};
     const rows = Array.from({ length: 12 }, () => {
         const classes = new Set();
@@ -45,7 +45,7 @@ test('collection tables show 5 or 10 rows, navigate, and reset on a limit change
 
 test('server limit changes retain filters and reset all named paginator pages', () => {
     let ready; let destination;
-    const select = { value: '5', addEventListener(name, fn) { this.change = fn; } };
+    const select = { value: '5', dataset: {}, addEventListener(name, fn) { this.change = fn; } };
     const table = { tagName: 'TABLE' };
     const control = { dataset: { server: 'true' }, nextElementSibling: table,
         querySelector(key) { return key === '[data-table-rows-select]' ? select : {}; } };
@@ -74,9 +74,9 @@ test('server and local row-count fields move into the existing filter panel', ()
         const field = {};
         const actions = {};
         const panel = { querySelector() { return actions; }, insertBefore(node, before) { assert.equal(before, actions); inserted = node; } };
-        const filter = { method: 'get', action: 'https://example.test/list', compareDocumentPosition() { return 4; },
+        const filter = { getAttribute: key => key === 'method' ? 'get' : 'https://example.test/list', compareDocumentPosition() { return 4; },
             querySelectorAll() { return []; }, querySelector() { return panel; } };
-        const select = { value: '5', addEventListener() {} };
+        const select = { value: '5', dataset: {}, addEventListener() {} };
         const button = { addEventListener() {} };
         const table = { tagName: 'TABLE', tBodies: [], querySelectorAll() { return []; } };
         const control = { dataset: { server }, nextElementSibling: table,
@@ -103,7 +103,7 @@ test('server and local row-count fields move into the existing filter panel', ()
 
 test('explicit filter controls bind to their named table without relocating fields', () => {
     let ready; let bound = false;
-    const select = { addEventListener() { bound = true; } };
+    const select = { dataset: {}, addEventListener() { bound = true; } };
     const control = { dataset: { server: 'true', fixedPlacement: 'true', tableTarget: 'payment-table' },
         querySelector(key) { return key === '[data-table-rows-select]' ? select : {}; } };
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../public/js/table-rows.js'), 'utf8'), {

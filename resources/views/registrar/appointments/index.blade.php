@@ -128,7 +128,7 @@
         <div class="rg-appointment-sort">
             <label for="appointment-sort">Sort by</label>
             <select id="appointment-sort" form="appointment-search-form" class="form-control" name="sort"><option value="soonest" @selected($sort === 'soonest')>Appointment soonest</option><option value="latest" @selected($sort === 'latest')>Appointment latest</option><option value="newest" @selected($sort === 'newest')>Newest request</option></select>
-            <button type="submit" form="appointment-search-form" class="btn btn-outline-primary">Sort</button>
+            <button type="submit" form="appointment-search-form" class="btn btn-outline-primary" data-dtc-filter-submit>Sort</button>
         </div>
     </div>
     <div class="card-body p-0">

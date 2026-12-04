@@ -6,12 +6,12 @@ const fs = require('node:fs');
 function fixture() {
     const events = {};
     const children = [];
-    const form = { attributes: {}, querySelector: () => children[0], appendChild: el => children.push(el),
+    const form = { getAttribute: () => 'get', hasAttribute: () => true, attributes: {}, querySelector: () => children[0], appendChild: el => children.push(el),
         setAttribute(name, value) { this.attributes[name] = value; }, matches: () => true };
     const frames = [];
     const window = { addEventListener: (name, fn) => { events[name] = fn; }, requestAnimationFrame: fn => frames.push(fn) };
     const document = { addEventListener: (name, fn) => { events[name] = fn; },
-        querySelectorAll: () => children, createElement: () => ({ setAttribute() {} }) };
+        querySelectorAll: selector => selector === '[data-filter-loading]' ? children : [], createElement: () => ({ setAttribute() {} }) };
     vm.runInNewContext(fs.readFileSync('public/js/dtc-filters.js', 'utf8'), { window, document });
     return { window, form, children, events, frames };
 }

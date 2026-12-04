@@ -47,7 +47,7 @@
     $userFilterCount = collect(['role', 'status', 'program_id'])->filter(fn ($k) => filled(request($k)))->count();
     $userHasFilters  = $userFilterCount > 0 || filled(request('search'));
 @endphp
-<form method="GET" action="{{ route('admin.users.index') }}" id="users-filter-form" class="dtc-fl" data-dtc-filters aria-label="Filter users">
+<form method="GET" action="{{ route('admin.users.index') }}" id="users-filter-form" class="dtc-fl" data-dtc-filters data-dtc-filter-live aria-label="Filter users">
     <div class="dtc-fl-toolbar">
         <div class="dtc-pay-search dtc-fl-search">
             <i data-lucide="search" class="dtc-pay-search-icon" aria-hidden="true"></i>

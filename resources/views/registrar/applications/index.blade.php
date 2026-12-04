@@ -31,7 +31,7 @@
     $appFilterCount = collect(['type', 'program_id', 'status', 'duplicate_review', 'date_from', 'date_to'])->filter(fn ($k) => filled(request($k)))->count();
     $appHasFilters  = $appFilterCount > 0 || filled(request('search'));
 @endphp
-<form method="GET" action="{{ route('registrar.applications.index') }}" id="applications-filter-form" class="dtc-fl dtc-fl-expanded" data-dtc-filters aria-label="Filter applications">
+<form method="GET" action="{{ route('registrar.applications.index') }}" id="applications-filter-form" class="dtc-fl dtc-fl-expanded" data-dtc-filters data-dtc-filter-live aria-label="Filter applications">
     <div class="dtc-fl-toolbar">
         <div class="dtc-pay-search dtc-fl-search">
             <i data-lucide="search" class="dtc-pay-search-icon" aria-hidden="true"></i>
