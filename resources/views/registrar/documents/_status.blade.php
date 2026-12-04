@@ -24,8 +24,8 @@
                         <p class="dq-document-note mb-0">Status moves one step at a time: Processing, Ready, then Released. Release needs eligible payment. The requester is notified.</p>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="btn btn-primary">Mark as {{ $nextStatus }}</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Mark as {{ $nextStatus }}</button>
                     </div>
                 </form>
             </div>

@@ -40,10 +40,10 @@
 .rg-appointments #registrar-table-2 th:nth-child(6), .rg-appointments #registrar-table-2 td:nth-child(6) { width: 120px; }
 .rg-appointments #registrar-table-2 th:nth-child(7), .rg-appointments #registrar-table-2 td:nth-child(7) { width: 315px; }
 .rg-appointments #registrar-table-2.is-consultation { min-width: 900px; }
-.rg-appointments #registrar-table-2.is-consultation th:nth-child(1), .rg-appointments #registrar-table-2.is-consultation td:nth-child(1) { width: 22%; }
-.rg-appointments #registrar-table-2.is-consultation th:nth-child(2), .rg-appointments #registrar-table-2.is-consultation td:nth-child(2) { width: 20%; }
+.rg-appointments #registrar-table-2.is-consultation th:nth-child(1), .rg-appointments #registrar-table-2.is-consultation td:nth-child(1) { width: 24%; }
+.rg-appointments #registrar-table-2.is-consultation th:nth-child(2), .rg-appointments #registrar-table-2.is-consultation td:nth-child(2) { width: 22%; }
 .rg-appointments #registrar-table-2.is-consultation th:nth-child(3), .rg-appointments #registrar-table-2.is-consultation td:nth-child(3) { width: 14%; }
-.rg-appointments #registrar-table-2.is-consultation th:nth-child(4), .rg-appointments #registrar-table-2.is-consultation td:nth-child(4) { width: 16%; }
+.rg-appointments #registrar-table-2.is-consultation th:nth-child(4), .rg-appointments #registrar-table-2.is-consultation td:nth-child(4) { width: 12%; }
 .rg-appointments #registrar-table-2.is-consultation th:nth-child(5), .rg-appointments #registrar-table-2.is-consultation td:nth-child(5) { width: 12%; }
 .rg-appointments #registrar-table-2.is-consultation th:nth-child(6), .rg-appointments #registrar-table-2.is-consultation td:nth-child(6) { width: 16%; }
 .rg-appointments #registrar-table-2 tbody td { padding: 16px 12px !important; vertical-align: middle !important; }
@@ -254,6 +254,10 @@ body.dtc-dark .rg-appt-context-links a:hover { color: var(--dtc-primary); }
     .rg-appointment-sort { width: 100%; }
     .rg-appointment-sort label { flex-basis: 100%; }
     .rg-appointment-sort .form-control { flex: 1; min-width: 0; }
+}
+
+@media (min-width: 1280px) {
+    .rg-appointments #registrar-table-2.is-consultation tbody td { height: 96px; }
 }
 
 /* Reuse the record-card layout where the sidebar leaves too little room for six columns. */

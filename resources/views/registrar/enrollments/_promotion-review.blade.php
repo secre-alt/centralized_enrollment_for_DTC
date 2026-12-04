@@ -33,7 +33,7 @@
                         data-dtc-confirm-title="Promote to alumni?"
                         data-dtc-confirm-message="The graduation year will be recorded for {subject}. Student portal access will change to alumni access."
                         data-dtc-confirm-subject="{{ $enrollment->user->name }}"
-                        data-dtc-confirm-ok="Promote" data-dtc-confirm-tone="success" data-dtc-confirm-form="#promotion-review-form">Review promotion</button>
+                        data-dtc-confirm-ok="Promote" data-dtc-confirm-tone="success" data-dtc-confirm-form="#promotion-review-form">Promote to alumni</button>
                 </div>
             </div>
         </form>

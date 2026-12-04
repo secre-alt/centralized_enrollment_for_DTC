@@ -194,7 +194,7 @@
                 <div class="dtc-review-footer-right">
                     <button type="button" class="dtc-btn dtc-btn-outline-danger dtc-review-reject-trigger"
                             data-target="rejectPanel-{{ $enrollment->id }}">
-                        Reject
+                        Reject…
                     </button>
                     <form id="verify-gcash-{{ $latestPayment->id }}"
                           method="POST"
@@ -218,13 +218,13 @@
                     <button type="button"
                             class="dtc-btn dtc-btn-success"
                             data-dtc-confirm
-                            data-dtc-confirm-title="Confirm cash payment?"
+                            data-dtc-confirm-title="Record cash payment?"
                             data-dtc-confirm-message="Confirm that cash payment has been received from {subject}. Payment will be recorded, and any pending enrollment will then be sent to the Registrar for subject review."
                             data-dtc-confirm-subject="{{ $enrollment->user->name }}"
                             data-dtc-confirm-ok="Record"
                             data-dtc-confirm-tone="success"
                             data-dtc-confirm-form="#walkinForm-{{ $enrollment->id }}">
-                        Confirm payment
+                        Record cash payment
                     </button>
                 </div>
             @endif
@@ -233,7 +233,7 @@
         <div class="dtc-review-footer-reject dtc-action-footer u-hidden" >
             <button type="button" class="dtc-btn dtc-btn-secondary dtc-review-reject-cancel">Cancel</button>
             <button type="button" class="dtc-btn dtc-btn-danger" data-dtc-confirm data-dtc-confirm-tone="danger" data-dtc-confirm-title="Reject payment?" data-dtc-confirm-message="The submitted GCash payment from {subject} will be rejected with the reason entered above." data-dtc-confirm-subject="{{ $enrollment->user->name }}" data-dtc-confirm-ok="Reject" data-dtc-confirm-form="#rejectForm-{{ $enrollment->id }}">
-                Confirm rejection
+                Review rejection
             </button>
         </div>
 

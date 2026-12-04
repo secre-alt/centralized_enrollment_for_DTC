@@ -16,10 +16,12 @@
                     <img id="dashboardCropImage" src="" alt="Crop profile photo" style="max-width:100%;display:block;">
                 </div>
             </div>
+            <div class="d-flex flex-wrap u-gap-8 px-3 py-2" role="group" aria-label="Photo rotation">
+                <button type="button" class="btn ps-crop-btn-rotate" id="dashboardCropRotateLeft" title="Rotate left" aria-label="Rotate left"><i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i></button>
+                <button type="button" class="btn ps-crop-btn-rotate" id="dashboardCropRotateRight" title="Rotate right" aria-label="Rotate right"><i data-lucide="rotate-cw" style="width:14px;height:14px;"></i></button>
+            </div>
             <div class="modal-footer ps-crop-footer">
                 <button type="button" class="btn ps-crop-btn-secondary" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn ps-crop-btn-rotate" id="dashboardCropRotateLeft" title="Rotate left"><i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i></button>
-                <button type="button" class="btn ps-crop-btn-rotate" id="dashboardCropRotateRight" title="Rotate right"><i data-lucide="rotate-cw" style="width:14px;height:14px;"></i></button>
                 <button type="button" class="btn ps-crop-btn-primary" id="dashboardCropApply">Crop Photo</button>
             </div>
         </div>

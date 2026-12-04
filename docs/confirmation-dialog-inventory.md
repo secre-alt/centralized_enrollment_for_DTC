@@ -1,5 +1,9 @@
 # DTC EMS confirmation dialog inventory
 
+Modal-label follow-up: cash payment now uses “Record cash payment” on the trigger and confirmation title. Payment and enrollment rejection stages read “Reject…” → “Review rejection” → “Reject”. The promotion review action reads “Promote to alumni”; its final shared confirmation remains “Promote”. Document assessment/status footers place Cancel before the primary action. Profile cropping uses “Use crop” (English/Filipino translations) with the existing save reminder; rotation controls have explicit accessible names. Submission handlers and consequences are unchanged.
+
+Rotation tools now occupy their own toolbar so they do not compete with Cancel and Crop/Use crop in the equal-column footer. Verification: 64 modal fixtures (including the current dashboard crop partial), 12 shared confirmation combinations, six confirmation/photo JavaScript tests, inventory and syntax/whitespace checks. Screenshots were inspected. These are fixtures, not live role acceptance. `PromotionReviewFlowTest` stopped before assertions with three setup errors at the existing `dtc_testing.application_email_changes` foreign-key migration (MySQL errno 150); authenticated role checks could not be established from that run.
+
 December 4 appointment flow follow-up: the consultation Confirm trigger is shown only before its scheduled start, using the shared slot helper. It continues to use the existing shared confirmation dialog; no new dialog geometry or action handling was introduced. The generated inventory remains under `storage/framework/testing/confirmation-standardization/inventory-after.json`.
 
 The subsequent visual pass restyles the queue's Confirm trigger alongside Check in and Complete and replaces the Details label with an accessible eye icon. Confirmation titles, messages, tones, validation and submission handling remain unchanged. Shared modal/confirmation fixtures and the source inventory were checked again.
@@ -28,7 +32,7 @@ The declarative controls also pass through the legacy DELETE handler only after 
 | [resources/views/admin/settings/general.blade.php:312](../resources/views/admin/settings/general.blade.php#L312) | runtime attributes | Remove favicon? | Remove Favicon | Remove | Cancel |
 | [resources/views/admin/users/index.blade.php:198](../resources/views/admin/users/index.blade.php#L198) | declarative | Delete user? | Delete | Delete | Cancel |
 | [resources/views/cashier/payments/_payment-content.blade.php:203](../resources/views/cashier/payments/_payment-content.blade.php#L203) | declarative | Verify GCash payment? | Verify | Verify | Cancel |
-| [resources/views/cashier/payments/_payment-content.blade.php:218](../resources/views/cashier/payments/_payment-content.blade.php#L218) | declarative | Confirm cash payment? | Confirm | Record | Cancel |
+| [resources/views/cashier/payments/_payment-content.blade.php:218](../resources/views/cashier/payments/_payment-content.blade.php#L218) | declarative | Record cash payment? | Confirm | Record | Cancel |
 | [resources/views/cashier/payments/_payment-content.blade.php:235](../resources/views/cashier/payments/_payment-content.blade.php#L235) | declarative | Reject payment? | Reject | Reject | Cancel |
 | [resources/views/portal/profile/show.blade.php:166](../resources/views/portal/profile/show.blade.php#L166) | automatic delete form | {{ __('ui.profile.remove_photo_title') }} | {{ __('ui.profile.remove_photo') }} | {{ __('ui.profile.remove_photo') }} | Cancel |
 | [resources/views/public/application/success.blade.php:75](../resources/views/public/application/success.blade.php#L75) | declarative | Request application cancellation? | Send | Send | Cancel |

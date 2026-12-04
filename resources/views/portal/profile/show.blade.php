@@ -433,20 +433,23 @@
                     </div>
                 </div>
             </div>
+            <div class="d-flex flex-wrap u-gap-8 px-3 py-2" role="group" aria-label="Photo rotation">
+                <button type="button" class="btn ps-crop-btn-rotate" id="cropRotateLeft" title="{{ __('ui.profile.rotate_left') }}" aria-label="{{ __('ui.profile.rotate_left') }}">
+                    <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+                </button>
+                <button type="button" class="btn ps-crop-btn-rotate" id="cropRotateRight" title="{{ __('ui.profile.rotate_right') }}" aria-label="{{ __('ui.profile.rotate_right') }}">
+                    <i data-lucide="rotate-cw" style="width:14px;height:14px;"></i>
+                </button>
+            </div>
             <div class="modal-footer ps-crop-footer">
                 <button type="button" class="btn ps-crop-btn-secondary" data-dismiss="modal">
                     <i data-lucide="x" style="width:14px;height:14px;"></i> {{ __('ui.profile.cancel') }}
                 </button>
-                <button type="button" class="btn ps-crop-btn-rotate" id="cropRotateLeft" title="{{ __('ui.profile.rotate_left') }}">
-                    <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
-                </button>
-                <button type="button" class="btn ps-crop-btn-rotate" id="cropRotateRight" title="{{ __('ui.profile.rotate_right') }}">
-                    <i data-lucide="rotate-cw" style="width:14px;height:14px;"></i>
-                </button>
-                <button type="button" class="btn ps-crop-btn-primary" id="cropApplyBtn">
+                <button type="button" class="btn ps-crop-btn-primary" id="cropApplyBtn" aria-describedby="cropSaveHint">
                     <i data-lucide="check" style="width:14px;height:14px;"></i> {{ __('ui.profile.apply_photo') }}
                 </button>
             </div>
+            <p id="cropSaveHint" class="px-3 pb-3 mb-0 u-text-xs-secondary">{{ __('ui.profile.save_to_apply') }}</p>
         </div>
     </div>
 </div>

@@ -584,7 +584,7 @@
             <div class="dtc-review-footer-right">
                 <button type="button" class="dtc-btn dtc-btn-outline-danger dtc-review-reject-trigger"
                         data-target="rejectPanel-{{ $enrollment->id }}">
-                    Reject
+                    Reject…
                 </button>
 
                 <form id="approve-enrollment-{{ $enrollment->id }}"
@@ -612,7 +612,7 @@
             <div class="rg-rejection-buttons">
             <button type="button" class="dtc-btn dtc-btn-secondary dtc-review-reject-cancel">Cancel</button>
             <button type="button" class="dtc-btn dtc-btn-danger" data-dtc-confirm data-dtc-confirm-tone="danger" data-dtc-confirm-title="Reject paid enrollment?" data-dtc-confirm-message="This ends the enrollment request for {subject} and requires Cashier refund reconciliation. For full classes, cancel and use Return for Subject Replacement to preserve the paid enrollment." data-dtc-confirm-subject="{{ $enrollment->user->name }}" data-dtc-confirm-ok="Reject" data-dtc-confirm-form="#rejectForm-{{ $enrollment->id }}">
-                Confirm rejection
+                Review rejection
             </button>
             </div>
         </div>

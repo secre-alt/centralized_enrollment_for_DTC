@@ -193,7 +193,7 @@ return [
         'cancel' => 'Kanselahin',
         'rotate_left' => 'I-rotate pakaliwa',
         'rotate_right' => 'I-rotate pakanan',
-        'apply_photo' => 'Ilapat at Gamitin ang Larawan',
+        'apply_photo' => 'Gamitin ang crop',
     ],
     'validation' => [
         'name_required' => 'Kinakailangan ang buong pangalan.',

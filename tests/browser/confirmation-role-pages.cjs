@@ -75,12 +75,12 @@ async function checkDialog(page,trigger,role,name){
                 await checkDialog(page,page.locator('[data-dtc-confirm-title="Confirm appointment?"]').first(),role,'confirm-appointment');
             }else if(role==='cashier'){
                 await goto(page,`/cashier/payments/${process.env.BROWSER_CONFIRM_ENROLLMENT}`);
-                await checkDialog(page,page.locator('[data-dtc-confirm-title="Confirm cash payment?"]'),role,'record-payment');
+                await checkDialog(page,page.locator('[data-dtc-confirm-title="Record cash payment?"]'),role,'record-payment');
                 await goto(page,'/cashier/payments');
                 await page.locator(`.dtc-payment-btn[data-url="${base}/cashier/payments/${process.env.BROWSER_CONFIRM_ENROLLMENT}"]`).click();
                 const review=page.locator('#paymentModal');
                 await expect(review).toBeVisible();
-                await checkDialog(page,review.locator('[data-dtc-confirm-title="Confirm cash payment?"]'),role,'record-payment-nested');
+                await checkDialog(page,review.locator('[data-dtc-confirm-title="Record cash payment?"]'),role,'record-payment-nested');
                 await expect(review).toBeVisible();
                 await page.keyboard.press('Escape');
                 await expect(review).toBeHidden();

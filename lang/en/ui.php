@@ -193,7 +193,7 @@ return [
         'cancel' => 'Cancel',
         'rotate_left' => 'Rotate left',
         'rotate_right' => 'Rotate right',
-        'apply_photo' => 'Apply & Use Photo',
+        'apply_photo' => 'Use crop',
     ],
     'validation' => [
         'name_required' => 'Full name is required.',

@@ -20,7 +20,9 @@ test('public and authenticated layouts load one shared confirmation stylesheet a
 test('confirmation geometry and tones have one stylesheet owner', () => {
     for (const file of fs.readdirSync(path.join(root, 'public/css'))) {
         if (!file.endsWith('.css') || file === 'confirmation-dialogs.css') continue;
-        const source = read('public/css/' + file).replaceAll(':not(.dtc-confirm-modal)', '');
+        const source = read('public/css/' + file)
+            .replaceAll(':not(.dtc-confirm-modal)', '')
+            .replaceAll(':not(:where(.dtc-confirm-modal *))', '');
         assert.doesNotMatch(source, /\.dtc-confirm-(?:modal|ok|cancel|title|message|icon-wrap|preview)\b|#dtcConfirmModal|\.dtc-avatar-confirm/, file);
     }
 });

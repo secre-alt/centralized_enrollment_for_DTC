@@ -28,6 +28,12 @@ Poppins and Lucide load remotely in the public shell; Bootstrap CSS also loads f
 
 ## Adoption status and architecture limits
 
+Action labels describe the next step: use an ellipsis when opening a reason panel, “Review rejection” before a final confirmation, and “Reject” only on that confirmation. Use “Record cash payment” for recording received cash and “Promote to alumni” for the promotion action. Place Cancel before the primary action; preserve meaningful alternatives such as Keep appointment. Cropping prepares a photo rather than saving the profile; explain the remaining save step and give icon-only rotation buttons accessible names.
+
+Modal action groups use equal-width columns in the shared theme, including direct buttons and buttons wrapped in forms. Actions have a 44px minimum height, consistent padding/type, and matching heights when labels wrap. Below 360px they stack at full width. Keep action labels concise (Confirm, Reject, Cancel, Save); explain the consequence in the dialog body. The shared confirmation component continues to own its separate equal-column layout.
+
+Buttons use the global `dtc-button-finish` cascade layer in `public/css/dtc-theme.css`: native buttons, submit/reset/button inputs, `.btn`, `.dtc-btn` and `[role="button"]` have no box shadow in any state. Important layered declarations prevent later page styles from restoring glows. Future action links should reuse `.btn` or `.dtc-btn`; use `role="button"` only for actual button behavior. Keyboard focus uses a shared token-based outline; confirmation dialogs retain their own shared focus treatment. Do not add page-specific button shadows.
+
 Tokens/components exist, but source presence does not establish consistent use. Authenticated screens and role-specific theme overrides were not rendered, so cross-role token adoption and component consistency remain unmeasured. Page-specific styles remain in place; no broad consolidation was attempted without role coverage and ownership evidence.
 
 ## Evidence files

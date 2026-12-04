@@ -12,7 +12,7 @@ const header = fs.readFileSync(path.join(directory, 'appointment-table-header.ht
 (async () => {
     const browser = await chromium.launch({ executablePath: process.env.EDGE_BINARY || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', headless: true });
     try {
-        for (const width of [320, 390, 768, 1024, 1280, 1440]) for (const dark of [false, true]) {
+        for (const width of [320, 390, 768, 1024, 1280, 1440, 1740]) for (const dark of [false, true]) {
             const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
             await page.route('**/*', route => {
                 const url = new URL(route.request().url());
@@ -39,6 +39,36 @@ const header = fs.readFileSync(path.join(directory, 'appointment-table-header.ht
             await page.evaluate(() => lucide.createIcons());
             await page.waitForFunction(() => getComputedStyle(document.querySelector('.rg-booking-actions')).gap === '8px');
             await page.evaluate(() => document.fonts.ready);
+            await page.evaluate(() => {
+                const fixture = document.createElement('div');
+                fixture.id = 'global-button-check';
+                fixture.style.cssText = 'position:fixed;inset:0 auto auto 0;z-index:9999;background:var(--dtc-surface)';
+                fixture.innerHTML = '<style>.future-action,.future-action:hover,.future-action:focus,.future-action:active { box-shadow:0 8px 24px blue !important; outline:none !important; }</style>'
+                    + ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'outline-primary'].map(tone => `<button class="btn btn-${tone} future-action">${tone}</button>`).join('')
+                    + '<button class="dtc-btn future-action">DTC</button><button class="future-action">Custom</button><input type="submit" class="future-action" value="Submit"><a href="#" role="button" class="future-action">Link</a><button class="future-action" disabled>Disabled</button>';
+                document.body.append(fixture);
+            });
+            const globalButtons = page.locator('#global-button-check :is(button,input,a)');
+            assert.ok(await globalButtons.evaluateAll(buttons => buttons.every(button => getComputedStyle(button).boxShadow === 'none')), 'Shared rule covers button variants, custom/future buttons and disabled buttons');
+            const futureButton = page.locator('#global-button-check button').first();
+            await futureButton.hover();
+            await page.mouse.down();
+            assert.equal(await futureButton.evaluate(button => getComputedStyle(button).boxShadow), 'none', 'Hover/active cannot restore a glow');
+            await page.mouse.up();
+            await page.keyboard.press('Tab');
+            await futureButton.focus();
+            assert.ok(await futureButton.evaluate(button => getComputedStyle(button).boxShadow === 'none' && getComputedStyle(button).outlineStyle === 'solid'), 'Future buttons retain a focus outline even with later page overrides');
+            await page.locator('#global-button-check').evaluate(element => element.remove());
+            const manageSlots = page.locator('.rg-appointment-page-actions .btn-primary');
+            for (const state of ['idle', 'hover', 'focus']) {
+                if (state === 'hover') await manageSlots.hover();
+                if (state === 'focus') await manageSlots.focus();
+                assert.equal(await manageSlots.evaluate(button => getComputedStyle(button).boxShadow), 'none', `Flat Manage slots button: ${width}/${dark}/${state}`);
+            }
+            assert.ok(await manageSlots.evaluate(button => getComputedStyle(button).outlineStyle !== 'none'), 'Keyboard focus remains visible');
+            await manageSlots.evaluate(button => button.blur());
+            await page.mouse.move(0, 0);
+            assert.ok(await page.locator('.rg-booking-next').evaluateAll(buttons => buttons.every(button => getComputedStyle(button).boxShadow === 'none')), 'Workflow buttons stay flat at every viewport');
             assert.equal(await page.locator('#registrar-table-2 th[scope="col"]').count(), 6);
             assert.equal(await page.locator('.rg-booking-details').count(), 6);
             assert.equal(await page.locator('#registrar-table-2 tbody tr').last().locator('.rg-booking-confirm').count(), 0, 'Expired pending requests cannot be confirmed from the queue');
@@ -57,9 +87,11 @@ const header = fs.readFileSync(path.join(directory, 'appointment-table-header.ht
                     const buttons = [...row.querySelectorAll('.rg-booking-actions .btn')].map(button => button.getBoundingClientRect());
                     return { height: row.getBoundingClientRect().height, centers: buttons.map(box => box.y + box.height / 2) };
                 }));
-                assert.ok(rows[0].height < 90, 'Single-action rows do not reserve space for a second action');
+                assert.ok(rows[0].height <= 104, 'Desktop rows stay compact');
+                assert.ok(rows.slice(0, 3).every(row => Math.abs(row.height - rows[0].height) < 2), 'Ordinary one/two-line records share a consistent row height');
                 assert.ok(rows.every(row => row.centers.every(y => Math.abs(y - row.centers[0]) < 2)), 'Desktop actions share one horizontal line');
                 assert.equal(await page.locator('.rg-booking-actions').first().evaluate(group => getComputedStyle(group).minHeight), '0px');
+                assert.ok(await page.locator('.rg-booking-next').evaluateAll(buttons => buttons.every(button => getComputedStyle(button).boxShadow === 'none')), 'Row actions do not carry oversized shadows');
             } else {
                 assert.ok(await page.locator('td[data-reg-label="Purpose"]').evaluateAll(cells => cells.every(cell => getComputedStyle(cell).padding === '0px')), 'Cards do not inherit desktop cell padding');
                 const cards = await page.locator('#registrar-table-2 tbody tr').evaluateAll(rows => rows.map(row => {
@@ -131,6 +163,6 @@ const header = fs.readFileSync(path.join(directory, 'appointment-table-header.ht
             await page.screenshot({ path: path.join(directory, `appointment-table-${width}-${dark ? 'dark' : 'light'}.png`), fullPage: true });
             await page.close();
         }
-        console.log('PASS: current Blade table in portal shell, six widths, two themes, long text, column alignment, action order, overflow and footer clearance.');
+        console.log('PASS: current Blade table in portal shell, seven widths, two themes, long text, balanced rows, column alignment, action order, overflow and footer clearance.');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
