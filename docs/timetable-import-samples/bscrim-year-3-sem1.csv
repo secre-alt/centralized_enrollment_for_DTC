@@ -1,0 +1,6 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+72,Fictional - Adrian Reyes,C1,MWF,60,classroom,16:00,17:00
+73,Fictional - Bianca Mendoza,C2,TTH,90,classroom,13:00,14:30
+74,Fictional - Bianca Mendoza,C2,MWF,60,classroom,08:00,09:00
+75,Fictional - Bianca Mendoza,C2,TTH,90,classroom,14:30,16:00
+76,Fictional - Bianca Mendoza,C2,MWF,60,classroom,09:00,10:00

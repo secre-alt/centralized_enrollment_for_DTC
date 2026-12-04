@@ -1,5 +1,40 @@
 # Paid enrollment workflow: implementation and acceptance
 
+## Block assignment follow-up (December 3, 2026)
+
+See [block section assignment](block-section-assignment.md) for the December 4 implementation, required additive migration and blocked database/browser acceptance: Regular requires the complete prescribed load; original cohort is prioritized, with Registrar reassignment of pending unpaid enrollments to a validated complete block and an audited reason. Reassignment alone does not change classification. Paid changes retain existing consent flows. Permanent membership is not required; exact institutional reassignment rules await formal Registrar confirmation. Historical passing results below do not establish acceptance of this implementation.
+
+## Replacement proposal form usability (December 3, 2026)
+
+The submission controller's missing `duplicateSubjectChoice()` call was replaced with a strict membership check against the integer target subject IDs already collected. This removes the logged submission exception and retains duplicate-target validation. Existing valid-proposal coverage and a new two-sections/one-target rejection test cover the affected endpoint. Verification is blocked before assertions by the existing `application_email_changes` foreign-key migration failure in `dtc_testing`; PHP syntax checks pass. No operational records were submitted or changed for verification.
+
+Selecting a subject, including through Select all, automatically chooses its section when exactly one available option exists. Multiple options require an explicit choice, existing choices are preserved, and unchecked/unavailable subjects remain unassigned. This only fills the proposal form; consent, submission and server-side capacity/schedule validation remain required.
+
+The paid rejected-enrollment proposal form separates subject identity from section/schedule choices, displays the selected option's approved load treatment below the control, and counts chosen sections separately from selected subjects. Rows stack on mobile and retain the shared container and selected-state color. Selection, required fields, payment handling and staff approval rules remain unchanged. Automated browser evidence uses a rendered shell fixture at 375, 768 and 1440 pixels in light/dark modes; it is not authenticated portal acceptance. Run `node tests/browser/rejected-subject-selection.cjs` and `node tests/browser/rejected-subject-layout.cjs`.
+
+## Paid resubmission routing (December 3, 2026)
+
+- Starting another enrollment resumes an eligible same-term paid rejected record. Student-confirmed available sections and directed approved equivalents go directly to the Registrar queue with the original verified payment. Academic approval is still required; no second payment or revenue record is created.
+- Previously created unpaid duplicates can be superseded only after explicit confirmation. Their history remains, and no request with payment/revision history or approved status may be superseded. Capacity checks release only those duplicate holds inside the submission transaction; invalid choices roll back all changes.
+- Check both new-entry GET and stale-form POST, the legacy blocked-payment link, duplicate confirmation, invalid-choice rollback, repeated submissions, ownership, term boundaries, refund evidence, Registrar list/deep link/dashboard/sidebar, irregular treatment and original receipt identity. Refund-follow-up flags still use the existing staff confirmation before choices are applied.
+- Automated workflow verification in this session is blocked before assertions by the existing `application_email_changes` foreign-key migration failure in `dtc_testing`. Syntax and Blade compilation checks are recorded separately; authenticated Student/Registrar/Cashier browser acceptance remains outstanding.
+
+## Paid rejected enrollment subject choice proposal (December 3, 2026)
+
+A student with a rejected paid enrollment can propose a different available section of the same subject or a directed, Registrar-approved equivalent. The proposal is saved for staff review while the enrollment remains rejected and all payment/refund fields remain unchanged. The Registrar's review requires confirmation with the Cashier that no external refund was issued. Acceptance revalidates term, equivalency, capacity and schedule conflicts, updates only the affected section assignments, preserves curriculum subject IDs and the official program, and returns the same enrollment to pending Registrar review. No new payment or refund is initiated.
+
+Focused workflow tests were added for payment preservation until staff acceptance and rejection of an unapproved subject substitution. The test run is currently blocked by an existing foreign-key migration error while creating `application_email_changes` in isolated `dtc_testing`; no operational database was used. Manual student, Registrar and Cashier acceptance remains outstanding.
+
+## Unpaid section hold: student subject choice (December 3, 2026)
+
+When no complete published group fits an initial enrollment, the unpaid enrollment remains pending and payment-blocked. The student is directed to choose a class for every selected subject. They may keep a subject in another section or choose a different recorded subject in their official program. A changed subject set marks this term's load Irregular; changing only sections does not. The original enrollment is updated within a transaction after current capacity, term, activity and complete-load timetable checks. Payment and final Registrar approval remain separate. The Registrar must review prerequisite and permitted-load rules because these are not configured for automatic validation. A subject removed from this term's load is not treated as an academic equivalency or a passed requirement.
+
+The student choice screen lists classes with a non-locking availability preview; seats are reserved only after the transactional recheck succeeds. The route is limited to the owning student while the enrollment is unpaid, pending and awaiting its first section assignment. It does not alter paid replacement/refund behavior or previously approved enrollments. Manual acceptance should check a full offering, a mixed-year replacement, a duplicate subject choice, a timetable conflict, another student's enrollment link, payment blocking before the choice and payment readiness after it.
+
+The disposable-database browser journey now continues through walk-in Cashier verification, Registrar approval, and the student's COR and PDF download. It checks that the same enrollment keeps the replacement offering, is classified Irregular, and receives the expected student notifications. The COR and its PDF show the Regular/Irregular load label. Browser screenshots are in `docs/test-evidence/full-subject-flow/`. This test records a simulated walk-in payment in `dtc_testing`; it does not collect money or verify a real Cashier transaction.
+
+Verification for this follow-up: the `full-subject` authenticated browser journey passed (1 test, 22 assertions); focused enrollment/COR feature tests passed (100 tests, 899 assertions). A full regression run was attempted but stopped after MySQL stalled on an `application_email_changes` migration operation in the shared `dtc_testing` database; it did not produce a pass/fail result. Run the full suite again once the test database is free.
+
 ## Cashier payment review links — November 26, 2026
 
 Direct enrollment payment review URLs now redirect to the existing Cashier payment list with `review` selecting the payment dialog. This includes refund follow-ups, reconciliation links and payment-action redirects. AJAX requests return only the shared payment content. Flash messages and validation errors survive the redirect; payment and refund rules are unchanged. No migration or asset build is required. Authenticated browser acceptance remains outstanding.

@@ -260,10 +260,20 @@ body .rg-enrollment-review .dtc-review-section-choice { margin: 12px 0 0; }
 body .rg-enrollment-review .dtc-review-section-choice label { margin-bottom: 4px; font-weight: 500; color: var(--dtc-text-secondary); }
 body .rg-enrollment-review .dtc-review-section-choice select { width: 100%; min-height: 44px; font-size: 13px; }
 body .rg-enrollment-review .dtc-review-section-assignment { margin: 8px 0 0; }
+.rg-section-assignment-progress { display:grid; gap:8px; margin:0 0 8px; padding:14px 16px; border:1px solid var(--dtc-border); border-radius:10px; background:var(--dtc-surface-soft); }
+.rg-section-progress-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:var(--dtc-text); font-size:13px; }
+.rg-section-progress-heading > span { color:var(--dtc-text-secondary); font-weight:600; font-variant-numeric:tabular-nums; }
+.rg-section-progress-bar { display:block; width:100%; height:8px; border:0; border-radius:999px; overflow:hidden; accent-color:var(--dtc-primary); }
+.rg-section-assignment-progress > p, .rg-section-choice-empty { margin:0; color:var(--dtc-text-secondary); font-size:12px; line-height:1.5; }
+body .rg-enrollment-review .rg-enrollment-subject-row:has(.rg-section-choice-select) { padding-block:18px; }
+body .rg-enrollment-review .rg-section-choice-select { background-color:var(--dtc-surface); color:var(--dtc-text); }
+body .rg-enrollment-review .rg-section-choice-empty { margin-top:8px; color:var(--dtc-danger); }
 .rg-enrollment-section-help { margin: -8px 0 24px; color: var(--dtc-text-muted); font-size: 12px; line-height: 1.6; }
 body .rg-enrollment-review .rg-enrollment-decisions .dtc-review-footer-right { width: auto; }
 @media (max-width: 575.98px) {
     body .rg-enrollment-review .rg-enrollment-decisions .dtc-review-footer-right { width: 100%; }
+    .rg-section-assignment-progress { padding:12px; }
+    .rg-section-progress-heading { align-items:flex-start; }
 }
 form[id^="return-subject-replacement-"] { scroll-margin-top: 24px; }
 .rg-rejection-panel > p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; }

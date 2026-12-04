@@ -26,6 +26,7 @@ class AppointmentController extends Controller
     public function pdf(Request $request, Appointment $appointment)
     {
         abort_unless((int) $appointment->user_id === (int) $request->user()->id, 404);
+        abort_unless($appointment->appointment_service_id, 410, 'Document appointments have been removed. Use Document Requests.');
         $appointment->load(['user', 'slot', 'service']);
 
         return \Barryvdh\DomPDF\Facade\Pdf::loadView('student.appointments.pdf', compact('appointment'))
@@ -91,24 +92,17 @@ class AppointmentController extends Controller
 
     public function index()
     {
-        $appointments = Appointment::with(['slot', 'documentRequests'])
-            ->where('user_id', Auth::id())
-            ->whereNull('appointment_service_id')
-            ->whereNotIn('visit_type', ['claiming', 'advising'])
-            ->latest()
-            ->get();
-
-        return view('student.appointments.index', compact('appointments'));
+        return redirect()->route('portal.documents.index');
     }
 
     public function create()
     {
-        return app(\App\Http\Controllers\Alumni\DocumentRequestController::class)->create();
+        return redirect()->route('portal.documents.create');
     }
 
     public function store(Request $request)
     {
-        return app(\App\Http\Controllers\Alumni\DocumentRequestController::class)->storeLegacy($request);
+        abort(410, 'Document appointment submissions have been removed. Use Document Requests.');
     }
 
     public function edit(Appointment $appointment)
@@ -195,7 +189,7 @@ class AppointmentController extends Controller
             'schedule_passed' => back()->withErrors(['error' => 'This appointment has reached its scheduled end and can no longer be cancelled. Contact the Registrar.']),
             'verified_legacy_payment' => back()->withErrors(['error' => 'This appointment has a verified payment. Contact the Registrar to resolve it before cancellation.']),
             'resolved_request' => back()->withErrors(['error' => 'This booking can no longer be cancelled because one of the linked documents is already in progress or has been released.']),
-            default => redirect()->route('portal.appointments.index')->with('success', $result['user_message']),
+            default => redirect()->route('portal.advising.index', ['section' => 'appointments'])->with('success', $result['user_message']),
         };
     }
 

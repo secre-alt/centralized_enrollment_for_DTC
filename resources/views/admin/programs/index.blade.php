@@ -8,7 +8,7 @@
         <div>
             <h4 class="mb-0 font-weight-bold u-text" >Programs & Subjects</h4>
             <p class="mb-0 u-text-secondary-sm" >
-                Manage academic programs and their subjects · <a href="#timetable-workspace">Draft timetables</a>
+                Manage academic programs and their subjects · <a href="{{ route('admin.timetables.index') }}">Timetables</a>
             </p>
         </div>
         <button type="button" class="dtc-btn dtc-btn-primary dtc-header-btn dtc-program-add" aria-label="Add program" data-toggle="modal" data-target="#addProgramModal">
@@ -129,7 +129,12 @@
     @include('admin.programs.partials.subjects-card')
 </div>
 
-@include('admin.programs.partials.timetable')
+<script>
+    if (['#timetable-workspace', '#tt-import-preview', '#tt-create', '#tt-resources'].includes(location.hash)) {
+        const destination = location.hash === '#tt-create' ? @json(route('admin.timetables.create')) : (location.hash === '#tt-resources' ? @json(route('admin.timetables.manage')) : @json(route('admin.timetables.index')));
+        location.replace(destination + location.search + location.hash);
+    }
+</script>
 
 {{-- ============ ADD PROGRAM MODAL ============ --}}
 <div class="modal fade" id="addProgramModal" tabindex="-1">

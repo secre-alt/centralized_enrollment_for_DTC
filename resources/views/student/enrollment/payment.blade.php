@@ -9,7 +9,7 @@
 <main class="portal-payment-page">
     <a class="portal-payment-back" href="{{ route('portal.enrollment.index') }}">← Back to enrollment status</a>
     @if($errors->any())<div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>@endif
-    @if($enrollment->requires_section_assignment)
+    @if($enrollment->requires_section_assignment && ! ($paidEnrollmentToResume ?? null))
         <section class="portal-payment-card"><h1>Sections needed before payment</h1><p>The Registrar must assign your complete subject load first. Do not pay yet. Return to enrollment status to check progress.</p></section>
         @if($outstandingTermPayments->isNotEmpty())
             <div class="alert alert-warning" role="alert"><strong>Payment is blocked pending reconciliation.</strong><p class="mb-0">An earlier payment for this academic term also needs Cashier reconciliation. Section assignment does not confirm a refund or authorize a second payment.</p></div>

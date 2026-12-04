@@ -92,16 +92,15 @@ class RegistrarAppointmentFiltersTest extends TestCase
             ->assertViewHas('appointments', fn ($rows) => $rows->total() === 2);
     }
 
-    public function test_pagination_keeps_filters_and_historical_workspace_stays_separate(): void
+    public function test_pagination_keeps_filters_and_historical_workspace_redirects_to_documents(): void
     {
         for ($i = 0; $i < 6; $i++) $this->appointment('2026-12-03');
         $legacy = $this->appointment('2026-12-03', ['appointment_service_id' => null]);
         $filters = ['from' => '2026-12-03', 'to' => '2026-12-03', 'schedule' => 'upcoming', 'sort' => 'newest', 'search' => 'Review', 'per_page' => 5];
         $this->get(route('registrar.appointments.index', $filters))->assertOk()
             ->assertViewHas('appointments', fn ($rows) => $rows->total() === 6 && $rows->count() === 5 && str_contains($rows->nextPageUrl(), 'schedule=upcoming'));
-        $this->get(route('registrar.appointments.index', $filters + ['kind' => 'historical']))->assertOk()
-            ->assertViewHas('appointments', fn ($rows) => $rows->pluck('id')->all() === [$legacy->id])
-            ->assertDontSee('id="appointment-service"', false);
+        $this->get(route('registrar.appointments.index', $filters + ['kind' => 'historical']))
+            ->assertRedirect(route('registrar.documents.index'));
     }
 
     public function test_invalid_filters_are_rejected_and_portal_roles_have_no_staff_access(): void

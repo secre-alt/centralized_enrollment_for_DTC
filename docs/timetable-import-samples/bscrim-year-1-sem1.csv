@@ -1,0 +1,8 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+46,Fictional - Adrian Reyes,C1,MWF,60,classroom,08:00,09:00
+47,Fictional - Adrian Reyes,C1,TTH,90,classroom,08:00,09:30
+48,Fictional - Adrian Reyes,C1,MWF,60,classroom,09:00,10:00
+49,Fictional - Adrian Reyes,C1,TTH,90,classroom,09:30,11:00
+50,Fictional - Adrian Reyes,C1,MWF,60,classroom,10:00,11:00
+51,Fictional - Adrian Reyes,C1,TTH,90,classroom,13:00,14:30
+52,Fictional - Adrian Reyes,C1,MWF,60,classroom,11:00,12:00

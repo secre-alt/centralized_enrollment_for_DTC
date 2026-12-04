@@ -63,7 +63,7 @@ class DocumentRequestController extends Controller
     {
         abort_if($documentRequest->user_id !== Auth::id(), 403);
 
-        throw ValidationException::withMessages(['appointment_slot_id' => 'Pickup bookings are retired. Collect ready, payment-satisfied documents at the Registrar during published office hours.']);
+        abort(410, 'Pickup appointments have been removed. Collect eligible documents at the Registrar during published office hours.');
     }
 
     public function create()
@@ -115,50 +115,6 @@ class DocumentRequestController extends Controller
             'copies' => $validated['copies'],
         ]];
         $documents = array_values($documents);
-        app(\App\Services\DocumentSubmissionService::class)->submit($request, $documents);
-
-        return redirect()->route('portal.documents.index')->with('success', 'Document requests submitted. Each payable document is verified separately.');
-    }
-
-    public function storeLegacy(Request $request)
-    {
-        if ($request->exists('documents') && $request->exists('document_type')) {
-            throw ValidationException::withMessages([
-                'documents' => 'Submit either a single document or a combined document list, not both.',
-            ]);
-        }
-
-        $validated = $request->validate([
-            'document_type'       => ['nullable', 'required_without:documents', 'in:transcript,diploma,certification,tor'],
-            'documents'           => ['required_without:document_type', 'array', 'min:1', 'max:4'],
-            'documents.*.document_type' => ['required', 'in:transcript,diploma,certification,tor'],
-            'documents.*.copies'  => ['required', 'integer', 'min:1', 'max:10'],
-            'documents.*.payment_method' => ['nullable', 'in:walk_in,gcash,gcash_qr'],
-            'documents.*.reference_number' => ['nullable', 'string', 'max:100'],
-            'documents.*.proof_of_payment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'mimetypes:image/jpeg,image/png,application/pdf', 'max:5120'],
-            'purpose'             => ['required', 'string', 'max:500'],
-            'payment_method'      => ['nullable', 'in:walk_in,gcash'],
-            'reference_number'    => ['nullable', 'string', 'max:100'],
-            'proof_of_payment'    => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'mimetypes:image/jpeg,image/png,application/pdf', 'max:5120'],
-        ], [], [
-            'documents.*.copies' => 'number of copies',
-            'documents.*.document_type' => 'document type',
-        ]);
-
-
-        $documents = $validated['documents'] ?? [[
-            'document_type' => $validated['document_type'],
-            'copies' => 1,
-        ]];
-        $documents = array_values($documents);
-        $documents = array_map(function ($document) {
-            $document['document_type'] = match ($document['document_type']) {
-                'transcript' => 'tor',
-                'tor' => 'true_copy',
-                default => $document['document_type'],
-            };
-            return $document;
-        }, $documents);
         app(\App\Services\DocumentSubmissionService::class)->submit($request, $documents);
 
         return redirect()->route('portal.documents.index')->with('success', 'Document requests submitted. Each payable document is verified separately.');

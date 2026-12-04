@@ -94,7 +94,7 @@ class TimetableService
         return $rows;
     }
 
-    public function review(TimetableDraft $draft, array $rows): array
+    public function review(TimetableDraft $draft, array $rows, array $excludedOfferingIds = []): array
     {
         $subjects = $this->subjects($draft)->keyBy('id');
         if (count($rows) !== $subjects->count() || count(array_unique(array_column($rows, 'subject_id'))) !== count($rows)) {
@@ -102,13 +102,16 @@ class TimetableService
         }
         $resources = collect($this->resources($draft));
         $busy = $this->committed($draft);
+        $ownOfferingIds = ($draft->exists ? ClassSchedule::where('timetable_draft_id', $draft->id)->pluck('id') : collect())
+            ->merge($excludedOfferingIds)->map(fn ($id) => (int) $id)->all();
+        $busy = collect($busy)->reject(fn ($row) => in_array($row['schedule_id'] ?? null, $ownOfferingIds, true))->values()->all();
         foreach ($rows as &$row) {
             if (! $subjects->has($row['subject_id'])) {
                 throw ValidationException::withMessages(['timetable' => 'A subject does not belong to this group curriculum and term.']);
             }
             $row['subject_code'] = $subjects[$row['subject_id']]->subject_code;
-            $room = $resources->firstWhere('id', $row['room_id']);
-            $instructor = $resources->firstWhere('id', $row['instructor_id']);
+            $room = $resources->firstWhere('id', $row['room_id'] ?? null);
+            $instructor = $resources->firstWhere('id', $row['instructor_id'] ?? null);
             $row['issue'] = $this->problem($draft, $row, $room, $instructor, $busy);
             if (! $row['issue']) {
                 $busy[] = $this->busyRow($draft, $row, $room, $instructor);
@@ -116,6 +119,58 @@ class TimetableService
         }
 
         return $rows;
+    }
+
+    public function roomAvailability(TimetableDraft $draft, array $rows, int $subjectId): array
+    {
+        $target = collect($rows)->firstWhere('subject_id', $subjectId);
+        if (! $target) {
+            throw ValidationException::withMessages(['subject_id' => 'Choose a subject in this timetable.']);
+        }
+        // Check the edited subject last so every other valid edited assignment can block it.
+        $rows = collect($rows)->sortBy(fn ($row) => (int) $row['subject_id'] === $subjectId ? 1 : 0)->values()->all();
+        $reviewed = $this->review($draft, $rows);
+        $resources = collect($this->resources($draft));
+        $busy = $this->committed($draft);
+        foreach ($reviewed as $row) {
+            $assignedRoom = $resources->firstWhere('id', $row['room_id'] ?? null);
+            if ((int) $row['subject_id'] !== $subjectId && $assignedRoom) {
+                $busy[] = $this->busyRow($draft, $row + ['pattern' => '', 'start' => null, 'end' => null], $assignedRoom, $resources->firstWhere('id', $row['instructor_id'] ?? null) ?? ['name' => '']);
+            }
+        }
+
+        return $resources->where('kind', 'room')->map(fn ($room) => [
+            'id' => (string) $room['id'],
+            'availability_issue' => $this->roomScheduleIssue($draft, $target, $room, $busy),
+            'suitability_issue' => empty($room['configuration']['active']) ? 'Room is inactive.'
+                : (((int) ($room['configuration']['capacity'] ?? 0) < $draft->capacity ? 'Insufficient capacity: '.($room['configuration']['capacity'] ?? 0).' seats for a section of '.$draft->capacity.'. ' : '')
+                    . (($room['configuration']['facility'] ?? null) !== ($target['facility'] ?? null) ? 'Facility does not match the subject requirement.' : '') ?: null),
+            'issue' => $this->problem($draft, array_merge($target, ['room_id' => $room['id']]), $room, $resources->firstWhere('id', $target['instructor_id'] ?? null), $busy),
+        ])->values()->all();
+    }
+
+    private function roomScheduleIssue(TimetableDraft $draft, array $row, array $room, array $busy): ?string
+    {
+        $days = $this->days($row['pattern'] ?? '');
+        $start = $this->minutes($row['start'] ?? null);
+        $end = $this->minutes($row['end'] ?? null);
+        if (! $days || $start === null || $end === null || $end <= $start) {
+            return 'Set valid meeting days and start/end times.';
+        }
+        foreach ($busy as $other) {
+            if (! $this->same($room['name'], $other['room'])) continue;
+            $otherDays = $this->days($other['pattern']);
+            $otherStart = $this->minutes($other['start']);
+            $otherEnd = $this->minutes($other['end']);
+            if (! empty($other['unknown_term']) || ! $otherDays || $otherStart === null || $otherEnd === null || $otherEnd <= $otherStart) {
+                return 'Not checked: reconcile the room’s existing schedule or academic term.';
+            }
+            if (array_intersect($days, $otherDays) && $start < $otherEnd && $end > $otherStart) {
+                return 'Occupied during these meetings.';
+            }
+        }
+
+        return null;
     }
 
     public function publish(TimetableDraft $draft, int $actor): void
@@ -144,6 +199,37 @@ class TimetableService
             ]);
         }
         $draft->update(['status' => 'published', 'proposals' => $rows, 'published_by' => $actor, 'published_at' => now()]);
+    }
+
+    public function amendPublished(TimetableDraft $draft, array $rows, array $excludedOfferingIds = []): array
+    {
+        if ($draft->status !== 'published' || $draft->is_demo) {
+            throw ValidationException::withMessages(['timetable' => 'Only a published live timetable can be amended.']);
+        }
+        $reviewed = $this->review($draft, $rows, $excludedOfferingIds);
+        if (collect($reviewed)->contains(fn ($row) => ! empty($row['issue']))) {
+            throw ValidationException::withMessages(['timetable' => 'Resolve every missing assignment or conflict before updating the published timetable.']);
+        }
+
+        $schedules = ClassSchedule::where('timetable_draft_id', $draft->id)->lockForUpdate()->get()->keyBy('course_subject_id');
+        $offeringIds = $schedules->keys()->map(fn ($id) => (int) $id)->sort()->values()->all();
+        $reviewedIds = collect($reviewed)->pluck('subject_id')->map(fn ($id) => (int) $id)->sort()->values()->all();
+        if ($offeringIds !== $reviewedIds) {
+            throw ValidationException::withMessages(['timetable' => 'The published offerings no longer match this timetable. Reconcile them before updating.']);
+        }
+        $resources = collect($this->resources($draft));
+        foreach ($reviewed as $row) {
+            $room = $resources->firstWhere('id', $row['room_id']);
+            $instructor = $resources->firstWhere('id', $row['instructor_id']);
+            $schedules->get((int) $row['subject_id'])->update([
+                'day_pattern' => $row['pattern'], 'time_start' => $row['start'], 'time_end' => $row['end'],
+                'room' => $room['name'], 'instructor_name' => $instructor['name'], 'is_active' => true,
+            ]);
+        }
+        $draft->update(['configuration' => array_merge($draft->configuration, ['requirements' => collect($reviewed)
+            ->mapWithKeys(fn ($row) => [$row['subject_id'] => collect($row)->only(['instructor_id', 'pattern', 'minutes', 'facility'])->all()])->all()]), 'proposals' => $reviewed]);
+
+        return $reviewed;
     }
 
     public function assertManualSchedule(array $data, int $programId, string $schoolYear, ?int $semester): void
@@ -270,7 +356,7 @@ class TimetableService
         return ClassSchedule::where(fn ($query) => $query->where('school_year', $draft->school_year)->orWhereNull('school_year'))
             ->where(fn ($query) => $query->where('semester', $draft->semester)->orWhereNull('semester'))
             ->where('is_active', true)->with('courseSubject')->orderBy('id')->lockForUpdate()->get()
-            ->map(fn ($schedule) => ['room' => $schedule->room, 'instructor' => $schedule->instructor_name,
+            ->map(fn ($schedule) => ['schedule_id' => $schedule->id, 'room' => $schedule->room, 'instructor' => $schedule->instructor_name,
                 'group' => $schedule->section_code, 'program_id' => $schedule->hosting_program_id ?: $schedule->courseSubject->program_id,
                 'pattern' => $schedule->day_pattern, 'start' => $schedule->time_start, 'end' => $schedule->time_end,
                 'unknown_term' => ! $schedule->school_year || ! $schedule->semester])->all();

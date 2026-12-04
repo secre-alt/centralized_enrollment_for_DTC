@@ -1,0 +1,11 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+1,Fictional - Bianca Mendoza,C2,MWF,60,classroom,13:00,14:00
+2,Fictional - Carlo Navarro,C3,TTH,90,classroom,13:00,14:30
+3,Fictional - Bianca Mendoza,C2,MWF,60,classroom,14:00,15:00
+4,Fictional - Carlo Navarro,C3,TTH,90,classroom,14:30,16:00
+5,Fictional - Bianca Mendoza,C2,MWF,60,classroom,15:00,16:00
+6,Fictional - Diana Villanueva,C4,TTH,90,classroom,08:00,09:30
+7,Fictional - Bianca Mendoza,C2,MWF,60,classroom,16:00,17:00
+8,Fictional - Diana Villanueva,C4,TTH,90,classroom,09:30,11:00
+9,Fictional - Carlo Navarro,C3,MWF,60,classroom,08:00,09:00
+10,Fictional - Carlo Navarro,C3,MWF,60,classroom,09:00,10:00

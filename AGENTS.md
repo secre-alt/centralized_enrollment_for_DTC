@@ -10,6 +10,7 @@ This is the existing Danao Technological College Enrollment Management System. P
 - Do not stage, commit, push, reset, discard changes, delete operational data or run destructive seeders unless explicitly authorized.
 - Proceed with authorized inspection, reversible implementation and verification without repeatedly requesting permission. Ask for missing business decisions only when they affect correctness; continue independent work.
 - Do not spawn sub-agents unless the user explicitly requests delegation or parallel agent work.
+- At the start of every requested change, recommend a currently available model and reasoning effort suited to the task, with one brief reason. Use current official model guidance when the recommendation may have changed; distinguish a recommended model from one actually available in the user's picker. Continue authorized work without waiting for a model switch unless the user asks to pause.
 
 ## Stack and implementation conventions
 
@@ -23,8 +24,13 @@ This is the existing Danao Technological College Enrollment Management System. P
 
 ## UI alignment and layout verification
 
+- For long Instructor/Room lists in timetable modals, reuse `public/js/timetable-picker.js` with `data-timetable-picker`; retain the original select for submission. Verify the opened list, not only the closed control: bounded height, viewport edges, scrolling, search, keyboard selection, Escape, focus, dynamic labels and light/dark behavior. Run `node tests/browser/timetable-dropdown.cjs` when changing these pickers. Do not try to constrain native select popup height using CSS on the select or option elements.
+
+- Place list search and filter controls outside and immediately above the results card, using the shared DTC search toolbar and collapsible filter panel where applicable. Keep search, filter state, reset and pagination consistent with existing list pages.
+- Match new and updated record tables to the existing portal table pattern: use semantic table headers and cells, shared DTC status badges and action controls, aligned columns, and the applicable responsive table treatment. Keep expandable record forms accessible and verify light/dark layouts at mobile, tablet and desktop widths.
 - Use the shared page container, gutters and layout tokens in `public/css/dtc-layout.css`. Align page headings, navigation actions, cards and form actions to that container; do not add a page-specific width cap unless the requested design calls for a narrower form.
 - Standalone detail, profile and account-edit pages must fill the shared container by default. Do not center the entire page in a partial-width Bootstrap column or add an inline `max-width`. Preserve purposeful content/sidebar grids; their combined outer edges must align with the shared container. Use `dtc-page-header` for heading/action rows that must stack on mobile.
+- On detail and edit pages, use the existing back-button pattern (left arrow and a clear “Back to …” destination) linking to the relevant list; avoid redundant links to the page already being viewed.
 - When reusing modal content on a standalone page, remove modal-only close/dismiss controls and modal height/scroll limits from the standalone presentation. Use the existing `dtc-review-standalone` styles for review/payment content, keeping real modals unchanged. Trace routes and controller responses before claiming a template change affects a live page; unused fallback templates are not live-flow evidence.
 - Keep corresponding columns aligned across sections, including record-type options and form fields. Use consistent column gaps, card padding, label spacing and control heights; check row alignment when helper text or validation errors appear.
 - Separate peer buttons and filter links with an 8px gap using the existing `u-gap-8` utility and a wrapping flex container. Use the shared 16px/24px spacing scale between control groups and sections; avoid individual button margins or arbitrary spacers. Reserve Bootstrap `btn-group` for an explicitly requested joined segmented control. Preserve each separate button's rounded corners, visible focus state and shared DTC selected color; expose the selected destination with `aria-current`. Check gaps and wrapping at mobile, tablet and desktop widths in both themes.

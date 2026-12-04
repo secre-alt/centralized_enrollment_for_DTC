@@ -33,9 +33,6 @@ The declarative controls also pass through the legacy DELETE handler only after 
 | [resources/views/registrar/applications/show.blade.php:507](../resources/views/registrar/applications/show.blade.php#L507) | declarative | Start review? | Start | Start | Cancel |
 | [resources/views/registrar/applications/show.blade.php:533](../resources/views/registrar/applications/show.blade.php#L533) | declarative | Approve application? | Approve | Approve | Cancel |
 | [resources/views/registrar/applications/show.blade.php:625](../resources/views/registrar/applications/show.blade.php#L625) | declarative | Reject application? | Reject | Reject | Cancel |
-| [resources/views/registrar/appointments/claiming.blade.php:68](../resources/views/registrar/appointments/claiming.blade.php#L68) | declarative | Record physical handover? | Record handover | Record | Cancel |
-| [resources/views/registrar/appointments/index.blade.php:188](../resources/views/registrar/appointments/index.blade.php#L188) | declarative | Verify GCash payment? | Verify | Verify | Cancel |
-| [resources/views/registrar/appointments/index.blade.php:247](../resources/views/registrar/appointments/index.blade.php#L247) | declarative | Reject payment? | Reject | Reject | Cancel |
 | [resources/views/registrar/appointments/index.blade.php:406](../resources/views/registrar/appointments/index.blade.php#L406) | declarative | Confirm appointment? | Confirm | Confirm | Cancel |
 | [resources/views/registrar/appointments/index.blade.php:479](../resources/views/registrar/appointments/index.blade.php#L479) | declarative | Mark appointment no-show? | Mark no-show | Mark no-show | Cancel |
 | [resources/views/registrar/appointments/slots.blade.php:173](../resources/views/registrar/appointments/slots.blade.php#L173) | declarative | {{ ($slot->status ?? 'open') === 'open' ? 'Close appointment slot?' : 'Reopen appointment slot?' }} | {{ ($slot->status ?? 'open') === 'open' ? 'Close Slot' : 'Reopen Slot' }} | {{ ($slot->status ?? 'open') === 'open' ? 'Close' : 'Reopen' }} | Cancel |
@@ -58,3 +55,5 @@ The declarative controls also pass through the legacy DELETE handler only after 
 | [public/js/password-guidance.js:130](../public/js/password-guidance.js#L130) | programmatic | Reset user password? | Reset password | Reset | Cancel |
 
 Inventory tool: node tests/browser/confirmation-inventory.cjs. JSON output is retained in storage/framework/testing/confirmation-standardization/inventory-after.json. The --before option uses saved pre-change snapshots. Static inventory does not establish route reachability; see the standardization report for browser scope and limitations.
+
+December 4, 2026: removed the old document-appointment history and claiming templates and their payment/handover confirmations. Consultation confirmations continue to use the shared component. The current generated source inventory is `storage/framework/testing/confirmation-standardization/inventory-after.json`.

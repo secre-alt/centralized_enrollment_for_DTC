@@ -56,7 +56,7 @@
                         'new_student'    => 'New Student / First Year',
                         'transferee'     => 'Transferee',
                         'shiftee'        => 'Shiftee',
-                        'returnee'       => 'Returnee / Readmitted',
+                        'returnee'       => 'Old Student / Readmitted',
                         'cross_enrollee' => 'Cross-Enrollee',
                     ] as $val => $label)
                         <option value="{{ $val }}" {{ request('type') === $val ? 'selected' : '' }}>
@@ -125,7 +125,7 @@
                 'new_student'    => 'New Student / First Year',
                 'transferee'     => 'Transferee',
                 'shiftee'        => 'Shiftee',
-                'returnee'       => 'Returnee / Readmitted',
+                'returnee'       => 'Old Student / Readmitted',
                 'cross_enrollee' => 'Cross-Enrollee',
             ];
             $statusVariants = [

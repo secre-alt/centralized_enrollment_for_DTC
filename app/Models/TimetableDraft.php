@@ -14,4 +14,9 @@ class TimetableDraft extends Model
     {
         return $this->belongsTo(Program::class);
     }
+
+    public function schedules()
+    {
+        return $this->hasMany(ClassSchedule::class, 'timetable_draft_id');
+    }
 }

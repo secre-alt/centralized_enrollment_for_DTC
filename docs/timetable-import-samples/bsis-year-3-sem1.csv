@@ -1,0 +1,6 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+29,Fictional - Carlo Navarro,C3,MWF,60,classroom,14:00,15:00
+30,Fictional - Elias Santos,C5,TTH,90,classroom,09:30,11:00
+31,Fictional - Carlo Navarro,C3,MWF,60,classroom,15:00,16:00
+32,Fictional - Elias Santos,C5,TTH,90,classroom,13:00,14:30
+33,Fictional - Carlo Navarro,C3,MWF,60,classroom,16:00,17:00

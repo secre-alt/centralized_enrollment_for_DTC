@@ -20,7 +20,7 @@ class AdmissionEnrollmentBrowserTest extends TestCase
 
     public static function journeys(): array
     {
-        return ['admission' => ['admission'], 'hold' => ['hold'], 'gcash' => ['gcash'],
+        return ['admission' => ['admission'], 'hold' => ['hold'], 'full-subject' => ['full-subject'], 'gcash' => ['gcash'],
             'replacement' => ['replacement'], 'refund' => ['refund'], 'roles' => ['roles'], 'layout' => ['layout'],
             'confirmations' => ['confirmations']];
     }
@@ -67,7 +67,15 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             $student = $this->makeUserWithRole('student', ['email' => 'browser-student@example.test', 'password' => Hash::make($password), 'status' => 'active']);
             $alternative = $section->replicate();
             $alternative->fill(['timetable_draft_id' => null, 'section_code' => 'BROWSER 1B', 'day_pattern' => 'TTH', 'capacity' => 5])->save();
-            if ($journey === 'hold') {
+            if ($journey === 'full-subject') {
+                $alternative->update(['is_active' => false]);
+                $replacementSubject = CourseSubject::factory()->create(['program_id' => $subject->program_id,
+                    'subject_code' => 'BROW201', 'year_level' => 2, 'semester' => 1]);
+                $replacement = $section->replicate();
+                $replacement->fill(['timetable_draft_id' => null, 'course_subject_id' => $replacementSubject->id,
+                    'section_code' => 'BROWSER 2A', 'day_pattern' => 'TTH', 'capacity' => 5])->save();
+            }
+            if (in_array($journey, ['hold', 'full-subject'], true)) {
                 $occupant = Enrollment::factory()->create(['user_id' => $this->makeUserWithRole('student')->id,
                     'program_id' => $subject->program_id, 'subject_ids' => [$subject->id], 'status' => 'approved',
                     'school_year' => '2026-2027', 'semester' => 1]);
@@ -107,6 +115,7 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             'BROWSER_OUTPUT' => $directory, 'BROWSER_PHP' => PHP_BINARY, 'BROWSER_JOURNEY' => $journey,
             'BROWSER_SUBJECT_ID' => (string) $subject->id, 'BROWSER_ORIGINAL_SECTION' => (string) $section->id,
             'BROWSER_ALTERNATIVE_SECTION' => isset($alternative) ? (string) $alternative->id : '',
+            'BROWSER_REPLACEMENT_SECTION' => isset($replacement) ? (string) $replacement->id : '',
             'BROWSER_CONFIRM_APPLICATION' => isset($application) ? (string) $application->id : '',
             'BROWSER_CONFIRM_ENROLLMENT' => isset($enrollment) ? (string) $enrollment->id : '',
             'BROWSER_UPLOAD_PATH' => $directory.'/uploads']);
@@ -179,6 +188,17 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             if ($journey === 'hold') {
                 $this->assertDatabaseMissing('student_profiles', ['user_id' => $enrollment->user_id]);
                 $this->assertSame($alternative->id, $enrollment->subjectOfferings()->firstOrFail()->class_schedule_id);
+            }
+            if ($journey === 'full-subject') {
+                $this->assertSame($replacement->id, $enrollment->subjectOfferings()->firstOrFail()->class_schedule_id);
+                $this->assertSame([$replacementSubject->id], $enrollment->subject_ids);
+                $this->assertTrue($enrollment->is_irregular);
+                $this->assertSame('walk_in', $enrollment->payments()->firstOrFail()->payment_method);
+                $this->assertSame($cashier->id, $enrollment->payments()->firstOrFail()->processed_by);
+                $this->assertDatabaseHas('user_notifications', ['user_id' => $student->id,
+                    'event_key' => 'enrollment-subjects-selected:'.$enrollment->id]);
+                $this->assertDatabaseHas('user_notifications', ['user_id' => $student->id,
+                    'event_key' => 'enrollment-approved:'.$enrollment->id]);
             }
         } finally {
             proc_terminate($process);

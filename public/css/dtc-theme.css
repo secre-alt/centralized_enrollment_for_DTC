@@ -679,6 +679,23 @@ color: var(--dtc-text-secondary) !important;}
     display: none !important;
 }
 
+.main-header #notifBell {
+    width: auto !important;
+    min-width: 44px;
+    gap: 8px;
+    padding: 0 10px !important;
+}
+.main-header #notifBell .navbar-icon { color: inherit; }
+.main-header #notifBell:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background: var(--dtc-primary-soft) !important;
+    border-color: var(--dtc-on-primary-soft) !important;
+    color: var(--dtc-on-primary-soft) !important;
+}
+.main-header #notifBell:focus-visible {
+    outline: 2px solid var(--dtc-on-primary-soft);
+    outline-offset: 3px;
+}
+
 
 /* ============================================================
    HOVER
@@ -700,26 +717,27 @@ color: var(--dtc-text-secondary) !important;}
    ============================================================ */
 
 .main-header .navbar-notification-badge {
-    position: absolute !important;
-    top: 2px !important;
-    right: 2px !important;
+    position: static !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     box-sizing: border-box !important;
-    width: 20px !important;
-    min-width: 20px !important;
-    max-width: 20px !important;
-    height: 20px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
     padding: 0 !important;
-    border: 2px solid var(--dtc-surface) !important;
-    border-radius: 50% !important;
-    font-size: 8px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent;
+    color: inherit;
+    font-size: 12px !important;
     font-weight: 600 !important;
     line-height: 1 !important;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
+.main-header .navbar-notification-badge[hidden] { display: none !important; }
 
 
 /* ============================================================
@@ -7292,14 +7310,14 @@ body:is(:not(.sidebar-collapse), .sidebar-open) .main-sidebar .nav-item.has-tree
     border-radius: 8px !important;
 }
 body:is(:not(.sidebar-collapse), .sidebar-open) .main-sidebar .nav-item.has-treeview .nav-treeview .nav-icon {
-    width: 18px !important;
-    min-width: 18px !important;
-    height: 18px !important;
-    flex-basis: 18px !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    height: 22px !important;
+    flex-basis: 22px !important;
 }
 body:is(:not(.sidebar-collapse), .sidebar-open) .main-sidebar .nav-item.has-treeview .nav-treeview .nav-icon svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 17px !important;
+    height: 17px !important;
 }
 body.dtc-dark:is(:not(.sidebar-collapse), .sidebar-open) .main-sidebar .nav-item.has-treeview.menu-open > .nav-link {
     background: color-mix(in srgb, var(--dtc-primary) 14%, var(--dtc-surface)) !important;

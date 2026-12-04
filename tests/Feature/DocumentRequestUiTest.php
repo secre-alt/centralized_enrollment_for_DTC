@@ -91,7 +91,8 @@ class DocumentRequestUiTest extends TestCase
             $this->get(route('registrar.documents.index'))->assertOk()
                 ->assertSee('Assess requirements and saved fees');
             $this->get(route('registrar.appointments.index'))->assertOk()
-                ->assertSee('Consultations are free. Document requests and walk-in collection are handled separately.')->assertSee('Document requests');
+                ->assertSee('Registrar service appointments')
+                ->assertDontSee('Appointment workflow information');
         }
         foreach (['cashier', 'admin'] as $role) {
             $this->actingAs($this->makeUserWithRole($role))->get(route('cashier.document-payments.index'))->assertOk()

@@ -15,10 +15,7 @@ class DashboardController extends Controller
     {
         $totalStudents      = User::role('student')->count();
         $totalAlumni        = User::role('alumni')->count();
-        $pendingEnrollments = Enrollment::where('status', 'pending')
-            ->where('is_paid', true)
-            ->whereHas('payment', fn ($query) => $query->where('status', 'verified'))
-            ->count();
+        $pendingEnrollments = Enrollment::awaitingRegistrarReview()->count();
         $appointmentsToday  = Appointment::whereNotNull('appointment_service_id')->whereHas('slot', fn($q) =>
             $q->whereDate('date', today()))->count();
         $totalRevenue       = Payment::where('status', 'verified')->sum('amount')

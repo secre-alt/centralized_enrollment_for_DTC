@@ -1,0 +1,6 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+72,Fictional - Hannah Mercado,T2,MWF,60,classroom,09:00,10:00
+73,Fictional - Lara Aquino,T6,TTH,90,classroom,09:30,11:00
+74,Fictional - Hannah Mercado,T2,MWF,60,classroom,10:00,11:00
+75,Fictional - Lara Aquino,T6,TTH,90,classroom,13:00,14:30
+76,Fictional - Hannah Mercado,T2,MWF,60,classroom,11:00,12:00

@@ -67,7 +67,7 @@
                         <div class="dtc-enrollment-type-options">
                             <label class="dtc-enrollment-type-option">
                                 <input type="radio" name="is_irregular" value="0" id="type-regular" {{ (string) old('is_irregular', '0') === '0' ? 'checked' : '' }} aria-describedby="standard-subjects-help">
-                                <span><strong>Regular subjects</strong><small id="standard-subjects-help">Subjects for your selected year and semester.</small></span>
+                                <span><strong>Regular subjects</strong><small id="standard-subjects-help">Every prescribed subject for your selected year and semester is required.</small></span>
                             </label>
                             <label class="dtc-enrollment-type-option">
                                 <input type="radio" name="is_irregular" value="1" id="type-irregular" {{ (string) old('is_irregular') === '1' ? 'checked' : '' }} aria-describedby="custom-subjects-help">
@@ -240,7 +240,7 @@ function loadSubjects(event) {
                                onmouseover="this.style.background='var(--dtc-surface-soft)'"
                                onmouseout="this.style.background='transparent'">
                             <input type="checkbox" name="subject_ids[]" value="${s.id}"
-                                   ${restoredSubjectIds === null || restoredSubjectIds.map(String).includes(String(s.id)) ? 'checked' : ''}
+                                   checked required
                                    style="width:18px; height:18px; accent-color:var(--dtc-primary);
                                           cursor:pointer; flex-shrink:0;">
                             <div  class="u-flex-1">

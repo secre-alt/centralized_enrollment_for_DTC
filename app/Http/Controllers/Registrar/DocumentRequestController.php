@@ -136,6 +136,9 @@ class DocumentRequestController extends Controller
                 if (! $locked->assessmentSatisfied()) {
                     throw ValidationException::withMessages(['assessment' => 'Complete the requirement and fee assessment before preparation.']);
                 }
+                if (! $locked->paymentSatisfied()) {
+                    throw ValidationException::withMessages(['payment' => 'The Cashier must verify payment before document preparation can continue.']);
+                }
                 app(\App\Services\DocumentRequestPricing::class)->auditNoPayment($locked, $request);
                 $locked->update([
                     'status' => $next,

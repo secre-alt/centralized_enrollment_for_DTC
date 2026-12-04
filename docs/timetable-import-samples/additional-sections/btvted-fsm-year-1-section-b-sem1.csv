@@ -1,0 +1,8 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+128,Fictional - Lara Aquino,T6,MWF,60,classroom,14:00,15:00
+129,Fictional - Lara Aquino,T6,MWF,60,classroom,15:00,16:00
+130,Fictional - Lara Aquino,T6,MWF,60,classroom,16:00,17:00
+131,Fictional - Marco Valdez,IS1,MWF,60,classroom,08:00,09:00
+132,Fictional - Marco Valdez,IS1,MWF,60,classroom,09:00,10:00
+133,Fictional - Marco Valdez,IS1,MWF,60,classroom,10:00,11:00
+134,Fictional - Marco Valdez,IS1,MWF,60,classroom,11:00,12:00

@@ -1,0 +1,4 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+163,Fictional - Nina Soriano,IS2,MWF,60,classroom,16:00,17:00
+164,Fictional - Oscar Lim,IS3,MWF,60,classroom,08:00,09:00
+165,Fictional - Oscar Lim,IS3,MWF,60,classroom,09:00,10:00

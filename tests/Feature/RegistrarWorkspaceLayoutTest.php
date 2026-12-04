@@ -73,10 +73,10 @@ class RegistrarWorkspaceLayoutTest extends TestCase
         $student = $this->makeUserWithRole('student');
         $slot = \App\Models\AppointmentSlot::create(['date' => '2026-10-26', 'start_time' => '08:00:00', 'end_time' => '08:30:00', 'max_bookings' => 5, 'source' => 'manual', 'status' => 'open']);
         foreach (['pending', 'confirmed'] as $status) {
-            \App\Models\Appointment::create(['user_id' => $student->id, 'appointment_slot_id' => $slot->id, 'document_type' => 'tor', 'purpose' => 'Scholarship inquiry', 'status' => $status]);
+            \App\Models\Appointment::create(['user_id' => $student->id, 'appointment_slot_id' => $slot->id, 'document_type' => 'tor', 'appointment_service_id' => \App\Models\AppointmentService::firstOrFail()->id, 'purpose' => 'Scholarship inquiry', 'status' => $status]);
         }
         foreach ([$student->name, $student->email, 'tor', 'Scholarship'] as $search) {
-            $this->actingAs($registrar)->get(route('registrar.appointments.index', ['kind' => 'historical', 'search' => $search, 'status' => 'pending', 'per_page' => 5]))
+            $this->actingAs($registrar)->get(route('registrar.appointments.index', ['search' => $search, 'status' => 'pending', 'per_page' => 5]))
                 ->assertOk()->assertViewHas('appointments', fn ($rows) => $rows->total() === 1 && $rows->perPage() === 5 && $rows->first()->status === 'pending');
         }
         $this->get(route('registrar.appointments.index', ['search' => 'no-matching-record']))

@@ -58,6 +58,236 @@ class EnrollmentSubjectReplacementWorkflowTest extends TestCase
         $this->actingAs($student)->post($url, $payload + ['confirm_no_refund' => '1'])->assertForbidden();
     }
 
+    public function test_student_proposes_paid_rejection_choices_without_changing_payment_until_staff_accepts(): void
+    {
+        $registrar = $this->makeUserWithRole('registrar');
+        $student = $this->makeUserWithRole('student');
+        $program = Program::factory()->create();
+        $subject = CourseSubject::factory()->for($program)->create(['classification' => 'major']);
+        [$enrollment, $payment] = $this->paidEnrollment($student, $program, $subject);
+        $enrollment->update(['status' => 'rejected', 'remarks' => 'The selected section is full.']);
+        $payment->update(['refund_status' => 'pending']);
+        $oldSection = $this->section($subject, 'FULL', 1);
+        $newSection = $this->section($subject, 'OPEN', 2, ['day_pattern' => 'TTH']);
+        EnrollmentSubjectOffering::create([
+            'enrollment_id' => $enrollment->id,
+            'curriculum_subject_id' => $subject->id,
+            'class_schedule_id' => $oldSection->id,
+        ]);
+
+        $this->actingAs($student)->post(route('portal.enrollment.rejected-subjects.save', $enrollment), [
+            'affected_subject_ids' => [$subject->id],
+            'replacements' => [$subject->id => $newSection->id],
+            'reason' => 'The previous section was full and this section is available.',
+            'confirm_choices' => '1',
+        ])->assertRedirect(route('portal.enrollment.index'));
+
+        $case = $enrollment->replacementRequests()->latest('id')->firstOrFail();
+        $this->assertSame('reopen_requested', $case->status);
+        $this->assertSame('rejected', $enrollment->fresh()->status);
+        $this->assertSame('pending', $payment->fresh()->refund_status);
+        $this->assertSame([$subject->id], $enrollment->fresh()->subject_ids);
+
+        $this->get(route('portal.enrollment.payment-info', $enrollment))->assertOk()
+            ->assertSee('Paid resubmission awaiting Registrar review.')
+            ->assertDontSee('Contact the Cashier to resolve the existing payment');
+
+        $this->actingAs($registrar)->get(route('registrar.enrollments.index', ['review' => $enrollment->id]))
+            ->assertOk()
+            ->assertViewHas('enrollments', fn ($rows) => $rows->pluck('id')->contains($enrollment->id))
+            ->assertViewHas('reviewEnrollment', fn ($review) => $review->id === $enrollment->id)
+            ->assertSee('Subject review');
+        $this->get(route('registrar.dashboard'))->assertOk()->assertViewHas('pendingEnrollments', 1);
+
+        $this->actingAs($registrar)->post(route('registrar.enrollments.rejected-subject-choices.accept', [$enrollment, $case]), [
+            'confirm_no_refund' => '1',
+        ])->assertRedirect(route('registrar.enrollments.show', $enrollment));
+
+        $this->assertSame('pending', $enrollment->fresh()->status);
+        $this->assertSame([$subject->id], $enrollment->fresh()->subject_ids);
+        $this->assertSame($newSection->id, $enrollment->subjectOfferings()->where('curriculum_subject_id', $subject->id)->value('class_schedule_id'));
+        $this->assertSame('verified', $payment->fresh()->status);
+        $this->assertSame('not_required', $payment->fresh()->refund_status);
+        $this->assertSame('submitted', $case->fresh()->status);
+    }
+
+    public function test_paid_irregular_resubmission_preserves_receipt_and_supersedes_only_confirmed_unpaid_duplicates(): void
+    {
+        $student = $this->makeUserWithRole('student');
+        $registrar = $this->makeUserWithRole('registrar');
+        $subject = CourseSubject::factory()->create(['classification' => 'major', 'units' => 3]);
+        $equivalent = CourseSubject::factory()->for($subject->program)->create(['classification' => 'major', 'units' => 3]);
+        [$enrollment, $payment] = $this->paidEnrollment($student, $subject->program, $subject);
+        $enrollment->update(['status' => 'rejected', 'remarks' => 'The previous section is full.']);
+        $payment->update(['refund_status' => 'pending']);
+        $paymentBefore = $payment->getAttributes();
+        $offering = $this->section($equivalent, 'AVAILABLE', 1);
+        CourseSubjectEquivalency::create([
+            'source_subject_id' => $subject->id, 'equivalent_subject_id' => $equivalent->id,
+            'approved_by' => $registrar->id, 'approved_at' => now(),
+            'approval_reason' => 'Approved replacement with irregular load treatment.', 'requires_irregular' => true,
+        ]);
+        $duplicate = Enrollment::factory()->pending()->create([
+            'user_id' => $student->id, 'program_id' => $subject->program_id,
+            'school_year' => $enrollment->school_year, 'semester' => $enrollment->semester,
+            'subject_ids' => [$equivalent->id], 'is_irregular' => true, 'is_paid' => false,
+        ]);
+        EnrollmentSubjectOffering::create([
+            'enrollment_id' => $duplicate->id, 'curriculum_subject_id' => $equivalent->id, 'class_schedule_id' => $offering->id,
+        ]);
+        $url = route('portal.enrollment.rejected-subjects.save', $enrollment);
+        $payload = ['affected_subject_ids' => [$subject->id], 'replacements' => [$subject->id => $offering->id],
+            'reason' => 'Use the approved equivalent because the original section is full.', 'confirm_choices' => '1'];
+        $this->actingAs($student)->get(route('portal.enrollment.rejected-subjects', $enrollment))
+            ->assertOk()->assertViewHas('offerings', fn ($options) => $options[$subject->id]->contains('id', $offering->id));
+        $this->post($url, $payload)->assertSessionHasErrors('confirm_supersede');
+        $this->assertSame('pending', $duplicate->fresh()->status);
+        $this->post($url, $payload + ['confirm_supersede' => '1'])->assertRedirect(route('portal.enrollment.index'));
+        $case = $enrollment->replacementRequests()->firstOrFail();
+        $this->assertSame('reopen_requested', $case->status);
+        $this->assertSame('rejected', $duplicate->fresh()->status);
+        $this->assertSame($paymentBefore, $payment->fresh()->getAttributes());
+        $this->assertSame(2, Enrollment::where('user_id', $student->id)->count());
+        $this->assertSame(1, Payment::where('enrollment_id', $enrollment->id)->count());
+        $audit = \App\Models\AuditLog::where('action', 'enrollment.rejected_subject_choices_requested')->latest('id')->firstOrFail();
+        $this->assertSame([$duplicate->id], $audit->metadata['superseded_unpaid_enrollment_ids']);
+        $this->get(route('portal.dashboard'))->assertOk()
+            ->assertViewHas('latestEnrollment', fn ($current) => $current->id === $enrollment->id)
+            ->assertSee('Await Registrar Review')->assertDontSee('Contact Cashier for Refund');
+        $this->get(route('portal.enrollment.create'))->assertRedirect(route('portal.enrollment.index'));
+        $this->post($url, $payload + ['confirm_supersede' => '1'])->assertSessionHasErrors('enrollment');
+        $this->assertSame(1, $enrollment->replacementRequests()->count());
+
+        $this->actingAs($registrar)->post(route('registrar.enrollments.rejected-subject-choices.accept', [$enrollment, $case]), [
+            'confirm_no_refund' => '1',
+        ])->assertSessionHasNoErrors();
+        $this->assertTrue($enrollment->fresh()->is_paid);
+        $this->assertTrue($enrollment->fresh()->is_irregular);
+        $this->assertSame('pending', $enrollment->fresh()->status);
+        $this->assertSame([$subject->id], $enrollment->fresh()->subject_ids);
+        $this->assertSame($payment->id, $enrollment->fresh()->payment->id);
+        $this->assertSame($paymentBefore['receipt_no'], $payment->fresh()->receipt_no);
+        $this->actingAs($student)->get(route('portal.dashboard'))->assertOk()
+            ->assertViewHas('latestEnrollment', fn ($current) => $current->id === $enrollment->id);
+    }
+
+    public function test_invalid_paid_resubmission_rolls_back_superseding_unpaid_request(): void
+    {
+        $student = $this->makeUserWithRole('student');
+        $subject = CourseSubject::factory()->create(['classification' => 'major']);
+        [$enrollment, $payment] = $this->paidEnrollment($student, $subject->program, $subject);
+        $enrollment->update(['status' => 'rejected']);
+        $duplicate = Enrollment::factory()->pending()->create([
+            'user_id' => $student->id, 'program_id' => $subject->program_id,
+            'school_year' => $enrollment->school_year, 'semester' => $enrollment->semester,
+            'subject_ids' => [$subject->id], 'is_paid' => false, 'remarks' => 'Original request note',
+        ]);
+        $inactive = $this->section($subject, 'CLOSED', 1, ['is_active' => false]);
+        $this->actingAs($student)->post(route('portal.enrollment.rejected-subjects.save', $enrollment), [
+            'affected_subject_ids' => [$subject->id], 'replacements' => [$subject->id => $inactive->id],
+            'reason' => 'Replace the original section with another available section.',
+            'confirm_choices' => '1', 'confirm_supersede' => '1',
+        ])->assertSessionHasErrors('replacements');
+        $this->assertSame('pending', $duplicate->fresh()->status);
+        $this->assertSame('Original request note', $duplicate->fresh()->remarks);
+        $this->assertSame(0, $enrollment->replacementRequests()->count());
+        $this->assertSame('verified', $payment->fresh()->status);
+    }
+
+    public function test_paid_rejection_proposal_rejects_unapproved_subject_substitution(): void
+    {
+        $student = $this->makeUserWithRole('student');
+        $program = Program::factory()->create();
+        $subject = CourseSubject::factory()->for($program)->create(['classification' => 'major']);
+        $otherSubject = CourseSubject::factory()->for($program)->create(['classification' => 'major']);
+        [$enrollment] = $this->paidEnrollment($student, $program, $subject);
+        $enrollment->update(['status' => 'rejected']);
+        $otherSection = $this->section($otherSubject, 'OTHER', 2);
+
+        $this->actingAs($student)->post(route('portal.enrollment.rejected-subjects.save', $enrollment), [
+            'affected_subject_ids' => [$subject->id],
+            'replacements' => [$subject->id => $otherSection->id],
+            'reason' => 'The requested section was full; choose another subject.',
+            'confirm_choices' => '1',
+        ])->assertSessionHasErrors('replacements');
+
+        $this->assertSame('rejected', $enrollment->fresh()->status);
+        $this->assertSame(0, $enrollment->replacementRequests()->count());
+    }
+
+    public function test_paid_rejection_proposal_rejects_two_sections_of_the_same_target_subject(): void
+    {
+        $student = $this->makeUserWithRole('student');
+        $registrar = $this->makeUserWithRole('registrar');
+        $subject = CourseSubject::factory()->create(['classification' => 'major', 'units' => 3]);
+        $other = CourseSubject::factory()->for($subject->program)->create(['classification' => 'major', 'units' => 3]);
+        $target = CourseSubject::factory()->for($subject->program)->create(['classification' => 'major', 'units' => 3]);
+        [$enrollment, $payment] = $this->paidEnrollment($student, $subject->program, $subject);
+        $enrollment->update(['status' => 'rejected', 'subject_ids' => [$subject->id, $other->id]]);
+        foreach ([$subject, $other] as $source) {
+            CourseSubjectEquivalency::create([
+                'source_subject_id' => $source->id, 'equivalent_subject_id' => $target->id,
+                'approved_by' => $registrar->id, 'approved_at' => now(),
+                'approval_reason' => 'Recorded equivalent for replacement review.',
+            ]);
+        }
+        $first = $this->section($target, 'TARGET-A', 10);
+        $second = $this->section($target, 'TARGET-B', 10, ['day_pattern' => 'TTH']);
+        $paymentBefore = $payment->getAttributes();
+        $this->actingAs($student)->post(route('portal.enrollment.rejected-subjects.save', $enrollment), [
+            'affected_subject_ids' => [$subject->id, $other->id],
+            'replacements' => [$subject->id => $first->id, $other->id => $second->id],
+            'reason' => 'Replace unavailable sections with these available sections.',
+            'confirm_choices' => '1',
+        ])->assertSessionHasErrors(['replacements' => 'The revised load cannot contain the same subject twice.']);
+        $this->assertSame(0, $enrollment->replacementRequests()->count());
+        $this->assertSame('rejected', $enrollment->fresh()->status);
+        $this->assertSame($paymentBefore, $payment->fresh()->getAttributes());
+    }
+
+    public function test_paid_resubmission_cannot_supersede_a_request_with_payment_history(): void
+    {
+        $student = $this->makeUserWithRole('student');
+        $subject = CourseSubject::factory()->create(['classification' => 'major']);
+        [$enrollment, $payment] = $this->paidEnrollment($student, $subject->program, $subject);
+        $enrollment->update(['status' => 'rejected']);
+        $duplicate = Enrollment::factory()->pending()->create([
+            'user_id' => $student->id, 'program_id' => $subject->program_id,
+            'school_year' => $enrollment->school_year, 'semester' => $enrollment->semester,
+            'subject_ids' => [$subject->id], 'is_paid' => false,
+        ]);
+        $pendingPayment = Payment::factory()->create(['enrollment_id' => $duplicate->id, 'status' => 'pending']);
+        $offering = $this->section($subject, 'AVAILABLE');
+        $this->actingAs($student)->get(route('portal.enrollment.rejected-subjects', $enrollment))->assertNotFound();
+        $this->post(route('portal.enrollment.rejected-subjects.save', $enrollment), [
+            'affected_subject_ids' => [$subject->id], 'replacements' => [$subject->id => $offering->id],
+            'reason' => 'Submit available subjects using the previous verified payment.',
+            'confirm_choices' => '1', 'confirm_supersede' => '1',
+        ])->assertSessionHasErrors('enrollment');
+        $this->assertSame('pending', $duplicate->fresh()->status);
+        $this->assertSame('pending', $pendingPayment->fresh()->status);
+        $this->assertSame('verified', $payment->fresh()->status);
+        $this->assertSame(0, $enrollment->replacementRequests()->count());
+    }
+
+    public function test_paid_resubmission_is_scoped_to_owner_term_and_unrefunded_payment(): void
+    {
+        $student = $this->makeUserWithRole('student');
+        $otherStudent = $this->makeUserWithRole('student');
+        $subject = CourseSubject::factory()->create(['classification' => 'major']);
+        [$enrollment, $payment] = $this->paidEnrollment($student, $subject->program, $subject);
+        $enrollment->update(['status' => 'rejected']);
+        $this->actingAs($otherStudent)->get(route('portal.enrollment.create'))->assertOk();
+        $this->get(route('portal.enrollment.rejected-subjects', $enrollment))->assertForbidden();
+        $enrollment->update(['school_year' => '2025-2026']);
+        $this->actingAs($student)->get(route('portal.enrollment.create'))->assertOk();
+        $enrollment->update(['school_year' => '2026-2027']);
+        $payment->update(['refund_status' => 'refunded', 'refunded_at' => now()]);
+        $this->get(route('portal.enrollment.create'))->assertOk();
+        $this->get(route('portal.enrollment.rejected-subjects', $enrollment))->assertNotFound();
+        $this->assertSame('refunded', $payment->fresh()->refund_status);
+    }
+
     public function test_workflow_tests_use_the_isolated_testing_database(): void
     {
         $this->assertSame('testing', app()->environment());

@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\AppointmentPayment;
 use App\Models\AppointmentSlot;
-use App\Models\DocumentRequest;
-use App\Models\Setting;
 use App\Models\User;
 use App\Services\NotificationService;
 use App\Services\AppointmentScheduleService;
@@ -214,14 +212,15 @@ class AppointmentController extends Controller
         $sort = $filters['sort'] ?? 'soonest';
         $manilaNow = now('Asia/Manila');
         $status = $request->get('status', 'pending');
-        $kind = $request->get('kind', 'consultation');
-        if (! in_array($kind, ['consultation', 'historical'], true)) $kind = 'consultation';
+        if ($request->get('kind') === 'historical') {
+            return redirect()->route('registrar.documents.index');
+        }
+        $kind = 'consultation';
         $allowed = ['pending', 'confirmed', 'checked_in', 'completed', 'cancelled', 'rejected', 'no_show', 'all'];
         if (! in_array($status, $allowed)) $status = 'pending';
 
         $query = Appointment::query()
-            ->when($kind === 'consultation', fn ($appointments) => $appointments->whereNotNull('appointment_service_id'),
-                fn ($appointments) => $appointments->whereNull('appointment_service_id'))
+            ->whereNotNull('appointment_service_id')
             ->when($kind === 'consultation' && !empty($filters['service_id']), fn ($appointments) => $appointments->where('appointment_service_id', $filters['service_id']))
             ->when($filters['from'] ?? null, fn ($appointments, $from) => $appointments->whereHas('slot', fn ($slots) => $slots->whereDate('date', '>=', $from)))
             ->when($filters['to'] ?? null, fn ($appointments, $to) => $appointments->whereHas('slot', fn ($slots) => $slots->whereDate('date', '<=', $to)))
@@ -268,21 +267,11 @@ class AppointmentController extends Controller
                 ->select('appointments.*')->orderByRaw('sort_slots.date IS NULL')
                 ->orderBy('sort_slots.date', $direction)->orderBy('sort_slots.start_time', $direction)->orderBy('appointments.id');
         }
-        $appointments = $query->with(['user', 'slot', 'latestPayment', 'documentRequests', 'service'])
+        $appointments = $query->with(['user', 'slot', 'service'])
             ->paginate(\App\Support\TablePagination::perPage(15))->withQueryString();
 
-        // Only the labeled legacy workspace exposes historical appointment payment records.
-        $pendingPayments = AppointmentPayment::with(['appointment.user', 'appointment.slot', 'appointment.documentRequests'])
-            ->where('status', 'pending')
-            ->where('payment_method', 'gcash')
-            ->where('is_document_bundle', false)
-            ->whereHas('appointment', fn ($query) => $query->whereNull('appointment_service_id')->where('status', '!=', 'cancelled'))
-            ->when($kind !== 'historical', fn ($payments) => $payments->whereRaw('1 = 0'))
-            ->latest()
-            ->get();
-
         return view('registrar.appointments.index', compact(
-            'appointments', 'pendingPayments', 'status', 'counts', 'kind', 'report', 'services', 'sort'
+            'appointments', 'status', 'counts', 'kind', 'report', 'services', 'sort'
         ));
     }
 
@@ -294,106 +283,20 @@ class AppointmentController extends Controller
             $slot = AppointmentSlot::whereKey($slotId)->lockForUpdate()->firstOrFail();
             $locked = Appointment::whereKey($appointment->id)->lockForUpdate()->firstOrFail();
 
-            abort_if($locked->visit_type === 'claiming', 422, 'Claiming confirmation is not available through the legacy submission workflow.');
-
-            if ($locked->appointment_service_id) {
-                $slot = AppointmentSlot::whereKey($locked->appointment_slot_id)->firstOrFail();
-                $service = \App\Models\AppointmentService::whereKey($locked->appointment_service_id)->lockForUpdate()->firstOrFail();
-                $owner = User::findOrFail($locked->user_id);
-                if (! $service->is_active || collect($service->eligible_roles)->intersect($owner->roles()->lockForUpdate()->pluck('name'))->isEmpty()) {
-                    throw ValidationException::withMessages(['appointment_service_id' => 'This appointment service is no longer available to the requester.']);
-                }
-                $active = $slot->appointments()->occupyingCapacity()->orderBy('id')->lockForUpdate()->get()->count();
-                if ($locked->status !== 'pending' || $active > $slot->max_bookings || $slot->date < today()->toDateString()
-                    || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))
-                    || ($slot->status ?? 'open') !== 'open' || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time, true)) {
-                    return 'slot_unavailable';
-                }
-                $locked->update(['status' => 'confirmed', 'confirmed_by' => Auth::id(), 'confirmed_at' => now()]);
-                return 'confirmed';
+            abort_unless($locked->appointment_service_id, 410);
+            $slot = AppointmentSlot::whereKey($locked->appointment_slot_id)->firstOrFail();
+            $service = \App\Models\AppointmentService::whereKey($locked->appointment_service_id)->lockForUpdate()->firstOrFail();
+            $owner = User::findOrFail($locked->user_id);
+            if (! $service->is_active || collect($service->eligible_roles)->intersect($owner->roles()->lockForUpdate()->pluck('name'))->isEmpty()) {
+                throw ValidationException::withMessages(['appointment_service_id' => 'This appointment service is no longer available to the requester.']);
             }
-
-            if ((int) $locked->appointment_slot_id !== (int) $slot->id) {
+            $active = $slot->appointments()->occupyingCapacity()->orderBy('id')->lockForUpdate()->get()->count();
+            if ($locked->status !== 'pending' || $active > $slot->max_bookings || $slot->date < today()->toDateString()
+                || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'))
+                || ($slot->status ?? 'open') !== 'open' || app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time, true)) {
                 return 'slot_unavailable';
             }
-
-            if ($locked->status === 'confirmed') {
-                return 'already_confirmed';
-            }
-            if ($locked->status !== 'pending') {
-                return 'invalid_status';
-            }
-
-            $linkedRequests = DocumentRequest::where('appointment_id', $locked->id)->orderBy('id')->lockForUpdate()->get();
-            $linkedRequest = $linkedRequests->first();
-            if ($linkedRequests->isEmpty()) {
-                // Safely connect a legacy standalone booking only when there is
-                // exactly one eligible document request it could belong to.
-                $documentTypes = match ($locked->document_type) {
-                    'transcript' => ['tor'],
-                    'tor' => ['tor', 'true_copy'],
-                    default => [$locked->document_type],
-                };
-                $eligibleRequests = DocumentRequest::where('user_id', $locked->user_id)
-                    ->whereIn('document_type', $documentTypes)
-                    ->where('status', 'ready')
-                    ->where(fn ($q) => $q->where(fn ($paid) => $paid->where('is_paid', true)->where('payment_status', 'verified'))->orWhere(fn ($free) => $free->where('fee', 0)->where('is_paid', false)->where('payment_status', '!=', 'verified')))
-                    ->whereNull('appointment_id')
-                    ->whereNull('pending_claim_appointment_id')
-                    ->orderBy('id')
-                    ->lockForUpdate()
-                    ->get();
-
-                if ($eligibleRequests->count() === 1) {
-                    $linkedRequest = $eligibleRequests->first();
-                    $linkedRequest->update(['appointment_id' => $locked->id]);
-                    $linkedRequests = collect([$linkedRequest]);
-                }
-            }
-            $studentBooking = $linkedRequests->isNotEmpty()
-                && ($locked->visit_type === 'submission' || User::whereKey($locked->user_id)->first()?->hasRole(['student', 'new_applicant']));
-            $requestsCanBeConfirmed = $linkedRequests->every(function ($item) use ($studentBooking) {
-                $requestInProgress = $studentBooking && in_array($item->status, ['submitted', 'processing'], true);
-                $requestReadyAndPaid = $item->status === 'ready'
-                    && $item->paymentSatisfied();
-                return $requestInProgress || $requestReadyAndPaid;
-            });
-            if ($linkedRequests->isNotEmpty() && ! $requestsCanBeConfirmed) {
-                return 'request_not_ready';
-            }
-
-            $schedule = app(AppointmentScheduleService::class);
-            $isPast = $slot->date < today()->toDateString()
-                || ($slot->date === today()->toDateString() && $slot->start_time <= now()->format('H:i:s'));
-            $activeBookings = $slot->appointments()->occupyingCapacity()->orderBy('id')->lockForUpdate()->get()->count();
-            if (($slot->status ?? 'open') !== 'open' || $isPast || $schedule->isClosed($slot->date, $slot->start_time, $slot->end_time, true)
-                || $activeBookings > $slot->max_bookings) {
-                return 'slot_unavailable';
-            }
-
-            if (! $linkedRequest) {
-                $requestType = match ($locked->document_type) {
-                    'transcript' => 'tor',
-                    'tor' => 'true_copy',
-                    default => $locked->document_type,
-                };
-                $baseFee = app(\App\Services\DocumentRequestPricing::class)->quote([['document_type' => $requestType, 'copies' => 1]])['total'];
-
-                $linkedRequest = DocumentRequest::create([
-                    'user_id' => $locked->user_id,
-                    'appointment_id' => $locked->id,
-                    'document_type' => $requestType,
-                    'copies' => 1,
-                    'purpose' => $locked->purpose,
-                    'status' => 'submitted',
-                    'fee' => $baseFee,
-                    'payment_method' => 'walk_in',
-                    'payment_status' => 'unpaid',
-                ]);
-                app(\App\Services\DocumentRequestPricing::class)->auditNoPayment($linkedRequest, request());
-            }
-
-            $locked->update(['status' => 'confirmed']);
+            $locked->update(['status' => 'confirmed', 'confirmed_by' => Auth::id(), 'confirmed_at' => now()]);
             return 'confirmed';
         }, ['appointment_id' => $appointment->id]);
 
@@ -403,61 +306,18 @@ class AppointmentController extends Controller
             $message = [
                 'already_confirmed' => 'This appointment is already confirmed.',
                 'invalid_status' => 'Only a pending appointment can be confirmed.',
-                'request_not_ready' => 'This appointment can be confirmed while the document request is being processed, or when a ready request has verified payment.',
                 'slot_unavailable' => 'This appointment slot is closed, in the past, or no longer within capacity. Please arrange another slot.',
             ][$result];
             return back()->with('error', $message);
         }
 
         $appointment->refresh()->load(['slot', 'user']);
-        if ($appointment->appointment_service_id) {
-            $date = \Carbon\Carbon::parse($appointment->slot->date)->format('M d, Y');
-            $time = \Carbon\Carbon::parse($appointment->slot->start_time)->format('h:i A');
-            $notified = NotificationService::sendUserUpdateSafely($appointment->user, 'appointment-confirmed:'.$appointment->id,
-                'Appointment confirmed', 'Your '.$appointment->service?->name.' is confirmed for '.$date.' at '.$time.'. Reference: '.$appointment->reference_number.'. '.$appointment->service?->instructions,
-                'success', route('portal.advising.index', ['section' => 'appointments']), 'View appointment');
-            return redirect()->route('registrar.appointments.index')->with('success', 'Appointment confirmed.'.($notified ? ' The user was notified.' : ' Notification delivery failed.'));
-        }
-        $confirmedRequests = DocumentRequest::where('appointment_id', $appointment->id)->get();
-        $linkedRequest = $confirmedRequests->first();
-        $documentSummary = $confirmedRequests->map(fn ($item) => $item->document_label . ' × ' . $item->copies)->implode(', ');
-        $pickupDate = \Carbon\Carbon::parse($appointment->slot->date)->format('M d, Y');
-        $pickupTime = \Carbon\Carbon::parse($appointment->slot->start_time)->format('h:i A');
-        if ($linkedRequest && in_array($linkedRequest->status, ['submitted', 'processing'], true)) {
-            $notificationMessage = 'Your requests for ' . $documentSummary . ' and appointment on ' . $pickupDate . ' at ' . $pickupTime . ' are confirmed. The Registrar will process your document requests. Bring a valid ID when you visit.';
-            $applicantDestination = route('portal.appointments.index');
-        } elseif ($linkedRequest) {
-            $pickupInstructions = $confirmedRequests->every(fn ($item) => $item->paymentNotRequired())
-                ? 'Bring a valid ID. No Payment Required.' : 'Bring a valid ID and your payment receipt.';
-            $notificationMessage = 'Your pickup appointment for ' . $documentSummary . ' is confirmed for ' . $pickupDate . ' at ' . $pickupTime . '. '.$pickupInstructions.' After pickup, the Registrar will mark each request as released.';
-            $applicantDestination = $appointment->user->hasRole('alumni')
-                ? route('portal.documents.index')
-                : route('portal.appointments.index');
-        } else {
-            $notificationMessage = 'Your appointment for ' . ucfirst($appointment->document_type) . ' has been confirmed on ' . $pickupDate . ' at ' . $pickupTime . '. Bring a valid ID.';
-            $applicantDestination = route('portal.appointments.index');
-        }
-
-        if (!$appointment->user->hasAnyRole(['student', 'alumni'])) $applicantDestination = route('portal.dashboard');
-        $notified = NotificationService::sendUserUpdateSafely(
-            $appointment->user,
-            'appointment-confirmed:'.$appointment->id,
-            'Appointment Confirmed',
-            $notificationMessage,
-            'success',
-            $applicantDestination,
-            'View appointment'
-        );
-
-        $destination = $linkedRequest
-            ? route('registrar.documents.index')
-            : route('registrar.appointments.index');
-        $nextStep = $linkedRequest && $linkedRequest->status === 'ready'
-            ? ' The linked document request is ready for pickup and remains available in Document Requests to mark as released after handover.'
-            : ($linkedRequest ? ' The linked document request is in Document Requests for processing and status updates.' : '');
-
-        return redirect($destination)
-            ->with('success', 'Appointment confirmed.' . $nextStep . ($notified ? ' The applicant was notified.' : ' The applicant notification could not be delivered; the failure was logged.'));
+        $date = \Carbon\Carbon::parse($appointment->slot->date)->format('M d, Y');
+        $time = \Carbon\Carbon::parse($appointment->slot->start_time)->format('h:i A');
+        $notified = NotificationService::sendUserUpdateSafely($appointment->user, 'appointment-confirmed:'.$appointment->id,
+            'Appointment confirmed', 'Your '.$appointment->service?->name.' is confirmed for '.$date.' at '.$time.'. Reference: '.$appointment->reference_number.'. '.$appointment->service?->instructions,
+            'success', route('portal.advising.index', ['section' => 'appointments']), 'View appointment');
+        return redirect()->route('registrar.appointments.index')->with('success', 'Appointment confirmed.'.($notified ? ' The user was notified.' : ' Notification delivery failed.'));
     }
 
     public function reject(Request $request, Appointment $appointment)

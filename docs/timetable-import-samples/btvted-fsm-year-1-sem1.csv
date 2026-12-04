@@ -1,0 +1,8 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+128,Fictional - Elias Santos,C5,MWF,60,classroom,15:00,16:00
+129,Fictional - Hannah Mercado,T2,TTH,90,classroom,13:00,14:30
+130,Fictional - Elias Santos,C5,MWF,60,classroom,16:00,17:00
+131,Fictional - Hannah Mercado,T2,TTH,90,classroom,14:30,16:00
+132,Fictional - Faye Castillo,C6,MWF,60,classroom,08:00,09:00
+133,Fictional - Ivan Bautista,T3,TTH,90,classroom,08:00,09:30
+134,Fictional - Faye Castillo,C6,MWF,60,classroom,09:00,10:00

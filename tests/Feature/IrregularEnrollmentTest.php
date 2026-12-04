@@ -146,6 +146,7 @@ class IrregularEnrollmentTest extends TestCase
 
         $enrollment = \App\Models\Enrollment::where('user_id', $student->id)->first();
         $this->assertTrue($enrollment->is_irregular);
+        $this->assertFalse($enrollment->requires_section_assignment);
         $this->assertEqualsCanonicalizing([$a->id, $c->id], $enrollment->subject_ids);
     }
 

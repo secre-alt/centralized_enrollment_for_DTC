@@ -173,7 +173,7 @@ class PortalPaymentController extends Controller
         abort_unless($appointment->user_id === $request->user()->id, 403);
         abort_if($appointment->appointment_service_id, 422, 'Consultation appointments do not have payments.');
         if ($appointment->visit_type === 'claiming') {
-            return redirect()->route('portal.claiming-appointments.index');
+            return redirect()->route('portal.documents.index');
         }
         $payment = $appointment->latestPayment;
         if ($payment && $payment->is_document_bundle) {

@@ -43,6 +43,7 @@
             .done(function (html) {
                 var content = $('<div>').html(html).find('#review-content').html();
                 $modalContent.html(content || errorMarkup);
+                document.dispatchEvent(new Event('dtc:enrollment-review-loaded'));
             })
             .fail(function (xhr) {
                 window.dtcHttpFailure(xhr.status);

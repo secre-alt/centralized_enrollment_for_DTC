@@ -1,0 +1,7 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+60,Fictional - Gabriel Ramos,T1,MWF,60,classroom,15:00,16:00
+61,Fictional - Kevin Dela Vega,T5,TTH,90,classroom,13:00,14:30
+62,Fictional - Gabriel Ramos,T1,MWF,60,classroom,16:00,17:00
+63,Fictional - Kevin Dela Vega,T5,TTH,90,classroom,14:30,16:00
+64,Fictional - Hannah Mercado,T2,MWF,60,classroom,08:00,09:00
+65,Fictional - Lara Aquino,T6,TTH,90,classroom,08:00,09:30

@@ -17,7 +17,7 @@
             'new_student'    => 'New Student / First Year',
             'transferee'     => 'Transferee',
             'shiftee'        => 'Shiftee',
-            'returnee'       => 'Returnee / Readmitted',
+            'returnee'       => 'Old Student / Readmitted',
             'cross_enrollee' => 'Cross-Enrollee',
         ];
 

@@ -1,0 +1,5 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+39,Fictional - Julia Salazar,T4,MWF,60,classroom,10:00,11:00
+40,Fictional - Oscar Lim,IS3,TTH,90,classroom,13:00,14:30
+41,Fictional - Julia Salazar,T4,MWF,60,classroom,11:00,12:00
+42,Fictional - Oscar Lim,IS3,TTH,90,classroom,14:30,16:00

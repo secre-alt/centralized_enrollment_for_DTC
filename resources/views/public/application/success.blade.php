@@ -13,6 +13,7 @@
     $applicantType = match ($application->academic_status) {
         'new_student' => 'New Student / First Year',
         'cross_enrollee' => 'Cross-Enrollee',
+        'returnee' => 'Old Student / Readmitted',
         default => ucwords(str_replace('_', ' ', $application->academic_status)),
     };
 @endphp

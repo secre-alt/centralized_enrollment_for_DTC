@@ -83,7 +83,7 @@ class EnrollmentRefundReconciliationTest extends TestCase
         foreach (['portal.enrollment.index', 'portal.enrollment.payment-info'] as $route) {
             $url = $route === 'portal.enrollment.index' ? route($route) : route($route, $enrollment);
             $this->actingAs($student)->get($url)->assertOk()
-                ->assertSee('Next step: visit the Cashier')->assertSee('Refund not yet confirmed.')
+                ->assertSee('Your verified payment is still attached')->assertSee('No refund is recorded.')
                 ->assertDontSee('Start a new enrollment request');
         }
         $payment->update(['refund_status' => 'refunded', 'refund_amount' => $payment->amount, 'refund_reference' => 'CONFIRMED-TEST', 'refunded_at' => now(), 'refunded_by' => $this->makeUserWithRole('cashier')->id]);
@@ -115,16 +115,36 @@ class EnrollmentRefundReconciliationTest extends TestCase
         $this->assertSame('rejected', $enrollment->fresh()->status);
     }
 
-    public function test_resubmission_is_allowed_but_new_payment_is_blocked_until_full_refund_is_confirmed(): void
+    public function test_paid_resubmission_resumes_original_record_and_blocks_duplicate_collection(): void
     {
         $student = $this->makeUserWithRole('student');
         [$program, $oldEnrollment, $oldPayment] = $this->rejectedPaidEnrollment($student);
-        $newEnrollment = $this->submitFreshEnrollment($student, $program);
+        $this->actingAs($student)
+            ->get(route('portal.enrollment.payment-info', $oldEnrollment))
+            ->assertOk()
+            ->assertSee('Submit another enrollment')
+            ->assertSee(route('portal.enrollment.create'), false)
+            ->assertSee('No additional payment is needed.');
+        $this->get(route('portal.enrollment.create'))->assertRedirect(route('portal.enrollment.rejected-subjects', $oldEnrollment));
+        $subject = CourseSubject::factory()->for($program)->yearSem(1, 1)->create();
+        $this->post(route('portal.enrollment.store'), [
+            'program_id' => $program->id, 'year_level' => 1, 'semester' => 1,
+            'is_irregular' => '1', 'subject_ids' => [$subject->id],
+        ])->assertRedirect(route('portal.enrollment.rejected-subjects', $oldEnrollment));
+        $this->assertSame(1, Enrollment::where('user_id', $student->id)->count());
+
+        // A request created before paid resubmission was added keeps its payment block.
+        $newEnrollment = Enrollment::factory()->pending()->create([
+            'user_id' => $student->id, 'program_id' => $program->id,
+            'school_year' => '2026-2027', 'semester' => 1, 'is_paid' => false,
+            'is_irregular' => true, 'subject_ids' => [$subject->id],
+        ]);
 
         $this->actingAs($student)
             ->get(route('portal.enrollment.payment-info', $newEnrollment))
             ->assertOk()
-            ->assertSee('Payment is blocked pending reconciliation.')
+            ->assertSee('Resubmit using verified payment')
+            ->assertSee(route('portal.enrollment.rejected-subjects', $oldEnrollment), false)
             ->assertDontSee('name="proof_of_payment"', false);
 
         $cashier = $this->makeUserWithRole('cashier');

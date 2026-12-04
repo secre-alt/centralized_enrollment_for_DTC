@@ -1,0 +1,7 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+102,Fictional - Diana Villanueva,C4,MWF,60,classroom,15:00,16:00
+103,Fictional - Gabriel Ramos,T1,TTH,90,classroom,08:00,09:30
+104,Fictional - Diana Villanueva,C4,MWF,60,classroom,16:00,17:00
+105,Fictional - Gabriel Ramos,T1,TTH,90,classroom,09:30,11:00
+106,Fictional - Elias Santos,C5,MWF,60,classroom,08:00,09:00
+107,Fictional - Gabriel Ramos,T1,TTH,90,classroom,13:00,14:30

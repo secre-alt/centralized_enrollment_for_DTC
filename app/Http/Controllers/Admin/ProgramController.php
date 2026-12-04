@@ -16,6 +16,7 @@ class ProgramController extends Controller
 {
     public function index(Request $request)
     {
+        $request->validate(['tt_search' => ['nullable', 'string', 'max:100'], 'tt_program' => ['nullable', 'integer'], 'tt_status' => ['nullable', 'in:draft,published,demonstration'], 'resource_search' => ['nullable', 'string', 'max:100'], 'resource_status' => ['nullable', 'in:active,inactive'], 'resource_facility' => ['nullable', \Illuminate\Validation\Rule::in(\App\Services\TimetableService::FACILITIES)], 'resource_kind' => ['nullable', 'in:room,instructor'], 'resources_page' => ['nullable', 'integer', 'min:1']]);
         $programs = Program::withCount('subjects')
             ->orderBy('name')
             ->paginate(\App\Support\TablePagination::perPage(10), ['*'], 'page')->withQueryString();
@@ -46,16 +47,34 @@ class ProgramController extends Controller
         }
 
         $timetableResources = \App\Models\TimetableResource::orderBy('kind')->orderBy('name')->get();
+        $resourceKind = $request->query('resource_kind', 'room');
+        $matchingResources = $timetableResources->where('kind', $resourceKind)->filter(function ($resource) use ($request, $resourceKind) {
+            $active = ($resource->configuration['active'] ?? false) ? 'active' : 'inactive';
+            return (! $request->filled('resource_search') || mb_stripos($resource->name, $request->query('resource_search')) !== false)
+                && (! $request->filled('resource_status') || $request->query('resource_status') === $active)
+                && ($resourceKind !== 'room' || ! $request->filled('resource_facility') || ($resource->configuration['facility'] ?? null) === $request->query('resource_facility'));
+        })->values();
+        $resourcePage = max(1, (int) $request->query('resources_page', 1));
+        $resourceResults = new \Illuminate\Pagination\LengthAwarePaginator($matchingResources->forPage($resourcePage, 10)->values(), $matchingResources->count(), 10, $resourcePage, ['path' => route('admin.timetables.manage'), 'pageName' => 'resources_page']);
+        $resourceResults->withQueryString();
         $lockedTimetableResources = \App\Models\TimetableDraft::where('status', 'published')->get(['proposals'])
             ->flatMap(fn ($draft) => collect($draft->proposals ?? [])->flatMap(fn ($row) => [$row['room_id'] ?? null, $row['instructor_id'] ?? null]))
             ->filter()->map(fn ($id) => (string) $id)->unique()->all();
-        $timetableDrafts = \App\Models\TimetableDraft::with('program')->latest()->paginate(10, ['*'], 'timetables_page')->withQueryString();
+        $copyTimetableDrafts = \App\Models\TimetableDraft::with('program')->latest()->take(10)->get();
+        $timetableDrafts = \App\Models\TimetableDraft::with('program')
+            ->when($request->filled('tt_search'), fn ($query) => $query->where('group_code', 'like', '%'.$request->query('tt_search').'%'))
+            ->when($request->filled('tt_program'), fn ($query) => $query->where('program_id', $request->query('tt_program')))
+            ->when($request->query('tt_status') === 'demonstration', fn ($query) => $query->where('is_demo', true))
+            ->when(in_array($request->query('tt_status'), ['draft', 'published'], true), fn ($query) => $query->where('is_demo', false)->where('status', $request->query('tt_status')))
+            ->latest()->paginate(10, ['*'], 'timetables_page')->withQueryString();
         $timetableDraft = $request->filled('timetable') ? \App\Models\TimetableDraft::findOrFail($request->integer('timetable')) : null;
         $timetableSubjects = $timetableDraft ? app(\App\Services\TimetableService::class)->subjects($timetableDraft) : collect();
         $timetableChoices = $timetableDraft && $timetableDraft->is_demo
             ? app(\App\Services\TimetableService::class)->resources($timetableDraft) : $timetableResources->toArray();
 
-        return view('admin.programs.index', compact('programs', 'selectedProgram', 'subjects', 'allSubjects', 'hostingPrograms', 'timetableResources', 'lockedTimetableResources', 'timetableDrafts', 'timetableDraft', 'timetableSubjects', 'timetableChoices'));
+        $bulkTimetablePreview = $request->session()->get('timetable_bulk_import');
+        $view = $request->routeIs('admin.timetables.*') || $request->filled('timetable') ? 'admin.programs.timetables' : 'admin.programs.index';
+        return view($view, compact('programs', 'selectedProgram', 'subjects', 'allSubjects', 'hostingPrograms', 'timetableResources', 'lockedTimetableResources', 'timetableDrafts', 'copyTimetableDrafts', 'timetableDraft', 'timetableSubjects', 'timetableChoices', 'resourceKind', 'resourceResults', 'bulkTimetablePreview'));
     }
 
     public function store(Request $request)

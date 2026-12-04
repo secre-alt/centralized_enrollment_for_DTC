@@ -37,7 +37,7 @@ class DocumentReadyNotificationTest extends TestCase
     {
         return DocumentRequest::create(array_merge(['user_id' => $this->makeUserWithRole($role)->id,
             'document_type' => 'tor', 'copies' => 1, 'status' => 'processing', 'fee' => 50,
-            'payment_method' => 'walk_in', 'payment_status' => 'unpaid'], $attributes));
+            'payment_method' => 'walk_in', 'is_paid' => true, 'payment_status' => 'verified'], $attributes));
     }
 
     public function test_both_owners_receive_one_durable_ready_notice_and_tracked_email(): void
@@ -151,7 +151,7 @@ class DocumentReadyNotificationTest extends TestCase
     public function test_new_claiming_instructions_zero_fee_and_payment_states_and_legacy_history(): void
     {
         $registrar = $this->makeUserWithRole('registrar');
-        foreach ([['fee' => 0], ['payment_status' => 'pending_verification', 'payment_method' => 'gcash_qr'], ['is_paid' => true, 'payment_status' => 'verified']] as $attributes) {
+        foreach ([['fee' => 0, 'is_paid' => false, 'payment_status' => 'unpaid'], ['payment_status' => 'pending_verification', 'payment_method' => 'gcash_qr', 'is_paid' => false], ['is_paid' => true, 'payment_status' => 'verified']] as $attributes) {
             $document = $this->document('alumni', $attributes);
             $appointment = Appointment::factory()->create(['user_id' => $document->user_id, 'visit_type' => 'submission']);
             $document->appointment()->associate($appointment);
@@ -162,7 +162,13 @@ class DocumentReadyNotificationTest extends TestCase
             $document->pending_claim_appointment_id = $claim->id;
             $document->save();
             $claim->documentItems()->create(['document_request_id' => $document->id]);
-            $this->actingAs($registrar)->post(route('registrar.documents.status', $document), ['status' => 'ready', 'operation_key' => (string) Str::uuid()])->assertSessionHasNoErrors();
+            $response = $this->actingAs($registrar)->from(route('registrar.documents.index'))->post(route('registrar.documents.status', $document), ['status' => 'ready', 'operation_key' => (string) Str::uuid()]);
+            if (! $document->paymentSatisfied()) {
+                $response->assertSessionHasErrors('payment');
+                $this->assertSame('processing', $document->fresh()->status);
+                continue;
+            }
+            $response->assertSessionHasNoErrors();
             $notice = UserNotification::where('user_id', $document->user_id)->sole();
             $this->assertStringContainsString('No claiming appointment is required', $notice->message);
             $this->assertStringContainsString('Bring your claim stub if one was issued and your receipt if payment was required', $notice->message);

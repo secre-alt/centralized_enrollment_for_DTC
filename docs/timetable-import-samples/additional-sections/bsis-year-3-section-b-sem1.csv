@@ -1,0 +1,6 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+29,Fictional - Ivan Bautista,T3,MWF,60,classroom,16:00,17:00
+30,Fictional - Oscar Lim,IS3,TTH,90,classroom,08:00,09:30
+31,Fictional - Julia Salazar,T4,MWF,60,classroom,08:00,09:00
+32,Fictional - Oscar Lim,IS3,TTH,90,classroom,09:30,11:00
+33,Fictional - Julia Salazar,T4,MWF,60,classroom,09:00,10:00

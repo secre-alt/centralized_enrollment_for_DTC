@@ -3,18 +3,26 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
+use App\Models\ClassSchedule;
+use App\Models\CourseSubject;
 use App\Models\Enrollment;
+use App\Models\EnrollmentReplacementItem;
 use App\Models\EnrollmentReplacementRequest;
 use App\Models\Payment;
 use App\Models\Program;
 use App\Models\Setting;
+use App\Models\User;
+use App\Services\EnrollmentSectionAssignmentService;
 use App\Services\EnrollmentSubjectReplacementService;
 use App\Services\NotificationService;
 use App\Support\PrivateFilePreview;
+use App\Support\TablePagination;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class EnrollmentController extends Controller
 {
@@ -25,6 +33,15 @@ class EnrollmentController extends Controller
         $user = Auth::user();
         $fee = Setting::get('enrollment_fee', 500);
         $term = $this->configuredAcademicTerm();
+
+        if ($paidEnrollment = $this->paidEnrollmentForResubmission($user->id, $term)) {
+            if ($paidEnrollment->replacementRequests()->where('status', 'reopen_requested')->exists()) {
+                return redirect()->route('portal.enrollment.index')->with('info', 'Your paid resubmission is already awaiting Registrar review.');
+            }
+
+            return redirect()->route('portal.enrollment.rejected-subjects', $paidEnrollment)
+                ->with('info', 'Your verified payment is already attached to this enrollment. Choose available sections or approved equivalents to resubmit it for Registrar review without paying again.');
+        }
 
         if ($user->hasRole('new_applicant')) {
             // Fetch the single approved application for this user
@@ -94,13 +111,14 @@ class EnrollmentController extends Controller
                 'subjectOfferings.classSchedule.courseSubject',
                 'replacementRequests.items.originalSubject',
                 'replacementRequests.items.selectedSchedule.courseSubject.program',
+                'replacementRequests.items.selectedSchedule.hostingProgram',
             ])
             ->latest()
-            ->paginate(\App\Support\TablePagination::perPage(10))->appends($request->except('payment'));
+            ->paginate(TablePagination::perPage(10))->appends($request->except('payment'));
 
         // Resolve subject names for each enrollment's subject_ids
         $enrollments->each(function ($enrollment) {
-            $enrollment->subjects = \App\Models\CourseSubject::whereIn('id', $enrollment->subject_ids ?? [])
+            $enrollment->subjects = CourseSubject::whereIn('id', $enrollment->subject_ids ?? [])
                 ->get(['id', 'subject_code', 'subject_name']);
             $enrollment->has_outstanding_term_payment = Payment::outstandingForTerm($enrollment)->exists();
             $refundStatuses = Payment::where('enrollment_id', $enrollment->id)
@@ -108,6 +126,15 @@ class EnrollmentController extends Controller
                 ->pluck('refund_status');
             $enrollment->refund_fully_confirmed = $refundStatuses->isNotEmpty()
                 && $refundStatuses->every(fn ($status) => $status === 'refunded');
+            $hasReplacementCase = $enrollment->replacementRequests()
+                ->whereIn('status', ['open', 'reopen_requested', 'refund_requested', 'refunded'])->exists();
+            $hasActiveTermEnrollment = Enrollment::where('user_id', $enrollment->user_id)
+                ->where('id', '!=', $enrollment->id)
+                ->where('school_year', $enrollment->school_year)
+                ->where('semester', $enrollment->semester)
+                ->whereIn('status', ['pending', 'approved'])->exists();
+            $enrollment->can_submit_another_enrollment = $enrollment->status === 'rejected' && $enrollment->is_paid
+                && ($enrollment->refund_fully_confirmed || ! $hasReplacementCase) && ! $hasActiveTermEnrollment;
         });
 
         return view('student.enrollment.index', compact('enrollments', 'linkedPaymentEnrollment'));
@@ -130,7 +157,7 @@ class EnrollmentController extends Controller
         $isIrregular = $request->boolean('is_irregular');
         $term = $this->configuredAcademicTerm();
         if (! $term) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+            throw ValidationException::withMessages([
                 'semester' => 'The current academic year and semester are not configured. Please contact the Registrar.',
             ]);
         }
@@ -145,7 +172,7 @@ class EnrollmentController extends Controller
         // used the regular (locked year/semester) picker or the irregular
         // (all-subjects, grouped) picker, since the frontend selection is
         // never trusted on its own.
-        $validSubjectCount = \App\Models\CourseSubject::where('program_id', $validated['program_id'])
+        $validSubjectCount = CourseSubject::where('program_id', $validated['program_id'])
             ->whereIn('id', $validated['subject_ids'])
             ->count();
 
@@ -167,14 +194,14 @@ class EnrollmentController extends Controller
 
         // ── Guard: no duplicate active enrollments
         $enrollment = DB::transaction(function () use ($user, $validated, $isIrregular, $term) {
-            \App\Models\User::whereKey($user->id)->lockForUpdate()->firstOrFail();
+            User::whereKey($user->id)->lockForUpdate()->firstOrFail();
 
             // Serialize JSON curriculum references with subject deletion and recheck after locking.
-            $subjects = \App\Models\CourseSubject::whereIn('id', $validated['subject_ids'])
+            $subjects = CourseSubject::whereIn('id', $validated['subject_ids'])
                 ->orderBy('id')->lockForUpdate()->get();
             if ($subjects->count() !== count($validated['subject_ids'])
                 || $subjects->contains(fn ($subject) => (int) $subject->program_id !== (int) $validated['program_id'])) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'subject_ids' => 'The selected subjects have changed. Refresh the enrollment form and select subjects again.',
                 ]);
             }
@@ -182,9 +209,13 @@ class EnrollmentController extends Controller
             $officialProfile = $user->studentProfile()->lockForUpdate()->first();
             if (! $user->hasRole('new_applicant') && $officialProfile?->program_id
                 && (int) $officialProfile->program_id !== (int) $validated['program_id']) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'program_id' => 'Enroll in your recorded degree program. Contact the Registrar to approve and record a program change first.',
                 ]);
+            }
+
+            if ($paidEnrollment = $this->paidEnrollmentForResubmission($user->id, $term)) {
+                return $paidEnrollment;
             }
 
             $existingEnrollment = Enrollment::where('user_id', $user->id)
@@ -199,20 +230,21 @@ class EnrollmentController extends Controller
             }
 
             if ((int) $validated['semester'] !== (int) $term['semester']) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'semester' => 'The academic term has changed. Refresh the enrollment form and select subjects again.',
                 ]);
             }
 
-            if (! $isIrregular) {
-                $termSubjectCount = \App\Models\CourseSubject::where('program_id', $validated['program_id'])
+            $prescribedIds = CourseSubject::where('program_id', $validated['program_id'])
                     ->where('year_level', $validated['year_level'])
                     ->where('semester', $term['semester'])
-                    ->whereIn('id', $validated['subject_ids'])
-                    ->count();
-                if ($termSubjectCount !== count($validated['subject_ids'])) {
-                    throw \Illuminate\Validation\ValidationException::withMessages([
-                        'subject_ids' => 'Regular subjects must match your selected year and semester. Choose irregular subjects for a mixed load.',
+                    ->orderBy('id')->lockForUpdate()->pluck('id')->map(fn ($id) => (int) $id)->all();
+            if (! $isIrregular) {
+                $selectedIds = array_map('intval', $validated['subject_ids']);
+                sort($selectedIds);
+                if (! $prescribedIds || $prescribedIds !== $selectedIds) {
+                    throw ValidationException::withMessages([
+                        'subject_ids' => 'Regular enrollment requires every prescribed subject for your program, year and semester. Contact the Registrar for a reduced or different load.',
                     ]);
                 }
             }
@@ -225,11 +257,18 @@ class EnrollmentController extends Controller
                 'school_year' => $term['school_year'],
                 'is_irregular' => $isIrregular,
                 'subject_ids' => $validated['subject_ids'],
+                'prescribed_subject_ids' => $prescribedIds,
+                'original_cohort_id' => Enrollment::where('user_id', $user->id)->where('program_id', $validated['program_id'])
+                    ->where('status', 'approved')->whereNotNull('original_cohort_id')->orderBy('id')->value('original_cohort_id'),
                 'status' => 'pending',
                 'is_paid' => false,
-                'requires_section_assignment' => true,
+                // Irregular loads may proceed while the Registrar finalizes
+                // sections; their COR shows TBA until an offering is recorded.
+                'requires_section_assignment' => ! $isIrregular,
             ]);
-            app(\App\Services\EnrollmentSectionAssignmentService::class)->assignPublishedGroup($created);
+            if (! $isIrregular) {
+                app(EnrollmentSectionAssignmentService::class)->assignPublishedGroup($created);
+            }
 
             return $created;
         }, 3);
@@ -239,22 +278,32 @@ class EnrollmentController extends Controller
                 ->with('error', 'You already have an active enrollment for the current academic term.');
         }
 
+        if ($enrollment->status === 'rejected' && $enrollment->is_paid) {
+            if ($enrollment->replacementRequests()->where('status', 'reopen_requested')->exists()) {
+                return redirect()->route('portal.enrollment.index')->with('info', 'Your paid resubmission is already awaiting Registrar review.');
+            }
+
+            return redirect()->route('portal.enrollment.rejected-subjects', $enrollment)
+                ->with('info', 'Use your existing paid enrollment to choose available sections or approved equivalents. Your verified payment will be preserved for Registrar review.');
+        }
+
         if ($enrollment->requires_section_assignment) {
-            foreach (\App\Models\User::role(['registrar', 'admin'])->get() as $reviewer) {
-                \App\Services\NotificationService::sendForEvent($reviewer, 'enrollment-sections-needed:'.$enrollment->id,
+            foreach (User::role(['registrar', 'admin'])->get() as $reviewer) {
+                NotificationService::sendForEvent($reviewer, 'enrollment-sections-needed:'.$enrollment->id,
                     'Enrollment Needs Sections', $user->name.' needs section assignment before payment for enrollment #'.$enrollment->id.'.',
                     'info', route('registrar.enrollments.show', $enrollment));
             }
-            \App\Services\NotificationService::sendUserUpdateSafely($user, 'enrollment-submitted:'.$enrollment->id,
+            NotificationService::sendUserUpdateSafely($user, 'enrollment-submitted:'.$enrollment->id,
                 'Sections Needed', 'Your enrollment was received. The Registrar must assign your complete subject load before payment. Do not pay yet.',
                 'info', route('portal.enrollment.index'), 'View enrollment status');
 
-            return redirect()->route('portal.enrollment.index')->with('success', 'Enrollment received. Wait for Registrar section assignment before paying.');
+            return redirect()->route('portal.enrollment.index')
+                ->with('success', 'Enrollment received. No complete published section is available for your selected load. Your subjects are unchanged. Wait for Registrar section assignment before paying.');
         }
 
         // Payment is the first review step; notify Cashiers when the request is submitted.
-        foreach (\App\Models\User::role(['cashier', 'admin'])->get() as $cashier) {
-            \App\Services\NotificationService::send(
+        foreach (User::role(['cashier', 'admin'])->get() as $cashier) {
+            NotificationService::send(
                 $cashier,
                 'Enrollment Awaiting Payment',
                 "{$user->name} submitted an enrollment for {$enrollment->program->name} (Year {$enrollment->year_level}) and is ready for payment.",
@@ -263,7 +312,7 @@ class EnrollmentController extends Controller
             );
         }
 
-        \App\Services\NotificationService::sendUserUpdateSafely(
+        NotificationService::sendUserUpdateSafely(
             $user,
             'enrollment-submitted:'.$enrollment->id,
             'Enrollment Submitted',
@@ -274,6 +323,35 @@ class EnrollmentController extends Controller
         );
 
         return redirect()->route('portal.enrollment.index')->with('success', 'Enrollment submitted. Please pay the fee; Registrar review begins after the Cashier verifies payment.');
+    }
+
+    private function paidEnrollmentForResubmission(int $userId, ?array $term): ?Enrollment
+    {
+        if (! $term) {
+            return null;
+        }
+
+        $enrollments = Enrollment::where('user_id', $userId)
+            ->where('school_year', $term['school_year'])->where('semester', $term['semester'])
+            ->where('status', 'rejected')->where('is_paid', true)
+            ->whereHas('payment', fn ($payment) => $payment->where('status', 'verified'))
+            ->whereDoesntHave('payments', fn ($payment) => $payment->where('refund_status', 'refunded')
+                ->orWhereNotNull('refunded_at')->orWhereNotNull('refunded_by')
+                ->orWhereNotNull('refund_reference')->orWhereNotNull('refund_amount'))
+            ->whereDoesntHave('replacementRequests', fn ($revision) => $revision
+                ->whereIn('status', ['open', 'refund_requested', 'refunded']))
+            ->get();
+
+        if ($enrollments->count() !== 1) {
+            return null;
+        }
+        $paidEnrollment = $enrollments->first();
+        $activeEnrollments = Enrollment::where('user_id', $userId)->whereKeyNot($paidEnrollment->id)
+            ->where('school_year', $term['school_year'])->where('semester', $term['semester'])
+            ->whereIn('status', ['pending', 'approved'])->get();
+
+        return $activeEnrollments->contains(fn ($active) => ! $active->isUnpaidResubmissionFor($paidEnrollment))
+            ? null : $paidEnrollment;
     }
 
     /** Resolve the active term from Registrar-managed academic settings. */
@@ -291,6 +369,276 @@ class EnrollmentController extends Controller
         }
 
         return ['school_year' => $schoolYear, 'semester' => $semester];
+    }
+
+    public function chooseUnpaidSubjects(Enrollment $enrollment)
+    {
+        abort_unless((int) $enrollment->user_id === (int) Auth::id(), 403);
+        abort_unless($enrollment->status === 'pending' && $enrollment->requires_section_assignment
+            && ! $enrollment->is_paid && ! $enrollment->payments()->exists()
+            && ! $enrollment->subjectOfferings()->exists(), 404);
+
+        $subjects = CourseSubject::whereIn('id', $enrollment->subject_ids ?? [])->orderBy('subject_code')->get();
+        $offerings = ClassSchedule::with('courseSubject')
+            ->withCount(['enrollmentSelections as active_seats_count' => fn ($query) => $query
+                ->whereHas('enrollment', fn ($enrollment) => $enrollment->whereIn('status', ['pending', 'approved']))])
+            ->whereHas('courseSubject', fn ($query) => $query->where('program_id', $enrollment->program_id))
+            ->where('school_year', $enrollment->school_year)->where('semester', $enrollment->semester)
+            ->where('is_active', true)->whereNotNull('section_code')->where('capacity', '>', 0)
+            ->orderBy('course_subject_id')->orderBy('section_code')->get()
+            ->filter(fn ($offering) => $offering->active_seats_count < $offering->capacity)
+            ->values();
+
+        return view('student.enrollment.choose-subjects', compact('enrollment', 'subjects', 'offerings'));
+    }
+
+    public function saveUnpaidSubjects(Request $request, Enrollment $enrollment, EnrollmentSubjectReplacementService $replacementService)
+    {
+        abort_unless((int) $enrollment->user_id === (int) Auth::id(), 403);
+        $validated = $request->validate([
+            'offerings' => ['required', 'array', 'min:1'],
+            'offerings.*' => ['required', 'integer', 'distinct', 'exists:class_schedules,id'],
+            'confirm_change' => ['required', 'accepted'],
+        ]);
+
+        $changed = DB::transaction(function () use ($enrollment, $validated, $replacementService) {
+            User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
+            $locked = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
+            if ((int) $locked->user_id !== (int) Auth::id() || $locked->status !== 'pending'
+                || ! $locked->requires_section_assignment || $locked->is_paid
+                || $locked->payments()->exists() || $locked->subjectOfferings()->exists()) {
+                abort(404);
+            }
+            $originalIds = collect($locked->subject_ids ?? [])->map(fn ($id) => (int) $id)->sort()->values()->all();
+            $submittedIds = collect(array_keys($validated['offerings']))->map(fn ($id) => (int) $id)->sort()->values()->all();
+            if ($originalIds !== $submittedIds) {
+                throw ValidationException::withMessages(['offerings' => 'Choose one class for every selected subject.']);
+            }
+            $schedules = ClassSchedule::whereIn('id', array_values($validated['offerings']))
+                ->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            $choices = [];
+            foreach ($validated['offerings'] as $originalId => $scheduleId) {
+                $schedule = $schedules->get($scheduleId);
+                if (! $schedule || ! $schedule->courseSubject
+                    || (int) $schedule->courseSubject->program_id !== (int) $locked->program_id) {
+                    throw ValidationException::withMessages(['offerings' => 'Choose classes from your recorded degree program.']);
+                }
+                $targetId = (int) $schedule->course_subject_id;
+                if (isset($choices[$targetId])) {
+                    throw ValidationException::withMessages(['offerings' => 'The revised load cannot contain the same subject twice.']);
+                }
+                $choices[$targetId] = (int) $scheduleId;
+            }
+            $before = $locked->subject_ids;
+            $differentSubjects = collect(array_keys($choices))->sort()->values()->all() !== $originalIds;
+            if (! $locked->is_irregular && ! $differentSubjects) {
+                throw ValidationException::withMessages(['offerings' => 'Ask the Registrar to assign or reassign your complete Regular block. Your original cohort is prioritized.']);
+            }
+            $locked->subject_ids = array_keys($choices);
+            $locked->is_irregular = (bool) $locked->is_irregular || $differentSubjects;
+            $locked->save();
+            $replacementService->validateApprovalLoad($locked, $choices);
+            $locked->requires_section_assignment = false;
+            $locked->save();
+            AuditLog::create([
+                'user_id' => Auth::id(), 'action' => 'enrollment.unpaid_subjects_revised',
+                'description' => 'Student selected available classes for unpaid enrollment #'.$locked->id.'.',
+                'metadata' => ['enrollment_id' => $locked->id, 'previous_subject_ids' => $before,
+                    'subject_ids' => $locked->subject_ids, 'assignments' => $choices,
+                    'is_irregular' => (bool) $locked->is_irregular],
+            ]);
+
+            return $locked;
+        }, 3);
+
+        foreach (User::role(['registrar', 'admin'])->get() as $reviewer) {
+            NotificationService::sendForEvent($reviewer, 'enrollment-unpaid-revised:'.$changed->id,
+                'Revised Subjects Awaiting Review', 'Student revised the unpaid subject load for enrollment #'.$changed->id.'.',
+                'info', route('registrar.enrollments.show', $changed));
+        }
+        foreach (User::role(['cashier', 'admin'])->get() as $cashier) {
+            NotificationService::sendForEvent($cashier, 'enrollment-ready-for-payment:'.$changed->id,
+                'Enrollment Ready for Payment', 'Enrollment #'.$changed->id.' now has assigned subjects and sections.',
+                'info', route('cashier.payments.show', $changed));
+        }
+        NotificationService::sendUserUpdateSafely($changed->user, 'enrollment-subjects-selected:'.$changed->id,
+            'Subject Choices Saved', 'Your class selections were saved. Review your timetable and payment instructions.',
+            'info', route('portal.enrollment.index'), 'View enrollment status');
+
+        return redirect()->route('portal.enrollment.index')
+            ->with('success', 'Your selected subjects and sections were saved. Review the timetable before payment. The Registrar will check the revised load before approval.');
+    }
+
+    public function chooseRejectedPaidSubjects(Enrollment $enrollment, EnrollmentSubjectReplacementService $replacementService)
+    {
+        abort_unless((int) $enrollment->user_id === (int) Auth::id(), 403);
+        $payments = $enrollment->payments()->where('status', 'verified')->get();
+        $unpaidResubmissions = Enrollment::where('user_id', $enrollment->user_id)->whereKeyNot($enrollment->id)
+            ->where('school_year', $enrollment->school_year)->where('semester', $enrollment->semester)
+            ->whereIn('status', ['pending', 'approved'])->get();
+        abort_unless($enrollment->status === 'rejected' && $enrollment->is_paid && $payments->isNotEmpty()
+            && $enrollment->payment?->isVerified()
+            && ! $payments->contains(fn ($payment) => $payment->refund_status === 'refunded'
+                || $payment->refunded_at !== null || $payment->refunded_by !== null
+                || $payment->refund_reference !== null || $payment->refund_amount !== null)
+            && ! $enrollment->replacementRequests()->whereIn('status', ['open', 'reopen_requested', 'refund_requested', 'refunded'])->exists()
+            && ! $unpaidResubmissions->contains(fn ($active) => ! $active->isUnpaidResubmissionFor($enrollment)), 404);
+
+        $enrollment->load('program');
+        $subjects = CourseSubject::whereIn('id', $enrollment->subject_ids ?? [])->orderBy('subject_code')->get();
+        $offerings = [];
+        foreach ($subjects as $subject) {
+            $item = new EnrollmentReplacementItem([
+                'original_subject_id' => $subject->id,
+                'original_schedule_id' => $enrollment->subjectOfferings()
+                    ->where('curriculum_subject_id', $subject->id)->value('class_schedule_id'),
+            ]);
+            $item->setRelation('originalSubject', $subject);
+            // Preview seats released only after the student confirms superseding these unpaid requests.
+            $offerings[$subject->id] = $replacementService->eligibleOfferings($enrollment, $item, $unpaidResubmissions->modelKeys());
+        }
+
+        return view('student.enrollment.rejected-subjects', compact('enrollment', 'subjects', 'offerings', 'unpaidResubmissions'));
+    }
+
+    public function requestRejectedPaidSubjectChoices(Request $request, Enrollment $enrollment, EnrollmentSubjectReplacementService $replacementService)
+    {
+        abort_unless((int) $enrollment->user_id === (int) Auth::id(), 403);
+        $validated = $request->validate([
+            'affected_subject_ids' => ['required', 'array', 'min:1'],
+            'affected_subject_ids.*' => ['required', 'integer', 'distinct', 'exists:course_subjects,id'],
+            'replacements' => ['required', 'array', 'min:1'],
+            'replacements.*' => ['required', 'integer', 'distinct', 'exists:class_schedules,id'],
+            'reason' => ['required', 'string', 'min:10', 'max:2000'],
+            'confirm_choices' => ['required', 'accepted'],
+            'confirm_supersede' => ['sometimes', 'accepted'],
+        ]);
+
+        $case = DB::transaction(function () use ($enrollment, $validated, $replacementService) {
+            User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
+            $locked = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
+            $payments = Payment::where('enrollment_id', $locked->id)->orderBy('id')->lockForUpdate()->get();
+            $unpaidResubmissions = Enrollment::where('user_id', $locked->user_id)->whereKeyNot($locked->id)
+                ->where('school_year', $locked->school_year)->where('semester', $locked->semester)
+                ->whereIn('status', ['pending', 'approved'])->orderBy('id')->lockForUpdate()->get();
+            if ((int) $locked->user_id !== (int) Auth::id() || $locked->status !== 'rejected' || ! $locked->is_paid
+                || ! $payments->last()?->isVerified()
+                || $payments->contains(fn ($payment) => $payment->refund_status === 'refunded'
+                    || $payment->refunded_at !== null || $payment->refunded_by !== null
+                    || $payment->refund_reference !== null || $payment->refund_amount !== null)
+                || $locked->replacementRequests()->whereIn('status', ['open', 'reopen_requested', 'refund_requested', 'refunded'])->lockForUpdate()->exists()
+                || $unpaidResubmissions->contains(fn ($active) => ! $active->isUnpaidResubmissionFor($locked))) {
+                throw ValidationException::withMessages([
+                    'enrollment' => 'This paid rejection is no longer available for subject-choice review. Contact the Registrar and Cashier.',
+                ]);
+            }
+            if ($unpaidResubmissions->isNotEmpty() && empty($validated['confirm_supersede'])) {
+                throw ValidationException::withMessages([
+                    'confirm_supersede' => 'Confirm that the unpaid request will be superseded by your existing paid enrollment.',
+                ]);
+            }
+
+            $supersededRequests = $unpaidResubmissions->map(fn ($unpaid) => [
+                'id' => $unpaid->id, 'status' => $unpaid->status, 'remarks' => $unpaid->remarks,
+                'subject_ids' => $unpaid->subject_ids,
+            ])->all();
+            // Release duplicate unpaid holds in this transaction; invalid choices roll this back.
+            foreach ($unpaidResubmissions as $unpaid) {
+                $unpaid->update(['status' => 'rejected', 'remarks' => 'Superseded by student resubmission of paid enrollment #'.$locked->id.'.']);
+            }
+
+            $currentIds = collect($locked->subject_ids ?? [])->map(fn ($id) => (int) $id)->sort()->values();
+            $affectedIds = collect($validated['affected_subject_ids'])->map(fn ($id) => (int) $id)->unique()->sort()->values();
+            $replacementIds = collect(array_keys($validated['replacements']))->map(fn ($id) => (int) $id)->unique()->sort()->values();
+            if ($currentIds->intersect($affectedIds)->count() !== $affectedIds->count()
+                || $replacementIds->all() !== $affectedIds->all()) {
+                throw ValidationException::withMessages([
+                    'affected_subject_ids' => 'Choose one available class for each subject you are replacing.',
+                ]);
+            }
+
+            $subjects = CourseSubject::whereIn('id', $affectedIds)->where('program_id', $locked->program_id)->get()->keyBy('id');
+            if ($subjects->count() !== $affectedIds->count()) {
+                throw ValidationException::withMessages(['affected_subject_ids' => 'Only subjects in your official program can be replaced.']);
+            }
+            $scheduleIds = array_map('intval', array_values($validated['replacements']));
+            $schedules = ClassSchedule::whereIn('id', $scheduleIds)->orderBy('id')->lockForUpdate()->with('courseSubject')->get()->keyBy('id');
+            if ($schedules->count() !== count($scheduleIds)) {
+                throw ValidationException::withMessages(['replacements' => 'Refresh the page and choose available classes again.']);
+            }
+
+            $items = [];
+            $selected = [];
+            $targetIds = [];
+            foreach ($affectedIds as $subjectId) {
+                $schedule = $schedules->get((int) $validated['replacements'][$subjectId]);
+                $original = $subjects->get($subjectId);
+                $oldScheduleId = $locked->subjectOfferings()->where('curriculum_subject_id', $subjectId)->value('class_schedule_id');
+                $item = new EnrollmentReplacementItem(['original_subject_id' => $subjectId, 'original_schedule_id' => $oldScheduleId]);
+                $item->setRelation('originalSubject', $original);
+                if (! $schedule) {
+                    throw ValidationException::withMessages(['replacements' => 'Choose an available section of the same subject or an approved equivalent.']);
+                }
+                $replacementService->assertOfferingEligible($locked, $item, $schedule);
+                if (in_array((int) $schedule->course_subject_id, $targetIds, true)) {
+                    throw ValidationException::withMessages(['replacements' => 'The revised load cannot contain the same subject twice.']);
+                }
+                $replacementService->assertCapacityAvailable($schedule, $locked);
+                $selected[] = $schedule;
+                $targetIds[] = (int) $schedule->course_subject_id;
+                $items[] = ['original_subject_id' => $subjectId, 'original_schedule_id' => $oldScheduleId, 'schedule' => $schedule, 'equivalency' => $replacementService->equivalencyFor($original, $schedule->courseSubject)];
+            }
+
+            $unaffectedIds = $currentIds->diff($affectedIds)->all();
+            if (array_intersect($targetIds, $unaffectedIds)) {
+                throw ValidationException::withMessages(['replacements' => 'A replacement duplicates a subject that remains in your load.']);
+            }
+            $replacementService->assertNoScheduleConflicts($locked, $selected, $affectedIds->all());
+
+            $case = EnrollmentReplacementRequest::create([
+                'enrollment_id' => $locked->id,
+                'requested_by' => Auth::id(),
+                'status' => 'reopen_requested',
+                'reason' => trim($validated['reason']),
+                'baseline_is_irregular' => (bool) $locked->is_irregular,
+            ]);
+            foreach ($items as $item) {
+                $case->items()->create([
+                    'original_subject_id' => $item['original_subject_id'],
+                    'original_schedule_id' => $item['original_schedule_id'],
+                    'selected_schedule_id' => $item['schedule']->id,
+                    'equivalency_id' => $item['equivalency']?->id,
+                ]);
+            }
+
+            AuditLog::create([
+                'user_id' => Auth::id(), 'action' => 'enrollment.rejected_subject_choices_requested',
+                'description' => 'Student proposed subject replacements for paid enrollment #'.$locked->id.'.',
+                'metadata' => ['enrollment_id' => $locked->id, 'replacement_request_id' => $case->id,
+                    'original_subject_ids' => $currentIds->all(), 'affected_subject_ids' => $affectedIds->all(),
+                    'superseded_unpaid_enrollment_ids' => $unpaidResubmissions->modelKeys(),
+                    'superseded_unpaid_enrollments' => $supersededRequests,
+                    'replacement_schedule_ids' => $scheduleIds, 'refund_statuses_unchanged' => true],
+            ]);
+
+            return $case->load('enrollment.user');
+        }, 3);
+
+        foreach (User::role(['registrar', 'admin'])->get() as $registrar) {
+            NotificationService::sendForEvent($registrar, 'enrollment-replacement-choice-requested:'.$case->id,
+                'Paid Subject Replacement Needs Review', $case->enrollment->user->name.' proposed available subject replacements for paid enrollment #'.$case->enrollment_id.'.',
+                'warning', route('registrar.enrollments.show', $case->enrollment));
+        }
+        foreach (User::role('cashier')->get() as $cashier) {
+            NotificationService::sendForEvent($cashier, 'enrollment-replacement-choice-cashier-review:'.$case->id,
+                'Refund Status Check Needed', 'Confirm whether a refund was issued for paid enrollment #'.$case->enrollment_id.' before the Registrar applies the student’s proposed subject choices.',
+                'warning', route('cashier.payments.show', $case->enrollment));
+        }
+        NotificationService::sendUserUpdateSafely($case->enrollment->user, 'enrollment-replacement-choice-requested:'.$case->id,
+            'Replacement Choices Submitted', 'Your paid resubmission was sent to the Registrar for subject review. Your original verified payment remains attached; no additional payment is needed.',
+            'info', route('portal.enrollment.index'), 'View enrollment status');
+
+        return redirect()->route('portal.enrollment.index')->with('success', 'Your paid resubmission was sent directly to Registrar review. Your verified payment is preserved; no additional payment is needed.');
     }
 
     public function showReplacement(
@@ -351,7 +699,7 @@ class EnrollmentController extends Controller
         ]);
 
         $case = DB::transaction(function () use ($enrollment, $validated, $replacementService) {
-            \App\Models\User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
+            User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
             $lockedEnrollment = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
             if ((int) $lockedEnrollment->user_id !== (int) Auth::id()
                 || $lockedEnrollment->status !== 'pending'
@@ -372,12 +720,12 @@ class EnrollmentController extends Controller
                 fn ($scheduleId, $itemId) => [(int) $itemId => (int) $scheduleId]
             );
             if ($submitted->keys()->sort()->values()->all() !== $items->keys()->map(fn ($id) => (int) $id)->sort()->values()->all()) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'replacements' => 'Choose one eligible section for each subject the Registrar identified.',
                 ]);
             }
 
-            $lockedSchedules = \App\Models\ClassSchedule::whereIn('id', $submitted->values())
+            $lockedSchedules = ClassSchedule::whereIn('id', $submitted->values())
                 ->orderBy('id')
                 ->lockForUpdate()
                 ->get()
@@ -388,7 +736,7 @@ class EnrollmentController extends Controller
             foreach ($items as $item) {
                 $schedule = $lockedSchedules->get($submitted[$item->id]);
                 if (! $schedule) {
-                    throw \Illuminate\Validation\ValidationException::withMessages([
+                    throw ValidationException::withMessages([
                         'replacements' => 'One of the selected class sections is no longer available.',
                     ]);
                 }
@@ -413,7 +761,7 @@ class EnrollmentController extends Controller
             $finalSubjectIds = $unaffectedSubjectIds->map(fn ($id) => (int) ($unaffectedAssignments->get($id)?->classSchedule?->course_subject_id ?? $id))
                 ->merge($targetSubjectIds)->all();
             if (count($finalSubjectIds) !== count(array_unique($finalSubjectIds))) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'replacements' => 'The revised load cannot contain the same class subject more than once.',
                 ]);
             }
@@ -456,7 +804,7 @@ class EnrollmentController extends Controller
             return $replacementRequest->fresh(['enrollment.user', 'items.originalSubject']);
         }, 3);
 
-        foreach (\App\Models\User::role(['registrar', 'admin'])->get() as $registrar) {
+        foreach (User::role(['registrar', 'admin'])->get() as $registrar) {
             NotificationService::sendForEvent(
                 $registrar,
                 'enrollment-revision-submitted:'.$case->id,
@@ -505,7 +853,7 @@ class EnrollmentController extends Controller
                 || $lockedEnrollment->status !== 'pending'
                 || ! $lockedEnrollment->is_paid
                 || $lockedCase->status !== 'open') {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'reason' => 'This enrollment is no longer eligible for a refund request.',
                 ]);
             }
@@ -515,7 +863,7 @@ class EnrollmentController extends Controller
                 ->lockForUpdate()
                 ->get();
             if ($payments->isEmpty() || $payments->contains(fn ($payment) => $payment->refund_status !== 'not_required')) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'reason' => 'The verified payment is missing or already has a refund request.',
                 ]);
             }
@@ -536,7 +884,7 @@ class EnrollmentController extends Controller
             return $lockedCase->fresh(['enrollment.user']);
         });
 
-        foreach (\App\Models\User::role('cashier')->get() as $cashier) {
+        foreach (User::role('cashier')->get() as $cashier) {
             NotificationService::sendForEvent(
                 $cashier,
                 'enrollment-refund-requested:'.$case->id,
@@ -585,7 +933,7 @@ class EnrollmentController extends Controller
         $proofPath = null;
         try {
             $result = DB::transaction(function () use ($enrollment, $request, $validated, &$proofPath) {
-                \App\Models\User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
+                User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
                 $lockedEnrollment = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
 
                 if (! in_array($lockedEnrollment->status, ['pending', 'approved'], true)) {
@@ -629,8 +977,8 @@ class EnrollmentController extends Controller
                     'paid_at' => null,
                 ]);
 
-                foreach (\App\Models\User::role('cashier')->get() as $cashier) {
-                    \App\Services\NotificationService::sendForEvent(
+                foreach (User::role('cashier')->get() as $cashier) {
+                    NotificationService::sendForEvent(
                         $cashier,
                         'enrollment-gcash-payment-pending:'.$payment->id,
                         'New GCash Payment Pending Verification',
@@ -663,7 +1011,7 @@ class EnrollmentController extends Controller
             return back()->with('error', $message);
         }
 
-        \App\Services\NotificationService::sendUserUpdateSafely(
+        NotificationService::sendUserUpdateSafely(
             Auth::user(),
             'enrollment-payment-proof-submitted:'.$result->id,
             'GCash Proof Received',
@@ -727,7 +1075,7 @@ class EnrollmentController extends Controller
         // a single enrollment. Program scoping still applies — a student
         // can never see or select another program's subjects.
         if ($request->query('mode') === 'all') {
-            $subjects = \App\Models\CourseSubject::where('program_id', $program->id)
+            $subjects = CourseSubject::where('program_id', $program->id)
                 ->orderBy('year_level')
                 ->orderBy('semester')
                 ->orderBy('subject_code')
@@ -754,7 +1102,7 @@ class EnrollmentController extends Controller
             'semester' => ['required'],
         ]);
 
-        $subjects = \App\Models\CourseSubject::where('program_id', $program->id)
+        $subjects = CourseSubject::where('program_id', $program->id)
             ->where('year_level', $validated['year_level'])
             ->where('semester', $validated['semester'])
             ->orderBy('subject_code')
@@ -787,10 +1135,36 @@ class EnrollmentController extends Controller
             ->get(['refund_status']);
         $refundFullyConfirmed = $verifiedPayments->isNotEmpty()
             && $verifiedPayments->every(fn ($verifiedPayment) => $verifiedPayment->refund_status === 'refunded');
+        $hasReplacementCase = $enrollment->replacementRequests()
+            ->whereIn('status', ['open', 'reopen_requested', 'refund_requested', 'refunded'])->exists();
+        $pendingPaidResubmission = $enrollment->is_paid && $latestPayment?->isVerified()
+            && ! $latestPayment->refundIsComplete()
+            && $enrollment->replacementRequests()->where('status', 'reopen_requested')->exists();
+        $hasActiveTermEnrollment = Enrollment::where('user_id', $enrollment->user_id)
+            ->where('id', '!=', $enrollment->id)
+            ->where('school_year', $enrollment->school_year)
+            ->where('semester', $enrollment->semester)
+            ->whereIn('status', ['pending', 'approved'])->exists();
+        $canSubmitAnotherEnrollment = $enrollment->status === 'rejected' && $enrollment->is_paid
+            && ($refundFullyConfirmed || ! $hasReplacementCase) && ! $hasActiveTermEnrollment;
+        $hasRecordedRefund = Payment::where('enrollment_id', $enrollment->id)
+            ->where(fn ($payments) => $payments->where('refund_status', 'refunded')->orWhereNotNull('refunded_at')
+                ->orWhereNotNull('refunded_by')->orWhereNotNull('refund_reference')->orWhereNotNull('refund_amount'))
+            ->exists();
+        $canProposeRejectedChoices = $enrollment->status === 'rejected' && $enrollment->is_paid
+            && $latestPayment?->isVerified() && ! $hasRecordedRefund && ! $hasReplacementCase
+            && ! $hasActiveTermEnrollment;
         $outstandingTermPayments = Payment::outstandingForTerm($enrollment)
             ->with('enrollment')
             ->latest()
             ->get();
+        $paidEnrollmentToResume = $this->paidEnrollmentForResubmission($enrollment->user_id, [
+            'school_year' => $enrollment->school_year, 'semester' => $enrollment->semester,
+        ]);
+        if (! $paidEnrollmentToResume || ! $enrollment->isUnpaidResubmissionFor($paidEnrollmentToResume)
+            || $paidEnrollmentToResume->replacementRequests()->where('status', 'reopen_requested')->exists()) {
+            $paidEnrollmentToResume = null;
+        }
 
         return view('student.enrollment.payment', compact(
             'enrollment',
@@ -800,7 +1174,11 @@ class EnrollmentController extends Controller
             'fee',
             'latestPayment',
             'outstandingTermPayments',
-            'refundFullyConfirmed'
+            'refundFullyConfirmed',
+            'canSubmitAnotherEnrollment',
+            'canProposeRejectedChoices',
+            'paidEnrollmentToResume',
+            'pendingPaidResubmission'
         ));
     }
 }

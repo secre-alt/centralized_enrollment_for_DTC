@@ -1,0 +1,4 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+122,Fictional - Lara Aquino,T6,MWF,60,classroom,10:00,11:00
+123,Fictional - Lara Aquino,T6,MWF,60,classroom,11:00,12:00
+124,Fictional - Lara Aquino,T6,MWF,60,classroom,13:00,14:00

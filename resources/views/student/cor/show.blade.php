@@ -54,11 +54,14 @@
                 {{ $enrollment->semester == 1 ? 'First' : ($enrollment->semester == 2 ? 'Second' : 'Summer') }} Semester
                 A.Y. {{ $enrollment->school_year ?? \App\Models\Setting::get('current_school_year', now()->year . '-' . (now()->year + 1)) }}
             </p>
+            @php $sections = $offeringAssignments->filter(fn ($assignment) => $assignment->classSchedule?->is_active)->map(fn ($assignment) => $assignment->classSchedule->section_code)->filter()->unique()->sort()->values(); @endphp
+            @if($sections->isNotEmpty())<p class="mb-0 u-text-secondary-sm">Year {{ $enrollment->year_level }} · {{ $sections->count() === 1 ? 'Section' : 'Sections' }} {{ $sections->join(', ') }}</p>@endif
         </div>
 
         <div class="d-flex justify-content-between flex-wrap u-gap-10 mb-3 cor-student">
             <p class="mb-0 u-text"><strong>Name:</strong> {{ $enrollment->user->name }}</p>
             <p class="mb-0 u-text"><strong>Program:</strong> {{ $enrollment->program->code }} {{ ['','I','II','III','IV'][$enrollment->year_level] ?? '' }}</p>
+            <p class="mb-0 u-text"><strong>Load:</strong> {{ $enrollment->is_irregular ? 'Irregular' : 'Regular' }}</p>
         </div>
 
         <div class="table-responsive cor-subjects">
@@ -77,8 +80,10 @@
                     @forelse ($subjects as $subject)
                         @php
                             $assignment = $offeringAssignments[$subject->id] ?? null;
-                            $sched = $assignment?->classSchedule ?? $subject->schedules->whereNull('section_code')->first();
-                            $displaySubject = $assignment?->classSchedule->courseSubject ?? $subject;
+                            $sched = $assignment
+                                ? ($assignment->classSchedule?->is_active ? $assignment->classSchedule : null)
+                                : $subject->schedules->whereNull('section_code')->first();
+                            $displaySubject = $assignment?->classSchedule?->courseSubject ?? $subject;
                         @endphp
                         <tr>
                             <td class="u-text-sm-secondary-primary cor-schedule" data-cor-label="Time / day">
@@ -94,7 +99,7 @@
                             </td>
                             <td class="u-text-sm-secondary-primary cor-subject-name">
                                 {{ $displaySubject->subject_name }}
-                                @if($assignment)
+                                @if($assignment && $sched)
                                     <small class="d-block text-muted">
                                         Section {{ $sched->section_code }} · Hosted by {{ $sched->hostingProgram->name ?? $sched->courseSubject->program->name }}
                                     </small>

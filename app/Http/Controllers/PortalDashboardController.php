@@ -44,9 +44,13 @@ class PortalDashboardController extends Controller
 
         $enrollment = Enrollment::where('user_id', $user->id)
             ->with(['payment', 'replacementRequests'])
+            ->withExists(['replacementRequests as has_paid_resubmission' => fn ($revision) => $revision->where('status', 'reopen_requested')
+                ->whereHas('enrollment.payment', fn ($payment) => $payment->where('status', 'verified')->where('refund_status', '!=', 'refunded'))])
             ->when($hasConfiguredTerm, fn ($query) => $query
                 ->where('school_year', $currentSchoolYear)
-                ->where('semester', $semesterNumbers[$currentSemester]))
+                ->where('semester', $semesterNumbers[$currentSemester])
+                ->orderByDesc('has_paid_resubmission')
+                ->orderByRaw("CASE WHEN status IN ('pending', 'approved') THEN 1 ELSE 0 END DESC"))
             ->latest()
             ->first();
 
@@ -170,6 +174,11 @@ class PortalDashboardController extends Controller
             $refundRequest = $enrollment->replacementRequests
                 ->sortByDesc('id')
                 ->first();
+            if ($enrollment->is_paid && $enrollment->has_paid_resubmission) {
+                return ['label' => 'Await Registrar Review',
+                    'desc' => 'Your revised subject choices are with the Registrar. Your original payment is verified; no additional payment is needed.',
+                    'url' => route('portal.enrollment.index'), 'icon' => 'hourglass'];
+            }
             if ($refundRequest?->status === 'refund_requested') {
                 return [
                     'label' => 'Refund Pending Cashier Reconciliation',
@@ -288,9 +297,13 @@ class PortalDashboardController extends Controller
         // Progress, subjects and actions must all refer to the same enrollment term.
         $latestEnrollment = Enrollment::where('user_id', $user->id)
             ->with(['payment', 'replacementRequests'])
+            ->withExists(['replacementRequests as has_paid_resubmission' => fn ($revision) => $revision->where('status', 'reopen_requested')
+                ->whereHas('enrollment.payment', fn ($payment) => $payment->where('status', 'verified')->where('refund_status', '!=', 'refunded'))])
             ->when($hasConfiguredTerm, fn ($query) => $query
                 ->where('school_year', $currentSchoolYear)
-                ->where('semester', $semesterNumbers[$currentSemester]))
+                ->where('semester', $semesterNumbers[$currentSemester])
+                ->orderByDesc('has_paid_resubmission')
+                ->orderByRaw("CASE WHEN status IN ('pending', 'approved') THEN 1 ELSE 0 END DESC"))
             ->latest()->orderByDesc('id')->first();
 
         $totalEnrollments = Enrollment::where('user_id', $user->id)->count();
@@ -351,6 +364,8 @@ class PortalDashboardController extends Controller
         $timeline = [];
         $completedSteps = 0;
         if ($latestEnrollment) {
+            $paidResubmissionPending = $latestEnrollment->status === 'rejected' && $latestEnrollment->is_paid
+                && $latestEnrollment->has_paid_resubmission;
             $timeline = [
                 [
                     'label'    => 'Submit Enrollment',
@@ -385,16 +400,16 @@ class PortalDashboardController extends Controller
                 ],
                 [
                     'label'    => 'Registrar Review',
-                    'sublabel' => $latestEnrollment->status === 'rejected'
+                    'sublabel' => $paidResubmissionPending ? 'Revised subjects awaiting review' : ($latestEnrollment->status === 'rejected'
                         ? 'Decision: rejected'
                         : ($latestEnrollment->status === 'approved'
                             ? 'Approved'
                             : ($latestEnrollment->replacementRequests->contains('status', 'open')
                                 ? 'Subject Replacement Required'
-                                : ($latestEnrollment->is_paid ? 'Await review' : 'After payment verification'))),
+                                : ($latestEnrollment->is_paid ? 'Await review' : 'After payment verification')))),
                     'done'     => $latestEnrollment->status === 'approved',
-                    'active'   => $latestEnrollment->status === 'pending' && $latestEnrollment->is_paid,
-                    'rejected' => $latestEnrollment->status === 'rejected',
+                    'active'   => ($latestEnrollment->status === 'pending' || $paidResubmissionPending) && $latestEnrollment->is_paid,
+                    'rejected' => $latestEnrollment->status === 'rejected' && ! $paidResubmissionPending,
                 ],
                 [
                     'label'    => 'Enrolled',
@@ -514,6 +529,11 @@ class PortalDashboardController extends Controller
                 $refundRequest = $enrollment->replacementRequests
                     ->sortByDesc('id')
                     ->first();
+                if ($enrollment->has_paid_resubmission) {
+                    return [
+                        ['icon' => 'hourglass', 'label' => 'Await Registrar Review', 'desc' => 'Your revised subject choices are with the Registrar. Your original payment is verified; no additional payment is needed.', 'url' => route('portal.enrollment.index'), 'active' => true],
+                    ];
+                }
                 if ($refundRequest?->status === 'refund_requested') {
                     return [
                         ['icon' => 'hourglass', 'label' => 'Refund Pending Cashier Reconciliation', 'desc' => 'The original verified payment is preserved and is not marked refunded yet.', 'url' => route('portal.enrollment.index'), 'active' => true],

@@ -34,6 +34,9 @@ class DocumentReadyService
                 if (! $locked->assessmentSatisfied()) {
                     throw ValidationException::withMessages(['assessment' => 'Complete the requirement and fee assessment before marking ready.']);
                 }
+                if (! $locked->paymentSatisfied()) {
+                    throw ValidationException::withMessages(['payment' => 'The Cashier must verify payment before marking the document ready.']);
+                }
                 $before = $this->state($locked);
                 app(DocumentRequestPricing::class)->auditNoPayment($locked, $request);
                 $locked->update(['status' => 'ready', 'remarks' => $request->input('remarks') ?? $locked->remarks]);

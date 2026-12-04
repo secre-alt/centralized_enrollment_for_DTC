@@ -45,6 +45,9 @@
         {{ $enrollment->semester == 1 ? 'First' : ($enrollment->semester == 2 ? 'Second' : 'Summer') }} Semester
         A.Y. {{ $enrollment->school_year ?? \App\Models\Setting::get('current_school_year', now()->year . '-' . (now()->year + 1)) }}
     </p>
+    @php $sections = $offeringAssignments->filter(fn ($assignment) => $assignment->classSchedule?->is_active)->map(fn ($assignment) => $assignment->classSchedule->section_code)->filter()->unique()->sort()->values(); @endphp
+    @if($sections->isNotEmpty())<p>Year {{ $enrollment->year_level }} · {{ $sections->count() === 1 ? 'Section' : 'Sections' }} {{ $sections->join(', ') }}</p>@endif
+    <p>Load: {{ $enrollment->is_irregular ? 'Irregular' : 'Regular' }}</p>
 </div>
 
 <div class="meta">
@@ -67,8 +70,10 @@
         @forelse ($subjects as $subject)
             @php
                 $assignment = $offeringAssignments[$subject->id] ?? null;
-                $sched = $assignment?->classSchedule ?? $subject->schedules->whereNull('section_code')->first();
-                $displaySubject = $assignment?->classSchedule->courseSubject ?? $subject;
+                $sched = $assignment
+                    ? ($assignment->classSchedule?->is_active ? $assignment->classSchedule : null)
+                    : $subject->schedules->whereNull('section_code')->first();
+                $displaySubject = $assignment?->classSchedule?->courseSubject ?? $subject;
             @endphp
             <tr>
                 <td>
@@ -82,7 +87,7 @@
                 <td><span class="badge">{{ $displaySubject->subject_code }}</span></td>
                 <td>
                     {{ $displaySubject->subject_name }}
-                    @if($assignment)
+                    @if($assignment && $sched)
                         <br><small>Section {{ $sched->section_code }} · Hosted by {{ $sched->hostingProgram->name ?? $sched->courseSubject->program->name }}</small>
                     @endif
                 </td>

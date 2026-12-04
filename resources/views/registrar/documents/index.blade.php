@@ -265,9 +265,10 @@
                                 @endif
                             @elseif (in_array($req->status, ['submitted', 'processing'], true))
                                 <button type="button" class="btn btn-sm btn-primary dq-update"
-                                        data-toggle="modal" data-target="#statusModal{{ $req->id }}" @disabled(!$req->assessmentSatisfied())>
+                                        data-toggle="modal" data-target="#statusModal{{ $req->id }}" @disabled(!$req->assessmentSatisfied() || !$req->paymentSatisfied())>
                                     {{ $req->status === 'submitted' ? 'Start preparation' : 'Mark ready' }}
                                 </button>
+                                @if(!$req->paymentSatisfied())<span class="dq-sub">Awaiting Cashier payment verification</span>@endif
                             @else
                                 <span class="dq-sub">{{ $req->status === 'released' ? 'Completed' : 'Closed' }}</span>
                                 @if ($req->released_at)<div class="dq-sub">Released {{ $req->released_at->timezone('Asia/Manila')->format('M d, Y g:i A') }} by {{ $req->releaser?->name ?? 'Recorded staff' }}</div>@endif

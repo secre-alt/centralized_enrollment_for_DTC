@@ -10,12 +10,58 @@
     $sectionAssignments = $enrollment->subjectOfferings()->with('classSchedule')->get()->keyBy('curriculum_subject_id');
     $canAssignBeforePayment = $enrollment->status === 'pending' && $enrollment->requires_section_assignment
         && !$enrollment->is_paid && !$enrollment->payments()->exists() && !$hasOpenReplacement;
+    $assignedSectionCount = min($subjectCount, $subjects->filter(function ($subject) use ($sectionAssignments, $enrollment) {
+        $schedule = $sectionAssignments->get($subject->id)?->classSchedule;
+
+        return $schedule && $schedule->is_active && $schedule->section_code
+            && $schedule->school_year === $enrollment->school_year && (int) $schedule->semester === (int) $enrollment->semester;
+    })->count());
     $canRecoverRejection = $enrollment->status === 'rejected' && $enrollment->is_paid && $enrollment->payment?->status === 'verified'
-        && ! $enrollment->replacementRequests->contains(fn ($case) => in_array($case->status, ['open', 'refund_requested', 'refunded'], true))
+        && ! $enrollment->replacementRequests->contains(fn ($case) => in_array($case->status, ['open', 'reopen_requested', 'refund_requested', 'refunded'], true))
         && ! $enrollment->payments()->where(fn ($payments) => $payments->where('refund_status', 'refunded')->orWhereNotNull('refunded_at')->orWhereNotNull('refunded_by')->orWhereNotNull('refund_reference')->orWhereNotNull('refund_amount'))->exists();
 @endphp
 
 <div id="review-content" class="rg-enrollment-review">
+
+    @if($enrollment->originalCohort)
+        <p>Original cohort: <strong>{{ $enrollment->originalCohort->group_code }}</strong> · {{ $enrollment->originalCohort->school_year }}. Prioritized for continuity; Registrar reassignment does not by itself change classification.</p>
+    @endif
+    @if($enrollment->status === 'pending' && !$enrollment->is_paid && !$enrollment->payments()->exists() && !$enrollment->replacementRequests()->exists())
+        @php
+            $blockOptions = \App\Models\TimetableDraft::where('program_id', $enrollment->program_id)->where('year_level', $enrollment->year_level)->where('school_year', $enrollment->school_year)->where('semester', $enrollment->semester)->where('status', 'published')->where('is_demo', false)->with('schedules.courseSubject')->orderBy('group_code')->get();
+        @endphp
+        <details class="dtc-review-section">
+            <summary>Assign or reassign a complete block</summary>
+            <form method="POST" action="{{ route('registrar.enrollments.approve', $enrollment) }}" class="mt-3">
+                @csrf
+                <input type="hidden" name="record_sections" value="1">
+                <label for="target-block-{{ $enrollment->id }}">Published block</label>
+                <select id="target-block-{{ $enrollment->id }}" name="target_group_id" class="form-control" required>
+                    <option value="">Choose a complete block</option>
+                    @foreach($blockOptions as $block)
+                        <option value="{{ $block->id }}" @selected((string) old('target_group_id') === (string) $block->id)>{{ $block->group_code }}</option>
+                    @endforeach
+                </select>
+                @error('target_group_id')<p class="text-danger" role="alert">{{ $message }}</p>@enderror
+                @foreach($blockOptions as $block)
+                    <details class="mt-3">
+                        <summary>Preview {{ $block->group_code }} timetable</summary>
+                        <div class="table-responsive" tabindex="0" role="region" aria-label="{{ $block->group_code }} timetable">
+                            <table class="table"><thead><tr><th scope="col">Subject</th><th scope="col">Meetings</th><th scope="col">Room</th></tr></thead><tbody>
+                                @foreach($block->schedules as $offering)
+                                    <tr><td>{{ $offering->courseSubject?->subject_code }}</td><td>{{ $offering->day_pattern }} {{ substr((string) $offering->time_start, 0, 5) }}–{{ substr((string) $offering->time_end, 0, 5) }}</td><td>{{ $offering->room }}</td></tr>
+                                @endforeach
+                            </tbody></table>
+                        </div>
+                    </details>
+                @endforeach
+                <label class="mt-3" for="block-reason-{{ $enrollment->id }}">Assignment or reassignment reason</label>
+                <textarea id="block-reason-{{ $enrollment->id }}" name="section_exception_reason" class="form-control" maxlength="1000" rows="2" required>{{ old('section_exception_reason') }}</textarea>
+                <p>All selected subjects move together. Seats and conflicts are rechecked before saving; unsuccessful changes preserve the current assignments. Original cohort and payment status are preserved.</p>
+                <button type="submit" class="dtc-btn dtc-btn-secondary">Save block assignment</button>
+            </form>
+        </details>
+    @endif
 
     {{-- ── Header ─────────────────────────────────────────────────────── --}}
     <div class="dtc-review-header">
@@ -33,6 +79,8 @@
                 <span class="dtc-status-badge is-success"><span class="dtc-status-dot"></span> Paid — Ready for Review</span>
             @elseif($hasOpenReplacement)
                 <span class="dtc-status-badge is-warning"><span class="dtc-status-dot"></span> Subject Replacement Required</span>
+            @elseif($reopenRequest)
+                <span class="dtc-status-badge is-info">Paid &middot; Resubmission review</span>
             @elseif($enrollment->is_paid)
                 <span class="dtc-status-badge is-success"><span class="dtc-status-dot"></span> Enrolled &amp; Paid</span>
             @elseif($enrollment->status === 'pending')
@@ -56,7 +104,7 @@
     {{-- ── Body ───────────────────────────────────────────────────────── --}}
     <div class="dtc-review-body">
         @if($errors->any())
-            <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+            <div class="alert alert-danger" role="alert" @if($canAssignBeforePayment) data-section-assignment-error tabindex="-1" @endif>{{ $errors->first() }}</div>
         @endif
 
         <section class="dtc-review-section rg-enrollment-summary" aria-label="Enrollment details">
@@ -88,8 +136,8 @@
                 </div>
             @elseif($canAssignBeforePayment)
                 <div class="dtc-payment-info-notice" role="status">
-                    <strong>Assign sections before payment.</strong>
-                    <p class="mb-0">Assign the full selected load. Cashier verification and enrollment review follow; assigning sections does not approve enrollment.</p>
+                    <strong>Assign one section to every subject before payment.</strong>
+                    <p class="mb-0">Once recorded, the student can pay. Enrollment stays pending until payment verification and Registrar review.</p>
                 </div>
             @elseif($enrollment->status === 'pending')
                 <div class="dtc-payment-info-notice">
@@ -100,6 +148,14 @@
                 <span><i data-lucide="book"></i> Selected Subjects</span>
                 <span class="dtc-review-subject-count">{{ $subjectCount }} subject{{ $subjectCount === 1 ? '' : 's' }}</span>
             </div>
+
+            @if($canAssignBeforePayment)
+                <div class="rg-section-assignment-progress" data-section-assignment-progress data-total="{{ $subjectCount }}" data-assigned="{{ $assignedSectionCount }}">
+                    <div class="rg-section-progress-heading"><strong>Section assignment progress</strong><span data-section-progress-count aria-live="polite">{{ $assignedSectionCount }} of {{ $subjectCount }} assigned</span></div>
+                    <progress class="rg-section-progress-bar" max="{{ max(1, $subjectCount) }}" value="{{ $assignedSectionCount }}" aria-label="Subjects with sections assigned"></progress>
+                    <p id="section-progress-help-{{ $enrollment->id }}">Use Quick assign to keep the selected load in one published section. It checks every subject, seat and schedule before assigning the group. If none fits, keep the enrollment waiting while the timetable is resolved.</p>
+                </div>
+            @endif
 
             <div class="dtc-review-subject-list">
                 @forelse ($subjects as $subject)
@@ -119,13 +175,15 @@
                                 <p class="dtc-review-section-assignment">Section: {{ $sectionAssignments[$subject->id]->classSchedule?->section_code ?: 'Needs reconciliation' }}</p>
                             @else
                                 <div class="form-group dtc-review-section-choice">
+                                    @php $eligibleOfferings = $subject->schedules->where('school_year', $enrollment->school_year)->where('semester', $enrollment->semester)->where('is_active', true)->whereNotNull('section_code')->where('capacity', '>', 0); @endphp
                                     <label for="approval-section-{{ $enrollment->id }}-{{ $subject->id }}">Section <span class="sr-only">for {{ $subject->subject_code }}</span></label>
-                                    <select id="approval-section-{{ $enrollment->id }}-{{ $subject->id }}" name="section_choices[{{ $subject->id }}]" form="approve-enrollment-{{ $enrollment->id }}" class="form-control" required>
+                                    <select id="approval-section-{{ $enrollment->id }}-{{ $subject->id }}" name="section_choices[{{ $subject->id }}]" form="approve-enrollment-{{ $enrollment->id }}" class="form-control rg-section-choice-select" required>
                                         <option value="">Select a recorded section</option>
-                                        @foreach($subject->schedules->where('school_year', $enrollment->school_year)->where('semester', $enrollment->semester)->where('is_active', true)->whereNotNull('section_code')->where('capacity', '>', 0) as $offering)
-                                            <option value="{{ $offering->id }}" @selected((string) old('section_choices.'.$subject->id) === (string) $offering->id)>{{ $offering->section_code }} · {{ $offering->day_pattern }} {{ $offering->time_start }}–{{ $offering->time_end }}</option>
+                                        @foreach($eligibleOfferings as $offering)
+                                            <option value="{{ $offering->id }}" @selected((string) old('section_choices.'.$subject->id) === (string) $offering->id)>{{ $offering->section_code }} · {{ $offering->day_pattern }} {{ substr((string) $offering->time_start, 0, 5) }}–{{ substr((string) $offering->time_end, 0, 5) }} · Room {{ $offering->room ?: 'TBA' }} · {{ $offering->instructor_name ?: 'Instructor TBA' }} · Capacity {{ $offering->capacity }}</option>
                                         @endforeach
                                     </select>
+                                    @if($eligibleOfferings->isEmpty())<p class="rg-section-choice-empty">No active section is recorded for this subject and term. Reconcile the timetable before assigning sections.</p>@endif
                                 </div>
                             @endif
                         @endif
@@ -138,6 +196,14 @@
 
         @if(($canReview || $canAssignBeforePayment) && $subjects->contains(fn ($subject) => ! $sectionAssignments->has($subject->id)))
             <p class="rg-enrollment-section-help">No section listed? Reconcile the offering first. Seats, term, subject identity and schedule conflicts are checked when you submit.</p>
+            @if($canAssignBeforePayment)
+                <div class="form-group">
+                    <label for="section-exception-{{ $enrollment->id }}">Reason for a section exception</label>
+                    <textarea id="section-exception-{{ $enrollment->id }}" name="section_exception_reason" form="approve-enrollment-{{ $enrollment->id }}" class="form-control" rows="2" maxlength="1000" aria-describedby="section-exception-help-{{ $enrollment->id }}">{{ old('section_exception_reason') }}</textarea>
+                    <p id="section-exception-help-{{ $enrollment->id }}" class="text-muted">Required only when manually assigning outside one published group. Review the complete timetable: classmates may differ across subjects. A section change alone does not make the student Irregular.</p>
+                    @error('section_exception_reason')<p class="text-danger" role="alert">{{ $message }}</p>@enderror
+                </div>
+            @endif
             @if($canReview)
                 <div class="dtc-review-section dtc-equivalency-setup-note">
                     <strong>Missing section records</strong>
@@ -146,6 +212,39 @@
                 </div>
             @endif
         @endif
+        @if($reopenRequest)
+            <div class="dtc-review-section border border-info rounded p-3 mb-3">
+                <div class="dtc-review-section-title"><span><i data-lucide="clipboard-check"></i> Student subject choices awaiting review</span></div>
+                <p class="text-muted">{{ $reopenRequest->requester->name ?? 'The student' }} submitted these choices for paid enrollment #{{ $enrollment->id }}. The enrollment and payment are still unchanged.</p>
+                <ul>
+                    @foreach($reopenRequest->items as $item)
+                        <li>
+                            {{ $item->originalSubject->subject_code }} — {{ $item->originalSubject->subject_name }}
+                            → {{ $item->selectedSchedule->courseSubject->subject_code }} / {{ $item->selectedSchedule->section_code }}
+                            · {{ $item->selectedSchedule->day_pattern }} {{ $item->selectedSchedule->time_start }}–{{ $item->selectedSchedule->time_end }}
+                            @if($item->equivalency) · Approved equivalent @else · Same subject @endif
+                        </li>
+                    @endforeach
+                </ul>
+                <p class="mb-2"><strong>Student reason:</strong> {{ $reopenRequest->reason }}</p>
+                <form id="accept-rejected-subject-choices-{{ $enrollment->id }}" method="POST"
+                      action="{{ route('registrar.enrollments.rejected-subject-choices.accept', [$enrollment, $reopenRequest]) }}">
+                    @csrf
+                    <div class="custom-control custom-checkbox mb-3">
+                        <input class="custom-control-input" type="checkbox" id="confirm-no-refund-{{ $enrollment->id }}" name="confirm_no_refund" value="1" required>
+                        <label class="custom-control-label" for="confirm-no-refund-{{ $enrollment->id }}">I confirmed with the Cashier that no external refund has been issued.</label>
+                    </div>
+                    <button type="button" class="dtc-btn dtc-btn-primary" data-dtc-confirm
+                            data-dtc-confirm-title="Accept subject choices?"
+                            data-dtc-confirm-message="This returns the same paid enrollment to Registrar review and preserves its verified payment. Confirm with the Cashier that no refund was issued."
+                            data-dtc-confirm-ok="Accept choices" data-dtc-confirm-tone="warning"
+                            data-dtc-confirm-form="#accept-rejected-subject-choices-{{ $enrollment->id }}">
+                        Accept choices and return enrollment
+                    </button>
+                </form>
+            </div>
+        @endif
+
         @if($replacementRequest)
             <div class="alert alert-warning" role="status">
                 <strong>Subject Replacement Required</strong>
@@ -472,10 +571,13 @@
         <div class="dtc-review-footer-default">
 
             @if($canAssignBeforePayment)
-                <form id="approve-enrollment-{{ $enrollment->id }}" method="POST" action="{{ route('registrar.enrollments.approve', $enrollment) }}" class="dtc-review-footer-right">
-                    @csrf
-                    <button type="submit" name="record_sections" value="1" class="dtc-btn dtc-btn-primary">Assign sections</button>
-                </form>
+                <div class="dtc-review-footer-right">
+                    <form method="POST" action="{{ route('registrar.enrollments.approve', $enrollment) }}">@csrf<input type="hidden" name="record_sections" value="1"><input type="hidden" name="quick_assign" value="1"><button type="submit" class="dtc-btn dtc-btn-secondary" aria-describedby="section-progress-help-{{ $enrollment->id }}"><i data-lucide="zap" aria-hidden="true"></i> Quick assign</button></form>
+                    <form id="approve-enrollment-{{ $enrollment->id }}" method="POST" action="{{ route('registrar.enrollments.approve', $enrollment) }}">
+                        @csrf
+                        <button type="submit" name="record_sections" value="1" class="dtc-btn dtc-btn-primary" @if($canAssignBeforePayment) data-section-progress-submit aria-describedby="section-progress-help-{{ $enrollment->id }}" @endif>Assign sections{{ $canAssignBeforePayment ? ' ('.$assignedSectionCount.' of '.$subjectCount.')' : '' }}</button>
+                    </form>
+                </div>
             @endif
 
             @if($canReview)

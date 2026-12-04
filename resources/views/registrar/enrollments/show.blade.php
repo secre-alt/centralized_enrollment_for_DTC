@@ -34,6 +34,7 @@
 </div>
 
 @push('js')
+<script src="{{ asset('js/registrar-section-assignment.js') }}" defer></script>
 <script>
 $(document).on('click', '.dtc-review-reject-trigger', function () {
     var targetId = $(this).data('target');

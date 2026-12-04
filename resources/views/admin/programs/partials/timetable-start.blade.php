@@ -1,10 +1,38 @@
 @php
     $entryIntent = old('intent');
-    $copyChoices = collect($timetableDrafts->items())->when($timetableDraft, fn ($drafts) => $drafts->prepend($timetableDraft))->unique('id');
+    $copyChoices = $copyTimetableDrafts->when($timetableDraft, fn ($drafts) => $drafts->prepend($timetableDraft))->unique('id');
 @endphp
-<p class="tt-help">Current term: <strong>{{ \App\Models\Setting::get('current_school_year', 'Not configured') }} / {{ \App\Models\Setting::get('current_semester', 'Not configured') }}</strong>. New drafts use this term automatically.</p>
-<h6 class="tt-step-title">1. Start a draft</h6>
+<p class="tt-help tt-start-term"><span class="tt-term-badge">Current term: <strong>{{ \App\Models\Setting::get('current_school_year', 'Not configured') }} / {{ \App\Models\Setting::get('current_semester', 'Not configured') }}</strong></span> New drafts use this term automatically.</p>
 <div class="tt-start-options">
+        <details class="tt-start-option" @if(old('intent') === 'manual') open @endif>
+            <summary>Create manually <span class="tt-help">Set up a new group</span></summary>
+            <div class="modal fade tt-create-modal" id="tt-create-modal" tabindex="-1" role="dialog" aria-labelledby="tt-create-modal-title" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg" role="document"><div class="modal-content">
+                    <div class="modal-header"><h5 class="modal-title" id="tt-create-modal-title">Create timetable draft</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+                    <div class="modal-body">
+            @if($errors->any() && $entryIntent === 'manual')<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+            <p class="tt-help">The configured academic term is captured when the draft is created. Demonstrations use a fictional room and instructor with a 60-minute MWF preset for illustration; they cannot be published.</p>
+            <form method="POST" action="{{ route('admin.timetables.store') }}">
+                @csrf
+                <input type="hidden" name="_timetable_form" value="1">
+                <input type="hidden" name="intent" value="manual">
+                <div class="tt-grid">
+                    <label for="tt-program">Program<select id="tt-program" name="program_id" data-timetable-program class="form-control" required>
+                        @foreach($hostingPrograms as $choice)<option value="{{ $choice->id }}" @selected((string)old('program_id', $selectedProgram?->id) === (string)$choice->id)>{{ $choice->name }}</option>@endforeach
+                    </select></label>
+                    <label for="tt-year">Year level<select id="tt-year" name="year_level" class="form-control">@foreach(range(1,4) as $year)<option value="{{ $year }}" @selected((int)old('year_level',1) === $year)>Year {{ $year }}</option>@endforeach</select></label>
+                    <label for="tt-group">Student group<input id="tt-group" name="group_code" class="form-control" maxlength="30" placeholder="e.g. BSTM 1A" value="{{ old('group_code') }}" required></label>
+                    <label for="tt-seats">Section capacity<input id="tt-seats" title="Maximum students allowed in this section" name="capacity" type="number" class="form-control" min="1" max="1000" value="{{ old('capacity') }}" required></label>
+                    <label for="tt-mode">Mode<select id="tt-mode" name="is_demo" class="form-control"><option value="1" @selected((string)old('is_demo','0') === '1')>Demonstration — cannot publish</option><option value="0" @selected((string)old('is_demo','0') === '0')>Normal draft — configured resources</option></select></label>
+                    <label for="tt-close">Latest class end<select id="tt-close" name="closing_hour" class="form-control">@foreach([17=>'5 PM',18=>'6 PM',19=>'7 PM'] as $hour=>$label)<option value="{{ $hour }}" @selected((int)old('closing_hour',17) === $hour)>{{ $label }}</option>@endforeach</select></label>
+                </div>
+                <p class="tt-help">Extended hours also require instructor availability. NSTP, ROTC and laboratory contact hours must be entered explicitly; units do not determine meeting duration.</p>
+                <div class="tt-actions d-flex flex-wrap u-gap-8"><button type="button" class="dtc-btn dtc-btn-secondary" data-dismiss="modal">Cancel</button><button type="submit" class="dtc-btn dtc-btn-primary">Create draft</button></div>
+            </form>
+                    </div>
+                </div></div>
+            </div>
+        </details>
     <details class="tt-start-option" @if($entryIntent === 'demo') open @endif>
         <summary>Try demo <span class="tt-help">Fictional sample schedule</span></summary>
         <p class="tt-help">Choose a program and year. We fill a fictional group of 30 students, room, instructor and 60-minute MWF requirements. Demonstrations cannot be published.</p>
@@ -34,7 +62,7 @@
                         @foreach($copyChoices as $source)<option value="{{ $source->id }}" @selected((string)old('source_id', $timetableDraft?->id) === (string)$source->id)>{{ $source->group_code }} / {{ $source->program->code }} / Year {{ $source->year_level }} / {{ $source->school_year }} Sem {{ $source->semester }}{{ $source->is_demo ? ' / Demo' : '' }}</option>@endforeach
                     </select></label>
                     <label for="tt-copy-group">New student group<input id="tt-copy-group" name="group_code" class="form-control" maxlength="30" placeholder="e.g. BSTM 1B" value="{{ $entryIntent === 'copy' ? old('group_code') : '' }}" required></label>
-                    <label for="tt-copy-seats">Group size (optional)<input id="tt-copy-seats" name="capacity" type="number" class="form-control" min="1" max="1000" placeholder="Use source group size" value="{{ $entryIntent === 'copy' ? old('capacity') : '' }}"></label>
+                    <label for="tt-copy-seats">Section capacity (optional)<input id="tt-copy-seats" title="Maximum students allowed in this section" name="capacity" type="number" class="form-control" min="1" max="1000" placeholder="Use source section capacity" value="{{ $entryIntent === 'copy' ? old('capacity') : '' }}"></label>
                 </div>
                 <div class="tt-actions"><button type="submit" class="dtc-btn dtc-btn-primary">Copy to new draft</button></div>
             </form>
@@ -53,7 +81,7 @@
                 </select></label>
                 <label for="tt-import-year">Year level<select id="tt-import-year" name="year_level" class="form-control">@foreach(range(1,4) as $year)<option value="{{ $year }}" @selected((int)($entryIntent === 'import' ? old('year_level', 1) : 1) === $year)>Year {{ $year }}</option>@endforeach</select></label>
                 <label for="tt-import-group">Student group<input id="tt-import-group" name="group_code" class="form-control" maxlength="30" placeholder="e.g. BSTM 1A" value="{{ $entryIntent === 'import' ? old('group_code') : '' }}" required></label>
-                <label for="tt-import-seats">Group size<input id="tt-import-seats" name="capacity" type="number" class="form-control" min="1" max="1000" value="{{ $entryIntent === 'import' ? old('capacity') : '' }}" required></label>
+                <label for="tt-import-seats">Section capacity<input id="tt-import-seats" title="Maximum students allowed in this section" name="capacity" type="number" class="form-control" min="1" max="1000" value="{{ $entryIntent === 'import' ? old('capacity') : '' }}" required></label>
             </div>
             <label for="tt-import-mode">Mode<select id="tt-import-mode" aria-describedby="tt-import-mode-help" name="is_demo" class="form-control"><option value="0" @selected((string)old('is_demo', '0') === '0')>Normal draft</option><option value="1" @selected((string)old('is_demo') === '1')>Demonstration - cannot publish</option></select></label>
             <p id="tt-import-mode-help" class="tt-help">For sample CSVs with demo-room and demo-instructor IDs, choose Demonstration. Normal drafts match instructor and room IDs or names to configured resources.</p>

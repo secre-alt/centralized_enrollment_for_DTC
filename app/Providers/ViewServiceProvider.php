@@ -69,7 +69,12 @@ class ViewServiceProvider extends ServiceProvider
                         ]],
 
                         ['header' => 'ACADEMIC'],
-                        ['text' => 'Programs & Subjects', 'url' => route('admin.programs.index'), 'icon' => 'graduation-cap'],
+                        ['text' => 'Programs', 'icon' => 'graduation-cap', 'submenu' => [
+                            ['text' => 'Programs & Subjects', 'url' => route('admin.programs.index'), 'icon' => 'graduation-cap'],
+                            ['text' => 'Saved timetables', 'url' => route('admin.timetables.index'), 'icon' => 'calendar'],
+                            ['text' => 'Create timetable', 'url' => route('admin.timetables.create'), 'icon' => 'calendar-plus'],
+                            ['text' => 'Manage resources', 'url' => route('admin.timetables.manage'), 'icon' => 'users'],
+                        ]],
 
                         ['header' => 'REGISTRAR'],
                         ['text' => 'Registrar Dashboard',  'url' => route('registrar.dashboard'),          'icon' => 'gauge'],
@@ -79,7 +84,6 @@ class ViewServiceProvider extends ServiceProvider
                         ['text' => 'Academic Import Center','url' => route('registrar.imports.index'),      'icon' => 'upload'],
                         ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                             ['text' => 'Consultation requests', 'url' => route('registrar.appointments.index'), 'icon' => 'calendar-check'],
-                            ['text' => 'Historical document visits', 'url' => route('registrar.appointments.index', ['kind' => 'historical']), 'icon' => 'history'],
                             ['text' => 'Manage services', 'url' => route('registrar.appointments.services.index'), 'icon' => 'list', 'active' => ['registrar/appointments/services']],
                             ['text' => 'Manage slots', 'url' => route('registrar.appointments.slots'), 'icon' => 'clock', 'active' => ['registrar/appointments/slots']],
                         ]],
@@ -109,7 +113,6 @@ class ViewServiceProvider extends ServiceProvider
                     ['text' => 'Academic Import Center','url' => route('registrar.imports.index'),      'icon' => 'upload'],
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                         ['text' => 'Consultation requests', 'url' => route('registrar.appointments.index'), 'icon' => 'calendar-check'],
-                        ['text' => 'Historical document visits', 'url' => route('registrar.appointments.index', ['kind' => 'historical']), 'icon' => 'history'],
                         ['text' => 'Manage services', 'url' => route('registrar.appointments.services.index'), 'icon' => 'list', 'active' => ['registrar/appointments/services']],
                         ['text' => 'Manage slots', 'url' => route('registrar.appointments.slots'), 'icon' => 'clock', 'active' => ['registrar/appointments/slots']],
                     ]],
@@ -152,7 +155,6 @@ class ViewServiceProvider extends ServiceProvider
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                         ['text' => 'Book Appointment', 'url' => route('portal.advising.index', ['section' => 'booking']), 'icon' => 'plus'],
                         ['text' => 'My Appointments', 'url' => route('portal.advising.index', ['section' => 'appointments']), 'icon' => 'list'],
-                        ['text' => 'Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
                     ]],
                     ['text' => 'Certificate of Registration', 'url' => route('portal.cor.show'), 'icon' => 'file-badge'],
                     ['header' => 'SYSTEM'],
@@ -195,7 +197,6 @@ class ViewServiceProvider extends ServiceProvider
                     ['text' => 'Appointments', 'icon' => 'calendar-check', 'submenu' => [
                         ['text' => 'Book Appointment', 'url' => route('portal.advising.index', ['section' => 'booking']), 'icon' => 'plus'],
                         ['text' => 'My Appointments', 'url' => route('portal.advising.index', ['section' => 'appointments']), 'icon' => 'list'],
-                        ['text' => 'Appointment History', 'url' => route('portal.appointments.index'), 'icon' => 'history', 'active' => ['regex:#^portal/appointments(?:/|$)#']],
                     ]],
                     ['header' => 'SYSTEM'],
                     $notifItem,

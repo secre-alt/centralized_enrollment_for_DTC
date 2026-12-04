@@ -41,6 +41,10 @@ class EnrollmentTransitionConcurrencyTest extends TestCase
         $section = ClassSchedule::create(['course_subject_id' => $subject->id, 'section_code' => 'LAST',
             'school_year' => '2026-2027', 'semester' => 1, 'capacity' => 1, 'is_active' => true,
             'day_pattern' => 'MWF', 'time_start' => '08:00', 'time_end' => '09:00']);
+        $group = \App\Models\TimetableDraft::create(['program_id' => $subject->program_id, 'year_level' => 1,
+            'school_year' => '2026-2027', 'semester' => 1, 'group_code' => 'LAST', 'capacity' => 1,
+            'status' => 'published', 'configuration' => [], 'created_by' => $this->makeUserWithRole('admin')->id]);
+        $section->update(['timetable_draft_id' => $group->id, 'hosting_program_id' => $subject->program_id]);
         $payment = $paid ? Payment::factory()->create(['enrollment_id' => $enrollment->id]) : null;
 
         return [$enrollment, $subject, $section, $payment];
@@ -58,7 +62,8 @@ class EnrollmentTransitionConcurrencyTest extends TestCase
             'program_id', 'subject_ids', 'school_year', 'semester', 'year_level',
         ]), ['user_id' => $this->makeUserWithRole('student')->id, 'is_paid' => false, 'requires_section_assignment' => true]));
         $registrar = $this->makeUserWithRole('registrar');
-        $payload = ['record_sections' => '1', 'section_choices' => [$subject->id => $section->id]];
+        $payload = ['record_sections' => '1', 'section_choices' => [$subject->id => $section->id],
+            'section_exception_reason' => 'Reviewed standalone offering for this selected load.'];
         $this->race([
             $this->job('approve', $registrar, $first, $payload), $this->job('approve', $registrar, $second, $payload),
         ], fn () => CourseSubject::whereKey($subject->id)->lockForUpdate()->firstOrFail());
@@ -66,6 +71,24 @@ class EnrollmentTransitionConcurrencyTest extends TestCase
         $this->assertSame(1, Enrollment::where('requires_section_assignment', true)->count());
         $this->assertSame(2, Enrollment::where('status', 'pending')->where('is_paid', false)->count());
         $this->assertSame(0, Payment::count());
+    }
+
+    public function test_complete_block_assignments_compete_for_one_seat(): void
+    {
+        [$first, $subject, $section] = $this->fixture(false);
+        $second = Enrollment::factory()->pending()->create(array_merge($first->only([
+            'program_id', 'subject_ids', 'school_year', 'semester', 'year_level',
+        ]), ['user_id' => $this->makeUserWithRole('student')->id, 'is_paid' => false, 'requires_section_assignment' => true]));
+        $registrar = $this->makeUserWithRole('registrar');
+        $payload = ['record_sections' => '1', 'target_group_id' => $section->timetable_draft_id,
+            'section_exception_reason' => 'Registrar reviewed complete block placement.'];
+        $this->race([
+            $this->job('approve', $registrar, $first, $payload), $this->job('approve', $registrar, $second, $payload),
+        ], fn () => CourseSubject::whereKey($subject->id)->lockForUpdate()->firstOrFail());
+        $this->assertSame(1, EnrollmentSubjectOffering::where('class_schedule_id', $section->id)->count());
+        $this->assertSame(1, Enrollment::where('requires_section_assignment', true)->count());
+        $this->assertSame(0, Payment::count());
+        $this->assertSame(1, \App\Models\AuditLog::where('action', 'enrollment.block_reassigned')->count());
     }
 
     public function test_duplicate_approval_commits_once_and_preserves_payment(): void

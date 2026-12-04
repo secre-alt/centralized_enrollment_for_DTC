@@ -28,10 +28,7 @@ class SidebarWorkCounts
         // Queues are shared by authorized staff, not assigned per staff account.
         if ($user->hasAnyRole(['admin', 'registrar'])) {
             $counts['registrar.applications.index'] = Application::where('status', 'submitted')->count();
-            $counts['registrar.enrollments.index'] = Enrollment::where('status', 'pending')
-                ->where(fn ($review) => $review->where('requires_section_assignment', true)
-                    ->orWhere(fn ($paid) => $paid->where('is_paid', true)->whereHas('payment', fn ($query) => $query->where('status', 'verified'))))
-                ->count();
+            $counts['registrar.enrollments.index'] = Enrollment::awaitingRegistrarReview()->count();
             $counts['registrar.appointments.index'] = Appointment::where('status', 'pending')->count();
             $counts['registrar.documents.index'] = DocumentRequest::where('status', 'submitted')->count();
         }

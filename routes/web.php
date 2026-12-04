@@ -185,12 +185,22 @@ if (app()->environment('ui-testing')) {
 
     // ── PROGRAMS & SUBJECTS ────────────────────────────────────────────────────
     Route::get('/programs', [ProgramController::class, 'index'])->name('programs.index');
+    Route::get('/timetables', [ProgramController::class, 'index'])->name('timetables.index');
+    Route::get('/timetables/create', [ProgramController::class, 'index'])->name('timetables.create');
+    Route::get('/timetables/manage-resources', [ProgramController::class, 'index'])->name('timetables.manage');
     Route::post('/timetables/resources', [\App\Http\Controllers\Admin\TimetableController::class, 'resource'])->name('timetables.resources');
     Route::post('/timetables', [\App\Http\Controllers\Admin\TimetableController::class, 'store'])->name('timetables.store');
+    Route::post('/timetables/bulk-import/preview', [\App\Http\Controllers\Admin\TimetableController::class, 'bulkImportPreview'])->name('timetables.bulk-import.preview');
+    Route::post('/timetables/bulk-import/apply', [\App\Http\Controllers\Admin\TimetableController::class, 'bulkImportApply'])->name('timetables.bulk-import.apply');
+    Route::delete('/timetables/bulk-import/preview', [\App\Http\Controllers\Admin\TimetableController::class, 'bulkImportCancel'])->name('timetables.bulk-import.cancel');
     Route::get('/timetables/sample.csv', [\App\Http\Controllers\Admin\TimetableController::class, 'sample'])->name('timetables.sample');
     Route::get('/timetables/{draft}/csv', [\App\Http\Controllers\Admin\TimetableController::class, 'export'])->name('timetables.export');
     Route::get('/timetables/{draft}/pdf', [\App\Http\Controllers\Admin\TimetableController::class, 'pdf'])->name('timetables.pdf');
+    Route::patch('/timetables/{draft}/section-name', [\App\Http\Controllers\Admin\TimetableController::class, 'updateSectionName'])->name('timetables.section-name');
     Route::put('/timetables/{draft}', [\App\Http\Controllers\Admin\TimetableController::class, 'update'])->name('timetables.update');
+    Route::delete('/timetables/{draft}', [\App\Http\Controllers\Admin\TimetableController::class, 'destroy'])->name('timetables.destroy');
+    Route::delete('/timetables/{draft}/subjects/{subject}', [\App\Http\Controllers\Admin\TimetableController::class, 'destroyOffering'])->name('timetables.subjects.destroy');
+    Route::post('/timetables/{draft}/availability', [\App\Http\Controllers\Admin\TimetableController::class, 'availability'])->name('timetables.availability');
     Route::post('/programs', [ProgramController::class, 'store'])->name('programs.store');
     Route::delete('/programs/{program}', [ProgramController::class, 'destroy'])->name('programs.destroy');
     Route::get('/programs/{program}/subjects', [ProgramController::class, 'subjects'])->name('programs.subjects');
@@ -235,6 +245,7 @@ if (app()->environment('ui-testing')) {
     Route::get('/enrollments', [RegistrarEnrollmentController::class, 'index'])->name('enrollments.index');
     Route::get('/enrollments/{enrollment}', [RegistrarEnrollmentController::class, 'show'])->name('enrollments.show');
     Route::post('/enrollments/{enrollment}/subject-replacement', [RegistrarEnrollmentController::class, 'returnForSubjectReplacement'])->name('enrollments.subject-replacement');
+    Route::post('/enrollments/{enrollment}/rejected-subject-choices/{replacementRequest}/accept', [RegistrarEnrollmentController::class, 'acceptRejectedSubjectChoices'])->name('enrollments.rejected-subject-choices.accept');
     Route::post('/subjects/{subject}/equivalencies', [ProgramController::class, 'storeEquivalency'])->name('subjects.equivalencies.store');
     Route::post('/enrollments/{enrollment}/approve', [RegistrarEnrollmentController::class, 'approve'])->name('enrollments.approve');
     Route::post('/enrollments/{enrollment}/reject', [RegistrarEnrollmentController::class, 'reject'])->name('enrollments.reject');
@@ -263,7 +274,7 @@ if (app()->environment('ui-testing')) {
     Route::middleware('role:registrar|admin')->group(function () {
         Route::post('/documents/walk-in-release', [RegistrarDocumentController::class, 'releaseWalkIn'])->name('documents.walk-in-release');
         Route::get('/claiming-appointments', [\App\Http\Controllers\Registrar\ClaimingAppointmentController::class, 'index'])->name('claiming-appointments.index');
-        Route::post('/claiming-appointments/{appointment}/release', [\App\Http\Controllers\Registrar\ClaimingAppointmentController::class, 'release'])->middleware('appointment.lifecycle:claim.released')->name('claiming-appointments.release');
+        Route::post('/claiming-appointments/{appointment}/release', [\App\Http\Controllers\Registrar\ClaimingAppointmentController::class, 'release'])->name('claiming-appointments.release');
     });
     Route::get('/appointments', [RegistrarAppointmentController::class, 'index'])->name('appointments.index');
     Route::post('/appointments/{appointment}/confirm', [RegistrarAppointmentController::class, 'confirm'])->middleware('appointment.lifecycle:appointment.confirmed')->name('appointments.confirm');
@@ -340,6 +351,10 @@ if (app()->environment('ui-testing')) {
     Route::get('/enrollment', [EnrollmentController::class, 'index'])->name('enrollment.index');
     Route::get('/enrollment/{enrollment}/payment-info', [EnrollmentController::class, 'paymentInfo'])->name('enrollment.payment-info');
     Route::get('/enrollment/{enrollment}/revise', [EnrollmentController::class, 'showReplacement'])->name('enrollment.revise');
+    Route::get('/enrollment/{enrollment}/choose-subjects', [EnrollmentController::class, 'chooseUnpaidSubjects'])->name('enrollment.choose-subjects');
+    Route::post('/enrollment/{enrollment}/choose-subjects', [EnrollmentController::class, 'saveUnpaidSubjects'])->name('enrollment.choose-subjects.save');
+    Route::get('/enrollment/{enrollment}/rejected-subjects', [EnrollmentController::class, 'chooseRejectedPaidSubjects'])->name('enrollment.rejected-subjects');
+    Route::post('/enrollment/{enrollment}/rejected-subjects', [EnrollmentController::class, 'requestRejectedPaidSubjectChoices'])->name('enrollment.rejected-subjects.save');
     Route::post('/enrollment/{enrollment}/revise', [EnrollmentController::class, 'submitReplacement'])->name('enrollment.revise.submit');
     Route::post('/enrollment/replacement-requests/{replacementRequest}/refund', [EnrollmentController::class, 'requestEnrollmentRefund'])->name('enrollment.replacement.refund');
     Route::middleware('role:student|alumni|new_applicant')->group(function () {
@@ -352,7 +367,7 @@ if (app()->environment('ui-testing')) {
     });
     Route::middleware('role:student|alumni')->group(function () {
     Route::get('/claiming-appointments', [\App\Http\Controllers\ClaimingAppointmentController::class, 'index'])->name('claiming-appointments.index');
-    Route::post('/claiming-appointments', [\App\Http\Controllers\ClaimingAppointmentController::class, 'store'])->middleware('appointment.lifecycle:claim.booked')->name('claiming-appointments.store');
+    Route::post('/claiming-appointments', [\App\Http\Controllers\ClaimingAppointmentController::class, 'store'])->name('claiming-appointments.store');
     Route::get('/payments/documents/{documentRequest}', [\App\Http\Controllers\PortalPaymentController::class, 'document'])->name('payments.document');
     Route::get('/payments/appointments/{appointment}', [\App\Http\Controllers\PortalPaymentController::class, 'appointment'])->name('payments.appointment');
     Route::post('/payments/appointments/{appointment}/switch-to-gcash', [\App\Http\Controllers\PortalPaymentController::class, 'switchBundleToGcash'])->name('payments.appointments.switch-to-gcash');
@@ -366,7 +381,7 @@ if (app()->environment('ui-testing')) {
 
     Route::middleware('role:student|alumni')->group(function () {
     Route::get('/appointments/create', [StudentAppointmentController::class, 'create'])->name('appointments.create');
-    Route::post('/appointments', [StudentAppointmentController::class, 'store'])->middleware('document.submission')->name('appointments.store');
+    Route::post('/appointments', [StudentAppointmentController::class, 'store'])->name('appointments.store');
     Route::get('/appointments', [StudentAppointmentController::class, 'index'])->name('appointments.index');
     Route::post('/appointments/{appointment}/payment/gcash', [StudentAppointmentController::class, 'submitGcash'])->name('appointments.payment.gcash');
     Route::post('/appointments/{appointment}/bundle-payment/gcash', [StudentAppointmentController::class, 'submitBundleGcash'])->name('appointments.bundle-payment.gcash');
@@ -381,7 +396,7 @@ if (app()->environment('ui-testing')) {
         Route::get('/documents', [AlumniDocumentController::class, 'index'])->name('documents.index');
         Route::get('/documents/create', [AlumniDocumentController::class, 'create'])->name('documents.create');
         Route::post('/documents', [AlumniDocumentController::class, 'store'])->middleware('document.submission')->name('documents.store');
-        Route::post('/documents/{documentRequest}/pickup-appointment', [AlumniDocumentController::class, 'bookPickup'])->middleware('appointment.lifecycle:legacy.pickup_booked')->name('documents.pickup-appointment');
+        Route::post('/documents/{documentRequest}/pickup-appointment', [AlumniDocumentController::class, 'bookPickup'])->name('documents.pickup-appointment');
         Route::post('/documents/{documentRequest}/payment', [AlumniDocumentController::class, 'submitPayment'])->name('documents.payment.submit');
         Route::post('/documents/{documentRequest}/payment/gcash', [AlumniDocumentController::class, 'submitStudentPayment'])->middleware('role:student')->name('documents.payment.gcash');
         Route::get('/documents/{documentRequest}/proof', [AlumniDocumentController::class, 'viewProof'])->name('documents.payment.proof');

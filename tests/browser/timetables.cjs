@@ -26,12 +26,15 @@ const markup = `<section class="card tt-workspace"><div class="card-header"><h5>
 <div class="tt-actions"><a class="dtc-btn dtc-btn-secondary" href="#">Export CSV</a></div>
 <form><label>Import CSV preview<input class="form-control" type="file" accept=".csv,text/csv"></label><p class="tt-help">Nothing is saved until you choose Save review.</p><div class="tt-actions"><button class="dtc-btn dtc-btn-secondary">Preview CSV</button></div></form>
 <form><label class="tt-confirm"><input type="checkbox"> Clear all schedule assignments for this draft</label><div class="tt-actions"><button class="dtc-btn dtc-btn-secondary">Clear draft schedule</button></div></form></details>
-<section class="tt-saved-summary"><h6>Saved schedule</h6><p class="tt-help">1 of 1 subjects placed &middot; 0 need attention</p><div class="tt-table-wrap" tabindex="0"><table class="tt-table tt-schedule-table"><thead><tr><th>Subject</th><th>Days / time</th><th>Room</th><th>Instructor</th><th>Review</th></tr></thead><tbody><tr><th scope="row">GE107</th><td data-label="Days / time"><span>MWF<br>08:00&ndash;09:00</span></td><td data-label="Room"><span>DEMO 1T</span></td><td data-label="Instructor"><span>Demonstration instructor</span></td><td data-label="Review"><span>Placed</span></td></tr></tbody></table></div></section><form><div class="tt-subject tt-needs-attention"><div class="tt-subject-title"><strong>GE107</strong><span class="tt-attention-label">Needs attention</span><span>The Contemporary World with Indigenous People Studies · 3 units</span></div><div class="tt-grid">${field('Instructor', 'Demonstration instructor')}${field('Meeting days', 'MWF')}${field('Minutes per meeting', '60')}${field('Required facility', 'Classroom')}${field('Room', 'DEMO 1T · 40 seats')}${field('Start', '08:00')}${field('End', '09:00')}</div><p class="tt-issue">No placement found with these resources and availability. Adjust the requirements or place it manually.</p></div>
+<section class="tt-saved-summary"><h6>Saved schedule</h6><p class="tt-help">1 of 1 subjects placed &middot; 0 need attention</p><div class="tt-table-wrap" tabindex="0"><table class="tt-table tt-schedule-table"><thead><tr><th>Subject</th><th>Days / time</th><th>Room</th><th>Instructor</th><th>Review</th><th>Actions</th></tr></thead><tbody><tr><th scope="row">GE107</th><td data-label="Days / time"><span>MWF<br>08:00&ndash;09:00</span></td><td data-label="Room"><span>DEMO 1T</span></td><td data-label="Instructor"><span>Demonstration instructor</span></td><td data-label="Review"><span>Placed</span></td><td data-label="Actions"><div class="tt-row-actions"><button class="dtc-icon-btn" aria-label="Edit GE107">Edit</button><form class="tt-row-action-form"><button class="dtc-icon-btn" aria-label="Delete GE107">Delete</button></form></div></td></tr></tbody></table></div></section><form><div class="tt-subject tt-needs-attention"><div class="tt-subject-title"><strong>GE107</strong><span class="tt-attention-label">Needs attention</span><span>The Contemporary World with Indigenous People Studies · 3 units</span></div><div class="tt-grid">${field('Instructor', 'Demonstration instructor')}${field('Meeting days', 'MWF')}${field('Minutes per meeting', '60')}${field('Required facility', 'Classroom')}${field('Room', 'DEMO 1T · 40 seats')}${field('Start', '08:00')}${field('End', '09:00')}</div><p class="tt-issue">No placement found with these resources and availability. Adjust the requirements or place it manually.</p></div>
 <div class="tt-actions"><button class="dtc-btn dtc-btn-secondary">Save review</button><button class="dtc-btn dtc-btn-primary">Generate suggestions</button></div></form>
 <form class="tt-publish"><label class="tt-confirm"><input type="checkbox"> I reviewed the saved timetable, teaching requirements and resource details</label><div class="tt-actions"><button class="dtc-btn dtc-btn-primary">Publish saved timetable</button></div></form></div></section>`;
+const publishedTools = `<details class="tt-section tt-published-section" open><summary>Export and update timetable</summary><div class="tt-published-intro"><p class="tt-help">Export saved assignments as a CSV template. Keep subject IDs unchanged.</p><div class="tt-actions"><a class="dtc-btn dtc-btn-secondary">Export CSV</a><a class="dtc-btn dtc-btn-secondary">Download PDF</a></div></div><form class="tt-published-import"><label>Import CSV preview<input type="file" class="form-control"></label><p class="tt-help">A valid update changes the schedule shown on enrolled students’ CORs. Maximum file size: 256 KB.</p><div class="tt-actions"><button class="dtc-btn dtc-btn-primary">Preview CSV</button></div></form></details>`;
+const testedMarkup = markup.replace('<section class="tt-saved-summary"><h6>Saved schedule', `${publishedTools}<section class="tt-saved-summary"><h6>Saved schedule`);
+if (testedMarkup === markup) throw new Error('Published timetable fixture insertion point was not found.');
 const frames = [];
 for (const theme of ['light', 'dark']) for (const width of [320, 375, 390, 768, 1024, 1440]) {
-    const source = `<!doctype html><meta charset="utf-8">${styles}<body class="${theme === 'dark' ? 'dtc-dark' : ''}" style="margin:0;padding:8px"><div class="wrapper"><main class="content-wrapper" style="margin-left:0!important">${markup}</main><footer class="main-footer" style="margin-left:0!important"><div class="dtc-footer-content"><span>Danao Technological College</span><span class="dtc-footer-system">Centralized Enrollment System</span></div></footer></div></body>`;
+    const source = `<!doctype html><meta charset="utf-8">${styles}<body class="${theme === 'dark' ? 'dtc-dark' : ''}" style="margin:0;padding:8px"><div class="wrapper"><main class="content-wrapper" style="margin-left:0!important">${testedMarkup}</main><footer class="main-footer" style="margin-left:0!important"><div class="dtc-footer-content"><span>Danao Technological College</span><span class="dtc-footer-system">Centralized Enrollment System</span></div></footer></div></body>`;
     frames.push(`<iframe data-width="${width}" data-theme="${theme}" style="width:${width}px;height:1000px;border:0" srcdoc="${source.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"></iframe>`);
 }
 const fixture = path.join(directory, 'fixture.html');
@@ -51,9 +54,21 @@ window.addEventListener('load', () => {
     if (width < 768) for (const cell of doc.querySelectorAll('.tt-schedule-table td')) {
       const box = cell.getBoundingClientRect();
       check(box.left >= 0 && box.right <= width, 'schedule detail clipped');
-      check(frame.contentWindow.getComputedStyle(cell).display === 'grid', 'mobile schedule not stacked');
+      check(frame.contentWindow.getComputedStyle(cell).display === (cell.dataset.label === 'Actions' ? 'flex' : 'grid'), 'mobile schedule not stacked');
       check(!!cell.dataset.label, 'mobile detail lacks a label');
     }
+    const actions = doc.querySelector('.tt-schedule-table td[data-label="Actions"]');
+    if (actions) {
+      const [edit, remove] = actions.querySelectorAll('.dtc-icon-btn');
+      check(Math.abs(edit.getBoundingClientRect().top - remove.getBoundingClientRect().top) < 1, 'row action buttons are not aligned');
+      check(edit.getBoundingClientRect().right <= remove.getBoundingClientRect().left, 'row action buttons wrap or overlap');
+    }
+    const importPanel = doc.querySelector('.tt-published-import');
+    const importInput = importPanel.querySelector('input[type="file"]').getBoundingClientRect();
+    const previewButton = importPanel.querySelector('button').getBoundingClientRect();
+    check(importPanel.getBoundingClientRect().width > 0, 'published import panel is missing');
+    if (width < 576) check(previewButton.top >= importInput.bottom, 'mobile preview action overlaps the file input');
+    else check(previewButton.left >= importInput.left && previewButton.right <= importPanel.getBoundingClientRect().right, 'preview action is outside the import panel');
     for (const input of doc.querySelectorAll('.form-control')) {
       const box = input.getBoundingClientRect();
       check(box.left >= 0 && box.right <= width, 'field overflows');

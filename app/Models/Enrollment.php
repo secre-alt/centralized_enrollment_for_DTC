@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,6 +13,8 @@ class Enrollment extends Model
     protected $attributes = ['requires_section_assignment' => false];
 
     protected $fillable = [
+        'original_cohort_id',
+        'prescribed_subject_ids',
         'requires_section_assignment',
         'user_id',
         'program_id',
@@ -26,6 +29,7 @@ class Enrollment extends Model
     ];
 
     protected $casts = [
+        'prescribed_subject_ids' => 'array',
         'requires_section_assignment' => 'boolean',
         'subject_ids' => 'array',
         'is_paid' => 'boolean',
@@ -42,9 +46,38 @@ class Enrollment extends Model
         return $query->where('status', 'approved')->where('is_paid', true);
     }
 
+    public function scopeAwaitingRegistrarReview(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $review) => $review
+            ->where(fn (Builder $pending) => $pending->where('status', 'pending')
+                ->where(fn (Builder $ready) => $ready->where('requires_section_assignment', true)
+                    ->orWhere(fn (Builder $paid) => $paid->where('is_paid', true)
+                        ->whereHas('payment', fn (Builder $payment) => $payment->where('status', 'verified')))))
+            ->orWhere(fn (Builder $resubmitted) => $resubmitted->where('status', 'rejected')->where('is_paid', true)
+                ->whereHas('payment', fn (Builder $payment) => $payment->where('status', 'verified')->where('refund_status', '!=', 'refunded'))
+                ->whereHas('replacementRequests', fn (Builder $revision) => $revision->where('status', 'reopen_requested'))));
+    }
+
     public function program()
     {
         return $this->belongsTo(Program::class);
+    }
+
+    public function originalCohort()
+    {
+        return $this->belongsTo(TimetableDraft::class, 'original_cohort_id');
+    }
+
+    public function hasFullPrescribedLoad(): bool
+    {
+        $required = $this->prescribed_subject_ids ?? CourseSubject::where('program_id', $this->program_id)
+            ->where('year_level', $this->year_level)->where('semester', $this->semester)->pluck('id')->all();
+        $selected = array_map('intval', $this->subject_ids ?? []);
+        $required = array_map('intval', $required);
+        sort($selected);
+        sort($required);
+
+        return $required !== [] && $selected === $required;
     }
 
     public function creditedSubjects()
@@ -97,5 +130,14 @@ class Enrollment extends Model
     public function payments()
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function isUnpaidResubmissionFor(Enrollment $original): bool
+    {
+        return $this->id !== $original->id && (int) $this->user_id === (int) $original->user_id
+            && (int) $this->program_id === (int) $original->program_id
+            && $this->school_year === $original->school_year && (int) $this->semester === (int) $original->semester
+            && $this->status === 'pending' && ! $this->is_paid
+            && ! $this->payments()->exists() && ! $this->replacementRequests()->exists();
     }
 }

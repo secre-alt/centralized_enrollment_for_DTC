@@ -16,6 +16,9 @@ class EnrollmentSubjectReplacementService
     /** Called inside the enrollment approval transaction; never guesses a section. */
     public function validateApprovalLoad(Enrollment $enrollment, array $sectionChoices = [], bool $recordForReconciliation = false): void
     {
+        if (! $enrollment->is_irregular && ! $enrollment->hasFullPrescribedLoad()) {
+            throw ValidationException::withMessages(['subject_ids' => 'Regular enrollment requires the complete prescribed load for this program, year and semester. Reconcile the load with the Registrar.']);
+        }
         $ids = array_map('intval', $enrollment->subject_ids ?? []);
         if (! $ids || count($ids) !== count(array_unique($ids))) {
             throw ValidationException::withMessages(['enrollment' => 'Review the load: subjects are missing or duplicated.']);
@@ -30,6 +33,11 @@ class EnrollmentSubjectReplacementService
         $assignments = $enrollment->subjectOfferings()->lockForUpdate()->get()->keyBy('curriculum_subject_id');
         if ($assignments->keys()->diff($ids)->isNotEmpty()) {
             throw ValidationException::withMessages(['enrollment' => 'Reconcile section assignments that are outside the selected load.']);
+        }
+        // Irregular students may be approved before section placement. The
+        // Registrar can assign offerings later; the COR renders those rows TBA.
+        if ($enrollment->is_irregular && $assignments->isEmpty() && ! $sectionChoices) {
+            return;
         }
         $choices = [];
         foreach ($ids as $id) {
@@ -74,7 +82,7 @@ class EnrollmentSubjectReplacementService
         $enrollment->is_irregular = (bool) $enrollment->is_irregular || $this->enrollmentRequiresIrregular($enrollment);
     }
 
-    public function eligibleOfferings(Enrollment $enrollment, EnrollmentReplacementItem $item): Collection
+    public function eligibleOfferings(Enrollment $enrollment, EnrollmentReplacementItem $item, array $supersededEnrollmentIds = []): Collection
     {
         $term = ClassSchedule::query()
             ->where('school_year', $enrollment->school_year)
@@ -87,13 +95,13 @@ class EnrollmentSubjectReplacementService
             ->orderBy('section_code')
             ->get();
 
-        return $term->filter(function (ClassSchedule $schedule) use ($enrollment, $item) {
+        return $term->filter(function (ClassSchedule $schedule) use ($enrollment, $item, $supersededEnrollmentIds) {
             $sameSubject = (int) $item->original_subject_id === (int) $schedule->course_subject_id;
             $equivalency = $this->equivalencyFor($item->originalSubject, $schedule->courseSubject);
             $hasEquivalentUnits = $equivalency
                 && (float) $item->originalSubject->units === (float) $schedule->courseSubject->units;
 
-            $remainingSeats = $this->remainingSeats($schedule, $enrollment);
+            $remainingSeats = $this->remainingSeats($schedule, $enrollment, $supersededEnrollmentIds);
             $schedule->setAttribute('remaining_seats', $remainingSeats);
             $schedule->setAttribute('replacement_requires_irregular', $this->requiresIrregular([$schedule], [$equivalency]));
             $schedule->setRelation('replacementEquivalency', $equivalency?->load('approver'));
@@ -104,7 +112,7 @@ class EnrollmentSubjectReplacementService
             return ($sameSubject || $hasEquivalentUnits)
                 && (int) $schedule->id !== (int) $item->original_schedule_id
                 && $hasConfiguredLoadTreatment
-                && ! $this->hasUnassignedActiveEnrollmentsForSchedule($schedule, $enrollment)
+                && ! $this->hasUnassignedActiveEnrollmentsForSchedule($schedule, $enrollment, $supersededEnrollmentIds)
                 && $remainingSeats > 0;
         })->values();
     }
@@ -146,7 +154,8 @@ class EnrollmentSubjectReplacementService
 
     public function hasUnassignedActiveEnrollmentsForSchedule(
         ClassSchedule $schedule,
-        ?Enrollment $excludingEnrollment = null
+        ?Enrollment $excludingEnrollment = null,
+        array $supersededEnrollmentIds = []
     ): bool {
         $curriculumSubjectIds = CourseSubjectEquivalency::query()
             ->where('equivalent_subject_id', $schedule->course_subject_id)
@@ -164,6 +173,7 @@ class EnrollmentSubjectReplacementService
                 ->orWhere('status', 'approved')->orWhere('is_paid', true)->orWhereHas('payments')->orWhereHas('subjectOfferings'))
             ->whereIn('status', ['pending', 'approved'])
             ->when($excludingEnrollment, fn ($query) => $query->where('id', '!=', $excludingEnrollment->id))
+            ->whereNotIn('id', $supersededEnrollmentIds)
             ->where(function ($query) use ($curriculumSubjectIds) {
                 foreach ($curriculumSubjectIds as $subjectId) {
                     $query->orWhere(fn ($query) => $query
@@ -267,7 +277,7 @@ class EnrollmentSubjectReplacementService
         }
     }
 
-    public function remainingSeats(ClassSchedule $schedule, Enrollment $enrollment): int
+    public function remainingSeats(ClassSchedule $schedule, Enrollment $enrollment, array $supersededEnrollmentIds = []): int
     {
         if (! $schedule->capacity) {
             return 0;
@@ -277,6 +287,7 @@ class EnrollmentSubjectReplacementService
             ->join('enrollments', 'enrollments.id', '=', 'enrollment_subject_offerings.enrollment_id')
             ->where('enrollment_subject_offerings.class_schedule_id', $schedule->id)
             ->where('enrollment_subject_offerings.enrollment_id', '!=', $enrollment->id)
+            ->whereNotIn('enrollment_subject_offerings.enrollment_id', $supersededEnrollmentIds)
             ->whereIn('enrollments.status', ['pending', 'approved'])
             // Submission holds the offering lock. Use a current read rather than a
             // repeatable-read snapshot created before another student committed.
@@ -350,6 +361,9 @@ class EnrollmentSubjectReplacementService
 
     public function enrollmentRequiresIrregular(Enrollment $enrollment, array $excludingSubjectIds = []): bool
     {
+        if (! $enrollment->hasFullPrescribedLoad()) {
+            return true;
+        }
         $assignments = $enrollment->subjectOfferings()
             ->whereIn('curriculum_subject_id', $enrollment->subject_ids ?? [])
             ->whereNotIn('curriculum_subject_id', $excludingSubjectIds)

@@ -9,22 +9,46 @@
         <p class="portal-payment-description">Year {{ $enrollment->year_level }} &middot; {{ $enrollment->semester }} Semester</p>
     </header>
     @if($enrollment->status === 'rejected' && $enrollment->is_paid)
+        @if($pendingPaidResubmission)
+            <div class="alert alert-info" role="status">
+                <strong>Paid resubmission awaiting Registrar review.</strong> Your subject choices were sent to the Registrar with your original verified payment. No additional payment is needed.
+            </div>
+        @else
         @include('student.enrollment._refund-next-steps')
         <div class="alert alert-warning" role="alert">
             @if ($refundFullyConfirmed)
-                The Cashier recorded confirmation of the full refund. You may submit a fresh enrollment request for this term.
+                The Cashier confirmed the full refund. You may submit a fresh enrollment request for this term.
+            @elseif($canSubmitAnotherEnrollment)
+                Your payment is already verified. Submit available sections or approved equivalent subjects for Registrar review using this paid enrollment. No additional payment is needed.
             @else
-                The Registrar rejected this enrollment after payment was verified. Contact the Cashier to arrange and confirm a full refund before paying again.
+                The Registrar rejected this enrollment after payment was verified. Contact the Cashier to resolve the existing payment before submitting another request or paying again.
             @endif
         </div>
+        @if($canProposeRejectedChoices || ($canSubmitAnotherEnrollment && ! $refundFullyConfirmed))
+            <div class="d-flex flex-wrap u-gap-8 mb-3">
+                @if($canProposeRejectedChoices)
+                    <a href="{{ route('portal.enrollment.rejected-subjects', $enrollment) }}" class="dtc-btn dtc-btn-primary">Propose subject choices</a>
+                @endif
+                @if($canSubmitAnotherEnrollment && ! $refundFullyConfirmed)
+                    <a href="{{ route('portal.enrollment.create') }}" class="dtc-btn dtc-btn-secondary">Submit another enrollment</a>
+                @endif
+            </div>
+        @endif
+        @endif
     @endif
     {{-- ── Body ───────────────────────────────────────────────────────── --}}
     <div class="portal-payment-body">
 
         @if ($outstandingTermPayments->isNotEmpty())
             <div class="alert alert-warning" role="alert">
+                @if($paidEnrollmentToResume ?? null)
+                <strong>Your previous enrollment is already paid.</strong>
+                <p>Use paid enrollment #{{ $paidEnrollmentToResume->id }} to choose available sections or approved equivalents and submit them directly to Registrar review. Your receipt stays attached to that enrollment.</p>
+                <a href="{{ route('portal.enrollment.rejected-subjects', $paidEnrollmentToResume) }}" class="dtc-btn dtc-btn-primary">Resubmit using verified payment</a>
+                @else
                 <strong>Payment is blocked pending reconciliation.</strong>
                 <p class="mb-2">A separate payment record exists for you in this academic term. Do not pay again until the Cashier resolves it.</p>
+                @endif
                 @foreach ($outstandingTermPayments as $outstandingPayment)
                     <div class="border-top pt-2 mt-2">
                         Enrollment #{{ $outstandingPayment->enrollment_id }} · Receipt {{ $outstandingPayment->receipt_no ?: 'not issued' }} ·
@@ -39,7 +63,9 @@
                         @endif
                     </div>
                 @endforeach
-                <p class="mt-2 mb-0">For a rejected paid enrollment, the Cashier must confirm the external refund and record its reference before you submit another payment.</p>
+                @unless($paidEnrollmentToResume ?? null)
+                    <p class="mt-2 mb-0">For a rejected paid enrollment, the Cashier must confirm the external refund and record its reference before you submit another payment.</p>
+                @endunless
             </div>
         @endif
 

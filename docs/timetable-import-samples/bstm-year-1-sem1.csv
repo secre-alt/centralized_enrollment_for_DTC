@@ -1,0 +1,8 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+88,Fictional - Diana Villanueva,C4,MWF,60,classroom,10:00,11:00
+89,Fictional - Faye Castillo,C6,TTH,90,classroom,09:30,11:00
+90,Fictional - Diana Villanueva,C4,MWF,60,classroom,11:00,12:00
+91,Fictional - Faye Castillo,C6,TTH,90,classroom,13:00,14:30
+92,Fictional - Diana Villanueva,C4,MWF,60,classroom,13:00,14:00
+93,Fictional - Faye Castillo,C6,TTH,90,classroom,14:30,16:00
+94,Fictional - Diana Villanueva,C4,MWF,60,classroom,14:00,15:00

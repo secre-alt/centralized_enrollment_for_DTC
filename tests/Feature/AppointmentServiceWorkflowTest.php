@@ -59,8 +59,7 @@ class AppointmentServiceWorkflowTest extends TestCase
         $this->assertSame($service->id, $appointment->appointment_service_id);
         $this->assertDatabaseCount('document_requests', 0);
         $this->assertDatabaseCount('appointment_payments', 0);
-        $this->actingAs($owner)->get(route('portal.appointments.create'))->assertOk()
-            ->assertSee(route('portal.documents.index'), false);
+        $this->actingAs($owner)->get(route('portal.appointments.create'))->assertRedirect(route('portal.documents.create'));
         $this->get(route('portal.advising.index', ['section' => 'appointments']))->assertOk()
             ->assertSee('id="appointments-history"', false)->assertSee('Review your Registrar consultation requests', false)
             ->assertDontSee('id="advising-intro"', false);
@@ -75,7 +74,7 @@ class AppointmentServiceWorkflowTest extends TestCase
             ->get(route('registrar.appointments.index', ['status' => 'all', 'from' => now()->addDays(2)->toDateString(), 'to' => now()->addDays(4)->toDateString()]))
             ->assertOk()->assertSee('Consultation summary')->assertSee($service->name)->assertSee('1', false);
         $this->get(route('registrar.appointments.index', ['kind' => 'historical']))
-            ->assertOk()->assertSee('kind=historical&amp;status=pending', false);
+            ->assertRedirect(route('registrar.documents.index'));
         $this->get(route('registrar.appointments.index', ['status' => 'all']))
             ->assertOk()->assertSee('staff-remarks-'.$appointment->id, false)
             ->assertSee(route('registrar.appointments.remarks', $appointment), false);

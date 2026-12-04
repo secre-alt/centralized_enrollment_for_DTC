@@ -1,0 +1,5 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+81,Fictional - Bianca Mendoza,C2,MWF,60,classroom,10:00,11:00
+82,Fictional - Carlo Navarro,C3,TTH,90,classroom,08:00,09:30
+83,Fictional - Bianca Mendoza,C2,MWF,60,classroom,11:00,12:00
+84,Fictional - Carlo Navarro,C3,TTH,90,classroom,09:30,11:00

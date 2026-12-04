@@ -112,7 +112,7 @@
                             <option value="new_student"    {{ old('academic_status') === 'new_student'    ? 'selected' : '' }}>New Student / First Year</option>
                             <option value="transferee"     {{ old('academic_status') === 'transferee'     ? 'selected' : '' }}>Transferee</option>
                             <option value="shiftee"        {{ old('academic_status') === 'shiftee'        ? 'selected' : '' }}>Shiftee</option>
-                            <option value="returnee"       {{ old('academic_status') === 'returnee'       ? 'selected' : '' }}>Returnee / Readmitted</option>
+                            <option value="returnee"       {{ old('academic_status') === 'returnee'       ? 'selected' : '' }}>Old Student / Readmitted</option>
                             <option value="cross_enrollee" {{ old('academic_status') === 'cross_enrollee' ? 'selected' : '' }}>Cross-Enrollee</option>
                         </select>
                         @error('academic_status')
@@ -725,7 +725,7 @@
                     <div class="document-section d-none" data-type="returnee">
                         <div class="wiz-inline-notice wiz-inline-notice--neutral">
                             <i data-lucide="info"></i>
-                            <span>No additional document upload required for Returnees. The Registrar's Office will provide further instructions.</span>
+                            <span>No additional document upload required for old students/readmitted applicants. The Registrar's Office will provide further instructions.</span>
                         </div>
                     </div>
 

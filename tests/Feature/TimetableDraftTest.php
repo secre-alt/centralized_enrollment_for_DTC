@@ -48,6 +48,54 @@ class TimetableDraftTest extends TestCase
         return [$room, $instructor];
     }
 
+    public function test_bulk_import_creates_b_without_replacing_a_and_rechecks_resource_conflicts(): void
+    {
+        [$a, $subject] = $this->setupDraft();
+        [$room, $instructor] = $this->resources();
+        $row = $this->row($subject, $room, $instructor);
+        $csv = implode(',', array_keys($row))."\n".implode(',', $row)."\n";
+        $upload = fn () => UploadedFile::fake()->createWithContent('bstm-year-1-section-b-sem1.csv', $csv);
+        $this->post(route('admin.timetables.bulk-import.preview'), ['csv_files' => [$upload()]])
+            ->assertSessionHasNoErrors();
+        $preview = session('timetable_bulk_import');
+        $this->assertSame('BSTM 1B', $preview['entries'][0]['group_code']);
+        $this->assertNull($preview['entries'][0]['draft_id']);
+        $this->post(route('admin.timetables.bulk-import.apply'), ['token' => $preview['token']])
+            ->assertSessionHasNoErrors();
+        $b = TimetableDraft::where('group_code', 'BSTM 1B')->firstOrFail();
+        $this->assertNull($a->fresh()->proposals);
+        $this->assertCount(1, $b->proposals);
+
+        // A newly published conflict after preview must prevent applying B.
+        $this->post(route('admin.timetables.bulk-import.preview'), ['csv_files' => [$upload()]])
+            ->assertSessionHasNoErrors();
+        $preview = session('timetable_bulk_import');
+        $this->assertSame($b->id, $preview['entries'][0]['draft_id']);
+        $this->save($a, [$row])->assertSessionHasNoErrors();
+        $this->publish($a)->assertSessionHasNoErrors();
+        $this->post(route('admin.timetables.bulk-import.apply'), ['token' => $preview['token']])
+            ->assertSessionHasErrors('csv_files');
+    }
+
+    public function test_bulk_import_flags_cross_section_resource_overlaps(): void
+    {
+        [$a, $subject] = $this->setupDraft();
+        [$room, $instructor] = $this->resources();
+        $row = $this->row($subject, $room, $instructor);
+        $csv = implode(',', array_keys($row))."\n".implode(',', $row)."\n";
+        $this->post(route('admin.timetables.bulk-import.preview'), ['csv_files' => [
+            UploadedFile::fake()->createWithContent('bstm-year-1-section-a-sem1.csv', $csv),
+            UploadedFile::fake()->createWithContent('bstm-year-1-section-b-sem1.csv', $csv),
+        ]])->assertSessionHasNoErrors();
+        $preview = session('timetable_bulk_import');
+        foreach ($preview['entries'] as $entry) {
+            $this->assertStringContainsString('Overlaps', $entry['rows'][0]['issue']);
+        }
+        $this->post(route('admin.timetables.bulk-import.apply'), ['token' => $preview['token']])
+            ->assertSessionHasErrors('csv_files');
+        $this->assertSame(1, TimetableDraft::count());
+    }
+
     private function row(CourseSubject $subject, TimetableResource $room, TimetableResource $instructor, array $changes = []): array
     {
         return array_merge(['subject_id' => $subject->id, 'instructor_id' => (string) $instructor->id, 'room_id' => (string) $room->id,
@@ -62,6 +110,95 @@ class TimetableDraftTest extends TestCase
     private function publish(TimetableDraft $draft, array $extra = [])
     {
         return $this->put(route('admin.timetables.update', $draft), $extra + ['action' => 'publish', 'reviewed' => 1]);
+    }
+
+    public function test_timetable_with_enrolled_offerings_can_be_deleted_and_students_keep_tba_assignments(): void
+    {
+        [$draft] = $this->setupDraft();
+        $this->delete(route('admin.timetables.destroy', $draft))->assertRedirect(route('admin.timetables.index'));
+        $this->assertDatabaseMissing('timetable_drafts', ['id' => $draft->id]);
+
+        [$published] = $this->setupDraft('BSIS');
+        $published->update(['status' => 'published']);
+        $this->delete(route('admin.timetables.destroy', $published))->assertRedirect(route('admin.timetables.index'));
+        $this->assertDatabaseMissing('timetable_drafts', ['id' => $published->id]);
+
+        [$assigned] = $this->setupDraft('BSCS');
+        $assigned->update(['status' => 'published']);
+        $schedule = ClassSchedule::create(['timetable_draft_id' => $assigned->id, 'course_subject_id' => CourseSubject::where('program_id', $assigned->program_id)->value('id'),
+            'hosting_program_id' => $assigned->program_id, 'section_code' => $assigned->group_code, 'school_year' => $assigned->school_year,
+            'semester' => $assigned->semester, 'capacity' => 30, 'is_active' => true, 'requires_irregular' => false,
+            'day_pattern' => 'MWF', 'time_start' => '08:00', 'time_end' => '09:00', 'room' => '1T', 'instructor_name' => 'Test instructor']);
+        $enrollment = \App\Models\Enrollment::factory()->create();
+        $enrollment->subjectOfferings()->create(['curriculum_subject_id' => CourseSubject::where('program_id', $assigned->program_id)->value('id'), 'class_schedule_id' => $schedule->id]);
+        $this->delete(route('admin.timetables.destroy', $assigned))->assertRedirect(route('admin.timetables.index'));
+        $this->assertDatabaseMissing('timetable_drafts', ['id' => $assigned->id]);
+        $this->assertSame($schedule->id, $enrollment->subjectOfferings()->firstOrFail()->class_schedule_id);
+        $this->assertFalse((bool) $schedule->fresh()->is_active);
+    }
+
+    public function test_room_preview_checks_all_edited_rows_and_does_not_save(): void
+    {
+        [$draft, $subject] = $this->setupDraft();
+        [$room, $instructor] = $this->resources();
+        $second = CourseSubject::factory()->create(['program_id' => $draft->program_id, 'year_level' => 1, 'semester' => 1]);
+        $rows = [$this->row($subject, $room, $instructor), $this->row($second, $room, $instructor)];
+        $url = route('admin.timetables.availability', $draft);
+        $before = $draft->fresh()->getAttributes();
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()
+            ->assertJsonPath('rooms.0.issue', 'This meeting overlaps an existing room, instructor or student-group assignment.')
+            ->assertJsonPath('rooms.0.availability_issue', 'Occupied during these meetings.')
+            ->assertJsonPath('rooms.0.suitability_issue', null);
+        $rows[1]['start'] = '09:00';
+        $rows[1]['end'] = '10:00';
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()->assertJsonPath('rooms.0.issue', null);
+        $room->update(['configuration' => ['capacity' => 10, 'facility' => 'classroom', 'active' => true]]);
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()
+            ->assertJsonPath('rooms.0.issue', 'The room capacity or facility does not meet this class requirement.')
+            ->assertJsonPath('rooms.0.availability_issue', null)
+            ->assertJsonPath('rooms.0.suitability_issue', 'Insufficient capacity: 10 seats for a section of 30. ');
+        $room->update(['configuration' => ['capacity' => 40, 'facility' => 'computer_lab', 'active' => true]]);
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()
+            ->assertJsonPath('rooms.0.issue', 'The room capacity or facility does not meet this class requirement.');
+        $room->update(['configuration' => ['capacity' => 40, 'facility' => 'classroom', 'active' => false]]);
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()
+            ->assertJsonPath('rooms.0.issue', 'Choose an active room and instructor.');
+        $this->assertSame($before, $draft->fresh()->getAttributes());
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => [$rows[0]]])->assertUnprocessable();
+        $this->postJson($url, ['subject_id' => 999999, 'rows' => $rows])->assertUnprocessable();
+        $draft->update(['status' => 'published']);
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertUnprocessable();
+        $this->actingAs($this->makeUserWithRole('student'))->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertForbidden();
+    }
+
+    public function test_room_time_availability_is_separate_from_instructor_and_section_fit(): void
+    {
+        [$draft, $subject] = $this->setupDraft();
+        [$room, $instructor] = $this->resources();
+        $second = CourseSubject::factory()->create(['program_id' => $draft->program_id, 'year_level' => 1, 'semester' => 1]);
+        $otherRoom = TimetableResource::create(['kind' => 'room', 'name' => '2T', 'configuration' => ['capacity' => 40, 'facility' => 'classroom', 'active' => true]]);
+        $rows = [$this->row($subject, $room, $instructor), $this->row($second, $otherRoom, $instructor)];
+        $url = route('admin.timetables.availability', $draft);
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()
+            ->assertJsonPath('rooms.0.availability_issue', null)
+            ->assertJsonPath('rooms.0.suitability_issue', null)
+            ->assertJsonPath('rooms.0.issue', 'This meeting overlaps an existing room, instructor or student-group assignment.')
+            ->assertJsonPath('rooms.1.availability_issue', 'Occupied during these meetings.');
+        $rows[1]['room_id'] = (string) $room->id;
+        $rows[1]['pattern'] = 'TTH';
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()->assertJsonPath('rooms.0.availability_issue', null);
+        $rows[0]['instructor_id'] = null;
+        $this->postJson($url, ['subject_id' => $subject->id, 'rows' => $rows])->assertOk()->assertJsonPath('rooms.0.availability_issue', null);
+    }
+
+    public function test_failed_subject_review_reopens_with_saved_issues(): void
+    {
+        [$draft, $subject] = $this->setupDraft();
+        [$room, $instructor] = $this->resources();
+        $this->put(route('admin.timetables.update', $draft), ['action' => 'review', '_subject_index' => 0,
+            'rows' => [$this->row($subject, $room, $instructor, ['end' => '08:30'])]])
+            ->assertSessionHasInput('_subject_index', 0)->assertSessionHasInput('rows.0.end', '08:30');
+        $this->assertNotEmpty($draft->fresh()->proposals[0]['issue']);
     }
 
     public function test_import_save_token_reuses_the_draft_and_survives_failed_validation(): void
@@ -110,16 +247,28 @@ class TimetableDraftTest extends TestCase
         $this->get($url)->assertOk()->assertSee('1 of 1 subjects placed')->assertSee('Saved schedule')
             ->assertSee('timetable-review.js');
         $this->publish($draft)->assertSessionHasNoErrors();
-        $this->get($url)->assertOk()->assertSee('Read only: used by a published timetable')
-            ->assertSee('Eligible new enrollments can be assigned')->assertDontSee('Automatic student assignment is a later stage');
+        $this->get($url)->assertOk()->assertSee('Eligible new enrollments can be assigned')->assertDontSee('Automatic student assignment is a later stage');
+        $this->get(route('admin.timetables.manage'))->assertOk()->assertSee('Read only: used by a published timetable');
+    }
+
+    public function test_draft_can_be_saved_with_unassigned_schedule_details_shown_as_tba(): void
+    {
+        [$draft, $subject] = $this->setupDraft();
+        $this->save($draft, [['subject_id' => $subject->id]])->assertSessionHasNoErrors();
+        $this->assertNull($draft->fresh()->proposals[0]['room_id']);
+        $this->assertNotEmpty($draft->fresh()->proposals[0]['issue']);
+        $this->get(route('admin.programs.index', ['timetable' => $draft->id]))->assertOk()
+            ->assertSee('TBA')->assertSee('Needs assignment');
+        $this->publish($draft)->assertSessionHasErrors('timetable');
+        $this->assertSame(0, ClassSchedule::count());
     }
 
     public function test_quick_demo_needs_only_program_and_year_and_stays_fictional(): void
     {
         $program = Program::factory()->create();
         CourseSubject::factory()->create(['program_id' => $program->id, 'year_level' => 2, 'semester' => 1]);
-        $this->get(route('admin.programs.index', ['program' => $program->id]))->assertOk()
-            ->assertSeeInOrder(['Try demo', 'Copy timetable', 'Import CSV', 'Create manually', 'Manage resources']);
+        $this->get(route('admin.timetables.create', ['program' => $program->id]))->assertOk()
+            ->assertSeeInOrder(['Create manually', 'Try demo', 'Copy timetable', 'Import CSV']);
         $this->post(route('admin.timetables.store'), ['intent' => 'demo', 'program_id' => $program->id, 'year_level' => 2,
             'is_demo' => 0, 'capacity' => 999, 'group_code' => 'LIVE GROUP'])->assertSessionHasNoErrors();
         $draft = TimetableDraft::firstOrFail();
@@ -304,6 +453,74 @@ class TimetableDraftTest extends TestCase
         $this->assertSame(['08:00', '09:00', '10:00', '11:00'], $starts);
     }
 
+    public function test_published_timetable_import_updates_existing_enrollment_cor_schedule(): void
+    {
+        [$room, $instructor] = $this->resources();
+        [$draft, $subject] = $this->setupDraft('BSIS');
+        $this->save($draft, [$this->row($subject, $room, $instructor)])->assertSessionHasNoErrors();
+        $this->publish($draft)->assertSessionHasNoErrors();
+        $schedule = ClassSchedule::where('timetable_draft_id', $draft->id)->firstOrFail();
+        $enrollment = \App\Models\Enrollment::factory()->create(['program_id' => $draft->program_id, 'subject_ids' => [$subject->id]]);
+        $enrollment->subjectOfferings()->create(['curriculum_subject_id' => $subject->id, 'class_schedule_id' => $schedule->id]);
+        $otherRoom = TimetableResource::create(['kind' => 'room', 'name' => '2T', 'configuration' => ['capacity' => 40, 'facility' => 'classroom', 'active' => true]]);
+        $changed = $this->row($subject, $otherRoom, $instructor, ['pattern' => 'TTH', 'start' => '09:00', 'end' => '10:00']);
+        $this->put(route('admin.timetables.update', $draft), ['action' => 'review', 'rows' => [$changed]])->assertSessionHasNoErrors();
+        $this->assertSame($schedule->id, $enrollment->subjectOfferings()->firstOrFail()->class_schedule_id);
+        $this->assertSame('2T', $schedule->fresh()->room);
+        $this->assertSame('TTH', $schedule->fresh()->day_pattern);
+        $this->assertSame($subject->id, $draft->fresh()->proposals[0]['subject_id']);
+        $this->put(route('admin.timetables.update', $draft), ['action' => 'generate', 'rows' => [$changed]])->assertSessionHasErrors('timetable');
+    }
+
+    public function test_published_csv_preview_requires_and_supports_explicit_apply(): void
+    {
+        [$room, $instructor] = $this->resources();
+        [$draft, $subject] = $this->setupDraft('BSIS');
+        $this->save($draft, [$this->row($subject, $room, $instructor)])->assertSessionHasNoErrors();
+        $this->publish($draft)->assertSessionHasNoErrors();
+        $offering = ClassSchedule::where('timetable_draft_id', $draft->id)->firstOrFail();
+        $csv = "subject_id,instructor_id,room_id,pattern,minutes,facility,start,end\n"
+            .$subject->id.",{$instructor->id},{$room->id},MWF,60,classroom,09:00,10:00\n";
+        $preview = $this->put(route('admin.timetables.update', $draft), [
+            'action' => 'import', 'csv' => UploadedFile::fake()->createWithContent('updated.csv', $csv),
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('08:00:00', $offering->fresh()->time_start);
+        $this->get($preview->headers->get('Location'))->assertOk()->assertSee('CSV preview ready')->assertSee('Apply CSV update');
+        $rows = session()->getOldInput('rows');
+        $this->assertIsString($rows[0]['subject_id']);
+        $this->assertSame('09:00', $rows[0]['start']);
+        $this->put(route('admin.timetables.update', $draft), ['action' => 'review', 'rows' => $rows])->assertSessionHasNoErrors();
+        $this->assertSame('09:00:00', $offering->fresh()->time_start);
+    }
+
+    public function test_published_offering_with_enrolled_students_can_be_unassigned_and_reassigned(): void
+    {
+        [$room, $instructor] = $this->resources();
+        [$draft, $subject] = $this->setupDraft('BSIS');
+        $this->save($draft, [$this->row($subject, $room, $instructor)])->assertSessionHasNoErrors();
+        $this->publish($draft)->assertSessionHasNoErrors();
+        $offering = ClassSchedule::where('timetable_draft_id', $draft->id)->firstOrFail();
+        $this->delete(route('admin.timetables.subjects.destroy', [$draft, $subject]))->assertRedirect();
+        $this->assertDatabaseMissing('class_schedules', ['id' => $offering->id]);
+        $this->assertSame([], $draft->fresh()->proposals);
+
+        [$assignedDraft, $assignedSubject] = $this->setupDraft('BSTM');
+        $this->save($assignedDraft, [$this->row($assignedSubject, $room, $instructor)])->assertSessionHasNoErrors();
+        $this->publish($assignedDraft)->assertSessionHasNoErrors();
+        $assignedOffering = ClassSchedule::where('timetable_draft_id', $assignedDraft->id)->firstOrFail();
+        $enrollment = \App\Models\Enrollment::factory()->create(['program_id' => $assignedDraft->program_id, 'subject_ids' => [$assignedSubject->id]]);
+        $enrollment->subjectOfferings()->create(['curriculum_subject_id' => $assignedSubject->id, 'class_schedule_id' => $assignedOffering->id]);
+        $this->delete(route('admin.timetables.subjects.destroy', [$assignedDraft, $assignedSubject]))->assertRedirect();
+        $this->assertDatabaseHas('class_schedules', ['id' => $assignedOffering->id, 'is_active' => false]);
+        $this->assertSame($assignedOffering->id, $enrollment->subjectOfferings()->firstOrFail()->class_schedule_id);
+        $this->assertNull($assignedDraft->fresh()->proposals[0]['room_id']);
+
+        $reassigned = $this->row($assignedSubject, $room, $instructor, ['pattern' => 'TTH', 'start' => '09:00', 'end' => '10:00']);
+        $this->put(route('admin.timetables.update', $assignedDraft), ['action' => 'review', 'rows' => [$reassigned]])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('class_schedules', ['id' => $assignedOffering->id, 'is_active' => true, 'day_pattern' => 'TTH', 'time_start' => '09:00:00']);
+        $this->assertSame($assignedOffering->id, $enrollment->subjectOfferings()->firstOrFail()->class_schedule_id);
+    }
+
     public function test_publish_rechecks_competing_drafts_and_rolls_back_all_offerings(): void
     {
         [$room, $instructor] = $this->resources();
@@ -435,6 +652,9 @@ class TimetableDraftTest extends TestCase
         [$draft] = $this->setupDraft();
         foreach (['student', 'registrar', 'cashier', 'alumni', 'new_applicant'] as $role) {
             $this->actingAs($this->makeUserWithRole($role));
+            $this->get(route('admin.timetables.index'))->assertForbidden();
+            $this->get(route('admin.timetables.create'))->assertForbidden();
+            $this->get(route('admin.timetables.manage'))->assertForbidden();
             $this->post(route('admin.timetables.store'), [])->assertForbidden();
             $this->post(route('admin.timetables.resources'), [])->assertForbidden();
             $this->put(route('admin.timetables.update', $draft), ['action' => 'publish', 'reviewed' => 1])->assertForbidden();
@@ -538,6 +758,82 @@ class TimetableDraftTest extends TestCase
         $this->post(route('admin.timetables.store'), array_merge($data, ['is_demo' => 1]))->assertSessionHasErrors('source_id');
         $this->assertSame(3, TimetableDraft::count());
         $this->assertSame(1, ClassSchedule::count());
+    }
+
+    public function test_saved_timetable_filters_search_all_pages_and_keep_copy_choices(): void
+    {
+        [$draft] = $this->setupDraft();
+        $draft->update(['group_code' => 'FIND ME']);
+        for ($i = 0; $i < 11; $i++) {
+            $draft->replicate()->fill(['group_code' => 'OTHER '.$i])->save();
+        }
+        $this->get(route('admin.timetables.index', ['tt_search' => 'FIND ME', 'tt_status' => 'draft', 'tt_program' => $draft->program_id]))
+            ->assertOk()->assertSee('FIND ME')->assertViewHas('timetableDrafts', fn ($drafts) => $drafts->total() === 1)
+            ->assertViewHas('copyTimetableDrafts', fn ($drafts) => $drafts->count() === 10);
+        $this->get(route('admin.timetables.index', ['tt_search' => 'FIND ME', 'tt_status' => 'published']))
+            ->assertOk()->assertViewHas('timetableDrafts', fn ($drafts) => $drafts->total() === 0);
+    }
+
+    public function test_timetable_workspace_has_its_own_admin_page_and_legacy_draft_link(): void
+    {
+        [$draft] = $this->setupDraft();
+        $this->get(route('admin.timetables.index'))->assertOk()->assertSee('Saved timetables')->assertSee('Manage resources');
+        $this->get(route('admin.programs.index'))->assertOk()->assertDontSee('id="tt-resources"', false);
+        $this->get(route('admin.programs.index', ['timetable' => $draft->id]))->assertOk()->assertSee($draft->group_code);
+    }
+
+    public function test_timetable_cards_keep_draft_forms_outside_saved_filter(): void
+    {
+        [$draft] = $this->setupDraft();
+        $response = $this->get(route('admin.timetables.index'))->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($response->getContent());
+        $xpath = new \DOMXPath($dom);
+        $this->assertSame(0, $xpath->query('//form//form')->length);
+        $this->assertSame(0, $xpath->query('//section[@aria-labelledby="tt-saved-heading"]//form[contains(@class,"tt-saved-filters")]')->length);
+        $this->assertSame(1, $xpath->query('//form[contains(@class,"tt-saved-filters")]')->length);
+        $this->assertSame(0, $xpath->query('//*[@id="tt-create"]//form[@id="tt-import-form"]')->length);
+        $this->assertSame(0, $xpath->query('//*[contains(@class,"dtc-page-header-icon")]')->length);
+        $this->get(route('admin.timetables.create'))->assertOk()->assertSee('tt-import-form');
+    }
+
+    public function test_resource_filter_and_pagination_cover_all_records(): void
+    {
+        for ($i = 1; $i <= 12; $i++) {
+            TimetableResource::create(['kind' => 'room', 'name' => sprintf('Room %02d', $i), 'configuration' => ['active' => true, 'capacity' => 30, 'facility' => 'classroom']]);
+        }
+        $this->get(route('admin.timetables.manage', ['resources_page' => 2]))->assertOk()->assertSee('Room 12')->assertDontSee('Room 01')
+            ->assertViewHas('resourceResults', fn ($resources) => $resources->total() === 12);
+        $this->get(route('admin.timetables.manage', ['resource_search' => 'Room 12']))->assertOk()->assertSee('Room 12')
+            ->assertViewHas('resourceResults', fn ($resources) => $resources->total() === 1);
+        TimetableResource::create(['kind' => 'room', 'name' => 'Computer lab', 'configuration' => ['active' => true, 'capacity' => 30, 'facility' => 'computer_lab']]);
+        $this->get(route('admin.timetables.manage', ['resource_facility' => 'computer_lab', 'resource_status' => 'active']))
+            ->assertOk()->assertSee('Computer lab')->assertDontSee('Room 01')
+            ->assertViewHas('resourceResults', fn ($resources) => $resources->total() === 1);
+        $this->get(route('admin.timetables.manage', ['resource_facility' => 'invalid']))->assertSessionHasErrors('resource_facility');
+    }
+
+    public function test_resource_modal_reopens_with_values_after_validation_error(): void
+    {
+        [$room] = $this->resources();
+        $page = route('admin.timetables.manage');
+        $this->from($page)->post(route('admin.timetables.resources'), ['id' => $room->id, 'kind' => 'room', 'name' => 'Changed room', 'active' => 1, 'capacity' => 0, 'facility' => 'classroom'])->assertSessionHasErrors('capacity');
+        $this->get($page)->assertOk()->assertSee('data-reopen-resource', false)->assertSee('value="Changed room"', false)->assertSee('value="0"', false);
+        $this->assertSame('1T', $room->fresh()->name);
+    }
+
+    public function test_timetable_navigation_highlights_only_the_current_destination(): void
+    {
+        foreach (['admin.timetables.index', 'admin.timetables.create', 'admin.timetables.manage'] as $route) {
+            $response = $this->get(route($route))->assertOk();
+            $dom = new \DOMDocument;
+            @$dom->loadHTML($response->getContent());
+            $xpath = new \DOMXPath($dom);
+            $links = $xpath->query('//div[contains(@class,"dtc-page-actions")]/a[@aria-current="page"]');
+            $this->assertSame(1, $links->length);
+            $this->assertStringContainsString('dtc-btn-primary', $links->item(0)->getAttribute('class'));
+            $this->assertSame(route($route), $links->item(0)->getAttribute('href'));
+        }
     }
 
     public function test_csv_round_trip_previews_without_saving_then_uses_normal_review(): void

@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="{{ asset('css/dtc-filters.css') }}">
 <link rel="stylesheet" href="{{ asset('css/registrar-workspace.css') }}">
 @endpush
-@push('js')<script src="{{ asset('js/dtc-filters.js') }}"></script>@endpush
+@push('js')<script src="{{ asset('js/dtc-filters.js') }}"></script><script src="{{ asset('js/registrar-section-assignment.js') }}" defer></script>@endpush
 @section('content')
 <div class="registrar-workspace">
 @php
@@ -110,7 +110,9 @@
                         @endif
                     </td>
                     <td data-reg-label="Status">
-                        @if($enrollment->requires_section_assignment)
+                        @if($enrollment->has_paid_resubmission)
+                            <span class="dtc-status-badge is-info">Paid &middot; Subject review</span>
+                        @elseif($enrollment->requires_section_assignment)
                             <span class="dtc-status-badge is-warning">Sections needed</span>
                         @else
                             <x-dtc.status-badge :status="$enrollment->status" />

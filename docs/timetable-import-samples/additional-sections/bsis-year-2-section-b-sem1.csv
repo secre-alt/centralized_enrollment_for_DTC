@@ -1,0 +1,7 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+17,Fictional - Ivan Bautista,T3,MWF,60,classroom,13:00,14:00
+18,Fictional - Nina Soriano,IS2,TTH,90,classroom,09:30,11:00
+19,Fictional - Ivan Bautista,T3,MWF,60,classroom,14:00,15:00
+20,Fictional - Nina Soriano,IS2,TTH,90,classroom,13:00,14:30
+21,Fictional - Ivan Bautista,T3,MWF,60,classroom,15:00,16:00
+22,Fictional - Nina Soriano,IS2,TTH,90,classroom,14:30,16:00

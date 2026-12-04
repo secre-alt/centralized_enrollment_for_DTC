@@ -1,0 +1,7 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+17,Fictional - Carlo Navarro,C3,MWF,60,classroom,10:00,11:00
+18,Fictional - Diana Villanueva,C4,TTH,90,classroom,13:00,14:30
+19,Fictional - Carlo Navarro,C3,MWF,60,classroom,11:00,12:00
+20,Fictional - Diana Villanueva,C4,TTH,90,classroom,14:30,16:00
+21,Fictional - Carlo Navarro,C3,MWF,60,classroom,13:00,14:00
+22,Fictional - Elias Santos,C5,TTH,90,classroom,08:00,09:30

@@ -9,8 +9,8 @@
 @forelse($rows as $row)
 <tr>
 <td>{{ $subjects->get($row['subject_id'] ?? null)?->subject_code ?? 'Unknown subject' }}<br>{{ $subjects->get($row['subject_id'] ?? null)?->subject_name }}</td>
-<td>{{ $row['pattern'] ?? 'Not assigned' }}</td><td>{{ ($row['start'] ?? '') ?: 'Not assigned' }} – {{ ($row['end'] ?? '') ?: 'Not assigned' }}</td>
-<td>{{ $resources->get($row['room_id'] ?? null)?->name ?? 'Not assigned' }}</td><td>{{ $resources->get($row['instructor_id'] ?? null)?->name ?? 'Not assigned' }}</td><td>{{ $row['issue'] ?? '—' }}</td>
+<td>{{ $row['pattern'] ?? 'TBA' }}</td><td>{{ ($row['start'] ?? '') ?: 'TBA' }} – {{ ($row['end'] ?? '') ?: 'TBA' }}</td>
+<td>{{ $resources->get($row['room_id'] ?? null)?->name ?? 'TBA' }}</td><td>{{ $resources->get($row['instructor_id'] ?? null)?->name ?? 'TBA' }}</td><td>{{ $row['issue'] ?? '—' }}</td>
 </tr>
 @empty
 <tr><td colspan="6">No saved assignments.</td></tr>

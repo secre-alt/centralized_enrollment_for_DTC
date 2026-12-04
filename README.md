@@ -1,6 +1,6 @@
 # DTC EMS
 
-DTC EMS is a Laravel 13 enrollment management system for Danao Technological College, verified with PHP 8.4.28. It supports public applications, enrollment review, verified payment processing, student and alumni self-service, appointments, notifications, reporting, and administrator settings.
+DTC EMS is a Laravel 13 enrollment management system for Danao Technological College, with a PHP requirement of `~8.4.28` in `composer.json`. It supports public applications, enrollment review, verified payment processing, student and alumni self-service, appointments, notifications, reporting, and administrator settings.
 
 ## Modules
 
@@ -14,9 +14,9 @@ DTC EMS is a Laravel 13 enrollment management system for Danao Technological Col
 
 ## Requirements
 
-- PHP **8.0.2 or later**, with the extensions required by Laravel and the installed Composer packages (including PDO MySQL, OpenSSL, Mbstring, tokenizer, XML, Ctype, JSON, and fileinfo).
+- PHP **8.4.28 or a later 8.4 patch release** (`~8.4.28`), with the extensions required by Laravel and the installed Composer packages (including PDO MySQL, OpenSSL, Mbstring, tokenizer, XML, Ctype, JSON, and fileinfo).
 - Composer 2.x.
-- Node.js 16 or later and npm (the project uses Vite 4).
+- Node.js **20.19+ or 22.12+** and npm (the project uses Vite 7; use a supported Node.js LTS release).
 - MySQL 8 or MariaDB 10.4 or later, with a database and user created for this application. Migrations use MySQL-compatible schema features.
 - A configured mail transport for activation and application-status emails. Mailpit is convenient for local development.
 
@@ -32,7 +32,7 @@ Run `composer check-platform-reqs` after installing Composer dependencies to che
 
    ```powershell
    composer install
-   npm install
+   npm ci
    Copy-Item .env.example .env
    ```
 
@@ -57,7 +57,7 @@ Run `composer check-platform-reqs` after installing Composer dependencies to che
 
 ### Other supported environments
 
-On Linux, macOS, or a container, install the same PHP extensions and database service, then run the Composer/npm, `.env`, key, migration, and build commands above from the project root. Configure the web server document root to `public/`, not the repository root. Configure the process manager/web server to use the intended PHP version. Container orchestration files are not included in this repository, so container-specific services, volumes, and secrets must be supplied by the deployment environment.
+On Linux, macOS, or a container, install the same PHP extensions and database service, then run the Composer/npm, `.env`, key, migration, and build commands above from the project root. Configure the web server document root to `public/`, not the repository root. Configure the process manager/web server to use the intended PHP version. Container setup is documented in [Docker deployment](docs/docker.md); review its services, volumes and environment configuration before use.
 
 ### Environment variables
 
@@ -71,7 +71,6 @@ The committed `.env.example` is a local template. At minimum configure:
 | `PORTAL_INVITATION_EXPIRE_MINUTES`, `PORTAL_INVITATION_SENDING_LEASE_MINUTES` | Invitation lifetime (default 10,080 minutes / 7 days; minimum 15 minutes) and resend delivery lease (default 15 minutes). Keep the lease longer than the mail transport timeout; a stale send can be retried by authorized staff. |
 | `SESSION_DRIVER`, `SESSION_LIFETIME`, `SESSION_SECURE_COOKIE` | Session storage and cookie lifetime/security. Local HTTP can use false; production HTTPS must use `SESSION_SECURE_COOKIE=true`. `http_only` is enabled and SameSite is `lax` in `config/session.php`. |
 | `CACHE_DRIVER`, `QUEUE_CONNECTION`, `FILESYSTEM_DISK`, `LOG_CHANNEL`, `LOG_LEVEL` | Cache, queue, uploaded-file storage, and logs. The shipped defaults are suitable only for simple local use. |
-| `RECAPTCHA_ENABLED`, `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Login CAPTCHA configuration. Local/testing may explicitly disable it; production requires it and fails closed when disabled, misconfigured, or unavailable. Keep the secret key private. |
 | `LOGIN_RATE_LIMIT_PER_IDENTITY`, `LOGIN_RATE_LIMIT_PER_IP`, `LOGIN_RATE_LIMIT_DECAY_SECONDS` | Optional login throttling overrides. Defaults are 5 attempts per normalized email+IP and 300 attempts per IP per 5 minutes to allow shared campus networks. Use a shared production cache backend so limits apply across application workers. |
 | `APPLICATION_SUBMISSION_LIMIT_PER_IP` | Public `POST /apply` attempt limit per source IP per hour (default 5; failed validation requests count too). Refreshing the form does not reset this limit. Applicants behind a shared campus/NAT address share the allowance; distributed requests from different IPs are not covered by this per-IP control. Use a shared production cache backend across application workers. |
 
@@ -97,7 +96,7 @@ Run the suite with:
 php artisan test
 ```
 
-Or run selected coverage with `vendor/bin/phpunit tests/Feature/StudentGcashPaymentTest.php`. Tests use an array mailer, synchronous queue, and array session. Database connection values in `phpunit.xml` override environment values unless the configuration is changed.
+Or run selected coverage with `vendor/bin/phpunit tests/Feature/StudentGcashPaymentTest.php`. Tests use an array mailer, synchronous queue, and array session. Database connection values in `phpunit.xml` are forced and override `.env.testing` values; adjust the test configuration explicitly if needed. Run database suites sequentially because they share `dtc_testing`.
 
 ## Accounts and activation
 
@@ -114,6 +113,25 @@ If one or more selected classes are full, the Registrar may assign an available 
 This changes only the subject's class assignment, preserving the student's official program and year level. A section change alone does not make the student Irregular; classification is calculated from the complete load, preserved baseline and approved equivalency treatment. This is not permission to take an unrelated second-year subject early. Prerequisite eligibility and academic-load exceptions require approved school rules; do not assume automated enforcement where those rules are not configured.
 
 New submissions use automatic complete-group assignment where possible; otherwise, a Registrar section-assignment hold blocks payment until the required sections are assigned. Final academic approval still requires verified payment. For an already-paid enrollment returned for subject replacement, the student confirms eligible replacements and resubmits for Registrar review while the original verified payment remains attached. The student may instead request a full refund; the Cashier records and confirms the external full refund through the existing reconciliation process. See [enrollment workflow and acceptance](docs/enrollment-workflow-acceptance.md) and [subject replacement rules](docs/paid-enrollment-subject-replacement-plan.md).
+
+## Timetables and class assignments
+
+Admins manage schedules from **Timetables**, with separate destinations for creating drafts and managing rooms and instructors. Programs & Subjects remains the curriculum workspace. Drafts support manual editing, generated suggestions, CSV import/export and PDF export. Room availability previews check the edited load without saving assignments or reserving rooms; saving and publishing still enforce server-side checks.
+
+Publishing a reviewed timetable creates live class schedules and subject offerings. Published timetables are read-only in this workspace. Eligible student submissions can receive a complete matching group automatically; otherwise, Registrar must assign the complete load before payment is enabled. COR views and PDFs show recorded section assignments, including mixed-section loads.
+
+See the [timetable guide](docs/draft-timetable-user-guide.md) for scheduling and publication rules (its opening navigation still describes the previous Programs & Subjects location), [room preview behavior and verification limits](docs/timetable-room-preview.md), and [published schedule editing audit](docs/published-schedule-edit-audit.md).
+
+## Workflow documentation
+
+- [Enrollment workflow and acceptance checklist](docs/enrollment-workflow-acceptance.md)
+- [Paid enrollment subject replacement](docs/paid-enrollment-subject-replacement-plan.md)
+- [Payment history enhancements](docs/payment-history-enhancements.md)
+- [Payment reports](docs/payment-reports.md)
+- [Personal payment history exports](docs/personal-payment-history-exports.md)
+- [Deployment and rollback guide](docs/deployment-and-rollback-guide.md)
+
+These documents describe behavior and verification requirements; they do not establish live acceptance for every role or deployment.
 
 ## Production deployment checklist
 
@@ -178,7 +196,7 @@ npm run build
 
 ## Appointment schedule generation
 
-Configure operating weekdays, Registrar's office hours, breaks, slot duration, capacity, and booking window from **Registrar → Appointments → Office Schedule & Closures**. Class suspensions do not close appointment availability; only a confirmed office closure does. The generator does not create slots until a valid schedule is saved.
+Configure operating weekdays, Registrar's office hours, breaks, slot duration, capacity, and booking window from **Registrar â†’ Appointments â†’ Office Schedule & Closures**. Class suspensions do not close appointment availability; only a confirmed office closure does. The generator does not create slots until a valid schedule is saved.
 
 After deploying this feature, back up the database and apply the additive migration:
 
@@ -205,7 +223,7 @@ On Windows local development, run `php artisan schedule:work` in a dedicated ter
 
 Apply migrations before serving the updated application (`php artisan migrate --force` in a backed-up production deployment). The additive `email_verification_required` column preserves existing account activation workflows. Changing an existing user's email clears verification and requires a signed link sent to the new address before normal account access resumes. Profile corrections, verification, required password changes, and logout remain available. Verification links require the recipient's authenticated session; sign in to the matching account before opening the link.
 
-Admin security settings are enforced on the server through `App\Support\SecuritySettings`. Password minimums are 8–32 characters, symbols are optional, inactivity is 5–1440 minutes, and login attempts are 3–20 per normalized email/IP pair per configured login window. Older password-length settings below 8 are treated as 8. The effective inactivity limit is the shorter of the saved setting and `SESSION_LIFETIME`. Notification polling cannot renew inactivity. Saved settings are read from the database on subsequent requests, including existing sessions; they are not copied into Laravel's configuration cache.
+Admin security settings are enforced on the server through `App\Support\SecuritySettings`. Password minimums are 8â€“32 characters, symbols are optional, inactivity is 5â€“1440 minutes, and login attempts are 3â€“20 per normalized email/IP pair per configured login window. Older password-length settings below 8 are treated as 8. The effective inactivity limit is the shorter of the saved setting and `SESSION_LIFETIME`. Notification polling cannot renew inactivity. Saved settings are read from the database on subsequent requests, including existing sessions; they are not copied into Laravel's configuration cache.
 
 Login keeps its independent IP-wide budget. Password recovery has a shared budget of 20 requests/IP/minute and 5 requests/email/IP/minute; Laravel's existing per-account mail cooldown remains. Applicant setup pages allow 30 requests/IP/minute. Recovery responses remain generic, and no account-wide lockout is introduced by the new limits.
 

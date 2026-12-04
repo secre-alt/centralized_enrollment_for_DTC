@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\AuditLog;
 use App\Models\ClassSchedule;
 use App\Models\CourseSubject;
 use App\Models\Enrollment;
@@ -59,7 +60,7 @@ class EnrollmentAutomaticSectionsTest extends TestCase
         $this->actingAs($student)->post(route('portal.enrollment.store'), $extra + [
             'program_id' => $subjects->first()->program_id, 'year_level' => 1, 'semester' => 1,
             'subject_ids' => $subjects->pluck('id')->all(),
-        ])->assertSessionHasNoErrors()->assertRedirect(route('portal.enrollment.index'));
+        ])->assertSessionHasNoErrors()->assertRedirect();
 
         return Enrollment::where('user_id', $student->id)->latest('id')->firstOrFail();
     }
@@ -93,9 +94,9 @@ class EnrollmentAutomaticSectionsTest extends TestCase
         $occupant = Enrollment::factory()->pending()->create(['program_id' => $subjects->first()->program_id,
             'school_year' => '2026-2027', 'semester' => 1, 'subject_ids' => [$subjects->first()->id]]);
         $occupant->subjectOfferings()->create(['curriculum_subject_id' => $subjects->first()->id, 'class_schedule_id' => $first->first()->id]);
-        $enrollment = $this->submit($this->makeUserWithRole('student'), $subjects, ['is_irregular' => 1]);
+        $enrollment = $this->submit($this->makeUserWithRole('student'), $subjects);
         $this->assertFalse($enrollment->requires_section_assignment);
-        $this->assertTrue($enrollment->is_irregular);
+        $this->assertFalse($enrollment->is_irregular);
         $this->assertSame($second->pluck('id')->all(), $enrollment->subjectOfferings()->orderBy('curriculum_subject_id')->pluck('class_schedule_id')->all());
     }
 
@@ -120,6 +121,215 @@ class EnrollmentAutomaticSectionsTest extends TestCase
             ->assertSee('Assign sections before payment.')
             ->assertDontSee('Registrar review is available after the Cashier verifies the enrollment fee.')
             ->assertSee('form="approve-enrollment-'.$enrollment->id.'"', false);
+    }
+
+    public function test_invalid_group_members_are_skipped_without_changing_regular_status(): void
+    {
+        $subjects = $this->subjects();
+        [, $mismatched] = $this->group($subjects, 'MISMATCH');
+        $mismatched->last()->update(['section_code' => 'ANOTHER SECTION']);
+        [, $irregular] = $this->group($subjects, 'IRREGULAR');
+        $irregular->first()->update(['requires_irregular' => true]);
+        [, $conflicting] = $this->group($subjects, 'CONFLICT');
+        $conflicting->last()->update(['time_start' => '08:30', 'time_end' => '09:30']);
+        [, $valid] = $this->group($subjects, 'BSTM 1B');
+
+        $enrollment = $this->submit($this->makeUserWithRole('student'), $subjects);
+
+        $this->assertFalse($enrollment->is_irregular);
+        $this->assertSame($subjects->pluck('id')->all(), $enrollment->subject_ids);
+        $this->assertSame($valid->pluck('id')->all(), $enrollment->subjectOfferings()->orderBy('curriculum_subject_id')->pluck('class_schedule_id')->all());
+    }
+
+    public function test_regular_manual_mixed_sections_are_rejected_even_with_a_reason(): void
+    {
+        $subjects = $this->subjects();
+        $enrollment = $this->submit($this->makeUserWithRole('student'), $subjects);
+        [, $first] = $this->group($subjects, 'BSTM 1A');
+        [, $second] = $this->group($subjects, 'BSTM 1B');
+        $payload = ['record_sections' => 1, 'section_choices' => [
+            $subjects->first()->id => $first->first()->id,
+            $subjects->last()->id => $second->last()->id,
+        ]];
+        $this->actingAs($this->makeUserWithRole('registrar'))
+            ->post(route('registrar.enrollments.approve', $enrollment), $payload)
+            ->assertSessionHasErrors('section_choices');
+        $this->assertTrue($enrollment->fresh()->requires_section_assignment);
+        $this->assertSame(0, $enrollment->subjectOfferings()->count());
+
+        $reason = 'Reviewed with the student; a complete block is unavailable.';
+        $this->post(route('registrar.enrollments.approve', $enrollment), $payload + ['section_exception_reason' => $reason])
+            ->assertSessionHasErrors('section_choices');
+        $this->assertTrue($enrollment->fresh()->requires_section_assignment);
+        $this->assertFalse($enrollment->fresh()->is_irregular);
+        $this->assertFalse($enrollment->fresh()->is_paid);
+        $this->assertSame('pending', $enrollment->fresh()->status);
+        $this->assertSame(0, $enrollment->subjectOfferings()->count());
+    }
+
+    public function test_regular_subset_is_rejected_and_complete_load_is_snapshotted(): void
+    {
+        $subjects = $this->subjects();
+        $student = $this->makeUserWithRole('student');
+        $this->actingAs($student)->post(route('portal.enrollment.store'), [
+            'program_id' => $subjects->first()->program_id, 'year_level' => 1, 'semester' => 1,
+            'subject_ids' => [$subjects->first()->id],
+        ])->assertSessionHasErrors('subject_ids');
+        $this->assertSame(0, Enrollment::where('user_id', $student->id)->count());
+        $enrollment = $this->submit($student, $subjects);
+        $this->assertSame($subjects->pluck('id')->all(), $enrollment->prescribed_subject_ids);
+    }
+
+    public function test_cohort_links_require_an_earlier_same_program_origin_and_are_preserved_after_assignment(): void
+    {
+        $subjects = $this->subjects();
+        [$origin] = $this->group($subjects);
+        [$next] = $this->group($subjects, 'BSTM 1A', 30, ['semester' => 2]);
+        $admin = $this->makeUserWithRole('admin');
+        $this->actingAs($admin)->patch(route('admin.timetables.section-name', $origin), [
+            'group_code' => $origin->group_code, 'cohort_origin_id' => $next->id,
+        ])->assertSessionHasErrors('cohort_origin_id');
+        $this->patch(route('admin.timetables.section-name', $next), [
+            'group_code' => $next->group_code, 'cohort_origin_id' => $origin->id,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame((int) $origin->id, (int) $next->fresh()->cohort_origin_id);
+        $enrollment = $this->submit($this->makeUserWithRole('student'), $subjects);
+        $this->actingAs($admin)->delete(route('admin.timetables.destroy', $origin))->assertSessionHasErrors('timetable');
+        $this->assertSame((int) $origin->id, (int) $enrollment->fresh()->original_cohort_id);
+    }
+
+    public function test_registrar_block_reassignment_is_atomic_audited_and_preserves_original_cohort(): void
+    {
+        $subjects = $this->subjects();
+        [$origin, $first] = $this->group($subjects);
+        [$target, $second] = $this->group($subjects, 'BSTM 1B');
+        $student = $this->makeUserWithRole('student');
+        $enrollment = $this->submit($student, $subjects);
+        $payload = ['record_sections' => 1, 'target_group_id' => $target->id];
+        $this->post(route('registrar.enrollments.approve', $enrollment), $payload)->assertForbidden();
+        $this->actingAs($this->makeUserWithRole('registrar'))
+            ->post(route('registrar.enrollments.approve', $enrollment), $payload)->assertSessionHasErrors('section_exception_reason');
+        $payload['section_exception_reason'] = 'Reviewed complete-block transfer with student.';
+        $second->last()->update(['time_start' => '08:30', 'time_end' => '09:30']);
+        $this->post(route('registrar.enrollments.approve', $enrollment), $payload)->assertSessionHasErrors();
+        $this->assertSame($first->pluck('id')->all(), $enrollment->subjectOfferings()->orderBy('curriculum_subject_id')->pluck('class_schedule_id')->all());
+        $second->last()->update(['time_start' => '09:00', 'time_end' => '10:00']);
+        $this->post(route('registrar.enrollments.approve', $enrollment), $payload)->assertSessionHasNoErrors();
+        $this->assertFalse($enrollment->fresh()->is_irregular);
+        $this->assertSame((int) $origin->id, (int) $enrollment->fresh()->original_cohort_id);
+        $this->assertSame($second->pluck('id')->all(), $enrollment->subjectOfferings()->orderBy('curriculum_subject_id')->pluck('class_schedule_id')->all());
+        $audit = AuditLog::where('action', 'enrollment.block_reassigned')->latest('id')->firstOrFail();
+        $this->assertSame($payload['section_exception_reason'], $audit->metadata['reason']);
+        $this->assertSame($first->pluck('id', 'course_subject_id')->all(), $audit->metadata['previous_assignments']);
+        $this->assertSame(0, Payment::count());
+        $this->post(route('registrar.enrollments.approve', $enrollment), $payload)->assertSessionHasErrors('target_group_id');
+        $this->assertSame(1, AuditLog::where('action', 'enrollment.block_reassigned')->count());
+        $enrollment->update(['status' => 'approved']);
+        $this->post(route('registrar.enrollments.approve', $enrollment), $payload)->assertSessionHasErrors('enrollment');
+    }
+
+    public function test_continuing_student_waits_for_original_cohort_even_when_another_block_is_open(): void
+    {
+        $subjects = $this->subjects();
+        [$origin] = $this->group($subjects);
+        $student = $this->makeUserWithRole('student');
+        $old = $this->submit($student, $subjects);
+        $old->update(['status' => 'approved']);
+        Setting::set('current_semester', '2nd');
+        $next = collect([CourseSubject::factory()->create(['program_id' => $subjects->first()->program_id, 'year_level' => 1, 'semester' => 2])]);
+        [$other] = $this->group($next, 'BSTM 1B', 30, ['semester' => 2]);
+        $this->actingAs($student)->post(route('portal.enrollment.store'), [
+            'program_id' => $subjects->first()->program_id, 'year_level' => 1, 'semester' => 2,
+            'subject_ids' => $next->pluck('id')->all(),
+        ])->assertSessionHasNoErrors();
+        $current = Enrollment::where('user_id', $student->id)->where('semester', 2)->firstOrFail();
+        $this->assertTrue($current->requires_section_assignment);
+        $this->assertSame((int) $origin->id, (int) $current->original_cohort_id);
+        [$linked, $schedules] = $this->group($next, 'BSTM 1A', 30, ['semester' => 2, 'cohort_origin_id' => $origin->id]);
+        $this->actingAs($this->makeUserWithRole('registrar'))->post(route('registrar.enrollments.approve', $current), ['record_sections' => 1, 'quick_assign' => 1])->assertSessionHasNoErrors();
+        $this->assertSame($schedules->pluck('id')->all(), $current->subjectOfferings()->pluck('class_schedule_id')->all());
+        $this->assertFalse($current->fresh()->is_irregular);
+    }
+
+    public function test_quick_assignment_keeps_a_hold_until_one_complete_group_is_available(): void
+    {
+        $subjects = $this->subjects();
+        $enrollment = $this->submit($this->makeUserWithRole('student'), $subjects);
+        $this->actingAs($this->makeUserWithRole('registrar'))
+            ->post(route('registrar.enrollments.approve', $enrollment), ['record_sections' => 1, 'quick_assign' => 1])
+            ->assertSessionHasErrors('section_choices');
+        $this->assertTrue($enrollment->fresh()->requires_section_assignment);
+        [, $schedules] = $this->group($subjects);
+        $this->post(route('registrar.enrollments.approve', $enrollment), ['record_sections' => 1, 'quick_assign' => 1])
+            ->assertSessionHasNoErrors();
+        $this->assertFalse($enrollment->fresh()->requires_section_assignment);
+        $this->assertSame($schedules->pluck('id')->all(), $enrollment->subjectOfferings()->orderBy('curriculum_subject_id')->pluck('class_schedule_id')->all());
+        $this->assertSame(0, Payment::count());
+    }
+
+    public function test_student_can_replace_a_full_subject_with_a_different_program_subject_before_payment(): void
+    {
+        $subjects = $this->subjects();
+        [, $schedules] = $this->group($subjects, 'BSTM 1A', 1);
+        $occupant = Enrollment::factory()->pending()->create(['program_id' => $subjects->first()->program_id,
+            'school_year' => '2026-2027', 'semester' => 1, 'subject_ids' => [$subjects->first()->id]]);
+        $occupant->subjectOfferings()->create(['curriculum_subject_id' => $subjects->first()->id,
+            'class_schedule_id' => $schedules->first()->id]);
+        $replacement = CourseSubject::factory()->create(['program_id' => $subjects->first()->program_id,
+            'year_level' => 2, 'semester' => 1]);
+        $alternative = ClassSchedule::create(['course_subject_id' => $replacement->id,
+            'hosting_program_id' => $replacement->program_id, 'section_code' => 'BSTM 2A',
+            'school_year' => '2026-2027', 'semester' => 1, 'capacity' => 1, 'is_active' => true,
+            'requires_irregular' => false, 'day_pattern' => 'MWF', 'time_start' => '09:00',
+            'time_end' => '10:00', 'room' => '2T']);
+        $student = $this->makeUserWithRole('student');
+        $response = $this->actingAs($student)->post(route('portal.enrollment.store'), [
+            'program_id' => $subjects->first()->program_id, 'year_level' => 1, 'semester' => 1,
+            'subject_ids' => $subjects->pluck('id')->all(),
+        ]);
+        $enrollment = Enrollment::where('user_id', $student->id)->latest('id')->firstOrFail();
+        $response->assertSessionHasNoErrors()->assertRedirect(route('portal.enrollment.index'));
+        $this->assertTrue($enrollment->requires_section_assignment);
+        $this->get(route('portal.enrollment.choose-subjects', $enrollment))->assertOk()
+            ->assertSee($replacement->subject_code);
+        $choices = [$subjects->first()->id => $alternative->id,
+            $subjects->last()->id => $schedules->last()->id];
+        $this->post(route('portal.enrollment.choose-subjects.save', $enrollment),
+            ['offerings' => $choices, 'confirm_change' => 1])->assertSessionHasErrors('replacements');
+        $this->assertTrue($enrollment->fresh()->requires_section_assignment);
+        $this->assertSame($subjects->pluck('id')->all(), $enrollment->fresh()->subject_ids);
+        $this->assertSame(0, $enrollment->subjectOfferings()->count());
+        $alternative->update(['time_start' => '10:00', 'time_end' => '11:00']);
+        $this->post(route('portal.enrollment.choose-subjects.save', $enrollment),
+            ['offerings' => $choices, 'confirm_change' => 1])->assertSessionHasNoErrors();
+        $this->assertFalse($enrollment->fresh()->requires_section_assignment);
+        $this->assertTrue($enrollment->fresh()->is_irregular);
+        $this->assertSame('pending', $enrollment->fresh()->status);
+        $this->assertFalse($enrollment->fresh()->is_paid);
+        $this->assertEqualsCanonicalizing([$replacement->id, $subjects->last()->id], $enrollment->fresh()->subject_ids);
+        $this->assertSame(2, $enrollment->subjectOfferings()->count());
+        $this->assertSame(0, Payment::count());
+        $this->assertDatabaseHas('audit_logs', ['action' => 'enrollment.unpaid_subjects_revised', 'user_id' => $student->id]);
+        $this->post(route('portal.enrollment.choose-subjects.save', $enrollment),
+            ['offerings' => $choices, 'confirm_change' => 1])->assertNotFound();
+    }
+
+    public function test_unpaid_subject_choice_rejects_full_and_foreign_classes_without_changing_the_hold(): void
+    {
+        $subjects = $this->subjects();
+        [, $schedules] = $this->group($subjects, 'BSTM 1A', 1);
+        $occupant = Enrollment::factory()->pending()->create(['program_id' => $subjects->first()->program_id,
+            'school_year' => '2026-2027', 'semester' => 1, 'subject_ids' => [$subjects->first()->id]]);
+        $occupant->subjectOfferings()->create(['curriculum_subject_id' => $subjects->first()->id,
+            'class_schedule_id' => $schedules->first()->id]);
+        $enrollment = $this->submit($this->makeUserWithRole('student'), $subjects);
+        $choices = $schedules->pluck('id', 'course_subject_id')->all();
+        $this->post(route('portal.enrollment.choose-subjects.save', $enrollment),
+            ['offerings' => $choices, 'confirm_change' => 1])->assertSessionHasErrors();
+        $this->assertTrue($enrollment->fresh()->requires_section_assignment);
+        $this->assertSame(0, $enrollment->subjectOfferings()->count());
+        $this->actingAs($this->makeUserWithRole('student'))
+            ->get(route('portal.enrollment.choose-subjects', $enrollment))->assertForbidden();
     }
 
     public function test_hold_blocks_payment_upload_cash_collection_and_crafted_gcash_verification(): void

@@ -1,0 +1,11 @@
+subject_id,instructor_id,room_id,pattern,minutes,facility,start,end
+1,Fictional - Hannah Mercado,T2,MWF,60,classroom,15:00,16:00
+2,Fictional - Marco Valdez,IS1,TTH,90,classroom,09:30,11:00
+3,Fictional - Hannah Mercado,T2,MWF,60,classroom,16:00,17:00
+4,Fictional - Marco Valdez,IS1,TTH,90,classroom,13:00,14:30
+5,Fictional - Ivan Bautista,T3,MWF,60,classroom,08:00,09:00
+6,Fictional - Marco Valdez,IS1,TTH,90,classroom,14:30,16:00
+7,Fictional - Ivan Bautista,T3,MWF,60,classroom,09:00,10:00
+8,Fictional - Nina Soriano,IS2,TTH,90,classroom,08:00,09:30
+9,Fictional - Ivan Bautista,T3,MWF,60,classroom,10:00,11:00
+10,Fictional - Ivan Bautista,T3,MWF,60,classroom,11:00,12:00

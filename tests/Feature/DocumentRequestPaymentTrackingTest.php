@@ -645,7 +645,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
     {
         $registrar = $this->makeUserWithRole('registrar');
         $alumni = $this->makeUserWithRole('alumni');
-        $request = $this->makeDocumentRequest($alumni);
+        $request = $this->makeDocumentRequest($alumni, ['is_paid' => true, 'payment_status' => 'verified']);
         $url = route('registrar.documents.status', $request);
 
         $this->actingAs($registrar)->post($url, ['status' => 'processing', 'remarks' => 'Started'])->assertRedirect(route('registrar.documents.index'));
@@ -668,7 +668,22 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         $this->assertSame(1, $alumni->userNotifications()->where('title', 'Document Request Update')->count());
     }
 
-    public function test_marking_student_document_ready_notifies_student_and_cashier_with_payment_next_steps(): void
+    public function test_registrar_cannot_start_preparation_before_cashier_verifies_payment(): void
+    {
+        $registrar = $this->makeUserWithRole('registrar');
+        $requester = $this->makeUserWithRole('alumni');
+        $request = $this->makeDocumentRequest($requester);
+
+        $this->actingAs($registrar)->from(route('registrar.documents.index'))
+            ->post(route('registrar.documents.status', $request), ['status' => 'processing'])
+            ->assertRedirect(route('registrar.documents.index'))
+            ->assertSessionHasErrors('payment');
+
+        $this->assertSame('submitted', $request->fresh()->status);
+        $this->assertDatabaseMissing('audit_logs', ['description' => "Document request #{$request->id} status changed from submitted to processing."]);
+    }
+
+    public function test_registrar_cannot_mark_document_ready_before_cashier_verifies_payment(): void
     {
         Mail::fake();
         $registrar = $this->makeUserWithRole('registrar');
@@ -681,22 +696,13 @@ class DocumentRequestPaymentTrackingTest extends TestCase
             'payment_status' => 'pending_verification',
         ]);
 
-        $this->actingAs($registrar)->post(route('registrar.documents.status', $request), [
+        $this->actingAs($registrar)->from(route('registrar.documents.index'))->post(route('registrar.documents.status', $request), [
             'status' => 'ready',
-        ])->assertRedirect(route('registrar.documents.index'))
-            ->assertSessionHas('success');
+        ])->assertRedirect(route('registrar.documents.index'))->assertSessionHasErrors('payment');
 
-        $studentNotice = UserNotification::where('user_id', $student->id)
-            ->where('title', 'Document Request Update')->firstOrFail();
-        $this->assertSame(route('portal.documents.index'), $studentNotice->link);
-        $this->assertStringContainsString('Cashier is still verifying your GCash payment', $studentNotice->message);
-
-        $cashierNotice = UserNotification::where('user_id', $cashier->id)
-            ->where('title', 'Document Ready for Pickup')->firstOrFail();
-        $this->assertSame(route('cashier.document-payments.show', $request), $cashierNotice->link);
-        $this->assertStringContainsString('GCash payment awaiting verification', $cashierNotice->message);
-
-        Mail::assertQueued(\App\Mail\WorkflowUpdate::class, 1);
+        $this->assertSame('processing', $request->fresh()->status);
+        $this->assertSame(0, UserNotification::whereIn('user_id', [$student->id, $cashier->id])->count());
+        Mail::assertNothingQueued();
     }
 
     public function test_historical_pickup_confirmation_is_retired_and_preserves_payment_and_history(): void
