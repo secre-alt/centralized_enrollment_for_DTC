@@ -23,6 +23,7 @@ Booking/enrollment cancellation, rejection after payment, and document release d
 
 ## Reporting rules
 
+- The transaction table groups type and method under Payment. Event dates and times use separate lines in PHT; a secondary verification timestamp appears only when it differs from the event timestamp. References, payer, event, signed amount and processing staff remain visible. CSV/PDF columns are unchanged.
 - The page applies period/type/method changes automatically after a short pause. Selecting Custom Range reveals and focuses the date fields without submitting; subsequent changes apply only when both dates are complete, within the supported bounds and ordered. Rapid changes are combined, duplicate navigation is blocked while submitting, and browser back/forward restores the filter controls. Server validation remains authoritative. Without JavaScript, an Apply filters button remains available.
 - The Applied line and export links describe the currently rendered report. Pending form selections do not change export scope. Export limits are shown beside CSV/PDF actions. Summary cards distinguish collection counts from refund events, and the calculation disclosure explains date attribution and potentially negative net totals. Mobile transactions and exact chart data use readable stacked records; missing-timestamp notices remain visible.
 

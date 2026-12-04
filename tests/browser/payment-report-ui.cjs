@@ -77,6 +77,12 @@ const shell = fs.readFileSync(path.join(directory, 'registrar-slots-add-errors.h
                 assert.ok(await page.locator('.pr-chart-data').evaluate(el => el.open));
                 if (width < 768) assert.ok(await page.locator('.pr-chart-data table').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'Mobile chart data fits');
                 await expect(page.locator('.pr-transactions .dtc-status-badge')).toHaveCount(2);
+                await expect(page.locator('.pr-transactions th[scope="col"]')).toHaveCount(7);
+                await expect(page.locator('.pr-verification')).toHaveCount(1);
+                await expect(page.locator('.pr-verification')).toHaveText('Verified 2026-12-03 09:00:00');
+                await expect(page.locator('.pr-transactions td[data-label="Payment"]').first()).toHaveText('EnrollmentGCash');
+                await expect(page.locator('.pr-transactions td[data-label="Amount"]').last()).toHaveText('-₱750.00');
+                if (width >= 1440) assert.ok(await page.locator('[aria-label="Payment report transactions"]').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'Desktop transactions fit without horizontal scrolling');
                 assert.ok(await page.locator('.pr-transactions .dtc-status-badge').evaluateAll(badges => badges.every(badge => getComputedStyle(badge).whiteSpace === 'nowrap')), 'Event labels stay readable');
             } else await expect(page.locator('.pr-transactions .pr-empty')).toBeVisible();
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'No page overflow');

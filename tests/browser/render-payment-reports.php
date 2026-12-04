@@ -13,7 +13,7 @@ foreach (['populated', 'empty'] as $state) {
     $empty = $state === 'empty';
     $rows = collect();
     if (!$empty) foreach (['collection', 'refund'] as $event) $rows->push((object) [
-        'occurred_at' => '2026-12-04 09:00:00', 'verified_at' => '2026-12-03 09:00:00',
+        'occurred_at' => '2026-12-04 09:00:00', 'verified_at' => $event === 'refund' ? '2026-12-03 09:00:00' : '2026-12-04 09:00:00',
         'reference' => str_repeat('Reference-', 8), 'payer' => 'Alexandra Maria De Los Santos',
         'type' => 'enrollment', 'method' => 'gcash', 'event' => $event,
         'cents' => $event === 'refund' ? 75000 : 50000, 'staff' => 'Recorded Cashier',

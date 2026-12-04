@@ -61,10 +61,26 @@
     <section class="pr-panel" aria-labelledby="pr-transactions-title">
         <div class="pr-section-heading pr-table-heading"><div><h2 id="pr-transactions-title">Transactions</h2><p class="pr-note">Collections and confirmed refund events</p></div><span>{{ number_format($transactions->total()) }} events</span></div>
         <div class="pr-table-scroll" tabindex="0" aria-label="Payment report transactions">
-            <table class="pr-transactions" role="table"><thead><tr><th>Event date (PHT)</th><th>Verification date (PHT)</th><th>Receipt/reference</th><th>Payer</th><th>Type</th><th>Method</th><th>Event</th><th class="pr-amount">Amount</th><th>Processing staff</th></tr></thead><tbody>
+            <table class="pr-transactions" role="table"><thead><tr><th scope="col">Event date (PHT)</th><th scope="col">Receipt/reference</th><th scope="col">Payer</th><th scope="col">Payment</th><th scope="col">Event</th><th scope="col" class="pr-amount">Amount</th><th scope="col">Processing staff</th></tr></thead><tbody>
             @forelse($transactions as $row)
-                <tr><td data-label="Event date (PHT)"><span>{{ Money::date($row->occurred_at) }}</span></td><td data-label="Verification date (PHT)"><span>{{ Money::date($row->verified_at) }}</span></td><td data-label="Receipt/reference"><span>{{ $row->reference ?: '—' }}</span></td><td data-label="Payer"><span>{{ $row->payer }}</span></td><td data-label="Type"><span>{{ ucfirst($row->type) }}</span></td><td data-label="Method"><span>{{ $row->method === 'cash' ? 'Cash' : ($row->method === 'gcash' ? 'GCash' : $row->method) }}</span></td><td data-label="Event"><span class="dtc-status-badge {{ $row->event === 'refund' ? 'is-warning' : 'is-success' }}"><span class="dtc-status-dot" aria-hidden="true"></span>{{ ucfirst($row->event) }}</span></td><td class="pr-amount" data-label="Amount"><span>{{ Money::money(($row->event === 'refund' ? -1 : 1) * (int) $row->cents) }}</span></td><td data-label="Processing staff"><span>{{ $row->staff ?: '—' }}</span></td></tr>
-            @empty<tr><td colspan="9" class="pr-empty">No transactions match these filters. Choose another period or reset the filters.</td></tr>@endforelse
+                @php
+                    $eventDate = Money::date($row->occurred_at);
+                    $verifiedDate = Money::date($row->verified_at);
+                @endphp
+                <tr>
+                    <td data-label="Event date (PHT)"><span class="pr-cell-stack">
+                        <span>{{ substr($eventDate, 0, 10) }}</span>
+                        @if($row->occurred_at)<span class="pr-cell-secondary">{{ substr($eventDate, 11) }}</span>@endif
+                        @if($verifiedDate !== $eventDate)<span class="pr-cell-secondary pr-verification">Verified {{ $verifiedDate }}</span>@endif
+                    </span></td>
+                    <td data-label="Receipt/reference"><span>{{ $row->reference ?: '—' }}</span></td>
+                    <td data-label="Payer"><span>{{ $row->payer }}</span></td>
+                    <td data-label="Payment"><span class="pr-cell-stack"><span>{{ ucfirst($row->type) }}</span><span class="pr-cell-secondary">{{ $row->method === 'cash' ? 'Cash' : ($row->method === 'gcash' ? 'GCash' : $row->method) }}</span></span></td>
+                    <td data-label="Event"><span class="dtc-status-badge {{ $row->event === 'refund' ? 'is-warning' : 'is-success' }}"><span class="dtc-status-dot" aria-hidden="true"></span>{{ ucfirst($row->event) }}</span></td>
+                    <td class="pr-amount" data-label="Amount"><span>{{ Money::money(($row->event === 'refund' ? -1 : 1) * (int) $row->cents) }}</span></td>
+                    <td data-label="Processing staff"><span>{{ $row->staff ?: '—' }}</span></td>
+                </tr>
+            @empty<tr><td colspan="7" class="pr-empty">No transactions match these filters. Choose another period or reset the filters.</td></tr>@endforelse
             </tbody></table>
         </div>
         @if($transactions->hasPages())<div class="pr-pagination">{{ $transactions->links() }}</div>@endif
