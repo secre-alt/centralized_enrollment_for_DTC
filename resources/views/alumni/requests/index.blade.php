@@ -4,7 +4,7 @@
 @section('title', 'My Document Requests')
 
 @section('content_header')
-    <div class="dr dr-head">
+    <div class="dr dr-head dtc-page-header dtc-record-header">
         <div>
             <h1>My document requests</h1>
             <p>Track status, payment and pickup.</p>
@@ -33,7 +33,7 @@
 @push('css')<link rel="stylesheet" href="{{ asset('css/dtc-filters.css') }}">@endpush
 @push('js')<script src="{{ asset('js/dtc-filters.js') }}"></script>@endpush
 @section('content')
-<div class="dr dr-index dr-alumni-history dr-document-history" id="request-history">
+<div class="dr dr-index dr-alumni-history dr-document-history dtc-record-history" id="request-history">
     <p class="dr-history-intro">Collect ready documents at the Registrar with a valid ID. No appointment is required; uncollected documents remain available.</p>
 
 
@@ -78,6 +78,7 @@
     </div></div>
 </form>
 
+    <p class="dtc-record-count">{{ $items->count() }} matching {{ \Illuminate\Support\Str::plural('request', $items->count()) }}</p>
     @if ($items->isEmpty())
         <div class="dr-empty">
             <h2>{{ request()->anyFilled(['search', 'document_type', 'date_from', 'date_to']) ? 'No requests match your filters' : 'No requests yet' }}</h2>
@@ -119,9 +120,9 @@
                             <p class="dr-req-meta">{{ $copiesTx }}, &#8369;{{ number_format($req->fee, 2) }}, requested {{ $req->created_at->timezone('Asia/Manila')->format('M j, Y g:i A') }}@if ($bundlePayment) · Appointment combined total &#8369;{{ number_format($bundlePayment->amount, 2) }}@endif</p>
                         </div>
                         @if ($cancelled)
-                            <span class="dtc-status-badge is-neutral">Cancelled</span>
+                            <x-dtc.status-badge status="Cancelled" variant="danger" />
                         @else
-                            <span class="dtc-status-badge is-{{ $badgeTone[$req->status] ?? 'neutral' }}">{{ $badgeText[$req->status] ?? 'Submitted' }}</span>
+                            <x-dtc.status-badge :status="$badgeText[$req->status] ?? 'Submitted'" :variant="$badgeTone[$req->status] ?? 'neutral'" />
                         @endif
                     </div>
 
@@ -237,9 +238,11 @@
 @endsection
 
 @section('css')
+
     <link rel="stylesheet" href="{{ asset('css/document-request-flow.css') }}">
     <link rel="stylesheet" href="{{ asset('css/pickup-picker.css') }}">
     <link rel="stylesheet" href="{{ asset('css/alumni-request-history.css') }}?v={{ filemtime(public_path('css/alumni-request-history.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/record-lists.css') }}">
 @endsection
 
 @section('js')

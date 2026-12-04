@@ -28,6 +28,10 @@ Poppins and Lucide load remotely in the public shell; Bootstrap CSS also loads f
 
 ## Adoption status and architecture limits
 
+Document and consultation lists share `public/css/record-lists.css`, loaded after their workflow styles. Reuse `dtc-record-header` with `dtc-page-header`, `dtc-record-tabs` for staff status links, `dtc-record-results` for result counts, and `dtc-record-history` for requester cards. Headings, 44px actions, status badges, 16/24px spacing and card borders follow the same pattern. Staff document and appointment tables use record cards below 1280px. Document payment/collection information and appointment scheduling actions retain their existing workflow behavior; no new filtering or sorting capability is implied.
+
+The `render-record-lists.php` fixture renders the four current Blade lists with in-memory records. `record-list-consistency.cjs` places them in an archived portal shell with current assets, checking mobile/tablet/desktop in both themes, headers, staff tabs, shared badges, overflow and final-action footer clearance. Contact settings are excluded to avoid database access. This is layout evidence, not authenticated Student/Alumni/Registrar/Admin acceptance.
+
 Action labels describe the next step: use an ellipsis when opening a reason panel, “Review rejection” before a final confirmation, and “Reject” only on that confirmation. Use “Record cash payment” for recording received cash and “Promote to alumni” for the promotion action. Place Cancel before the primary action; preserve meaningful alternatives such as Keep appointment. Cropping prepares a photo rather than saving the profile; explain the remaining save step and give icon-only rotation buttons accessible names.
 
 Modal action groups use equal-width columns in the shared theme, including direct buttons and buttons wrapped in forms. Actions have a 44px minimum height, consistent padding/type, and matching heights when labels wrap. Below 360px they stack at full width. Keep action labels concise (Confirm, Reject, Cancel, Save); explain the consequence in the dialog body. The shared confirmation component continues to own its separate equal-column layout.

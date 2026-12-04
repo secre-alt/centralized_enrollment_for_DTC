@@ -1,0 +1,52 @@
+/* Shared document and consultation list presentation. */
+.dtc-record-header { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.dtc-record-header :is(h1,h4) { margin:0; color:var(--dtc-text); font-size:28px; line-height:1.3; }
+.dtc-record-header p { margin:4px 0 0; color:var(--dtc-text-secondary); font-size:13px; line-height:1.6; }
+.dtc-record-header :is(.btn,.dr-btn) { min-height:44px; }
+.registrar-workspace:is(.rg-documents,.rg-appointments) .dtc-record-tabs { display:flex; flex-wrap:nowrap; gap:8px; overflow-x:auto; margin:0 0 16px; padding:0; border-bottom:1px solid var(--dtc-border); }
+.registrar-workspace:is(.rg-documents,.rg-appointments) .dtc-record-tabs > a { display:inline-flex; flex:0 0 auto; align-items:center; gap:8px; min-height:44px; height:auto; padding:10px 14px !important; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:var(--dtc-text-secondary); font-size:13px; text-decoration:none; white-space:nowrap; }
+.registrar-workspace .dtc-record-tabs > a[aria-current="page"] { background:transparent; border-bottom-color:var(--dtc-on-primary-soft); color:var(--dtc-on-primary-soft); }
+.registrar-workspace .dtc-record-tabs > a > :is(b,span) { display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:var(--dtc-surface-soft); color:var(--dtc-text-secondary); font-size:11px; font-weight:600; opacity:1; }
+.registrar-workspace .dtc-record-tabs > a[aria-current="page"] > :is(b,span) { background:var(--dtc-primary-soft); color:var(--dtc-on-primary-soft); }
+.registrar-workspace .dtc-record-tabs > a:focus-visible { outline:2px solid var(--dtc-on-primary-soft); outline-offset:-3px; }
+.dtc-record-results { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding:12px 16px; color:var(--dtc-text-secondary); font-size:13px; }
+.rg-documents .dq-tools { margin:0; display:block; }
+.rg-documents .dq-search { max-width:none; flex:1; min-width:0; }
+.dtc-record-header .dq-subtitle { display:block; }
+.rg-documents .card > .card-body > .table-responsive { padding:16px; }
+.rg-documents .dq-table thead th { padding:12px; background:var(--dtc-surface-soft); color:var(--dtc-text-secondary); font-size:12px; }
+.rg-documents .dq-table tbody td { padding:16px 12px; }
+@media(min-width:1280px) {
+    .rg-documents .dq-table { width:100%; table-layout:fixed; }
+    .rg-documents .dq-table :is(th,td):nth-child(1) { width:26%; }
+    .rg-documents .dq-table :is(th,td):nth-child(2) { width:22%; }
+    .rg-documents .dq-table :is(th,td):nth-child(3) { width:14%; }
+    .rg-documents .dq-table :is(th,td):nth-child(4) { width:12%; }
+    .rg-documents .dq-table :is(th,td):nth-child(6) { width:12%; }
+    .rg-documents .dq-table :is(th,td):nth-child(7) { width:14%; }
+    .rg-documents .dq-table tbody td { height:96px; }
+}
+.rg-documents .card > .card-footer { padding:16px; }
+.dtc-record-history :is(.dr-list,.dtc-advising-history) { display:grid; gap:16px; }
+.dtc-record-history :is(.dr-req,.dtc-advising-appointment) { margin:0 !important; border:1px solid var(--dtc-border); border-radius:12px; background:var(--dtc-surface); box-shadow:none; }
+.dtc-record-history .dr-req { padding:24px; }
+.dtc-record-history .dtc-advising-appointment .card-body { grid-template-columns:minmax(0,1fr); padding:24px; gap:16px; }
+.dtc-record-history :is(.dr-req-top,.dtc-advising-appointment-heading) { display:flex; flex-direction:row; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; }
+.dtc-record-history :is(.dr-req-name,.dtc-advising-appointment-heading h2) { margin:0; font-size:16px; line-height:1.5; }
+.dtc-record-history .dtc-status-badge { flex:0 0 auto; font-size:12px; white-space:nowrap; }
+.dtc-record-history .dr-request-panel { background:transparent; border:0; padding:0; }
+.dtc-record-history .dtc-advising-appointment-actions { padding-top:16px; border-top:1px solid var(--dtc-border); justify-content:flex-end; }
+.dtc-record-history :is(.dr-pay,.dtc-advising-appointment-actions) .dr-btn { min-height:44px; }
+.dtc-record-history .dtc-advising-history-count { margin:0; color:var(--dtc-text-secondary); font-size:13px; font-weight:400; }
+.dtc-record-history > .dtc-record-count { margin:0 0 16px; color:var(--dtc-text-secondary); font-size:13px; }
+@media(max-width:1279.98px) {
+    .rg-documents .card > .card-body > .table-responsive { overflow:visible; padding:0; }
+    .rg-documents .dq-table tbody { display:grid; gap:16px; padding:16px; }
+    .rg-documents .dq-table tbody tr.dq-row { border:1px solid var(--dtc-border); border-radius:12px; background:var(--dtc-surface); }
+    .rg-documents .dq-table tbody tr.dq-row:last-child { border-bottom:1px solid var(--dtc-border); }
+}
+@media(max-width:575.98px) {
+    .dtc-record-header :is(h1,h4) { font-size:24px; }
+    .dtc-record-history .dr-req,.dtc-record-history .dtc-advising-appointment .card-body { padding:16px; }
+    .dtc-record-history .dtc-advising-appointment-actions > * { flex:1 1 140px; }
+}

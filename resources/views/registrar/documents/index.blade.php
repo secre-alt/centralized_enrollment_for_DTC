@@ -4,11 +4,13 @@
 @section('title', 'Document Requests')
 
 @section('content_header')
-    <div>
-        <h4 class="mb-0 font-weight-bold u-text">Document Requests</h4>
+    <div class="dtc-page-header dtc-record-header">
+        <div>
+        <h4 class="mb-0 font-weight-bold u-text">Document requests</h4>
         <p class="mb-0 u-text-secondary-sm dq-subtitle">
             Assess requirements and saved fees, prepare documents, then record collection. Cashier verifies payments separately.
         </p>
+        </div>
     </div>
 @endsection
 
@@ -82,7 +84,7 @@
     }
     .dq-update:hover { background: var(--dtc-primary) !important; color: #fff !important; }
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 1279.98px) {
         .dq-subtitle { display: none; }
         .dq-search { max-width: none; flex-basis: 100%; }
         .dq-tools { gap: 10px; }
@@ -110,7 +112,7 @@
         .dq-table tbody tr.dq-none, .dq-table tbody tr.dq-none td { display: block; width: 100%; }
         .dq-mobile-pay { display: flex !important; }
     }
-    @media (min-width: 768px) { .dq-mobile-pay { display: none !important; } }
+    @media (min-width: 1280px) { .dq-mobile-pay { display: none !important; } }
 </style>
 
 @if ($errors->any())
@@ -165,7 +167,7 @@
     </div>
 </form>
 <div class="dq-tools">
-    <nav class="dq-chips" aria-label="Filter by status">
+    <nav class="dq-chips dtc-record-tabs" aria-label="Document request status">
         @foreach (['all' => 'All', 'submitted' => 'Submitted', 'processing' => 'Processing', 'ready' => 'Ready', 'released' => 'Released'] as $key => $label)
             <a class="dq-chip {{ $status === $key ? 'is-active' : '' }}" aria-current="{{ $status === $key ? 'page' : 'false' }}" href="{{ route('registrar.documents.index', array_merge(request()->only(['search', 'per_page', 'document_type', 'payment_status', 'pickup_from', 'pickup_to']), ['status' => $key])) }}">{{ $label }} <b>{{ $key === 'all' ? $allCount : ($statusCounts[$key] ?? 0) }}</b></a>
         @endforeach
@@ -173,9 +175,8 @@
 </div>
 
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span class="font-weight-bold u-text">All Document Requests</span>
-        <span class="u-text-secondary-sm" id="dqCount" data-total="{{ $requests->total() }}">{{ $requests->total() }} total</span>
+    <div class="dtc-record-results">
+        <span id="dqCount" data-total="{{ $requests->total() }}">{{ $requests->total() }} matching {{ \Illuminate\Support\Str::plural('request', $requests->total()) }}</span>
     </div>
 
     <div class="card-body p-0">
@@ -183,13 +184,13 @@
 <table id="registrar-table-1" class="table dq-table">
                 <thead>
                     <tr>
-                        <th>Requester</th>
-                        <th>Document</th>
-                        <th>Fee &amp; payment</th>
-                        <th>Status</th>
-                        <th class="d-none">Historical appointment</th>
-                        <th>Requested</th>
-                        <th></th>
+                        <th scope="col">Requester</th>
+                        <th scope="col">Document</th>
+                        <th scope="col">Fee &amp; payment</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="d-none">Historical appointment</th>
+                        <th scope="col">Requested</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -334,3 +335,5 @@
     <script src="{{ asset('js/document-release.js') }}" defer></script>
     <script src="{{ asset('js/document-assessment.js') }}" defer></script>
 @endsection
+
+@push('css')<link rel="stylesheet" href="{{ asset('css/record-lists.css') }}">@endpush

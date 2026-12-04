@@ -4,7 +4,7 @@
 @section('title', request()->query('section') === 'appointments' ? 'My Appointments' : 'Book an Appointment')
 
 @section('content_header')
-    <div class="dr dr-head dtc-booking-header dtc-advising-header @if(request()->query('section') === 'appointments') dtc-advising-header--history @endif">
+    <div class="dr dr-head dtc-page-header dtc-record-header dtc-booking-header dtc-advising-header @if(request()->query('section') === 'appointments') dtc-advising-header--history @endif">
         <div>
             @if(request()->query('section') === 'appointments')
                 <h1>My appointments</h1>
@@ -22,7 +22,7 @@
 @endsection
 
 @section('content')
-<div class="dr dr-create dtc-booking-page dtc-advising-page @if(request()->query('section') === 'appointments') dtc-advising-page--history @endif">
+<div class="dr dr-create dtc-record-history dtc-booking-page dtc-advising-page @if(request()->query('section') === 'appointments') dtc-advising-page--history @endif">
     @if(request()->query('section') !== 'appointments')
         @if(session('success'))
             <div class="dr-alert dr-alert--ok" role="status"><i data-lucide="circle-check" aria-hidden="true"></i>{{ session('success') }}</div>
@@ -141,14 +141,14 @@
             @if(session('success'))<div class="dr-alert dr-alert--ok" role="status"><i data-lucide="circle-check" aria-hidden="true"></i>{{ session('success') }}</div>@endif
             @if(session('error'))<div class="dr-alert dr-alert--error" role="alert">{{ session('error') }}</div>@endif
             @if($errors->any())<div class="dr-alert dr-alert--error" role="alert">{{ $errors->first() }}</div>@endif
-            @if($appointments->isNotEmpty())<p class="dtc-advising-history-count">{{ $appointments->count() }} {{ $appointments->count() === 1 ? 'consultation' : 'consultations' }}</p>@endif
+            <p class="dtc-advising-history-count dtc-record-count">{{ $appointments->count() }} matching {{ \Illuminate\Support\Str::plural('appointment', $appointments->count()) }}</p>
             @forelse($appointments as $appointment)
                 <article class="card dtc-advising-appointment">
                     <div class="card-body">
                         <div class="dtc-advising-appointment-main">
                             <div class="dtc-advising-appointment-heading">
                                 <h2>{{ $appointment->service?->name ?? 'Historical appointment' }}</h2>
-                                <span class="dtc-advising-status dtc-advising-status--{{ str_replace('_', '-', $appointment->status) }}">{{ ucfirst(str_replace('_', ' ', $appointment->status)) }}</span>
+                                <x-dtc.status-badge :status="$appointment->status" />
                             </div>
                             @if($appointment->slot)
                                 <p class="dtc-advising-when"><i data-lucide="calendar-clock" aria-hidden="true"></i><time datetime="{{ $appointment->slot->date }}T{{ $appointment->slot->start_time }}">{{ \Carbon\Carbon::parse($appointment->slot->date)->format('D, M j, Y') }} <span aria-hidden="true">at</span> {{ \Carbon\Carbon::parse($appointment->slot->start_time)->format('g:i A') }}–{{ \Carbon\Carbon::parse($appointment->slot->end_time)->format('g:i A') }}</time></p>
@@ -156,13 +156,13 @@
                                 <p class="dtc-advising-when">Schedule unavailable</p>
                             @endif
                             <p class="dtc-advising-reference">Reference <span>{{ $appointment->reference_number ?? 'Historical record' }}</span></p>
-                            <a class="dr-btn dr-btn--sm" href="{{ route('portal.appointments.pdf', $appointment) }}">Download booking PDF</a>
                             @if($appointment->purpose)<p class="dtc-advising-purpose"><strong>Purpose</strong> {{ $appointment->purpose }}</p>@endif
                             @if($appointment->rejection_reason)<p class="dtc-advising-reason"><strong>Rejection reason</strong> {{ $appointment->rejection_reason }}</p>@endif
                             @if($appointment->cancellation_reason)<p class="dtc-advising-reason"><strong>Cancellation reason</strong> {{ $appointment->cancellation_reason }}</p>@endif
                         </div>
-                        @if($appointment->appointment_service_id && in_array($appointment->status, ['pending', 'confirmed'], true) && $appointment->slot && !$appointment->scheduleHasPassed())
                             <div class="dtc-advising-appointment-actions">
+                                <a class="dr-btn dr-btn--ghost dr-btn--sm" href="{{ route('portal.appointments.pdf', $appointment) }}">Download booking PDF</a>
+                        @if($appointment->appointment_service_id && in_array($appointment->status, ['pending', 'confirmed'], true) && $appointment->slot && !$appointment->scheduleHasPassed())
                                 @if($appointment->slot && !$appointment->scheduleHasPassed())
                                     <a class="dr-btn dr-btn--ghost dr-btn--sm" href="{{ route('portal.appointments.edit', $appointment) }}">Reschedule</a>
                                 @endif
@@ -171,8 +171,8 @@
                                     @include('partials.appointment-command', ['lifecycleAppointment' => $appointment])
                                     <button type="button" class="dr-btn dr-btn--danger dr-btn--sm" data-dtc-confirm data-dtc-confirm-title="Cancel appointment?" data-dtc-confirm-message="Your appointment will be cancelled and its slot released." data-dtc-confirm-ok="Cancel appointment" data-dtc-confirm-cancel="Keep appointment" data-dtc-confirm-tone="danger" data-dtc-confirm-form="#advising-cancel-{{ $appointment->id }}" id="advising-cancel-button-{{ $appointment->id }}">Cancel appointment</button>
                                 </form>
-                            </div>
                         @endif
+                            </div>
                     </div>
                 </article>
             @empty
@@ -184,10 +184,12 @@
 @endsection
 
 @section('css')
+
     <link rel="stylesheet" href="{{ asset('css/document-request-flow.css') }}">
     <link rel="stylesheet" href="{{ asset('css/pickup-picker.css') }}?v={{ filemtime(public_path('css/pickup-picker.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/booking-create.css') }}">
     <link rel="stylesheet" href="{{ asset('css/advising-appointments.css') }}?v={{ filemtime(public_path('css/advising-appointments.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/record-lists.css') }}">
 @endsection
 
 @section('js')

@@ -18,7 +18,7 @@ const inline = view.match(/<style>([\s\S]*?)<\/style>/)[1];
         for (const width of [320, 390, 767, 1280]) {
             const page = await browser.newPage({ viewport: { width, height: 900 } });
             await page.route('**/*', route => route.abort());
-            await page.setContent('<!doctype html><meta charset="utf-8"><style>' + css + '</style><style>' + inline + '</style><body class="dtc-dark"><main class="registrar-workspace rg-documents" style="padding:16px"><div class="table-responsive">' + table + '</div></main></body>');
+            await page.setContent('<!doctype html><meta charset="utf-8"><style>' + css + '</style><style>' + inline + '</style><style>' + fs.readFileSync(path.join(root, 'public/css/record-lists.css'), 'utf8') + '</style><body class="dtc-dark"><main class="registrar-workspace rg-documents" style="padding:16px"><div class="table-responsive">' + table + '</div></main></body>');
             await page.evaluate(() => {
                 const row = document.querySelector('.dq-row');
                 row.querySelector('.dq-name').textContent = 'John Mark Abis';

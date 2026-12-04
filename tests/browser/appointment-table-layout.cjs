@@ -29,6 +29,8 @@ const header = fs.readFileSync(path.join(directory, 'appointment-table-header.ht
                 document.querySelector('.content-header > .container-fluid').innerHTML = header;
                 document.querySelector('.content > .container-fluid').innerHTML = content;
                 document.querySelector('link[href*="registrar-slots.css"]').href = 'http://localhost/css/registrar-appointments-polish.css';
+                const shared = document.createElement('link');
+                shared.rel = 'stylesheet'; shared.href = 'http://localhost/css/record-lists.css'; document.head.append(shared);
                 document.body.classList.toggle('dtc-dark', dark);
                 document.body.classList.remove('sidebar-open');
                 document.body.classList.toggle('sidebar-collapse', width < 992);

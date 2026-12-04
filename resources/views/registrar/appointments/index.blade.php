@@ -4,7 +4,7 @@
 @section('title', 'Appointment Requests')
 
 @section('content_header')
-    <div class="rg-appointment-page-heading">
+    <div class="rg-appointment-page-heading dtc-page-header dtc-record-header">
         <div>
             <h4 class="mb-0 font-weight-bold u-text">Registrar service appointments</h4>
             <p class="mb-0 u-text-secondary-sm">Manage in-person consultation requests and lifecycle.</p>
@@ -98,7 +98,7 @@
     @endif
 </form>
 {{-- Status Filter Tabs --}}
-        <nav class="rg-appointment-tabs" aria-label="Appointment status">
+        <nav class="rg-appointment-tabs dtc-record-tabs" aria-label="Appointment status">
             @foreach([
                 ['key' => 'pending',   'label' => 'Pending'],
                 ['key' => 'confirmed', 'label' => 'Confirmed'],
@@ -124,7 +124,7 @@
             @endforeach
         </nav>
 <div class="card rg-appointment-queue">
-    <div class="rg-appointment-results-toolbar">
+    <div class="rg-appointment-results-toolbar dtc-record-results">
         <p>{{ $appointments->total() }} matching {{ \Illuminate\Support\Str::plural('appointment', $appointments->total()) }}</p>
         <div class="rg-appointment-sort">
             <label for="appointment-sort">Sort by</label>
@@ -335,3 +335,5 @@
 }
 </style>
 @endsection
+
+@push('css')<link rel="stylesheet" href="{{ asset('css/record-lists.css') }}">@endpush
