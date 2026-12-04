@@ -40,7 +40,9 @@ class AppointmentController extends Controller
         $appointments = Appointment::with(['slot', 'service'])->where('user_id', Auth::id())->whereNotNull('appointment_service_id')->latest()->get();
         $services = AppointmentService::where('is_active', true)->orderBy('sort_order')->orderBy('name')->get()
             ->filter(fn ($service) => collect($service->eligible_roles)->intersect(Auth::user()->getRoleNames())->isNotEmpty())->values();
-        $slots = AppointmentSlot::where('date', '>=', today())->orderBy('date')->orderBy('start_time')->get()
+        $slots = AppointmentSlot::where('date', '>=', today())
+            ->whereDoesntHave('appointments', fn ($bookings) => $bookings->where('user_id', Auth::id())->occupyingCapacity())
+            ->orderBy('date')->orderBy('start_time')->get()
             ->filter(fn ($slot) => $slot->isAvailable() && ! app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time)
                 && ($slot->date !== today()->toDateString() || $slot->start_time > now()->format('H:i:s')))->values();
         return view('student.appointments.advising', compact('appointments', 'services', 'slots'));
@@ -110,7 +112,9 @@ class AppointmentController extends Controller
         abort_if($appointment->user_id !== Auth::id(), 403);
         abort_unless($appointment->appointment_service_id, 410, 'Historical document appointments are read-only. Manage the request in Document Requests.');
         abort_unless($appointment->slot && in_array($appointment->status, ['pending', 'confirmed'], true) && ! $appointment->scheduleHasPassed(), 422, 'This appointment can no longer be rescheduled.');
-        $slots = AppointmentSlot::where('date', '>=', today())->orderBy('date')->orderBy('start_time')->get()
+        $slots = AppointmentSlot::where('date', '>=', today())
+            ->whereDoesntHave('appointments', fn ($bookings) => $bookings->where('user_id', Auth::id())->whereKeyNot($appointment->id)->occupyingCapacity())
+            ->orderBy('date')->orderBy('start_time')->get()
             ->filter(fn ($slot) => $slot->id === $appointment->appointment_slot_id || ($slot->isAvailable()
                 && ! app(AppointmentScheduleService::class)->isClosed($slot->date, $slot->start_time, $slot->end_time)
                 && ($slot->date !== today()->toDateString() || $slot->start_time > now()->format('H:i:s'))))->values();

@@ -13,6 +13,7 @@ foreach ([
     ['Julius Jess Tanutanu Estose', 'julius.jess@example.test', 'Submission of Original Requirements', 'Submission of enrollment requirements', 'confirmed', 3],
     ['Alexandra Maria De Los Santos', str_repeat('long.email.', 7).'@example.test', 'General Registrar Consultation / Advising', str_repeat('Long purpose ', 20), 'pending', 4],
     ['Jamie Reyes', 'jamie@example.test', 'General Registrar Consultation / Advising', 'Academic records', 'checked_in', 0],
+    ['Pat Cruz', 'pat@example.test', 'General Registrar Consultation / Advising', 'Pending review', 'pending', -1],
 ] as $index => [$name, $email, $service, $purpose, $status, $days]) {
     $appointment = new App\Models\Appointment([
         'appointment_service_id' => 1, 'purpose' => $purpose, 'status' => $status,
@@ -37,9 +38,9 @@ $data = [
     'errors' => new Illuminate\Support\ViewErrorBag,
 ];
 $rendered = Illuminate\Support\Facades\Blade::render($content[1], $data);
-if (substr_count($rendered, 'class="u-actions-gap u-gap-8 rg-booking-actions"') !== 5) {
-    throw new RuntimeException('Expected five appointment rows from the current template.');
+if (substr_count($rendered, 'class="u-actions-gap u-gap-8 rg-booking-actions"') !== 6) {
+    throw new RuntimeException('Expected six appointment rows from the current template.');
 }
 file_put_contents(storage_path('framework/testing/appointment-table-content.html'), $rendered);
 file_put_contents(storage_path('framework/testing/appointment-table-header.html'), Illuminate\Support\Facades\Blade::render($header[1], $data));
-echo "Rendered five in-memory appointments from current Blade.\n";
+echo "Rendered six in-memory appointments from current Blade.\n";

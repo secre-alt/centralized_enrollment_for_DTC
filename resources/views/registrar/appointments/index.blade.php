@@ -67,7 +67,6 @@
         </button>
         <button type="submit" class="sr-only">Search appointments</button>
     </div>
-    <p id="appointment-search-help" class="rg-appointment-search-help">Search name, email, reference, service or purpose.</p>
     <div class="collapse {{ $filtersOpen ? 'show' : '' }}" id="appointmentFilters">
         <div class="dtc-fl-panel">
             <div class="dtc-fl-field"><label for="appointment-from">Appointment from</label><input id="appointment-from" class="form-control" type="date" name="from" value="{{ request('from') }}"></div>
@@ -84,6 +83,7 @@
     </div>
     @if($errors->any())<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
     <nav class="rg-appointment-date-shortcuts" aria-label="Appointment date shortcuts">
+        <p id="appointment-search-help" class="rg-appointment-search-help">Search name, email, reference, service or purpose.</p>
         @foreach(['Today' => [today('Asia/Manila'), today('Asia/Manila')], 'Tomorrow' => [today('Asia/Manila')->addDay(), today('Asia/Manila')->addDay()], 'This week' => [today('Asia/Manila')->startOfWeek(), today('Asia/Manila')->endOfWeek()]] as $label => [$start, $end])
             <a href="{{ route('registrar.appointments.index', array_merge($filterQuery, ['kind' => $kind, 'status' => $status, 'from' => $start->toDateString(), 'to' => $end->toDateString()])) }}">{{ $label }}</a>
         @endforeach
@@ -149,6 +149,7 @@
                 </thead>
                 <tbody>
                     @forelse ($appointments as $appointment)
+                    @php $confirmationTimePassed = $appointment->slot->hasStarted(); @endphp
                     <tr>
                         <td data-reg-label="Student">
                             <div class="u-flex-center-gap-10 rg-appointment-student">
@@ -186,12 +187,12 @@
                         </td>
                         <td data-reg-label="Actions">
                             <div class="u-actions-gap u-gap-8 rg-booking-actions">
-                                    <button type="button" class="btn btn-sm btn-outline-secondary rg-booking-details" data-toggle="modal" data-target="#appointmentDetailsModal{{ $appointment->id }}" aria-label="Details for {{ $appointment->user->name }}'s appointment">Details</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rg-booking-details" data-toggle="modal" data-target="#appointmentDetailsModal{{ $appointment->id }}" aria-label="Details for {{ $appointment->user->name }}'s appointment" title="View appointment details"><i data-lucide="eye" aria-hidden="true"></i><span class="sr-only">Details</span></button>
 
-                                    @if($appointment->status === 'pending')
+                                    @if($appointment->status === 'pending' && !$confirmationTimePassed)
                                         <form method="POST" action="{{ route('registrar.appointments.confirm', $appointment) }}">
                                             @csrf @include('partials.appointment-command', ['lifecycleAppointment' => $appointment])
-                                            <button class="btn btn-sm btn-primary rg-booking-confirm" type="submit"
+                                            <button class="btn btn-sm btn-primary rg-booking-confirm rg-booking-next" type="submit"
                                                 data-dtc-confirm
                                                 data-dtc-confirm-title="Confirm appointment?"
                                                 data-dtc-confirm-message="The consultation appointment for {subject} will be confirmed."
@@ -199,17 +200,19 @@
                                                 data-dtc-confirm-ok="Confirm"
                                                 data-dtc-confirm-tone="neutral">Confirm</button>
                                         </form>
+                                    @elseif($appointment->status === 'pending')
+                                        <span class="u-text-xs-secondary">Time passed</span>
                                     @elseif($appointment->status === 'confirmed')
                                         @if($appointment->slot->date === today()->toDateString())
                                         <form method="POST" action="{{ route('registrar.appointments.check-in', $appointment) }}">
                                             @csrf @include('partials.appointment-command', ['lifecycleAppointment' => $appointment])
-                                            <button class="btn btn-sm btn-outline-primary" type="submit">Check in</button>
+                                            <button class="btn btn-sm btn-primary rg-booking-next" type="submit">Check in</button>
                                         </form>
                                         @endif
                                     @elseif($appointment->status === 'checked_in')
                                         <form method="POST" action="{{ route('registrar.appointments.complete', $appointment) }}">
                                             @csrf @include('partials.appointment-command', ['lifecycleAppointment' => $appointment])
-                                            <button class="btn btn-sm btn-success" type="submit">Complete</button>
+                                            <button class="btn btn-sm btn-primary rg-booking-next" type="submit">Complete</button>
                                         </form>
                                     @endif
 
@@ -235,6 +238,9 @@
                                                 @if($appointment->staff_remarks)<div><dt>Staff note</dt><dd>{{ $appointment->staff_remarks }}</dd></div>@endif
                                             </dl>
                                             @if($appointment->status === 'pending')
+                                                @if($confirmationTimePassed)
+                                                    <p class="u-text-secondary">The scheduled start has passed. This request can no longer be confirmed; review the request below or contact the requester.</p>
+                                                @endif
                                                 <details class="rg-appointment-details-action">
                                                     <summary>Reject request</summary>
                                                     <form method="POST" action="{{ route('registrar.appointments.reject', $appointment) }}">

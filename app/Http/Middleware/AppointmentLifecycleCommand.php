@@ -41,7 +41,8 @@ class AppointmentLifecycleCommand
                     : ($request->route()->getName() === 'portal.documents.store' ? 'portal.documents.index' : 'portal.appointments.index'),
             };
 
-            return redirect()->route($destination)->with('success', 'This operation was already completed; its recorded outcome was preserved.');
+            return redirect()->route($destination, $destination === 'portal.advising.index' ? ['section' => 'appointments'] : [])
+                ->with('success', 'This operation was already completed; its recorded outcome was preserved.');
         }
 
         return $next($request);

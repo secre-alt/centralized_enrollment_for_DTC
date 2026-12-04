@@ -1,5 +1,9 @@
 # DTC EMS confirmation dialog inventory
 
+December 4 appointment flow follow-up: the consultation Confirm trigger is shown only before its scheduled start, using the shared slot helper. It continues to use the existing shared confirmation dialog; no new dialog geometry or action handling was introduced. The generated inventory remains under `storage/framework/testing/confirmation-standardization/inventory-after.json`.
+
+The subsequent visual pass restyles the queue's Confirm trigger alongside Check in and Complete and replaces the Details label with an accessible eye icon. Confirmation titles, messages, tones, validation and submission handling remain unchanged. Shared modal/confirmation fixtures and the source inventory were checked again.
+
 Source inventory captured before implementation and reconciled after consolidation on November 29, 2026. There are 42 entry points: 31 declarative, 3 automatic delete form, 2 runtime attributes, 6 programmatic. Hidden DELETE forms and shared handlers can overlap declarative/runtime triggers; this is not a count of distinct rendered dialogs. The inventory excludes archived .bak files, password-confirmation inputs, email confirmation pages and acknowledgement checkboxes that are not dialogs.
 
 All active confirmations now use the shared Blade component and stylesheet. The old dashboard photo confirmation maps to the programmatic preview caller below. For dynamic labels, translation keys and defaults, this table preserves the source expression rather than guessing the rendered value. “Cancel” is the default secondary label; appointment cancellation deliberately uses “Keep appointment”.

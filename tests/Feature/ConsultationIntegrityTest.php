@@ -46,6 +46,24 @@ class ConsultationIntegrityTest extends TestCase
         ]);
     }
 
+    public function test_pickers_hide_owned_active_bookings_but_keep_the_current_slot(): void
+    {
+        foreach (['pending', 'confirmed', 'checked_in', 'completed'] as $status) {
+            $booked = $this->appointment(['status' => $status, 'appointment_slot_id' => $this->slot(['max_bookings' => 3])->id]);
+            $current = $this->appointment(['user_id' => $booked->user_id]);
+            $free = $this->slot();
+            $this->actingAs($booked->user)->get(route('portal.advising.index'))
+                ->assertOk()->assertViewHas('slots', fn ($slots) => !$slots->contains('id', $booked->appointment_slot_id)
+                    && !$slots->contains('id', $current->appointment_slot_id) && $slots->contains('id', $free->id));
+            $this->get(route('portal.appointments.edit', $current))
+                ->assertOk()->assertViewHas('slots', fn ($slots) => !$slots->contains('id', $booked->appointment_slot_id)
+                    && $slots->contains('id', $current->appointment_slot_id) && $slots->contains('id', $free->id));
+            $booked->update(['status' => 'cancelled']);
+            $this->get(route('portal.advising.index'))->assertOk()
+                ->assertViewHas('slots', fn ($slots) => $slots->contains('id', $booked->appointment_slot_id));
+        }
+    }
+
     public function test_checked_in_and_completed_visits_keep_capacity_and_block_bookings(): void
     {
         foreach (['checked_in', 'completed'] as $status) {

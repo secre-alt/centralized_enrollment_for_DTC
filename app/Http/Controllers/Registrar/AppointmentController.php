@@ -369,7 +369,7 @@ class AppointmentController extends Controller
 
     public function saveStaffRemarks(Request $request, Appointment $appointment)
     {
-        $data = $request->validate(['staff_remarks' => ['nullable', 'string', 'max:4000']]);
+        $data = $request->validate(['staff_remarks' => ['present', 'nullable', 'string', 'max:4000']]);
         $this->transitionConsultation($request, $appointment, 'appointment.remarks_updated',
             ['pending', 'confirmed', 'checked_in', 'completed'], ['staff_remarks' => $data['staff_remarks']], $data);
 
@@ -411,7 +411,7 @@ class AppointmentController extends Controller
             'already_cancelled' => back()->with('error', 'This appointment has already been cancelled.'),
             'invalid_status' => back()->with('error', 'Only pending or confirmed appointments can be cancelled.'),
             'verified_legacy_payment' => back()->with('error', 'This appointment has a verified payment. Resolve it with the Cashier before cancellation.'),
-            default => redirect()->route('registrar.appointments.index')->with('success', 'Appointment cancelled. The linked document request and payment were handled according to their current status.'),
+            default => redirect()->route('registrar.appointments.index')->with('success', 'Consultation appointment cancelled.'),
         };
     }
 
