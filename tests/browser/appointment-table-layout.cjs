@@ -39,6 +39,23 @@ const header = fs.readFileSync(path.join(directory, 'appointment-table-header.ht
             assert.equal(await page.locator('.rg-booking-details').count(), 5);
             assert.equal(await page.locator('.rg-appointment-purpose').first().innerText(), 'Not provided');
             assert.equal(await page.locator('.rg-appointment-student-role').count(), 0);
+            const preview = page.locator('.rg-appointment-purpose-preview').nth(3);
+            const fullPurpose = await preview.textContent();
+            assert.equal(await page.locator('#appointmentDetailsModal4 .rg-appointment-details-list').textContent().then(text => text.includes(fullPurpose)), true, 'Full purpose remains available in Details');
+            assert.equal(await preview.evaluate(element => element.getBoundingClientRect().height <= parseFloat(getComputedStyle(element).lineHeight) * 2 + 1), true, 'Purpose preview uses at most two lines');
+            assert.equal(await page.locator('#appointmentDetailsModal4 .rg-appointment-details-list').textContent().then(text => text.includes('long.email.long.email.')), true, 'Full email remains available in Details');
+            if (width >= 768) {
+                const rows = await page.locator('#registrar-table-2 tbody tr').evaluateAll(rows => rows.map(row => ({
+                    height: row.getBoundingClientRect().height,
+                    buttons: [...row.querySelectorAll('.rg-booking-actions .btn')].map(button => button.getBoundingClientRect().width),
+                    detailsTop: row.querySelector('.rg-booking-details').getBoundingClientRect().top - row.getBoundingClientRect().top,
+                })));
+                assert.ok(Math.max(...rows.map(row => row.height)) - Math.min(...rows.map(row => row.height)) < 2, 'Long purpose and email do not stretch desktop rows');
+                assert.ok(rows.every(row => row.buttons.every(width => Math.abs(width - row.buttons[0]) < 2)), 'Row action buttons have equal widths');
+                assert.ok(Math.max(...rows.map(row => row.detailsTop)) - Math.min(...rows.map(row => row.detailsTop)) < 2, 'Details aligns consistently within desktop rows');
+            } else {
+                assert.ok(await page.locator('td[data-reg-label="Purpose"]').evaluateAll(cells => cells.every(cell => getComputedStyle(cell).padding === '0px')), 'Mobile cards do not inherit desktop cell padding');
+            }
             const contrast = await page.evaluate(() => {
                 const luminance = color => color.match(/[\d.]+/g).slice(0, 3).map(Number)
                     .map(value => value / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)

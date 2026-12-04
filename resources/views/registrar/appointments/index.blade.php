@@ -158,7 +158,7 @@
                                             color:#fff;font-weight:600;font-size:12px;flex-shrink:0;" />
                                 <div class="rg-appointment-student-info">
                                     <div class="u-text-sm-bold-primary rg-appointment-student-name">{{ $appointment->user->name }}</div>
-                                    <div class="u-text-xs-secondary rg-appointment-student-email">{{ $appointment->user->email }}</div>
+                                    <div class="u-text-xs-secondary rg-appointment-student-email" title="{{ $appointment->user->email }}">{{ $appointment->user->email }}</div>
                                 </div>
                             </div>
                         </td>
@@ -177,7 +177,7 @@
                         </td>
                         <td data-reg-label="Purpose" class="rg-appointment-purpose">
 
-                                <span>{{ $appointment->purpose ?: 'Not provided' }}</span>
+                                <span class="rg-appointment-purpose-preview" title="{{ $appointment->purpose ?: 'Not provided' }}">{{ $appointment->purpose ?: 'Not provided' }}</span>
 
                         </td>
 
@@ -225,6 +225,7 @@
                                         <div class="modal-body">
                                             <p class="rg-appointment-details-lead"><strong>{{ $appointment->user->name }}</strong><span>{{ $appointment->service?->name }}</span></p>
                                             <dl class="rg-appointment-details-list">
+                                                <div><dt>Email</dt><dd>{{ $appointment->user->email }}</dd></div>
                                                 <div><dt>Scheduled for</dt><dd>{{ \Carbon\Carbon::parse($appointment->slot->date)->format('M d, Y') }} &middot; {{ \Carbon\Carbon::parse($appointment->slot->start_time)->format('h:i A') }}</dd></div>
                                                 <div><dt>Status</dt><dd>{{ ucfirst(str_replace('_', ' ', $appointment->status)) }}</dd></div>
                                                 <div><dt>Reference</dt><dd>{{ $appointment->reference_number }}</dd></div>

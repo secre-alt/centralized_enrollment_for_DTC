@@ -50,15 +50,17 @@
 .rg-appointments #registrar-table-2.is-consultation .dtc-status-badge { white-space: nowrap; }
 .rg-appointments #registrar-table-2 .rg-booking-details { color: var(--dtc-text-secondary); }
 .rg-appointments #registrar-table-2 .rg-appointment-purpose { max-width: none; overflow-wrap: anywhere; line-height: 1.5; }
+.rg-appointments #registrar-table-2 .rg-appointment-purpose-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .rg-appointments #registrar-table-2 .rg-consultation-service { color: var(--dtc-text); font-size: 13px; font-weight: 600; line-height: 1.45; }
 .rg-appointments #registrar-table-2 [data-reg-label="Actions"] { min-width: 315px; }
 .rg-appointments #registrar-table-2.is-consultation [data-reg-label="Actions"] { min-width: 0; }
 .rg-appointments #registrar-table-2 .u-actions-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.rg-appointments #registrar-table-2 .rg-booking-actions { flex-direction: column; align-items: flex-start; }
+.rg-appointments #registrar-table-2 .rg-booking-actions { flex-direction: column; align-items: stretch; min-height: 76px; }
 .rg-appointments #registrar-table-2 .rg-appointment-student-info { min-width: 0; overflow-wrap: anywhere; }
 .rg-appointments #registrar-table-2 .rg-appointment-student-name { color: var(--dtc-text); font-size: 13px; font-weight: 600; line-height: 1.5; }
-.rg-appointments #registrar-table-2 .rg-appointment-student-email { margin-top: 2px; color: var(--dtc-text-secondary); font-size: 12px; line-height: 1.5; }
+.rg-appointments #registrar-table-2 .rg-appointment-student-email { margin-top: 2px; color: var(--dtc-text-secondary); font-size: 12px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rg-appointments #registrar-table-2 .u-actions-gap > form { margin: 0; }
+.rg-appointments #registrar-table-2 .rg-booking-actions > form .btn { width: 100%; }
 .rg-appointments #registrar-table-2 .u-actions-gap > form .btn,
 .rg-appointments #registrar-table-2 .rg-booking-details { min-height: 34px; padding: 6px 10px; white-space: nowrap; }
 .rg-appointments .rg-appointment-details-lead { display: grid; gap: 2px; margin: 0 0 12px; }
@@ -143,8 +145,10 @@
     .rg-appointment-report-filter label, .rg-appointment-report-filter .form-control { width: 100%; }
     .rg-appointment-report-filter .btn { width: 100%; }
     .rg-appointments #registrar-table-2 { min-width: 0; }
+    .rg-appointments #registrar-table-2 tbody td { padding: 0 !important; }
+    .rg-appointments #registrar-table-2.is-consultation :is(th, td):nth-child(5) { padding-inline: 0 !important; }
     .rg-appointments #registrar-table-2 td, .rg-appointments #registrar-table-2.is-consultation td { width: auto !important; }
-    .rg-appointments #registrar-table-2 .rg-booking-actions { flex-direction: row; align-items: center; }
+    .rg-appointments #registrar-table-2 .rg-booking-actions { flex-direction: row; align-items: center; min-height: 0; }
     .rg-appointments #registrar-table-2 .rg-booking-details { flex: 1; min-height: 44px; }
     .rg-appointments #registrar-table-2.is-consultation .u-actions-gap > form .btn { width: 100%; }
     .rg-appointment-schedule .rg-schedule-card { height: auto; }
