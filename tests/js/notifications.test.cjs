@@ -42,6 +42,13 @@ function harness(fetcher, mode = 'state') {
 }
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
+test('read-state responses cap the badge at 9+ while retaining the full unread total', async () => {
+    const app = harness(async () => ({ json: async () => ({ success: true, read: true, unread_count: 42 }) }));
+    app.click(); await flush();
+    assert.equal(app.elements['notif-badge'].textContent, '9+');
+    assert.equal(app.elements['notif-subtitle'].textContent, '42 unread');
+});
+
 test('read changes wait for the server, send CSRF, and suppress duplicate clicks', async () => {
     let resolve; const calls = [];
     const app = harness((url, options) => { calls.push({ url, options }); return new Promise(done => resolve = done); });

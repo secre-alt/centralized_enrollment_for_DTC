@@ -718,16 +718,16 @@ color: var(--dtc-text-secondary) !important;}
     align-items: center !important;
     justify-content: center !important;
     box-sizing: border-box !important;
-    width: auto !important;
+    width: 20px !important;
     min-width: 20px !important;
-    max-width: none !important;
+    max-width: 20px !important;
     height: 20px !important;
-    padding: 0 4px !important;
+    padding: 0 !important;
     border: 2px solid var(--dtc-surface) !important;
     border-radius: 999px !important;
     background: #991b1b;
     color: #fff;
-    font-size: 10px !important;
+    font-size: 9px !important;
     font-weight: 600 !important;
     line-height: 1 !important;
     font-variant-numeric: tabular-nums;
@@ -7376,7 +7376,7 @@ aside.main-sidebar > .dtc-sidebar-user-panel { box-shadow: none; border-radius: 
     body.sidebar-collapse .main-sidebar.sidebar-no-expand .dtc-sidebar-profile-menu { position:fixed; left:calc(4.6rem + 12px); right:auto; bottom:12px; width:230px; z-index:1045; }
     body.sidebar-collapse .main-sidebar.sidebar-no-expand .dtc-menu-badge { top:3px !important; left:auto !important; right:-5px !important; min-width:17px !important; height:17px !important; min-height:17px !important; font-size:12px !important; }
 }
-    .main-sidebar .dtc-icon-count[data-sidebar-unread] { top:-7px; right:-8px; width:auto; min-width:20px; height:20px; min-height:20px; font-size:10px; }
+    .main-sidebar .dtc-icon-count[data-sidebar-unread] { top:-7px; right:-8px; width:20px; min-width:20px; height:20px; min-height:20px; padding:0; font-size:9px; }
     .main-sidebar .dtc-sidebar-menu-copy > .dtc-menu-badge[data-sidebar-unread] { width:24px; min-width:24px; height:18px; min-height:18px; font-size:12px; }
 .dtc-rail-tooltip { transition:opacity .12s ease; position:fixed; z-index:1080; max-width:min(280px,calc(100vw - 100px)); padding:9px 13px; border:1px solid var(--dtc-border); border-radius:10px; background:var(--dtc-surface-soft); color:var(--dtc-text); box-shadow:0 8px 24px rgba(0,0,0,.16); font-size:12px; font-weight:600; line-height:1.4; pointer-events:none; }
 .dtc-rail-tooltip::before { content:''; position:absolute; top:calc(50% - 5px); left:-5px; width:8px; height:8px; transform:rotate(45deg); background:inherit; border-left:1px solid var(--dtc-border); border-bottom:1px solid var(--dtc-border); }

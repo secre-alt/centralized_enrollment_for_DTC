@@ -103,7 +103,7 @@
         <i data-lucide="bell" class="navbar-icon" aria-hidden="true"></i>
         @if($unread > 0)
             <span id="notif-badge" class="navbar-notification-badge">
-                {{ $unread > 99 ? '99+' : $unread }}
+                {{ $unread > 9 ? '9+' : $unread }}
             </span>
         @endif
     </a>

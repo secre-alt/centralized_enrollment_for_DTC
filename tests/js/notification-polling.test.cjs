@@ -44,6 +44,14 @@ function ok(notifications = [], extra = {}) {
 }
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
+test('polling caps the notification badge at 9+ without capping unread totals', async () => {
+    for (const count of [9, 10, 100]) {
+        const app = setup(ok([], { unread_count: count })); await app.fire(0);
+        assert.equal(app.elements['notif-badge'].textContent, count > 9 ? '9+' : '9');
+        assert.equal(app.counts.unread.textContent, String(count));
+    }
+});
+
 test('incoming notifications update badges and offer list updates without marking read', async () => {
     const app = setup(ok([{ id: 11 }])); await app.fire(0);
     assert.equal(app.requests, 1); assert.equal(app.elements['notif-badge'].textContent, '2');

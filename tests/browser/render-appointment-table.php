@@ -34,7 +34,11 @@ preg_match("/@section\('content'\)(.*?)@endsection/s", $source, $content);
 preg_match("/@section\('content_header'\)(.*?)@endsection/s", $source, $header);
 $data = [
     'appointments' => $appointments, 'status' => 'all', 'sort' => 'soonest', 'kind' => 'consultation',
-    'counts' => ['all' => $records->count()], 'report' => collect(), 'services' => collect(),
+    'counts' => ['all' => $records->count()], 'report' => collect([
+        (object) ['service' => $records[0]->service, 'status' => 'confirmed', 'total' => 2],
+        (object) ['service' => $records[1]->service, 'status' => 'pending', 'total' => 1],
+        (object) ['service' => $records[1]->service, 'status' => 'completed', 'total' => 3],
+    ]), 'services' => collect(),
     'errors' => new Illuminate\Support\ViewErrorBag,
 ];
 $rendered = Illuminate\Support\Facades\Blade::render($content[1], $data);

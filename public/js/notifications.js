@@ -11,7 +11,7 @@
             badge.className = 'navbar-notification-badge';
             bell.appendChild(badge);
         }
-        if (badge) { badge.textContent = count > 99 ? '99+' : String(count); badge.hidden = !count; }
+        if (badge) { badge.textContent = count > 9 ? '9+' : String(count); badge.hidden = !count; }
         var subtitle = document.getElementById('notif-subtitle');
         if (subtitle) subtitle.textContent = count ? count + ' unread' : 'All caught up';
         var markAll = document.getElementById('notif-mark-read');

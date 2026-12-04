@@ -1,6 +1,11 @@
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('pr-filter-form');
     const period = document.getElementById('pr-period');
+    const from = document.getElementById('pr-from');
+    const to = document.getElementById('pr-to');
+    const hint = document.getElementById('pr-filter-hint');
+    let pending;
+    let submitting = false;
     function syncDates() {
         const custom = period.value === 'custom';
         form.querySelectorAll('.pr-custom').forEach(field => {
@@ -9,17 +14,46 @@ document.addEventListener('DOMContentLoaded', function () {
             field.querySelector('input').required = custom;
         });
     }
-    period.addEventListener('change', syncDates);
+    function validateRange() {
+        to.setCustomValidity(period.value === 'custom' && from.value && to.value && from.value > to.value ? 'End date must be on or after the start date.' : '');
+        return form.checkValidity();
+    }
+    form.addEventListener('change', function (event) {
+        if (!event.target.matches('select,input[type="date"]')) return;
+        clearTimeout(pending);
+        syncDates();
+        if (event.target === period && period.value === 'custom') {
+            hint.textContent = 'Choose both dates. A valid date range applies automatically.';
+            from.focus();
+            return;
+        }
+        if (!validateRange()) {
+            hint.textContent = form.querySelector(':invalid')?.validationMessage || 'Choose both dates to update the report.';
+            return;
+        }
+        hint.textContent = 'Updating report shortly…';
+        pending = setTimeout(function () { if (!submitting && validateRange()) form.requestSubmit(); }, period.value === 'custom' ? 750 : 350);
+    });
     syncDates();
-    form.addEventListener('submit', function () {
+    hint.hidden = false;
+    form.addEventListener('submit', function (event) {
+        if (event.defaultPrevented) return;
+        if (submitting || !validateRange()) { event.preventDefault(); return; }
+        clearTimeout(pending);
+        submitting = true;
         document.getElementById('payment-reports').setAttribute('aria-busy', 'true');
         document.getElementById('pr-loading').hidden = false;
-        document.getElementById('pr-apply').disabled = true;
     });
     window.addEventListener('pageshow', function () {
+        clearTimeout(pending);
+        submitting = false;
+        // History restoration must match the rendered totals and export links.
+        form.reset();
+        syncDates();
+        validateRange();
         document.getElementById('payment-reports').removeAttribute('aria-busy');
         document.getElementById('pr-loading').hidden = true;
-        document.getElementById('pr-apply').disabled = false;
+        hint.textContent = 'Filters apply automatically.';
     });
 
     const canvas = document.getElementById('pr-collection-chart');

@@ -37,7 +37,7 @@ const bell = source.match(/<a href="#" class="nav-link dropdown-toggle navbar-ic
             for (const count of [0, 1, 9, 10, 99, 100]) {
                 await page.evaluate(count => {
                     const badge = document.getElementById('notif-badge');
-                    badge.textContent = count > 99 ? '99+' : String(count);
+                    badge.textContent = count > 9 ? '9+' : String(count);
                     badge.hidden = !count;
                     const sidebar = document.querySelector('[data-sidebar-unread]');
                     sidebar.textContent = badge.textContent;
@@ -76,21 +76,21 @@ const bell = source.match(/<a href="#" class="nav-link dropdown-toggle navbar-ic
                     assert.equal(result.background, 'rgb(153, 27, 27)');
                     assert.equal(result.border, '2px');
                     if (count) {
-                        assert.ok(count < 10 ? result.badgeWidth === result.badgeHeight : result.badgeWidth > result.badgeHeight, JSON.stringify(result));
+                        assert.equal(result.badgeWidth, result.badgeHeight, JSON.stringify(result));
                     }
                     if (state !== 'idle') {
                         const rgb = [1, 3, 5].map(start => parseInt(result.primary.slice(start, start + 2), 16));
                         assert.equal(result.color, `rgb(${rgb.join(', ')})`, 'Highlight uses the shared accessible DTC color');
                     }
                     assert.ok(result.inside && result.target && !result.overflow, `${width}/${dark}/${count}/${state}: ${JSON.stringify(result)}`);
-                    if (count === 100) assert.equal(result.count, '99+');
+                    if (count > 9) assert.equal(result.count, '9+');
                 }
                 const sidebar = await page.locator('[data-sidebar-unread]').evaluate(element => {
                     const box = element.getBoundingClientRect();
                     return { width: box.width, height: box.height, hidden: getComputedStyle(element).display === 'none', fits: element.scrollWidth <= element.clientWidth };
                 });
                 assert.equal(sidebar.hidden, !count);
-                if (count) assert.ok(sidebar.fits && (count < 10 ? sidebar.width === sidebar.height : sidebar.width > sidebar.height), JSON.stringify(sidebar));
+                if (count) assert.ok(sidebar.fits && sidebar.width === sidebar.height, JSON.stringify(sidebar));
             }
             await trigger.hover();
             await page.locator('.main-header').screenshot({ path: path.join(directory, `notification-bell-${width}-${dark ? 'dark' : 'light'}.png`) });
@@ -98,6 +98,6 @@ const bell = source.match(/<a href="#" class="nav-link dropdown-toggle navbar-ic
             await page.locator('.main-sidebar').screenshot({ path: path.join(directory, `notification-sidebar-${width}-${dark ? 'dark' : 'light'}.png`) });
             await page.close();
         }
-        console.log('PASS: flexible navbar/sidebar badges at three widths, two themes, 0/1/9/10/99/99+, idle/hover/focus/open states, hit targets and page overflow.');
+        console.log('PASS: circular navbar/sidebar badges capped at 9+, three widths, both themes, zero/one/nine/ten/99/100 counts and interaction states.');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

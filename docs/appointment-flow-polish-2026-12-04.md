@@ -24,6 +24,8 @@ Policy boundary: the existing implementation permits staff check-in on the sched
 
 ## Visual follow-up
 
+Consultation summary disclosure: group the heading/subtitle, show an explicit Show summary / Hide summary toggle, and keep the full header keyboard-operable through native details/summary. The neutral bordered container has no shadow. Expanded totals follow existing report filters across all statuses, with aligned numeric counts and a total row. Below 576px the semantic table uses stacked service/status/count rows to avoid breaking short status words into narrow columns. Verification uses the current Blade fixture at seven widths in both themes, including Enter/Space toggling, total calculation, overflow and expanded screenshots; this is not live authenticated acceptance.
+
 Addressed the five visual findings in the Registrar appointment queue:
 
 - Use the existing record-card presentation below 1280px, including tablet widths where the expanded sidebar leaves too little room for six columns. Date/time and status share a row; wider cards place service and purpose beside each other. Actions remain visible without horizontal scrolling.

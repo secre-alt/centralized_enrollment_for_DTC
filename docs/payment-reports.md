@@ -23,6 +23,9 @@ Booking/enrollment cancellation, rejection after payment, and document release d
 
 ## Reporting rules
 
+- The page applies period/type/method changes automatically after a short pause. Selecting Custom Range reveals and focuses the date fields without submitting; subsequent changes apply only when both dates are complete, within the supported bounds and ordered. Rapid changes are combined, duplicate navigation is blocked while submitting, and browser back/forward restores the filter controls. Server validation remains authoritative. Without JavaScript, an Apply filters button remains available.
+- The Applied line and export links describe the currently rendered report. Pending form selections do not change export scope. Export limits are shown beside CSV/PDF actions. Summary cards distinguish collection counts from refund events, and the calculation disclosure explains date attribution and potentially negative net totals. Mobile transactions and exact chart data use readable stacked records; missing-timestamp notices remain visible.
+
 - Default period: This Month. Presets use Manila calendar dates; Last 7 Days means today plus the preceding six days. This Month and This Year cover their complete calendar periods, while rolling periods end today. The exact resolved dates always appear.
 - Custom dates use strict `Y-m-d` validation, ordered endpoints, and supported years 2000–2100. Queries include the start midnight and exclude midnight after the final date.
 - The application currently writes timestamps using `config('app.timezone') = Asia/Manila`. Boundaries and display explicitly use Manila; boundary conversion also supports UTC storage configuration. This does not convert or rewrite historical database values. A future storage timezone change must migrate historical timestamps consistently.
@@ -33,6 +36,8 @@ Booking/enrollment cancellation, rejection after payment, and document release d
 - DECIMAL database amounts become integer centavos before aggregation. PHP totals, formatting, and CSV numeric values use integers and strings. Floating point conversion is confined to chart plotting.
 
 ## Architecture, exports, and security
+
+UI follow-up verification: `php tests/browser/render-payment-reports.php` renders current Blade with in-memory populated/negative-net and empty reports. `node tests/browser/payment-report-ui.cjs` tests them in an archived full portal shell at mobile, tablet and desktop widths in both themes, including automatic submission, combined rapid changes, incomplete/reversed dates, duplicate prevention, page restoration, unchanged applied export links, keyboard disclosure behavior, overflow and fixed-footer clearance. Chart.js is unavailable in this fixture, so it verifies the exact-data fallback rather than live chart rendering. This is not authenticated Admin/Cashier acceptance. The focused `PaymentReportsTest` run failed during test database setup: 19 errors, zero assertions, at the existing `dtc_testing.application_email_changes` foreign-key migration (MySQL errno 150). Financial regression acceptance remains unverified; no operational records were changed by these UI tests.
 
 `PaymentReportRequest` validates all page/export filters and authorizes Admin/Cashier. Auth and role middleware also protect all three routes. Reports expose payer name, payment reference, dates, method, type, amount, and staff name; they do not expose emails, proof paths, or account information. Responses are private and not cached.
 

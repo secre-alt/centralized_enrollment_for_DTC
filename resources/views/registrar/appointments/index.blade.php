@@ -10,7 +10,7 @@
             <p class="mb-0 u-text-secondary-sm">Manage in-person consultation requests and lifecycle.</p>
         </div>
         <nav class="rg-appointment-page-actions" aria-label="Appointment settings">
-            <a href="{{ route('registrar.appointments.slots') }}" class="btn btn-primary dtc-header-btn rg-manage-slots"><i data-lucide="clock" aria-hidden="true"></i><span class="dtc-header-btn-label">Manage slots</span></a>
+            <a href="{{ route('registrar.appointments.slots') }}" class="btn btn-primary rg-manage-slots">Manage slots</a>
             <a href="{{ route('registrar.appointments.services.index') }}" class="btn btn-outline-primary">Manage services</a>
         </nav>
     </div>
@@ -25,19 +25,18 @@
 <div class="registrar-workspace rg-appointments">
 <details class="card rg-appointment-report mb-3">
     <summary class="rg-appointment-report-heading">
-        <span id="appointmentReportHeading">Consultation summary</span>
-        <span class="rg-appointment-report-hint">View totals by service and status</span>
-        <i data-lucide="chevron-down" aria-hidden="true"></i>
+        <span class="rg-appointment-report-copy"><strong id="appointmentReportHeading">Consultation summary</strong><span class="rg-appointment-report-hint">Appointments by service and status</span></span>
+        <span class="rg-appointment-report-toggle"><span class="rg-summary-show">Show summary</span><span class="rg-summary-hide">Hide summary</span><i data-lucide="chevron-down" aria-hidden="true"></i></span>
     </summary>
     <div class="card-body">
         <p class="u-text-secondary-sm mb-3">Totals follow the search and filters below, across all statuses.</p>
-        <div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Appointments</th></tr></thead><tbody>
+        <div class="table-responsive"><table class="table table-sm mb-0" aria-labelledby="appointmentReportHeading"><thead><tr><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Count</th></tr></thead><tbody>
         @forelse($report as $row)
             <tr><td>{{ $row->service?->name ?? 'Unavailable service' }}</td><td>{{ str_replace('_', ' ', ucfirst($row->status)) }}</td><td>{{ $row->total }}</td></tr>
         @empty
             <tr><td colspan="3">No appointments in this range.</td></tr>
         @endforelse
-        </tbody></table></div>
+        </tbody>@if($report->isNotEmpty())<tfoot><tr><th scope="row" colspan="2">Total</th><td>{{ $report->sum('total') }}</td></tr></tfoot>@endif</table></div>
     </div>
 </details>
 

@@ -32,7 +32,7 @@
             bell.appendChild(badge);
         }
         if (badge) {
-            badge.textContent = count ? (count > 99 ? '99+' : String(count)) : '';
+            badge.textContent = count ? (count > 9 ? '9+' : String(count)) : '';
             badge.hidden = !count;
         }
         if (subtitle) {

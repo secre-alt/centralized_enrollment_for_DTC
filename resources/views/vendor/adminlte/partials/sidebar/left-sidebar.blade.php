@@ -67,9 +67,6 @@
                 <a href="{{ route('notifications.index') }}" class="dtc-sidebar-profile-link">
                     <i data-lucide="bell"></i>
                     <span>Notifications</span>
-                    @if(auth()->user()->unreadNotificationsCount() > 0)
-                        <span class="dtc-sidebar-profile-badge">{{ auth()->user()->unreadNotificationsCount() }}</span>
-                    @endif
                 </a>
                 @if(auth()->user()->hasRole('admin'))
                     <a href="{{ route('admin.settings.index') }}" class="dtc-sidebar-profile-link">

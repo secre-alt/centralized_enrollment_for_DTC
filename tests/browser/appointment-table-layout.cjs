@@ -41,6 +41,25 @@ const header = fs.readFileSync(path.join(directory, 'appointment-table-header.ht
             await page.evaluate(() => lucide.createIcons());
             await page.waitForFunction(() => getComputedStyle(document.querySelector('.rg-booking-actions')).gap === '8px');
             await page.evaluate(() => document.fonts.ready);
+            const summary = page.locator('.rg-appointment-report-heading');
+            const report = page.locator('.rg-appointment-report');
+            assert.equal(await report.getAttribute('open'), null, 'Summary starts collapsed');
+            assert.ok(await summary.locator('.rg-summary-show').isVisible());
+            assert.ok(await summary.locator('.rg-appointment-report-hint').isVisible(), 'Subtitle stays visible on mobile');
+            await summary.focus();
+            await page.keyboard.press('Enter');
+            assert.notEqual(await report.getAttribute('open'), null);
+            assert.ok(await summary.locator('.rg-summary-hide').isVisible());
+            assert.equal(await report.locator('tfoot td').textContent(), '6');
+            assert.ok(await report.evaluate(element => {
+                const box = element.getBoundingClientRect();
+                const table = element.querySelector('table');
+                return table.scrollWidth <= table.clientWidth + 1 && box.left >= 0 && box.right <= innerWidth;
+            }), 'Expanded summary fits without horizontal scrolling');
+            assert.equal(await report.locator('tbody td').last().evaluate(el => getComputedStyle(el).textAlign), 'right');
+            await report.screenshot({ path: path.join(directory, `appointment-summary-${width}-${dark ? 'dark' : 'light'}.png`) });
+            await page.keyboard.press('Space');
+            assert.equal(await report.getAttribute('open'), null, 'Keyboard can collapse the summary');
             await page.evaluate(() => {
                 const fixture = document.createElement('div');
                 fixture.id = 'global-button-check';
