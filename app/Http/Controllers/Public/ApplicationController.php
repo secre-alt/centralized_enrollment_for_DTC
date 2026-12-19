@@ -280,6 +280,7 @@ class ApplicationController extends Controller
 
             'region' => ['nullable', 'string', 'max:255'],
             'barangay' => ['nullable', 'string', 'max:255'],
+            'sitio' => ['nullable', 'string', 'max:255'],
             'barangay_code' => ['bail', 'nullable', 'string', function ($attribute, $value, $fail) use ($request, $locations) {
                 $city = $request->input('city_code');
                 if (!is_string($city) || !collect($locations->barangays($city))->contains('code', $value)) {
@@ -657,6 +658,7 @@ class ApplicationController extends Controller
                     'province_code' => $validated['province_code'] ?? null,
                     'city_code' => $validated['city_code'] ?? null,
                     'barangay' => $validated['barangay'] ?? null,
+                    'sitio' => $validated['sitio'] ?? null,
                     'postal_code' => $validated['postal_code'] ?? null,
                     'country' => $validated['country'] ?? 'Philippines',
 

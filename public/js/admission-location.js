@@ -9,7 +9,11 @@ function initializeAdmissionLocations() {
     const countryRules = window.dtcAdmissionValidation || {};
     const postal = document.getElementById('postal_code');
     const postalHint = document.getElementById('postalCodeHint');
+    const postalList = document.getElementById('postalOptions');
+    const defaultPostalHint = 'Enter a valid postal code for your address (optional).';
     let postalMode = null;
+    let postalCity = null;
+    let autoPostal = '';
     let countryIsLocal = !country.value.trim() || country.value.trim().toLowerCase() === 'philippines';
     function normalizeCountry() {
         const value = country.value.trim().toLowerCase();
@@ -22,18 +26,88 @@ function initializeAdmissionLocations() {
             persist(country);
         }
     }
+    function setPostal(value) {
+        postal.value = value;
+        postal.dispatchEvent(new Event('input', { bubbles: true }));
+        persist(postal);
+    }
+    // Fill the ZIP from the chosen city/municipality; never guess for cities with several ZIPs.
+    function applyPostal(local, cityCode, preserve) {
+        if (!postal || !postalHint) return;
+        if (!local) { postalCity = null; postalList?.replaceChildren(); postal.removeAttribute('list'); return; }
+        const entry = (catalog.postal || {})[cityCode];
+        const zips = Array.isArray(entry) ? entry : [];
+        if (postalList) postalList.replaceChildren(...zips.map(zip => Object.assign(document.createElement('option'), { value: zip })));
+        if (zips.length) postal.setAttribute('list', 'postalOptions'); else postal.removeAttribute('list');
+        if (typeof entry === 'string') {
+            postalHint.textContent = 'Auto-filled from your city or municipality. Edit it if your ZIP code differs.';
+        } else if (Array.isArray(entry)) {
+            postalHint.textContent = zips.length ? 'This city has several ZIP codes. Choose or enter the one for your address.'
+                : 'ZIP codes in this city vary by barangay. Enter the 4-digit ZIP code for your address.';
+        } else {
+            postalHint.textContent = defaultPostalHint;
+        }
+        if (cityCode === postalCity) return;
+        const changed = postalCity !== null || !preserve;
+        postalCity = cityCode;
+        const current = postal.value.trim();
+        // Keep a restored or user-typed value unless the city actually changed.
+        if (!changed && current) return;
+        if (typeof entry === 'string') { autoPostal = entry; if (current !== entry) setPostal(entry); } // a changed city always replaces the previous city's ZIP
+        else if (current && current === autoPostal) { autoPostal = ''; setPostal(''); }
+    }
     const hint = document.getElementById('locationHint');
     const barangay = document.getElementById('barangay_text');
     const barangayCode = document.getElementById('barangay_code');
     const barangayList = document.getElementById('barangayOptions');
     const barangayHint = document.getElementById('barangayHint');
     const barangayCache = new Map();
+    const sitio = document.getElementById('sitio_text');
+    const sitioList = document.getElementById('sitioOptions');
+    const sitioHint = document.getElementById('sitioHint');
+    const sitioCache = new Map();
+    let activeBarangay = null;
+    let sitioVersion = 0;
     let activeCity = null;
     let barangayRows = [];
     let requestVersion = 0;
-    function resolveBarangay() {
+    // Sitio suggestions follow the confirmed barangay; manual entry always stays possible.
+    async function loadSitios(code, keepValue) {
+        if (!sitio || activeBarangay === code) return;
+        const previous = activeBarangay;
+        activeBarangay = code;
+        const version = ++sitioVersion;
+        options(sitioList, []);
+        if (!keepValue && previous !== null && sitio.value) { sitio.value = ''; persist(sitio); }
+        if (!code) {
+            sitio.placeholder = 'Choose your barangay first';
+            sitioHint.textContent = 'Optional. Choose your barangay to see its sitios or puroks, or enter yours manually.';
+            return;
+        }
+        sitio.placeholder = 'Search or enter sitio / purok';
+        try {
+            if (!sitioCache.has(code)) {
+                const response = await fetch(sitio.dataset.url.replace('BARANGAY', encodeURIComponent(code)), { headers: { Accept: 'application/json' } });
+                if (!response.ok) throw new Error('Sitio lookup failed');
+                sitioCache.set(code, await response.json());
+            }
+            if (version !== sitioVersion) return;
+            const names = sitioCache.get(code);
+            options(sitioList, names.map(name => ({ name })));
+            sitioHint.textContent = names.length
+                ? 'Search the sitios or puroks of your barangay. Not listed? Enter it manually.'
+                : 'No sitio list is available for this barangay yet. Enter your sitio or purok manually (optional).';
+        } catch (_) {
+            if (version === sitioVersion) {
+                activeBarangay = null;
+                sitioHint.textContent = 'Suggestions are unavailable. You can enter your sitio or purok manually.';
+            }
+        }
+    }
+    function resolveBarangay(keepSitio) {
         const row = match(barangayRows, barangay);
         barangayCode.value = row ? row.code : '';
+        loadSitios(barangayCode.value, keepSitio === true);
     }
     async function loadBarangays(cityCode, preserveRestoredValue) {
         if (activeCity === cityCode) return;
@@ -65,7 +139,7 @@ function initializeAdmissionLocations() {
             if (version !== requestVersion) return;
             barangayRows = barangayCache.get(cityCode);
             options(barangayList, barangayRows);
-            resolveBarangay();
+            resolveBarangay(true);
             barangayHint.textContent = 'Search barangays in your city. Not listed? Enter it manually.';
             barangayHint.dataset.state = 'ready';
         } catch (_) {
@@ -104,6 +178,7 @@ function initializeAdmissionLocations() {
         barangay.value = '';
         barangayCode.value = '';
         persist(barangay, true);
+        if (sitio) { sitio.value = ''; persist(sitio, true); loadSitios('', true); }
     }
     function refresh(preserveRestoredValue) {
         const countryValue = country.value.trim().toLowerCase();
@@ -120,7 +195,7 @@ function initializeAdmissionLocations() {
             postal.maxLength = local ? 4 : 20;
             postal.inputMode = local ? 'numeric' : 'text';
             postal.placeholder = local ? 'e.g. 6344' : 'e.g. SW1A 1AA';
-            if (postalHint) postalHint.textContent = 'Enter a valid postal code for your address (optional).';
+            if (postalHint) postalHint.textContent = defaultPostalHint;
             if (postalMode !== null && postalMode !== local && postal.value.trim()) {
                 postal.dispatchEvent(new Event('change', { bubbles: true }));
             }
@@ -147,6 +222,7 @@ function initializeAdmissionLocations() {
             }
         });
         loadBarangays(codes[2].value, preserveRestoredValue === true);
+        applyPostal(local, codes[2].value, preserveRestoredValue === true);
         options(lists[0], local ? catalog.regions : []);
         options(lists[1], areas);
         options(lists[2], cities);
@@ -154,6 +230,7 @@ function initializeAdmissionLocations() {
         fields[1].closest('.wiz-field').hidden = !local;
         fields[2].closest('.wiz-field').hidden = !local || Boolean(area && area.type === 'city');
         barangay.closest('.wiz-field').hidden = !local;
+        if (sitio) { sitio.closest('.wiz-row').hidden = !local; sitio.disabled = !local; }
         // Hidden fields must not submit a stale Philippine address abroad.
         fields.forEach(field => { field.disabled = !local; });
         barangay.disabled = !local;
@@ -193,8 +270,8 @@ function initializeAdmissionLocations() {
     country.addEventListener('input', refresh);
     country.addEventListener('blur', normalizeCountry);
     country.addEventListener('change', refresh);
-    barangay.addEventListener('input', resolveBarangay);
-    barangay.addEventListener('change', resolveBarangay);
+    barangay.addEventListener('input', () => resolveBarangay());
+    barangay.addEventListener('change', () => resolveBarangay());
     // Browsers may restore/autofill values after deferred scripts without input events.
     window.addEventListener('pageshow', restoreLocationState);
     [country, ...fields, barangay].forEach(field => field.addEventListener('focus', restoreLocationState));
