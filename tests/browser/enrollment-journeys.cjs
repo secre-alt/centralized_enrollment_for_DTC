@@ -158,8 +158,9 @@ async function capture(page, name) {
         await student.locator('#program_id').selectOption(process.env.BROWSER_PROGRAM_ID);
         await expect(student.locator('input[name="subject_ids[]"]')).toHaveCount(1);
         await student.locator('input[name="subject_ids[]"]').uncheck();
-        await submit(student, 'form:has(#year_level) button[type="submit"]');
-        await expect(student.locator('.dtc-enrollment-create-body > .alert-danger')).toBeVisible();
+        await student.locator('form:has(#year_level) button[type="submit"]').click();
+        await expect(student.locator('input[name="subject_ids[]"]:invalid')).toHaveCount(1);
+        assert.equal(state().enrollment_id, null, 'Native validation must prevent an incomplete Regular enrollment');
         await expect(student.locator('input[name="subject_ids[]"]')).toHaveCount(1);
         await expect(student.locator('input[name="subject_ids[]"]')).not.toBeChecked();
         await student.locator('input[name="subject_ids[]"]').check();
@@ -182,6 +183,14 @@ async function capture(page, name) {
         await choice.selectOption(original);
         await submit(registrar, `#approve-enrollment-${id} button`);
         assert.equal(state().hold, true, 'Full offering must not release the hold');
+        await registrar.locator(`#approval-section-${id}-${subject}`).selectOption(alternative);
+        await submit(registrar, `#approve-enrollment-${id} button`);
+        assert.equal(state().hold, true, 'A standalone section must not satisfy a Regular block requirement');
+        assert.deepEqual(state().assignments, []);
+        await expect(registrar.locator('body')).toContainText('Assign the complete Regular load to one published block.');
+        execFileSync(process.env.BROWSER_PHP,
+            ['tests/Support/browser-testing-state.php', email, 'publish-hold-block'], { encoding: 'utf8', windowsHide: true });
+        await goto(registrar, `/registrar/enrollments/${id}`);
         await registrar.locator(`#approval-section-${id}-${subject}`).selectOption(alternative);
         await submit(registrar, `#approve-enrollment-${id} button`);
         assert.equal(state().hold, false);

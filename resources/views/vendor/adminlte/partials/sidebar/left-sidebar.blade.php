@@ -12,7 +12,7 @@
     <div class="sidebar">
         <nav class="pt-1">
             <ul class="nav nav-pills nav-sidebar flex-column {{ config('adminlte.classes_sidebar_nav', '') }}"
-                data-widget="treeview" role="menu"
+                data-widget="treeview"
                 @if(config('adminlte.sidebar_nav_animation_speed') != 300)
                     data-animation-speed="{{ config('adminlte.sidebar_nav_animation_speed') }}"
                 @endif
@@ -44,11 +44,11 @@
                     id="dtcSidebarProfileToggle"
                     aria-expanded="false"
                     aria-controls="dtcSidebarProfileMenu"
-                    aria-label="Open account menu">
+                    aria-labelledby="dtcSidebarUserName dtcSidebarUserRole">
                 <x-dtc.user-avatar :user="auth()->user()" class="dtc-sidebar-avatar" aria-hidden="true" />
                 <div class="dtc-sidebar-user-copy">
-                    <div class="dtc-sidebar-user-name" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</div>
-                    <div class="dtc-sidebar-user-role">{{ $sidebarRoleLabel }}</div>
+                    <div class="dtc-sidebar-user-name" id="dtcSidebarUserName" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</div>
+                    <div class="dtc-sidebar-user-role" id="dtcSidebarUserRole">{{ $sidebarRoleLabel }}</div>
                 </div>
             </button>
             <div class="dtc-sidebar-profile-menu" id="dtcSidebarProfileMenu" hidden>

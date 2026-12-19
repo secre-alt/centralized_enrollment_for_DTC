@@ -119,7 +119,7 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             'BROWSER_CONFIRM_APPLICATION' => isset($application) ? (string) $application->id : '',
             'BROWSER_CONFIRM_ENROLLMENT' => isset($enrollment) ? (string) $enrollment->id : '',
             'BROWSER_UPLOAD_PATH' => $directory.'/uploads']);
-        $process = proc_open([PHP_BINARY, '-S', $address, '-t', public_path(), base_path('tests/Support/browser-testing-router.php')],
+        $process = proc_open([PHP_BINARY, '-d', 'max_execution_time=60', '-S', $address, '-t', public_path(), base_path('tests/Support/browser-testing-router.php')],
             [0 => ['pipe', 'r'], 1 => ['file', $directory.'/server.out', 'w'], 2 => ['file', $directory.'/server.err', 'w']], $pipes, base_path(), $environment);
         $this->assertIsResource($process);
         fclose($pipes[0]);

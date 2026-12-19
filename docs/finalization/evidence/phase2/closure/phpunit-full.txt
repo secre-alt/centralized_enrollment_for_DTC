@@ -1,0 +1,69 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+...............................................................  63 / 958 (  6%)
+............................................................... 126 / 958 ( 13%)
+............................................................... 189 / 958 ( 19%)
+............................................................... 252 / 958 ( 26%)
+............................................................... 315 / 958 ( 32%)
+............................................................... 378 / 958 ( 39%)
+............................................................... 441 / 958 ( 46%)
+..............................[41;37mF[0m............................[41;37mF[0m[41;37mF[0m[41;37mF[0m. 504 / 958 ( 52%)
+......[41;37mF[0m........................................................ 567 / 958 ( 59%)
+............................................................... 630 / 958 ( 65%)
+............................................................... 693 / 958 ( 72%)
+............................................................... 756 / 958 ( 78%)
+............................................................... 819 / 958 ( 85%)
+............................................................... 882 / 958 ( 92%)
+............................................................... 945 / 958 ( 98%)
+.............                                                   958 / 958 (100%)
+
+Time: 09:46:14.589, Memory: 168.00 MB
+
+There were 5 failures:
+
+1) Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat
+Both workers must be waiting concurrently on the offering row lock.
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentReplacementConcurrencyTest.php:92
+
+2) Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat
+Both enrollment workers must reach a controlled lock wait. {"0.err":"","0.job":"{\"action\":\"approve\",\"actor\":4,\"enrollment\":1,\"payload\":{\"record_sections\":\"1\",\"section_choices\":{\"1\":1},\"section_exception_reason\":\"Reviewed standalone offering for this selected load.\"}}","0.out":"","0.ready":"21160","1.err":"","1.job":"{\"action\":\"approve\",\"actor\":4,\"enrollment\":2,\"payload\":{\"record_sections\":\"1\",\"section_choices\":{\"1\":1},\"section_exception_reason\":\"Reviewed standalone offering for this selected load.\"}}","1.out":"","1.ready":"21161"}
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:278
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:67
+
+3) Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat
+Both enrollment workers must reach a controlled lock wait. {"0.err":"","0.job":"{\"action\":\"approve\",\"actor\":4,\"enrollment\":1,\"payload\":{\"record_sections\":\"1\",\"target_group_id\":1,\"section_exception_reason\":\"Registrar reviewed complete block placement.\"}}","0.out":"","0.ready":"21166","1.err":"","1.job":"{\"action\":\"approve\",\"actor\":4,\"enrollment\":2,\"payload\":{\"record_sections\":\"1\",\"target_group_id\":1,\"section_exception_reason\":\"Registrar reviewed complete block placement.\"}}","1.out":"","1.ready":"21165"}
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:278
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:85
+
+4) Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment
+Enrollment worker timed out.
+Failed asserting that true is false.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:285
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:100
+
+5) Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive
+Expected response status code [200] but received 302.
+Failed asserting that 302 is identical to 200.
+
+The following errors occurred during the last request:
+
+Your session expired due to inactivity. Please sign in again.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:16
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationFiltersTest.php:42
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationFiltersTest.php:49
+
+[37;41mFAILURES![0m
+[37;41mTests: 958[0m[37;41m, Assertions: 14098[0m[37;41m, Failures: 5[0m[37;41m.[0m

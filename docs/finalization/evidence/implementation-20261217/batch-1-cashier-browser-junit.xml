@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\CashierDashboardBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\CashierDashboardBrowserTest.php" tests="1" assertions="11" errors="0" failures="0" skipped="0" time="106.615779">
+    <testcase name="test_unverified_payment_rows_in_the_actual_cashier_shell" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\CashierDashboardBrowserTest.php" line="17" class="Tests\Browser\CashierDashboardBrowserTest" classname="Tests.Browser.CashierDashboardBrowserTest" assertions="11" time="106.615779"/>
+  </testsuite>
+</testsuites>

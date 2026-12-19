@@ -1,0 +1,63 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m..                                                            8 / 8 (100%)
+
+Time: 00:00.824, Memory: 46.00 MB
+
+There were 6 failures:
+
+1) Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0 with data ('file')
+Failed asserting that 17 is identical to 18.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:75
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:56
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:74
+
+2) Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1 with data ('array')
+Failed asserting that 17 is identical to 18.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:75
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:56
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:74
+
+3) Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0 with data ('file')
+Failed asserting that actual size 1 matches expected size 0.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:95
+
+4) Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1 with data ('array')
+Failed asserting that actual size 1 matches expected size 0.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:95
+
+5) Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0 with data ('file')
+Failed asserting that true is null.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:56
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:120
+
+6) Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1 with data ('array')
+Failed asserting that true is null.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:56
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:120
+
+[37;41mFAILURES![0m
+[37;41mTests: 8[0m[37;41m, Assertions: 14[0m[37;41m, Failures: 6[0m[37;41m.[0m

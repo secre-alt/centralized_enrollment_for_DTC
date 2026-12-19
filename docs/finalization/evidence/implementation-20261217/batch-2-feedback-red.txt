@@ -1,0 +1,483 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+[41;37mF[0m
+
+Time: 00:16.559, Memory: 54.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\PublicSignInFeedbackTest::test_expired_accountless_examination_access_keeps_feedback_on_the_recovery_form
+Failed asserting that '<!DOCTYPE html>\r\n
+<html lang="en">\r\n
+\r\n
+<head>\r\n
+    <link rel="manifest" href="http://localhost/manifest.webmanifest">\r\n
+<meta name="theme-color" content="#0f172a">\r\n
+<link rel="apple-touch-icon" sizes="180x180" href="http://localhost/pwa/icon-180.png">\r\n
+<link rel="stylesheet" href="http://localhost/css/pwa-loading.css">\r\n
+<script src="http://localhost/js/pwa.js" data-worker="http://localhost/sw.js" defer></script>\r\n
+    <meta charset="UTF-8">\r\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\r\n
+\r\n
+    <title>\r\n
+        Check Application Status    </title>\r\n
+\r\n
+    \r\n
+    <meta property="og:type" content="website">\r\n
+    <meta property="og:site_name" content="DTC EMS">\r\n
+    <meta property="og:title" content="DTC EMS — Admissions & Enrollment System">\r\n
+    <meta property="og:description" content="Apply and enroll online at Danao Technological College.">\r\n
+    <meta property="og:url" content="http://localhost/apply/status">\r\n
+    <meta property="og:image" content="http://localhost/images/og-image.jpg">\r\n
+    <meta property="og:image:width" content="1200">\r\n
+    <meta property="og:image:height" content="630">\r\n
+    <meta name="twitter:card" content="summary_large_image">\r\n
+\r\n
+    \r\n
+    <script src="http://localhost/vendor/lucide/lucide.min.js"></script>\r\n
+\r\n
+    \r\n
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">\r\n
+    \r\n
+    \r\n
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">\r\n
+\r\n
+    <link rel="stylesheet" href="http://localhost/css/application.css">\r\n
+    <link rel="stylesheet" href="http://localhost/css/public-navbar.css">\r\n
+    \r\n
+    <link rel="stylesheet" href="http://localhost/css/welcome.css">\r\n
+    <link rel="stylesheet" href="http://localhost/css/signin-modal.css">\r\n
+    \r\n
+    <link rel="stylesheet" href="http://localhost/css/dtc-theme.css">\r\n
+    <script src="http://localhost/js/signin-modal.js" defer></script>\r\n
+    \r\n
+    <link rel="stylesheet" href="http://localhost/css/application-wizard.css?v=1797255455">\r\n
+    <link rel="stylesheet" href="http://localhost/css/confirmation-dialogs.css?v=1796000196">\r\n
+\r\n
+    \r\n
+    <script>\r\n
+        (function () {\r\n
+            try {\r\n
+                var saved;\r\n
+                try { saved = localStorage.getItem('dtc-ems-theme'); } catch (e) {}\r\n
+                if (saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {\r\n
+                    document.documentElement.classList.add('dtc-dark-preload');\r\n
+                    document.documentElement.classList.add('dtc-dark');\r\n
+                }\r\n
+            } catch (e) {}\r\n
+        })();\r\n
+    </script>\r\n
+</head>\r\n
+\r\n
+<body>\r\n
+\r\n
+\r\n
+    <nav class="public-navbar">\r\n
+        <div class="public-navbar-container">\r\n
+            <a href="http://localhost" class="public-brand">\r\n
+                <img\r\n
+                    src="http://localhost/images/DTC-LOGO.webp"\r\n
+                    alt="DTC Logo"\r\n
+                    class="public-logo"\r\n
+                >\r\n
+                <div class="public-brand-text">\r\n
+                    <h1>DTC EMS</h1>\r\n
+                    <p>Danao Technological College</p>\r\n
+                </div>\r\n
+            </a>\r\n
+\r\n
+\r\n
+            <div class="public-nav-links">\r\n
+\r\n
+                <a href="http://localhost"\r\n
+                class="">\r\n
+                    Home\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost/apply"\r\n
+                class="">\r\n
+                    Admissions\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost/apply/status"\r\n
+                class="active">\r\n
+                    Check Status\r\n
+                </a>\r\n
+\r\n
+            </div>\r\n
+\r\n
+            \r\n
+            <div class="public-navbar-theme">\r\n
+                <button\r\n
+                    type="button"\r\n
+                    id="darkModeToggle"\r\n
+                    class="theme-toggle-btn"\r\n
+                    aria-label="Enable dark mode"\r\n
+                    aria-pressed="false"\r\n
+                    title="Enable dark mode">\r\n
+                    <i data-lucide="moon" id="darkModeIcon" aria-hidden="true"></i>\r\n
+                </button>\r\n
+            </div>\r\n
+\r\n
+            <button type="button" class="public-signin" data-signin-modal="trigger">\r\n
+                <i data-lucide="arrow-right"></i> Sign in\r\n
+            </button>\r\n
+            \r\n
+            <button\r\n
+                type="button"\r\n
+                class="public-navbar-toggle"\r\n
+                id="applicationNavbarToggle"\r\n
+                aria-label="Toggle navigation"\r\n
+                aria-controls="applicationMobileNav"\r\n
+                aria-expanded="false"\r\n
+            >\r\n
+                <i data-lucide="menu"></i>\r\n
+            </button>\r\n
+\r\n
+        </div>\r\n
+\r\n
+        <div class="public-mobile-nav" id="applicationMobileNav">\r\n
+\r\n
+            <a href="http://localhost"\r\n
+            class="">\r\n
+                Home\r\n
+            </a>\r\n
+\r\n
+            <a href="http://localhost/apply"\r\n
+            class="">\r\n
+                Admissions\r\n
+            </a>\r\n
+\r\n
+            <a href="http://localhost/apply/status"\r\n
+            class="active">\r\n
+                Check Status\r\n
+            </a>\r\n
+\r\n
+            <button type="button" class="public-signin" data-signin-modal="trigger">\r\n
+                <i data-lucide="arrow-right"></i> Sign in\r\n
+            </button>\r\n
+\r\n
+        </div>\r\n
+\r\n
+    </nav>\r\n
+\r\n
+<script>\r\n
+    const applicationNavbarToggle =\r\n
+        document.getElementById('applicationNavbarToggle');\r\n
+\r\n
+    const applicationMobileNav =\r\n
+        document.getElementById('applicationMobileNav');\r\n
+\r\n
+    applicationNavbarToggle.addEventListener('click', function () {\r\n
+        applicationMobileNav.classList.toggle('open');\r\n
+\r\n
+        const isOpen = applicationMobileNav.classList.contains('open');\r\n
+\r\n
+        this.setAttribute('aria-expanded', isOpen);\r\n
+    });\r\n
+\r\n
+    function closeApplicationMobileNav() {\r\n
+        applicationMobileNav.classList.remove('open');\r\n
+        applicationNavbarToggle.setAttribute('aria-expanded', 'false');\r\n
+    }\r\n
+\r\n
+    applicationMobileNav.addEventListener('click', function (event) {\r\n
+        if (event.target.closest('a, button')) closeApplicationMobileNav();\r\n
+    });\r\n
+    function dismissApplicationNavOutside(event) {\r\n
+        if (!applicationNavbarToggle.contains(event.target) && !applicationMobileNav.contains(event.target)) {\r\n
+            closeApplicationMobileNav();\r\n
+        }\r\n
+    }\r\n
+    document.addEventListener('pointerdown', dismissApplicationNavOutside, { passive: true });\r\n
+    document.addEventListener('touchstart', dismissApplicationNavOutside, { passive: true });\r\n
+    document.addEventListener('click', dismissApplicationNavOutside);\r\n
+    document.addEventListener('scroll', closeApplicationMobileNav, { passive: true, capture: true });\r\n
+    document.addEventListener('keydown', function (event) {\r\n
+        if (event.key === 'Escape') closeApplicationMobileNav();\r\n
+    });\r\n
+    window.addEventListener('resize', function () {\r\n
+        if (window.innerWidth >= 992) closeApplicationMobileNav();\r\n
+    });\r\n
+</script>\r\n
+    <div\r\n
+    id="dtcSignInModal"\r\n
+    class="dtc-modal-overlay"\r\n
+    role="dialog"\r\n
+    aria-modal="true"\r\n
+    aria-labelledby="dtcModalTitle"\r\n
+    hidden\r\n
+>\r\n
+    <div class="dtc-modal-backdrop" data-signin-modal="close" aria-hidden="true"></div>\r\n
+\r\n
+    <div class="dtc-modal-box">\r\n
+\r\n
+        \r\n
+        <div class="dtc-modal-header">\r\n
+\r\n
+            <div class="dtc-modal-brand">\r\n
+                <img\r\n
+                    src="http://localhost/images/DTC-LOGO.webp"\r\n
+                    alt="DTC Logo"\r\n
+                    class="dtc-modal-logo-img"\r\n
+                >\r\n
+                <div>\r\n
+                    <p class="dtc-modal-brand-name">DTC EMS</p>\r\n
+                    <p class="dtc-modal-brand-sub">Danao Technological College</p>\r\n
+                </div>\r\n
+\r\n
+                <button\r\n
+                    class="dtc-modal-close"\r\n
+                    type="button"\r\n
+                    data-signin-modal="close"\r\n
+                    aria-label="Close sign-in dialog"\r\n
+                >\r\n
+                    <i data-lucide="x" aria-hidden="true"></i>\r\n
+                </button>\r\n
+            </div>\r\n
+\r\n
+            <h2 class="dtc-modal-tagline" id="dtcModalTitle">\r\n
+                Your DTC services, <span>connected.</span>\r\n
+            </h2>\r\n
+\r\n
+        </div>\r\n
+\r\n
+        \r\n
+        <div class="dtc-modal-body">\r\n
+\r\n
+                            <div class="dtc-modal-error" role="alert">\r\n
+                    <i data-lucide="alert-circle" aria-hidden="true"></i>\r\n
+                    Your private examination session is unavailable or has expired. Check your application status to request a current email link.\r\n
+                </div>\r\n
+            \r\n
+            <p class="dtc-modal-form-sub">\r\n
+                Use your DTC EMS account to continue\r\n
+            </p>\r\n
+\r\n
+            <form\r\n
+                id="dtcSignInForm"\r\n
+                method="POST"\r\n
+                action="http://localhost/login"\r\n
+                novalidate\r\n
+            >\r\n
+                <input type="hidden" name="_token" value="0TtPAkDb1Az9OYfd916Q8wg1AjqHjEIZhfffgqr9" autocomplete="off">\r\n
+                \r\n
+                <div class="dtc-modal-field">\r\n
+                    <label for="modal_email" class="dtc-modal-label">\r\n
+                        Email address\r\n
+                    </label>\r\n
+                    <div class="dtc-modal-input-wrap">\r\n
+                        <i data-lucide="mail" class="dtc-modal-input-icon" aria-hidden="true"></i>\r\n
+                        <input\r\n
+                            type="email"\r\n
+                            id="modal_email"\r\n
+                            name="email"\r\n
+                            class="dtc-modal-input "\r\n
+                            value=""\r\n
+                            placeholder="you@example.com"\r\n
+                            autocomplete="email"\r\n
+                            required\r\n
+                        >\r\n
+                    </div>\r\n
+                                    </div>\r\n
+\r\n
+                \r\n
+                <div class="dtc-modal-field">\r\n
+                    <label for="modal_password" class="dtc-modal-label">\r\n
+                        Password\r\n
+                    </label>\r\n
+                    <div class="dtc-modal-input-wrap">\r\n
+                        <i data-lucide="lock" class="dtc-modal-input-icon" aria-hidden="true"></i>\r\n
+                        <input\r\n
+                            type="password"\r\n
+                            id="modal_password"\r\n
+                            name="password"\r\n
+                            class="dtc-modal-input "\r\n
+                            placeholder="••••••••"\r\n
+                            autocomplete="current-password"\r\n
+                            required\r\n
+                        >\r\n
+                        <button\r\n
+                            type="button"\r\n
+                            class="dtc-modal-eye"\r\n
+                            aria-label="Toggle password visibility"\r\n
+                            data-signin-modal="toggle-pw"\r\n
+                        >\r\n
+                            <i data-lucide="eye" aria-hidden="true"></i>\r\n
+                        </button>\r\n
+                    </div>\r\n
+                </div>\r\n
+\r\n
+                \r\n
+                <div class="dtc-modal-remember">\r\n
+                    <label class="dtc-modal-check-label">\r\n
+                        <input\r\n
+                            type="checkbox"\r\n
+                            name="remember"\r\n
+                            id="modal_remember"\r\n
+                            \r\n
+                        >\r\n
+                        Remember me\r\n
+                    </label>\r\n
+                    <a href="http://localhost/forgot-password" class="dtc-modal-forgot">\r\n
+                        Forgot password?\r\n
+                    </a>\r\n
+                </div>\r\n
+\r\n
+                <div style="text-align:right; margin-top:-8px; margin-bottom:16px;">\r\n
+                    <a href="http://localhost/request-activation" class="dtc-modal-forgot">\r\n
+                        Need an activation link?\r\n
+                    </a>\r\n
+                </div>\r\n
+\r\n
+                <button type="submit" class="dtc-modal-submit" data-loading-text="Signing in…">\r\n
+                    Sign in\r\n
+                </button>\r\n
+\r\n
+            </form>\r\n
+\r\n
+        </div>\r\n
+\r\n
+        <p class="dtc-modal-footer">\r\n
+            &copy; 2026 Danao Technological College\r\n
+        </p>\r\n
+\r\n
+    </div>\r\n
+</div>\r\n
+\r\n
+    \r\n
+    <main>\r\n
+        <div class="app-wizard-page status-lookup-page admission-wizard">\r\n
+    \r\n
+            <section class="admission-card status-lookup-card" aria-labelledby="status-form-title">\r\n
+            <div class="admission-progress-heading">\r\n
+                <span>Applicant services</span>\r\n
+                <span>Check status</span>\r\n
+            </div>\r\n
+            <header class="app-wizard-intro status-lookup-intro">\r\n
+                <h1 id="status-form-title">Check your application status</h1>\r\n
+                <p>Enter the reference number and email address from your application.</p>\r\n
+            </header>\r\n
+            <div class="status-lookup-body">\r\n
+                                                    <div class="alert alert-danger status-error" role="alert">Your private examination session is unavailable or has expired. Check your application status to request a current email link.</div>\r\n
+                \r\n
+                \r\n
+                <form method="POST" action="http://localhost/apply/status" class="status-lookup-form">\r\n
+                    <input type="hidden" name="_token" value="0TtPAkDb1Az9OYfd916Q8wg1AjqHjEIZhfffgqr9" autocomplete="off">                    <div class="wiz-row wiz-row--2 status-lookup-fields">\r\n
+                        <div class="wiz-field">\r\n
+                            <label for="reference_no">Application reference number <span class="req">*</span></label>\r\n
+                            <input type="text" name="reference_no" id="reference_no"\r\n
+                                class="wiz-input "\r\n
+                                value="" placeholder="e.g. APP-2026-ABC123"\r\n
+                                autocomplete="off" maxlength="50" required aria-describedby="reference-hint" autofocus>\r\n
+                            <span class="wiz-hint" id="reference-hint">Found on your confirmation page and email. It starts with APP-.</span>\r\n
+                                                    </div>\r\n
+\r\n
+                        <div class="wiz-field">\r\n
+                            <label for="email">Email address <span class="req">*</span></label>\r\n
+                            <input type="email" name="email" id="email"\r\n
+                                class="wiz-input "\r\n
+                                value="" placeholder="you@example.com"\r\n
+                                autocomplete="email" maxlength="255" required>\r\n
+                                                    </div>\r\n
+                    </div>\r\n
+\r\n
+                    <button type="submit" class="wiz-btn wiz-btn--primary status-submit-btn">\r\n
+                        Check application status <i data-lucide="arrow-right" aria-hidden="true"></i>\r\n
+                    </button>\r\n
+                </form>\r\n
+            </div>\r\n
+        </section>\r\n
+\r\n
+        <p class="status-apply-prompt">Haven't submitted an application yet? <a href="http://localhost/apply">Start an application</a></p>\r\n
+    </div>\r\n
+    </main>\r\n
+\r\n
+\r\n
+    \r\n
+    <footer class="site-footer">\r\n
+        © 2026 Danao Technological College — Enrollment Management System. All rights reserved.\r\n
+    </footer>\r\n
+\r\n
+\r\n
+    <script src="http://localhost/js/session-feedback.js" defer></script>\r\n
+    <script src="http://localhost/js/dtc-app.js" defer></script>\r\n
+    <script src="http://localhost/js/dtc-feedback.js?v=1796000197" defer></script>\r\n
+\r\n
+    \r\n
+    <div id="dtc-toast-container"\r\n
+     role="region"\r\n
+     aria-live="polite"\r\n
+     aria-label="Notifications"\r\n
+     aria-atomic="false">\r\n
+</div>\r\n
+\r\n
+\r\n
+\r\n
+<script>\r\n
+document.addEventListener('DOMContentLoaded', function () {\r\n
+        window.dtcToast && window.dtcToast.show({\r\n
+        type   : 'error',\r\n
+        message: "Your private examination session is unavailable or has expired. Check your application status to request a current email link.",\r\n
+    });\r\n
+    });\r\n
+</script>\r\n
+    <div class="modal dtc-confirm-modal is-neutral"\r\n
+     id="dtcConfirmModal"\r\n
+     tabindex="-1"\r\n
+     role="dialog"\r\n
+     aria-modal="true"\r\n
+     aria-labelledby="dtcConfirmTitle"\r\n
+     aria-describedby="dtcConfirmMessage"\r\n
+     aria-hidden="true">\r\n
+    <div class="modal-dialog modal-dialog-centered" role="document">\r\n
+        <div class="modal-content">\r\n
+            <img class="dtc-confirm-preview" id="dtcConfirmPreview" alt="Cropped profile photo preview" hidden>\r\n
+            <div class="dtc-confirm-icon-wrap" aria-hidden="true">\r\n
+                <svg id="dtcConfirmIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">\r\n
+                    <g data-confirm-icon="help-circle"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3m.1 3h.01"/></g>\r\n
+                    <g data-confirm-icon="check-circle" style="display:none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></g>\r\n
+                    <g data-confirm-icon="alert-triangle" style="display:none"><path d="m10.3 3.9-8.1 14a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3l-8.1-14a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></g>\r\n
+                    <g data-confirm-icon="x-circle" style="display:none"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></g>\r\n
+                    <g data-confirm-icon="info" style="display:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></g>\r\n
+                </svg>\r\n
+            </div>\r\n
+            <div class="modal-body">\r\n
+                <h2 class="dtc-confirm-title" id="dtcConfirmTitle">Confirm action?</h2>\r\n
+                <p class="dtc-confirm-message" id="dtcConfirmMessage">Please confirm that you want to continue.</p>\r\n
+                <p class="dtc-confirm-error" id="dtcConfirmError" role="alert" hidden></p>\r\n
+            </div>\r\n
+            <div class="modal-footer">\r\n
+                <button type="button" class="dtc-confirm-cancel" id="dtcConfirmCancel">Cancel</button>\r\n
+                <button type="button" class="dtc-confirm-ok" id="dtcConfirmOk">Confirm</button>\r\n
+            </div>\r\n
+        </div>\r\n
+    </div>\r\n
+</div>\r\n
+\r\n
+    \r\n
+        <link rel="stylesheet" href="http://localhost/css/password-guidance.css">\r\n
+<span id="dtc-password-policy" hidden data-minimum="8" data-symbols="0"></span>\r\n
+<script src="http://localhost/js/password-guidance.js" defer></script>\r\n
+\r\n
+    \r\n
+    <script>\r\n
+        document.addEventListener('DOMContentLoaded', function () {\r\n
+            if (window.lucide) lucide.createIcons();\r\n
+        });\r\n
+    </script>\r\n
+\r\n
+</body>\r\n
+\r\n
+</html>\r\n
+' [UTF-8](length: 18857) does not contain "class="dtc-modal-error"" [ASCII](length: 23).
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:50
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:818
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\PublicSignInFeedbackTest.php:20
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 6[0m[37;41m, Failures: 1[0m[37;41m.[0m

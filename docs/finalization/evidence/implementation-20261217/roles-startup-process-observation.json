@@ -1,0 +1,93 @@
+﻿{
+    "recorded_utc":  "2026-12-18T00:11:10.7601148Z",
+    "owned_role_gate":  {
+
+                        },
+    "sample_note":  "CPU seconds across two read-only process samples separated by at least two seconds; not a capacity benchmark",
+    "busiest_processes":  [
+                              {
+                                  "name":  "powershell",
+                                  "id":  34176,
+                                  "cpu_seconds_since_sample":  3,
+                                  "working_set_mib":  38.68,
+                                  "private_mib":  58.48
+                              },
+                              {
+                                  "name":  "WD-TabNine",
+                                  "id":  14972,
+                                  "cpu_seconds_since_sample":  2.297,
+                                  "working_set_mib":  5.38,
+                                  "private_mib":  13.48
+                              },
+                              {
+                                  "name":  "Code",
+                                  "id":  15096,
+                                  "cpu_seconds_since_sample":  2.016,
+                                  "working_set_mib":  70.31,
+                                  "private_mib":  563.69
+                              },
+                              {
+                                  "name":  "Code",
+                                  "id":  26772,
+                                  "cpu_seconds_since_sample":  2,
+                                  "working_set_mib":  122.26,
+                                  "private_mib":  491.18
+                              },
+                              {
+                                  "name":  "explorer",
+                                  "id":  10124,
+                                  "cpu_seconds_since_sample":  1.969,
+                                  "working_set_mib":  14.64,
+                                  "private_mib":  2460.72
+                              },
+                              {
+                                  "name":  "Code",
+                                  "id":  23224,
+                                  "cpu_seconds_since_sample":  1.828,
+                                  "working_set_mib":  119.58,
+                                  "private_mib":  743.54
+                              },
+                              {
+                                  "name":  "xampp-control",
+                                  "id":  23744,
+                                  "cpu_seconds_since_sample":  1.094,
+                                  "working_set_mib":  3.04,
+                                  "private_mib":  14.47
+                              },
+                              {
+                                  "name":  "Code",
+                                  "id":  28548,
+                                  "cpu_seconds_since_sample":  1.031,
+                                  "working_set_mib":  28.24,
+                                  "private_mib":  259.84
+                              },
+                              {
+                                  "name":  "xampp-control",
+                                  "id":  5508,
+                                  "cpu_seconds_since_sample":  0.984,
+                                  "working_set_mib":  2.91,
+                                  "private_mib":  10.77
+                              },
+                              {
+                                  "name":  "xampp-control",
+                                  "id":  18664,
+                                  "cpu_seconds_since_sample":  0.969,
+                                  "working_set_mib":  2.93,
+                                  "private_mib":  10.89
+                              },
+                              {
+                                  "name":  "codex",
+                                  "id":  2276,
+                                  "cpu_seconds_since_sample":  0.922,
+                                  "working_set_mib":  39.6,
+                                  "private_mib":  169.79
+                              },
+                              {
+                                  "name":  "chrome",
+                                  "id":  14532,
+                                  "cpu_seconds_since_sample":  0.625,
+                                  "working_set_mib":  28,
+                                  "private_mib":  311.77
+                              }
+                          ]
+}

@@ -1,0 +1,1 @@
+{"exception":"Illuminate\\Validation\\ValidationException","message":"Only an active historical claiming appointment can record handover."}

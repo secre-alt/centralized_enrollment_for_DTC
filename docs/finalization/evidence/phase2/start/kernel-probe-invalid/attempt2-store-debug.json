@@ -1,0 +1,11 @@
+{
+    "status": 302,
+    "redirect_path": null,
+    "saved_sessions": 2,
+    "manager_store_object": 500,
+    "app_store_object": 500,
+    "manager_handler": "Illuminate\\Session\\FileSessionHandler",
+    "app_handler": "Illuminate\\Session\\FileSessionHandler",
+    "manager_success": null,
+    "app_success": null
+}

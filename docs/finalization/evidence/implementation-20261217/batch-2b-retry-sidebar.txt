@@ -1,0 +1,10 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:19.158, Memory: 62.00 MB
+
+[30;42mOK (5 tests, 212 assertions)[0m

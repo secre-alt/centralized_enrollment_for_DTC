@@ -1,0 +1,36 @@
+{
+  "status": "PASS - scoped actual authenticated browser and synthetic record-preservation gate",
+  "gate": "batch-2b-accessibility-target-4",
+  "states": 240,
+  "role_states": {
+    "admin": 60,
+    "registrar": 84,
+    "cashier": 24,
+    "student": 24,
+    "alumni": 24,
+    "new_applicant": 24
+  },
+  "passed_check_counts": {
+    "ordinary-sidebar-list": 240,
+    "no-document-overflow": 240,
+    "compact-action-name": 48,
+    "account-visible-label-reference": 72,
+    "sidebar-group-space-enter": 60,
+    "avatar-controls-pointer-clearance": 72,
+    "axe-no-unresolved-violations": 240,
+    "password-toggle-target": 216,
+    "password-text-clearance": 216,
+    "inline-link-non-color-distinction": 12
+  },
+  "raw_scans_with_warnings": 128,
+  "raw_rule_observations": 128,
+  "manually_dispositioned_initial_symbol_nodes": 152,
+  "unresolved_violations": 0,
+  "javascript_errors": 0,
+  "source_hashes_match": true,
+  "limits": [
+    "Raw axe warnings remain archived; narrow symbolic-initial review is explicit.",
+    "Not whole-site WCAG, screen-reader, cross-browser, staging or institutional acceptance.",
+    "Full PHP and remaining regression gates must pass before Batch 2b qualification."
+  ]
+}

@@ -1,0 +1,5 @@
+[Fri Dec 18 08:44:01 2026] PHP 8.4.28 Development Server (http://127.0.0.1:51172) started
+[Fri Dec 18 08:45:09 2026] 127.0.0.1:61946 Accepted
+[Fri Dec 18 08:45:47 2026] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\composer\ClassLoader.php on line 429
+[Fri Dec 18 08:45:51 2026] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\composer\ClassLoader.php on line 429
+[Fri Dec 18 08:45:54 2026] 127.0.0.1:61946 Closing

@@ -1,0 +1,41 @@
+{
+  "run": "batch-1-roles-target",
+  "status": "FAILED",
+  "php_tests": 1,
+  "php_assertions": 8,
+  "browser_checks_completed": 0,
+  "first_request_status": 500,
+  "confirmed_error": "HTTP test server exceeded inherited 30-second execution cap during Composer ClassLoader bootstrap; outer 330-second watchdog expired.",
+  "source": "storage/framework/testing/browser-flow-ad29239ef1cc",
+  "files": [
+    {
+      "file": "browser.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "server.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "server.err",
+      "bytes": 563,
+      "sha256": "60184cee6bd1c44aac14cbcc36fd32c9f8773168d97360de6a58584f04836808"
+    },
+    {
+      "file": "role-pages-results.json",
+      "bytes": 359,
+      "sha256": "0b4754f8768d832cba649ed0a04eceab3bf45c060f96b0dfdf8a97278e082b79"
+    }
+  ],
+  "excluded": "sessions, uploads, cookies and environment values; role server log inspected to contain no capability token or form payload.",
+  "source_unchanged_during_failed_run": true,
+  "runtime_caps": "Failed fixture inherited 30 seconds; Docker configuration is 60; corrected fixture explicitly uses 60. Navigation 60 seconds and whole-flow watchdog 330 seconds remain unchanged.",
+  "exclusive_cause_of_bootstrap_slowness": "Not established; severe workstation pressure recorded."
+}

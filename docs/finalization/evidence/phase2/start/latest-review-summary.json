@@ -1,0 +1,65 @@
+{
+  "date_utc": "2026-12-15T16:07:41.877753+00:00",
+  "authorized_batch": 0,
+  "acceptance": "not accepted; verification gaps remain; no later batch ongoing",
+  "production_approval": "withheld",
+  "retained_corrective_application_changes": [],
+  "full": {
+    "tests": 958,
+    "assertions": 14187,
+    "failures": [],
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused": {
+    "tests": 12,
+    "assertions": 99,
+    "failures": [],
+    "errors": 0,
+    "skipped": 0
+  },
+  "javascript_passed": 112,
+  "build": "passed isolated rerun",
+  "original_browser": {
+    "tests": 1,
+    "assertions": 11,
+    "viewport_checks": 140,
+    "result": "passed"
+  },
+  "file_kernel_characterization": {
+    "tests": 1,
+    "assertions": 20,
+    "observed_feedback_loss": true,
+    "saved_sessions": 2,
+    "creation_events": 2,
+    "corrected": false
+  },
+  "live_forced_browser": "incomplete: combined watchdog and focused initial navigation timeout",
+  "axe": "nine partial PNGs; zero exported result sets; complete 12-state requirement unverified",
+  "preservation": {
+    "pass": true,
+    "captured_files": 2529,
+    "unexpected_changes": 0,
+    "new_non_audit_files": 0,
+    "same_branch_commit_status": true,
+    "limits": "Ignored vendor byte snapshot unavailable; installed versions/source refs verified."
+  },
+  "open_findings": {
+    "P1": 14,
+    "P2": 13,
+    "P3": 2
+  },
+  "finalized_utc": "2026-12-15T22:04:52.927179+00:00",
+  "document_checks": {
+    "pass": true,
+    "reports": 14,
+    "broken_local_links": 0,
+    "inventories": [
+      290,
+      253,
+      55
+    ]
+  },
+  "final_test_database_connections_observed": 0,
+  "representative_screenshots_reviewed": 7
+}

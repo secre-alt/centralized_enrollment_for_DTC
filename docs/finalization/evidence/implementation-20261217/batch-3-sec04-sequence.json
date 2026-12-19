@@ -1,0 +1,9 @@
+{
+  "status": "RUNNING",
+  "completed": [
+    "batch-3-sec04-javascript",
+    "batch-3-sec04-build"
+  ],
+  "current": "batch-3-sec04-full",
+  "database": "Only guarded synthetic dtc_testing on loopback 3307; gates strictly sequential."
+}

@@ -1,0 +1,47 @@
+{
+  "required_documents": 10,
+  "missing_document_links": [],
+  "finding_ids": [
+    "SEC-01",
+    "REL-01",
+    "REL-02",
+    "REL-03",
+    "UX-01",
+    "A11Y-01",
+    "A11Y-03",
+    "A11Y-04",
+    "A11Y-05",
+    "A11Y-06",
+    "A11Y-07",
+    "A11Y-08",
+    "A11Y-09",
+    "QA-01",
+    "DATA-01",
+    "DATA-02",
+    "REC-01",
+    "SEC-02",
+    "SEC-03",
+    "SEC-04",
+    "SEC-07",
+    "SEC-05",
+    "SEC-06",
+    "UI-01",
+    "UI-02",
+    "A11Y-02",
+    "PERF-01",
+    "PERF-02",
+    "DES-01",
+    "DOC-01"
+  ],
+  "priorities": {
+    "P1": 15,
+    "P2": 13,
+    "P3": 2
+  },
+  "matrix_rows": {
+    "route-inventory.csv": 290,
+    "asvs-level-2-matrix.csv": 253,
+    "wcag-2.2-aa-matrix.csv": 55
+  },
+  "note": "Validates structure/local links, not finding status, conformance or release approval."
+}

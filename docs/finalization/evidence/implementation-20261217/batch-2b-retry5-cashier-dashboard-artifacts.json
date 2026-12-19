@@ -1,0 +1,119 @@
+{
+  "run": "batch-2b-retry5-cashier-dashboard",
+  "states": 12,
+  "violations": {
+    "('label-content-name-mismatch', \"['#dtcSidebarProfileToggle']\")": 4,
+    "('label-content-name-mismatch', \"['.dtc-welcome-avatar-link']\")": 12
+  },
+  "files": [
+    {
+      "file": "browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "sha256": "7bf7d2b142c0b9da960be59b837649b09a8dd9062c26064963dfd8dae56114d2"
+    },
+    {
+      "file": "cashier-payments-dark-1366-axe.json",
+      "sha256": "9b794c6e1740da0405436653bea8312372bd75378db8374e62df69c9033d4a04"
+    },
+    {
+      "file": "cashier-payments-dark-1366.png",
+      "sha256": "931d11aa88171e7d993ea7ad25a9bdea3b0307aa2abb11dd51fd3e22756b4f12"
+    },
+    {
+      "file": "cashier-payments-dark-1920-axe.json",
+      "sha256": "2abe4e4194c2756995c92b110b31e60f9bb1b5a6e97e00f3866fa75111eb0d55"
+    },
+    {
+      "file": "cashier-payments-dark-1920.png",
+      "sha256": "61db710cbad5c4edf5a95ee6c2773dca1f5009dd7326a6ab848a3c3b7705ce3a"
+    },
+    {
+      "file": "cashier-payments-dark-320-axe.json",
+      "sha256": "6638c712dfa9d93cc25a8e64b492f1e5b05e2face223e5b5f9e2a1163ea9c6f4"
+    },
+    {
+      "file": "cashier-payments-dark-320.png",
+      "sha256": "e825b83bd168d3c0ff69764a91f76b67dbf9e95fd12ba09542d8e4499f1092b0"
+    },
+    {
+      "file": "cashier-payments-dark-375-axe.json",
+      "sha256": "3ddcf36306503fef5b46a7c656741af0d230a02a569c560f680cab62cae84f03"
+    },
+    {
+      "file": "cashier-payments-dark-375.png",
+      "sha256": "d549034c98e1508dfcfa134ca2c8d0c2992e123b915fb4e81c076e23d9e0a516"
+    },
+    {
+      "file": "cashier-payments-dark-430-axe.json",
+      "sha256": "f54c09a7c7d88d6387b733f7b42394d622413e7e6df1e9c8915829c95ea79bb8"
+    },
+    {
+      "file": "cashier-payments-dark-430.png",
+      "sha256": "ad2535ba861ff7a131dca653de6be8b319a10efc0ba8a8ef87292f90493ea985"
+    },
+    {
+      "file": "cashier-payments-dark-768-axe.json",
+      "sha256": "d403502c1b0adc765d6b23d4efa8ba5af29e3f4956456246868897a35c0d7a24"
+    },
+    {
+      "file": "cashier-payments-dark-768.png",
+      "sha256": "00aa74a2b54cf82bd9754ad15f32029e574b2f40b67fe7e2d60434a2e2a73a5d"
+    },
+    {
+      "file": "cashier-payments-light-1366-axe.json",
+      "sha256": "258f38d5701990d49272a14d51faf670de802b7c49af7a994f6228d6ccbd712c"
+    },
+    {
+      "file": "cashier-payments-light-1366.png",
+      "sha256": "a3f49a1150ff2a1e94d0964d3ad5e64565a9e0d2cadf6c208f8f64100d8b3d6b"
+    },
+    {
+      "file": "cashier-payments-light-1920-axe.json",
+      "sha256": "ebd135464fa9bc31d264995940357cb89962f5ebc258061233bbe121ceeb3ca7"
+    },
+    {
+      "file": "cashier-payments-light-1920.png",
+      "sha256": "d9046eac5a5b2383ce5a627924454ca8b1bb72bb8727bf86cbf42309a6d53cce"
+    },
+    {
+      "file": "cashier-payments-light-320-axe.json",
+      "sha256": "2607c8c077d1bcfc83b134465fb946003b1874de9f6c877939daec5edb252093"
+    },
+    {
+      "file": "cashier-payments-light-320.png",
+      "sha256": "cb38281249c68659ee4b12c0a064d7566161f0dc4c71f3c7a1b8ee584248845b"
+    },
+    {
+      "file": "cashier-payments-light-375-axe.json",
+      "sha256": "80e19b9cf66f4b77e2da2d7191256d11242846855da3280fb7f23d6dbaf53a36"
+    },
+    {
+      "file": "cashier-payments-light-375.png",
+      "sha256": "d66fdf0b575f1a45e624454f6841937cde4be07cf0a913cbc1e121e262cf67ae"
+    },
+    {
+      "file": "cashier-payments-light-430-axe.json",
+      "sha256": "bb00e6e6c8cf0af1eadbd5cf1e8fbd585904c473fb2024addb5f0299f8a75827"
+    },
+    {
+      "file": "cashier-payments-light-430.png",
+      "sha256": "371e0352700a6d4ca97e39e222496c4cff89a8e80df6017753e9c0d668829994"
+    },
+    {
+      "file": "cashier-payments-light-768-axe.json",
+      "sha256": "453bcbdc416fcbdc2b7070137d166498539abbb91cbefbeee836d04ec2e63d31"
+    },
+    {
+      "file": "cashier-payments-light-768.png",
+      "sha256": "1c1cadfe89002d20c65177f18d7a9b2b5a61b8269cff2143b88b4e830dee6676"
+    },
+    {
+      "file": "results.json",
+      "sha256": "fb67f88d3361e25b30a88e8bcee265c09c8b1c9b42efc67747932b3e8a103b2a"
+    }
+  ],
+  "scope": "Synthetic cashier dashboard, 6 widths and 2 themes. Includes pending/rejected payment states; not a live verified payment. Sessions, uploads, server logs and credentials excluded."
+}

@@ -1,0 +1,14 @@
+{
+    "utc":  "2026-12-16T14:00:19.1489636Z",
+    "node":  "v24.21.0",
+    "npm":  "11.19.0",
+    "edge":  "159.0.4402.55",
+    "php_framework_record":  "rel03-runtime.json",
+    "test_database":  "dtc_testing",
+    "mail":  "array",
+    "session_drivers_qualified":  [
+                                      "array",
+                                      "file"
+                                  ],
+    "deployment":  "local isolated synthetic fixtures, not staging"
+}

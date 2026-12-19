@@ -24,6 +24,7 @@ class PortalAccountProvisioningService
         try {
             $result = DB::transaction(function () use ($profile, $actor) {
                 $record = StudentProfile::whereKey($profile->id)->lockForUpdate()->firstOrFail();
+                app(AdmissionEligibilityService::class)->assertUnlinkedAcademicIdentity($record->user_id, $record->email);
                 $this->assertEligible($record);
 
                 if ($record->user_id) {
@@ -219,6 +220,9 @@ class PortalAccountProvisioningService
 
             $user = User::whereKey($invitation->user_id)->lockForUpdate()->first();
             $profile = StudentProfile::whereKey($invitation->student_profile_id)->lockForUpdate()->first();
+            if ($user && app(AdmissionEligibilityService::class)->casesForIdentity($user->id, $user->email)->exists()) {
+                return false;
+            }
             if (! $user || ! $profile || (int) $profile->user_id !== (int) $user->id
                 || $user->status !== 'pending' || $user->email_verified_at
                 || ! in_array($profile->academic_status, ['active', 'alumni'], true)

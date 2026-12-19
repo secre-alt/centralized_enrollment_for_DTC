@@ -1,0 +1,36 @@
+# v1.0.0 production readiness gates
+
+Baseline begun 14 December; continued 15 December 2026, Asia/Manila. **NOT APPROVED FOR PRODUCTION.** Repository evidence is a prerequisite, not deployment/institutional acceptance. Each gate needs a named owner, candidate artifact/hash, environment identity, dated evidence, result and reviewer. No staging/production owner has signed this checklist.
+
+| Gate | Current status | Evidence required / owner |
+| --- | --- | --- |
+| Candidate reproducibility | Not established: no reviewed immutable build; dirty source captured by audit checkpoints | Maintainer reviews/preserves changes and provides immutable candidate/lockfiles/assets; a dirty working tree alone is not an application defect. No commit or staging by this audit. |
+| Regression | Local PHP 958 / 14,190 and JS 112 pass; browser gate and target/staging validation incomplete | QA preserves exclusive schema ownership, resolves REL-03 and dispositions the original examination browser failure (instrumented rerun passes), then closes browser/target-engine gates. Original contaminated and clean output remain distinct. |
+| Dependency security | Failed: SEC-01 | Security/release engineer verifies patched lockfile, online audit, SBOM and runtime/container advisories. |
+| Migration compatibility | Local mismatch: REL-01 | DBA/release engineer rehearses prior-release→candidate and fresh migration on actual target engine; records ledger/permissions; no destructive operational fixture commands. |
+| Academic/financial data | Local reconciliation gaps DATA-01/02 | Registrar/Cashier/DBA approve provenance and reconciliation; no invented backfills; original verified payments/history retained. |
+| AuthN/AuthZ/ASVS | Failed requirements + partial verification | Security completes 253-row matrix/applicability, stronger-auth decision, ownership/mixed-role/CSRF/session/denial tests and risk review. |
+| HTTPS/proxy/headers/cookies | Not deployed/accepted; SEC-03/05 | IT/security proves certificate renewal, approved hosts/proxies, forged-forwarded-header rejection, correct scheme, CSP/framing/nosniff/referrer/HSTS and secure host-prefixed session attributes. Local HTTP does not prove HSTS. |
+| Secrets/key custody | Not tested | IT/security proves protected credentials/APP_KEY/previous keys, rotation/escrow and restore access. Preserve existing encryption keys during deployment. Never dump secrets into evidence. |
+| Runtime parity | CLI/local measured; local DB past maintenance (REL-02); production not tested | Release engineer verifies PHP/extensions/web/CLI/worker/scheduler parity, maintained target DB/runtime, production no-dev install and lockfile build. |
+| Effective production configuration | Not tested | IT verifies environment=production/debug=false, correct URLs, trusted topology, protected caches/logs/private files and no demo accounts/test config. Docker source alone is insufficient. |
+| Database least privilege/network | Not tested | DBA proves separate authorized migration/backup/runtime identities, restricted network/TLS as applicable, engine/isolation/SQL modes, pool/timeouts and durable storage. |
+| Session/cache topology | Local flash loss confirmed (REL-03); deployed topology not tested | IT validates multi-node/restart/idle/revocation behavior with actual session/cache drivers and shared scheduler locks. |
+| Private files/exports/privacy | Partial repository evidence | Security tests direct private access, foreign ownership, cache/CDN/no-store, upload handling/malware policy, retention/access/deletion processes and restricted evidence storage. |
+| Capability log redaction/security events | Failed repository gaps SEC-04/07 | IT/security tests every proxy/web/app/worker/monitoring layer for token/PII redaction, successful/failed auth and denial events, tamper protection, retention and alert delivery. |
+| Mail delivery/retries | Test-array evidence only | IT/Registrar proves provider TLS/sender authentication and delivery/bounce, safe links/recipient, bounded retry/exhaustion, duplicate/crash recovery; no real delivery was accepted here. |
+| Queue worker supervision | Not tested | IT proves actual connection, supervisor/restart/termination, timeout<retry_after, backlog/failure alerts and idempotent replay; sync tests do not prove worker behavior. |
+| Scheduler | Source schedule inspected; operation untested | IT proves minute trigger, `schedule:list`, effective identity/timezone, overlap locks and retries, including `admissions:deliver`; verify permission/migration prerequisites first. |
+| Accessibility | Failed contrast + manual gaps | Accessibility reviewer closes observed failures and tests complete six-role processes, keyboard/AT, zoom/reflow, target sizes, accessible auth and generated documents. |
+| Responsive/themes/browser devices | Edge evidence partial | QA signs supported real browser/device matrix at six widths/two themes, zoom, footer/control clearance and every changed dynamic state. |
+| Performance/capacity | Local lab partial; synthetic PDF memory exhaustion (PERF-02) | Performance/DBA accepts repeated production-build lab/load/soak results using representative synthetic data and approved budgets/traffic; no field metric or capacity signoff here. |
+| Backup/provenance/restore | Not tested; REC-01 limitation | DBA produces encrypted independent DB+files/key recovery set and protected signed manifest; proves isolated restore/reconciliation, retention/offsite access and measured approved RPO/RTO. |
+| Rollback/deployment rehearsal | Not tested | Release engineer/DBA rehearses candidate deployment and compatible rollback with approved recovery point; schema compatibility and financial/file checks recorded. |
+| Incident response/monitoring | Not tested | IT/security exercises outage, DB/file capacity, queue/mail failure and auth/denial alerts, on-call escalation and runbooks; records real alert receipt. |
+| Institutional workflow UAT | Not performed | Admin, Registrar, Cashier, Student, Alumni and New Applicant representatives sign full-process UAT on the same candidate; sandbox money only. |
+| Policy/legal/privacy acceptance | Not supplied | Institution approves academic/admission/refund/retention and privacy requirements, identifies accountable owners and dispositions remaining limits. No legal compliance certification from source inspection. |
+| Product identity/release notes | Incomplete UI-01/DOC-01 | Product/engineering approves Nexus naming, correct runtime guidance, release scope/known limitations and operator/user communication. |
+
+Use existing [deployment/rollback procedure](../deployment-and-rollback-guide.md), [offline backup policy](../security/backup-restore.md), [UAT checklist](../user-acceptance-testing.md) and [academic acceptance](../enrollment-workflow-acceptance.md). These are procedures/context, not evidence that their gates passed.
+
+Only a reviewed, signed gate record for the exact release candidate can authorize release. A passing targeted test, old report, Docker configuration, SQL download or Lighthouse score cannot replace it.

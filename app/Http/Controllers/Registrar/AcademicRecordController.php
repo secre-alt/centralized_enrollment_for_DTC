@@ -58,6 +58,7 @@ class AcademicRecordController extends Controller
         $data['user_id'] = null;
         $data['admission_type'] = 'imported';
         $record = DB::transaction(function () use ($request, $data) {
+            app(\App\Services\AdmissionEligibilityService::class)->assertUnlinkedAcademicIdentity(null, $data['email'] ?? null);
             $record = StudentProfile::create($data);
             $this->audit($request, 'academic_record.created', $record);
 
@@ -122,6 +123,9 @@ class AcademicRecordController extends Controller
             // rather than trusting a route model loaded before another request.
             $student = StudentProfile::whereKey($student->id)->lockForUpdate()->firstOrFail();
             $data = $this->validated($request, $student);
+            if (! $student->user_id) {
+                app(\App\Services\AdmissionEligibilityService::class)->assertUnlinkedAcademicIdentity(null, $data['email'] ?? null);
+            }
             if ($student->user_id && $data['academic_status'] !== $student->academic_status) {
                 throw ValidationException::withMessages([
                     'academic_status' => 'Account-linked academic status cannot be changed here. Use the promotion workflow for graduation.',

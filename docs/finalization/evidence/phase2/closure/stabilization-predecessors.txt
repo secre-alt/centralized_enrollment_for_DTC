@@ -1,0 +1,10 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+.................................................                 49 / 49 (100%)
+
+Time: 06:38.927, Memory: 92.00 MB
+
+[30;42mOK (49 tests, 711 assertions)[0m

@@ -1,0 +1,24 @@
+{
+  "fixture": "browser-isolated-9bc2aaf3baf1",
+  "status": "FAIL",
+  "cycles": 1,
+  "files": [
+    {
+      "file": "browser.err",
+      "sha256": "100f82963e127715574610fec5560587af6623c12de398ebdb69c36fb7de9f68"
+    },
+    {
+      "file": "browser.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "theme-contrast-results.json",
+      "sha256": "1b3e25606c3f0035a235c90453649d5ff971d2b00d7e763b671459f3f00d3fcb"
+    }
+  ],
+  "excluded": [
+    "sessions",
+    "uploads",
+    "server logs"
+  ]
+}

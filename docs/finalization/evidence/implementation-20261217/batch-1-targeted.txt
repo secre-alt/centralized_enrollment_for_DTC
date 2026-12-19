@@ -1,0 +1,69 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+.............................[41;37mF[0m......[31;1mE[0m[31;1mE[0m[31;1mE[0m[31;1mE[0m.......................  63 / 137 ( 45%)
+............................................................... 126 / 137 ( 91%)
+...........                                                     137 / 137 (100%)
+
+Time: 14:49.090, Memory: 114.00 MB
+
+There were 4 errors:
+
+1) Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat
+RuntimeException: Concurrency traces require the audit evidence directory.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Support\ConcurrencyTrace.php:16
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentReplacementConcurrencyTest.php:69
+
+2) Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat
+RuntimeException: Concurrency traces require the audit evidence directory.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Support\ConcurrencyTrace.php:16
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:252
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:67
+
+3) Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat
+RuntimeException: Concurrency traces require the audit evidence directory.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Support\ConcurrencyTrace.php:16
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:252
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:85
+
+4) Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment
+RuntimeException: Concurrency traces require the audit evidence directory.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Support\ConcurrencyTrace.php:16
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:252
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php:100
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     'key' => 'admin-settings',
+     'version' => 'fa7993ad-481d-496b-93fe-59c0c90b021f',
+-    'school_year' => '2026-2027',
+     'semester' => 2,
+     'program_ids' => Array &1 [
+         0 => 1,
+     ],
++    'school_year' => '2026-2027',
+     'exam_required' => true,
+-    'distinct_verifier' => true,
+     'access_minutes' => 60,
+     'session_minutes' => 30,
++    'distinct_verifier' => true,
+ ]
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AdmissionSettingsTest.php:47
+
+[37;41mERRORS![0m
+[37;41mTests: 137[0m[37;41m, Assertions: 1194[0m[37;41m, Errors: 4[0m[37;41m, Failures: 1[0m[37;41m.[0m

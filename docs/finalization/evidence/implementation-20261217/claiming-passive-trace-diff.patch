@@ -1,0 +1,104 @@
+--- starting/tests/Feature/ClaimingAppointmentConcurrencyTest.php
++++ candidate/tests/Feature/ClaimingAppointmentConcurrencyTest.php
+@@ -290,9 +290,11 @@
+         $directory = storage_path('framework/testing/claiming-concurrency-'.bin2hex(random_bytes(6)));
+         mkdir($directory, 0777, true);
+         $processes = [];
++        \Tests\Support\ConcurrencyTrace::record($directory, 'parent-start', ['workers' => count($jobs)]);
+         try {
+             DB::beginTransaction();
+             $lock();
++            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-resource-locked');
+             foreach ($jobs as $index => $job) {
+                 file_put_contents($directory.'/'.$index.'.job', json_encode($job));
+                 $processes[$index] = proc_open([PHP_BINARY, base_path('tests/Support/claiming-appointment-worker.php'),
+@@ -300,6 +302,7 @@
+                     [0 => ['pipe', 'r'], 1 => ['file', $directory.'/'.$index.'.out', 'w'], 2 => ['file', $directory.'/'.$index.'.err', 'w']], $pipes, base_path());
+                 $this->assertIsResource($processes[$index]);
+                 fclose($pipes[0]);
++                \Tests\Support\ConcurrencyTrace::record($directory, 'worker-spawned', ['index' => $index, 'pid' => proc_get_status($processes[$index])['pid']]);
+             }
+             $deadline = microtime(true) + 20;
+             $waiting = false;
+@@ -314,11 +317,13 @@
+                 }
+                 if (! $waiting) usleep(100000);
+             } while (! $waiting && microtime(true) < $deadline);
++            \Tests\Support\ConcurrencyTrace::record($directory, $waiting ? 'both-workers-lock-wait' : 'worker-readiness-timeout', ['ids' => $ids]);
+             $diagnostics = [];
+             foreach (glob($directory.'/*') ?: [] as $file) $diagnostics[basename($file)] = file_get_contents($file);
+             $this->assertTrue($waiting, 'All workers must be concurrently waiting on the locked slot or document. '.json_encode($diagnostics));
+             if ($beforeCommit) $beforeCommit();
+             DB::commit();
++            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-committed');
+             $results = [];
+             foreach ($processes as $index => $process) {
+                 $deadline = microtime(true) + 20;
+@@ -328,6 +333,7 @@
+             }
+             return $results;
+         } finally {
++            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-finally', ['waiting' => $waiting ?? false]);
+             if (DB::transactionLevel()) DB::rollBack();
+             foreach ($processes as $process) {
+                 if (is_resource($process)) {
+@@ -335,8 +341,10 @@
+                     proc_close($process);
+                 }
+             }
+-            foreach (glob($directory.'/*') ?: [] as $file) unlink($file);
+-            rmdir($directory);
++            if (! getenv('DTC_CONCURRENCY_TRACE')) {
++                foreach (glob($directory.'/*') ?: [] as $file) unlink($file);
++                rmdir($directory);
++            }
+         }
+     }
+ }
+--- starting/tests/Support/claiming-appointment-worker.php
++++ candidate/tests/Support/claiming-appointment-worker.php
+@@ -1,15 +1,22 @@
+ <?php
+ 
++[$script, $jobPath, $ready, $result] = $argv;
++$scenario = dirname($ready);
++require_once __DIR__.'/ConcurrencyTrace.php';
++\Tests\Support\ConcurrencyTrace::record($scenario, 'worker-process-started');
+ require dirname(__DIR__, 2).'/vendor/autoload.php';
++\Tests\Support\ConcurrencyTrace::record($scenario, 'worker-autoloaded');
+ $app = require dirname(__DIR__, 2).'/bootstrap/app.php';
+ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
++\Tests\Support\ConcurrencyTrace::record($scenario, 'worker-kernel-bootstrapped');
+ if (! app()->environment('testing') || Illuminate\Support\Facades\DB::selectOne('SELECT DATABASE() AS name')->name !== 'dtc_testing') {
+     throw new RuntimeException('The claiming worker requires dtc_testing.');
+ }
+-[$script, $jobPath, $ready, $result] = $argv;
++\Tests\Support\ConcurrencyTrace::record($scenario, 'worker-database-guarded');
+ $job = json_decode(file_get_contents($jobPath), true, 512, JSON_THROW_ON_ERROR);
+ $user = App\Models\User::findOrFail($job['user']);
+ Illuminate\Support\Facades\Auth::login($user);
++\Tests\Support\ConcurrencyTrace::record($scenario, 'worker-authenticated');
+ $request = Illuminate\Http\Request::create(($job['action'] ?? '') === 'ready' ? '/registrar/documents/'.$job['documents'][0].'/status' : '/portal/claiming-appointments', 'POST');
+ $request->merge(array_intersect_key($job, array_flip(['operation_key', 'lifecycle_version'])));
+ $request->merge(['operation_key' => $job['operation_key'] ?? (string) Illuminate\Support\Str::uuid()]);
+@@ -19,8 +26,10 @@
+     Illuminate\Support\Facades\DB::beginTransaction();
+     // Prove that locking reads remain correct after an earlier MySQL snapshot.
+     Illuminate\Support\Facades\DB::table('appointments')->count();
++    \Tests\Support\ConcurrencyTrace::record($scenario, 'worker-snapshot-established');
+ }
+ file_put_contents($ready, (string) Illuminate\Support\Facades\DB::selectOne('SELECT CONNECTION_ID() AS id')->id);
++\Tests\Support\ConcurrencyTrace::record($scenario, 'worker-ready-written');
+ try {
+     $outcome = 'booked';
+     if (($job['action'] ?? 'claim') === 'walkin') {
+@@ -57,7 +66,9 @@
+     }
+     if (! empty($job['snapshot'])) Illuminate\Support\Facades\DB::commit();
+     file_put_contents($result, $outcome);
++    \Tests\Support\ConcurrencyTrace::record($scenario, 'worker-finished', ['outcome' => $outcome]);
+ } catch (Throwable $exception) {
+     if (Illuminate\Support\Facades\DB::transactionLevel()) Illuminate\Support\Facades\DB::rollBack();
+     file_put_contents($result, json_encode(['exception' => get_class($exception), 'message' => $exception->getMessage()]));
++    \Tests\Support\ConcurrencyTrace::record($scenario, 'worker-finished', ['exception' => get_class($exception)]);
+ }

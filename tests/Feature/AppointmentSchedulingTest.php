@@ -83,9 +83,9 @@ class AppointmentSchedulingTest extends TestCase
         OfficeClosure::create(['start_date' => '2026-10-19', 'end_date' => '2026-10-19', 'title' => 'Office closure', 'type' => 'office_closure', 'is_confirmed' => true, 'is_active' => true]);
 
         $document = DocumentRequest::create(['user_id' => $student->id, 'document_type' => 'tor', 'status' => 'ready', 'fee' => 0]);
-        $this->actingAs($student)->post(route('portal.claiming-appointments.store'), [
+        $this->actingAs($student)->post(route('portal.advising.store'), [
             'appointment_slot_id' => $slot->id,
-            'document_ids' => [$document->id],
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id,
         ])->assertSessionHasErrors('appointment_slot_id');
         $this->assertDatabaseMissing('appointments', ['appointment_slot_id' => $slot->id, 'user_id' => $student->id]);
     }

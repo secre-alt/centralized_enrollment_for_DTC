@@ -1,0 +1,8 @@
+{
+  "date_utc": "2026-12-16T08:28:19.370446+00:00",
+  "cpu_percent_one_second": 81.84,
+  "available_physical_mib": 522.77,
+  "total_physical_mib": 7971.3,
+  "memory_load_percent": 93,
+  "limits": "One host sample; no process attribution or proof of failure causation. User reports no other heavy workload."
+}

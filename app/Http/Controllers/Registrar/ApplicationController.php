@@ -224,8 +224,12 @@ class ApplicationController extends Controller
             ->with('success', 'Review started. The applicant has been notified.');
     }
 
-    public function approve(Application $application)
+    public function approve(Request $request, Application $application)
     {
+        if (\App\Models\AdmissionCase::where('application_id', $application->id)->exists() || (app(\App\Services\AdmissionSettings::class)->enabled() && $application->academic_status === 'new_student')) {
+            return redirect()->route('registrar.applications.show', $application)
+                ->with('error', 'Confirm the admission through the examination workflow. Ordinary approval cannot activate an examination applicant.');
+        }
         // ── Only allow approval for applications under review ───────────
         if ($application->status !== 'under_review') {
             return redirect()->route('registrar.applications.show', $application)
@@ -245,11 +249,24 @@ class ApplicationController extends Controller
         }
 
         try {
-            $approval = DB::transaction(function () use ($application) {
+            $approval = DB::transaction(function () use ($application, $request) {
+                DB::table('entrance_examination_locks')->where('id', 1)->sharedLock()->firstOrFail();
                 $lockedApplication = Application::whereKey($application->id)->lockForUpdate()->firstOrFail();
+
+                $examEnabled = app(\App\Services\AdmissionSettings::class)->enabled(true);
+                if (\App\Models\AdmissionCase::where('application_id', $lockedApplication->id)->exists() || ($examEnabled && $lockedApplication->academic_status === 'new_student')) {
+                    return null;
+                }
 
                 if ($lockedApplication->status !== 'under_review' || $lockedApplication->user_id !== null || $lockedApplication->pendingCancellationRequest()->exists()) {
                     return null;
+                }
+                if ($examEnabled) {
+                    $evidence = $request->validate(['classification_evidence' => ['required', 'string', 'max:2000']]);
+                    \App\Models\AuditLog::create(['user_id' => $request->user()->id, 'action' => 'admission.classification_verified',
+                        'description' => 'Registrar verified a non-freshman admission classification.',
+                        'metadata' => ['application_id' => $lockedApplication->id, 'classification' => $lockedApplication->academic_status,
+                            'evidence' => $evidence['classification_evidence']], 'ip_address' => $request->ip(), 'user_agent' => $request->userAgent()]);
                 }
 
                 $name = trim(
@@ -285,6 +302,8 @@ class ApplicationController extends Controller
 
                 return [$user, $setupUrl, $lockedApplication];
             });
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             return redirect()->route('registrar.applications.index')
                 ->with('error', 'Approval failed and no changes were saved. Please try again.');
@@ -411,6 +430,14 @@ class ApplicationController extends Controller
 
     public function resendDecisionEmail(Application $application)
     {
+        $case = \App\Models\AdmissionCase::where('application_id', $application->id)->first();
+        if ($case) {
+            app(\App\Services\AdmissionDeliveryService::class)->requestActivation($case);
+
+            return redirect()->route('registrar.applications.show', $application)
+                ->with('success', 'Eligible activation instructions queued for delivery.');
+        }
+
         if (! in_array($application->status, ['approved', 'rejected', 'revision_required'], true)) {
             return redirect()->route('registrar.applications.show', $application)
                 ->with('error', 'A decision email is available only for approved, rejected, or revision-required applications.');
@@ -517,6 +544,9 @@ class ApplicationController extends Controller
     {
         return DB::transaction(function () use ($application, $status, $remarks) {
             $locked = Application::whereKey($application->id)->lockForUpdate()->firstOrFail();
+            if (\App\Models\AdmissionCase::where('application_id', $locked->id)->where('status', 'confirmed')->exists()) {
+                return null;
+            }
             if ($locked->status !== 'under_review' || $locked->pendingCancellationRequest()->exists()) {
                 return null;
             }

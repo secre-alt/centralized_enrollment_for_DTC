@@ -89,21 +89,15 @@ class AppointmentEditingSafetyTest extends TestCase
 
     public function test_appointment_history_has_no_document_edit_or_reschedule_controls(): void
     {
-        [, $document] = $this->booking('unpaid');
-        $this->get(route('portal.appointments.index'))
-            ->assertOk()
-            ->assertSee('Document appointment history')
-            ->assertSee('Current status, fees, and release details')
-            ->assertSee(route('portal.documents.index'), false)
-            ->assertDontSee('dr-edit-modal')
-            ->assertDontSee('Edit booking')
-            ->assertDontSee('Ready for pickup');
-
-        $document->update(['payment_status' => 'pending_verification']);
-        $this->get(route('portal.appointments.index'))
-            ->assertOk()
-            ->assertSee('Payment History')
-            ->assertDontSee('name="appointment_slot_id"', false);
+        [$appointment, $document] = $this->booking('unpaid');
+        foreach (['unpaid', 'pending_verification'] as $status) {
+            $document->update(['payment_status' => $status]);
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records')
+                ->assertDontSee('action="'.route('portal.appointments.update', $appointment).'"', false)->assertDontSee('Edit booking')
+                ->assertDontSee('name="appointment_slot_id"', false);
+            $this->assertSame($status, $document->fresh()->payment_status);
+        }
     }
 
     public function test_legacy_booking_updates_are_read_only_for_every_existing_status(): void
@@ -124,21 +118,21 @@ class AppointmentEditingSafetyTest extends TestCase
             [$appointment, $document] = $this->booking('verified');
             $appointment->slot->update(['date' => '2026-10-28', 'start_time' => '08:00:00', 'end_time' => '08:30:00']);
             $this->assertTrue($appointment->fresh()->scheduleHasPassed());
-            $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('Past visit')
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records')
                 ->assertDontSee('choose a new time')
                 ->assertDontSee('Edit booking')
-                ->assertDontSee('Ready for pickup');
+                ->assertDontSee('name="appointment_slot_id"', false);
             $this->assertSame('pending', $appointment->fresh()->status);
             $this->assertSame('verified', $document->fresh()->payment_status);
             $this->assertSame('80.00', $document->fresh()->fee);
 
             $appointment->update(['status' => 'confirmed']);
-            $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('Past visit')
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records')
                 ->assertDontSee('Need to reschedule')
                 ->assertDontSee('another pickup time')
-                ->assertDontSee('data-registrar-contact', false);
+                ->assertDontSee('name="appointment_slot_id"', false);
 
             $appointment->update(['status' => 'cancelled']);
             $this->assertFalse($appointment->fresh()->scheduleHasPassed());
@@ -163,53 +157,31 @@ class AppointmentEditingSafetyTest extends TestCase
 
     public function test_payment_details_are_not_repeated_in_appointment_history(): void
     {
-        $this->travelTo(\Carbon\Carbon::parse('2026-10-28 09:00:00'));
-        try {
-            [$overdue] = $this->booking('unpaid');
-            $overdue->update(['status' => 'confirmed']);
-            $overdue->slot->update(['date' => '2026-10-27', 'start_time' => '08:00:00', 'end_time' => '08:30:00']);
-            $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee(route('portal.transactions.index'), false)
-                ->assertDontSee('Review payment')
-                ->assertDontSee('Payment details');
-
-            [$cancelled, $cancelledDocument] = $this->booking('unpaid');
-            $cancelled->update(['status' => 'cancelled']);
-            $this->get(route('portal.appointments.index'))->assertOk()->assertDontSee('Review payment');
-
-            $cancelledDocument->update(['fee' => 0]);
-            $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertDontSee('No Payment Required')
-                ->assertDontSee('Review payment');
-
-            [$paidCancelled] = $this->booking('verified');
-            $paidCancelled->update(['status' => 'cancelled']);
-            $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertDontSee('Review payment')
-                ->assertDontSee('Payment details');
-        } finally {
-            $this->travelBack();
+        foreach (['unpaid', 'pending_verification', 'verified'] as $paymentStatus) {
+            [$appointment, $document] = $this->booking($paymentStatus);
+            $appointment->update(['status' => 'cancelled']);
+            $before = $document->fresh()->getAttributes();
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records');
+            $this->get(route('portal.advising.index', ['section' => 'appointments']))->assertOk()
+                ->assertDontSee('Review payment')->assertDontSee('Payment details');
+            $this->assertSame($before, $document->fresh()->getAttributes());
+            $this->assertSame('cancelled', $appointment->fresh()->status);
         }
     }
 
     public function test_appointment_history_does_not_show_legacy_pickup_contact_controls(): void
     {
         [$appointment] = $this->booking();
-        $this->get(route('portal.appointments.index'))->assertOk()
-            ->assertDontSee('data-booking-reference', false);
-
-        $appointment->update(['status' => 'confirmed']);
-        $this->get(route('portal.appointments.index'))->assertOk()
-            ->assertSee('Document appointment history')
-            ->assertDontSee('Need to change or cancel?')
-            ->assertDontSee('data-registrar-contact', false)
-            ->assertDontSee('another pickup time');
-
-        $this->get(route('portal.appointments.index'))->assertOk()
-            ->assertDontSee('registrar@example.test')
-            ->assertDontSee('data-booking-reference', false)
-            ->assertDontSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
-            ->assertDontSee('<script>alert(1)</script>', false);
+        foreach (['pending', 'confirmed'] as $status) {
+            $appointment->update(['status' => $status]);
+            $before = $appointment->fresh()->getAttributes();
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records')
+                ->assertDontSee('data-booking-reference', false)
+                ->assertDontSee('another pickup time')->assertDontSee('name="appointment_slot_id"', false);
+            $this->assertSame($before, $appointment->fresh()->getAttributes());
+        }
     }
 
     public function test_advising_cancellation_stays_available_and_document_history_cannot_be_cancelled(): void

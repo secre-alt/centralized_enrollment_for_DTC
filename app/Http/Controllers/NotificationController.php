@@ -93,12 +93,10 @@ class NotificationController extends Controller
         return response()->json(['accepted' => $accepted])->header('Cache-Control', 'no-store, private');
     }
 
-    /** Mark one notification as read and redirect to its link. */
+    /** Preserve legacy notification links without changing their read state. */
     public function markRead(UserNotification $notification)
     {
         abort_if($notification->user_id !== Auth::id(), 403);
-
-        $notification->markAsRead();
 
         return redirect($this->safeDestination($notification->link));
     }

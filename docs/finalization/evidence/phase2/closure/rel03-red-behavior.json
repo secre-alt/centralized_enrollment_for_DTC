@@ -1,0 +1,72 @@
+{
+  "label": "rel03-red-behavior",
+  "command": [
+    "php",
+    "vendor/phpunit/phpunit/phpunit",
+    "tests/Unit/NotificationPollingSessionTest.php",
+    "--no-coverage",
+    "--do-not-cache-result",
+    "--log-junit",
+    "docs/finalization/evidence/phase2/closure/rel03-red-behavior-junit.xml"
+  ],
+  "start_utc": "2026-12-16T09:23:46.738855+00:00",
+  "environment": "phpunit.xml forces actual dtc_testing; database suites sequential; original app behavior and deadlines retained.",
+  "status": "FAIL",
+  "samples": [
+    {
+      "utc": "2026-12-16T09:23:46.755380+00:00",
+      "pid": 26148,
+      "elapsed_seconds": 0.007,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": null,
+      "available_physical_mib": 720.37,
+      "memory_load_percent": 90
+    },
+    {
+      "utc": "2026-12-16T09:23:48.862485+00:00",
+      "pid": 26148,
+      "elapsed_seconds": 2.114,
+      "running": false,
+      "host_cpu_percent_since_previous_sample": 73.24,
+      "available_physical_mib": 710.89,
+      "memory_load_percent": 91
+    }
+  ],
+  "source_hashes_before": {
+    "phpunit.xml": "3f7dbb5c434ca4dc2b7a8d33222dc9f45befd34888f6fcdb3dcb1264b3247b5c",
+    "composer.lock": "e3391e9fb7082f889ffee08382cd7e80c9f560a79ec4e04ba21820176210aa08",
+    "package-lock.json": "7ca9694d47182999ede147907c5c4f31545f172c243ea7243cb7e6a7d9cb472d",
+    "tests/Support/ConcurrencyTrace.php": "762898b7bf56e50e0a67ae91897e9ab51910bca763dcc7b170fbf532cd588319",
+    "tests/Support/BrowserSessionTrace.php": "9bbc2e446b288f48320d54b0c33c4e20bf5fce97d8fafb14d1445c85e054cb60",
+    "tests/Support/browser-testing-router.php": "399e5d7b8b38402d3abedfb942e88620e73d13692146a6a789d810940d71eaed",
+    "tests/Feature/EnrollmentReplacementConcurrencyTest.php": "3021ced3b4b9d44fe01b3b41e43206d38fc6e6152a640aaef7c811f2220ee301",
+    "tests/Feature/EnrollmentTransitionConcurrencyTest.php": "89ac5b985b001ed40c9ad13f50bd6225b787b9fddf359667818e8adbfa3586ac",
+    "tests/Support/enrollment-replacement-worker.php": "a45f32ba65f799beabf04de66ae5cfe4a28165c3b544110e739e8fa954522949",
+    "tests/Support/enrollment-transition-worker.php": "8103e6eb563b922edddade72119c5d2c77edd1062fb1ba650b2dbdd8375a6d88",
+    "tests/browser/EntranceExaminationBrowserTest.php": "a8396da8a88fdeb014278532c60872f3733bbf53f5a7843429c65c1c675f8df8",
+    "tests/browser/entrance-examination.cjs": "9f1d2cb29c1edb186d4a0e277823d624ad82ca52905e7c4ac95d8bef094f926c"
+  },
+  "process_scoped_system_awake_request": true,
+  "power_settings_changed": false,
+  "exit_code": 1,
+  "end_utc": "2026-12-16T09:23:48.863581+00:00",
+  "duration_seconds": 2.115,
+  "source_hashes_after": {
+    "phpunit.xml": "3f7dbb5c434ca4dc2b7a8d33222dc9f45befd34888f6fcdb3dcb1264b3247b5c",
+    "composer.lock": "e3391e9fb7082f889ffee08382cd7e80c9f560a79ec4e04ba21820176210aa08",
+    "package-lock.json": "7ca9694d47182999ede147907c5c4f31545f172c243ea7243cb7e6a7d9cb472d",
+    "tests/Support/ConcurrencyTrace.php": "762898b7bf56e50e0a67ae91897e9ab51910bca763dcc7b170fbf532cd588319",
+    "tests/Support/BrowserSessionTrace.php": "9bbc2e446b288f48320d54b0c33c4e20bf5fce97d8fafb14d1445c85e054cb60",
+    "tests/Support/browser-testing-router.php": "399e5d7b8b38402d3abedfb942e88620e73d13692146a6a789d810940d71eaed",
+    "tests/Feature/EnrollmentReplacementConcurrencyTest.php": "3021ced3b4b9d44fe01b3b41e43206d38fc6e6152a640aaef7c811f2220ee301",
+    "tests/Feature/EnrollmentTransitionConcurrencyTest.php": "89ac5b985b001ed40c9ad13f50bd6225b787b9fddf359667818e8adbfa3586ac",
+    "tests/Support/enrollment-replacement-worker.php": "a45f32ba65f799beabf04de66ae5cfe4a28165c3b544110e739e8fa954522949",
+    "tests/Support/enrollment-transition-worker.php": "8103e6eb563b922edddade72119c5d2c77edd1062fb1ba650b2dbdd8375a6d88",
+    "tests/browser/EntranceExaminationBrowserTest.php": "a8396da8a88fdeb014278532c60872f3733bbf53f5a7843429c65c1c675f8df8",
+    "tests/browser/entrance-examination.cjs": "9f1d2cb29c1edb186d4a0e277823d624ad82ca52905e7c4ac95d8bef094f926c"
+  },
+  "candidate_unchanged_during_execution": true,
+  "maximum_sampling_gap_seconds": 2.107,
+  "uninterrupted_sampling": true,
+  "awake_request_released": true
+}

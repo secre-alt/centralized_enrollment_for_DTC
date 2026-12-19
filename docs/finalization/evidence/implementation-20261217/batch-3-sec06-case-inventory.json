@@ -1,0 +1,33 @@
+{
+  "previous_cases": 991,
+  "current_cases": 992,
+  "removed": [],
+  "added": [
+    [
+      "Tests.Feature.NotificationExperienceTest",
+      "test_legacy_notification_read_get_and_head_do_not_change_read_state"
+    ]
+  ],
+  "assertion_changes": [
+    {
+      "class": "Tests.Feature.EnrollmentNotificationRoutingTest",
+      "case": "test_document_request_notification_opens_the_registrar_document_requests_page",
+      "before": 5,
+      "after": 7
+    },
+    {
+      "class": "Tests.Feature.EnrollmentNotificationRoutingTest",
+      "case": "test_enrollment_review_notification_opens_the_current_review_list_and_modal",
+      "before": 5,
+      "after": 7
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "case": "test_recovery_and_refund_confirmation_cannot_both_commit",
+      "before": 26,
+      "after": 23
+    }
+  ],
+  "note": "Existing routing assertions now explicitly mark read through POST after verifying navigation remains nonmutating; no previous case was removed.",
+  "assertion_difference_review": "The two routing cases each add an explicit nonmutating GET assertion and POST response assertion. The unchanged recovery/refund race contains three assertions in the recovery-wins branch and six in the refund-wins branch; the three-assertion change is consistent with a different accepted race outcome. No assertion was removed from that test."
+}

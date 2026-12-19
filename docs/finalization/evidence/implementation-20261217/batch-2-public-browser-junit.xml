@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\PublicFeedbackBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\PublicFeedbackBrowserTest.php" tests="1" assertions="15" errors="0" failures="0" skipped="0" time="133.674647">
+    <testcase name="test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\PublicFeedbackBrowserTest.php" line="15" class="Tests\Browser\PublicFeedbackBrowserTest" classname="Tests.Browser.PublicFeedbackBrowserTest" assertions="15" time="133.674647"/>
+  </testsuite>
+</testsuites>

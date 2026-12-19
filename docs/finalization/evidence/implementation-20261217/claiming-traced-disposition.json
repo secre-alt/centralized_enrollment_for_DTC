@@ -1,0 +1,56 @@
+{
+  "historical_or_current_failure_cause": "Undetermined; not reproduced in one focused traced run. No causal fix claimed.",
+  "qualified_result": "1 test / 16 assertions PASS",
+  "both_workers_lock_wait_seconds": 3.262,
+  "worker_ready_seconds": [
+    1.7,
+    1.7
+  ],
+  "worker_completion_seconds_after_commit": [
+    1.125,
+    7.633
+  ],
+  "assertions_and_deadlines_unchanged": true,
+  "artifact_files": [
+    {
+      "name": "0.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "0.job",
+      "sha256": "9a7038456e3d4ffdd396b086036832f59250ecda0736b3dc2a9c0dfdfc8e8af7"
+    },
+    {
+      "name": "0.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "0.ready",
+      "sha256": "4299da7466df09516d290f7a99c8b7a2fa94766eb94a61c24e1ce8f6ca80af44"
+    },
+    {
+      "name": "0.result",
+      "sha256": "d29eae1372c396247daf62745d10c3513eb46f9f232b4527e0f5298e5dca5cd0"
+    },
+    {
+      "name": "1.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "1.job",
+      "sha256": "0e9a1eac14ce8acb12877dea3753c51e98fd0c3f90294fdb92a7fde412346920"
+    },
+    {
+      "name": "1.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "1.ready",
+      "sha256": "421c0a7b6d0ee1c34e3d78f1685b6d95113fb2f1091919efaab45f1156a4e428"
+    },
+    {
+      "name": "1.result",
+      "sha256": "beb5e0294c7bed0b463172aa566bc7383ef3595c80cfc9bc90d2f0d905c6c182"
+    }
+  ]
+}

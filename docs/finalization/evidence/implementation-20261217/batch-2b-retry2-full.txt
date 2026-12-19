@@ -1,0 +1,24 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+...............................................................  63 / 991 (  6%)
+............................................................... 126 / 991 ( 12%)
+............................................................... 189 / 991 ( 19%)
+............................................................... 252 / 991 ( 25%)
+..................................[41;37mF[0m
+
+Time: 13:38.803, Memory: 156.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\ClaimingAppointmentConcurrencyTest::test_edit_competing_with_confirmation_rejects_the_stale_command
+All workers must be concurrently waiting on the locked slot or document. {"0.err":"","0.job":"{\"action\":\"edit\",\"user\":1,\"appointment\":1,\"lifecycle_version\":0,\"slot\":2}","0.out":"","1.err":"","1.job":"{\"action\":\"confirm\",\"user\":2,\"appointment\":1,\"lifecycle_version\":0}","1.out":""}
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php:323
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php:228
+
+[37;41mFAILURES![0m
+[37;41mTests: 287[0m[37;41m, Assertions: 5207[0m[37;41m, Failures: 1[0m[37;41m.[0m

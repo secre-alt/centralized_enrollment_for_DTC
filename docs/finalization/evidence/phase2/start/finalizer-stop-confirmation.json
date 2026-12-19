@@ -1,0 +1,10 @@
+﻿{
+    "no_database_or_application_process_targeted":  true,
+    "helpers":  [
+                    {
+                        "scope":  "Own audit finalizer only",
+                        "pid":  25148,
+                        "native_stop_exit_code":  0
+                    }
+                ]
+}

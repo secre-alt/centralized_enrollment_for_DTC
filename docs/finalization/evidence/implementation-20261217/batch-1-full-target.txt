@@ -1,0 +1,52 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+....................................[31;1mE[0m
+
+Time: 00:47.283, Memory: 88.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year
+Illuminate\Database\QueryException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'paid_at' cannot be null (Connection: mysql, Host: 127.0.0.1, Port: 3307, Database: dtc_testing, SQL: insert into `payments` (`enrollment_id`, `payment_method`, `status`, `amount`, `receipt_no`, `paid_at`, `reference_number`, `proof_of_payment`, `processed_by`, `verified_by`, `updated_at`, `created_at`) values (3, gcash, pending, 500, DTC-YWOR4MX9, ?, 6914451426, payment-proofs/fake-proof.jpg, ?, ?, 2026-12-17 19:56:18, 2026-12-17 19:56:18))
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Connection.php:866
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Connection.php:823
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:47
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:34
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:4369
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2349
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1734
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1647
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1453
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:377
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Collections\Traits\EnumeratesValues.php:287
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:372
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:330
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:324
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicIdentityTest.php:92
+
+Caused by
+PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'paid_at' cannot be null
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Connection.php:855
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Connection.php:823
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:47
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:34
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:4369
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2349
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1734
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1647
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1453
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:377
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Collections\Traits\EnumeratesValues.php:287
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:372
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:330
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:324
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicIdentityTest.php:92
+
+[37;41mERRORS![0m
+[37;41mTests: 37[0m[37;41m, Assertions: 2905[0m[37;41m, Errors: 1[0m[37;41m.[0m

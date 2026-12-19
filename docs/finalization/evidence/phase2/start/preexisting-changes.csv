@@ -1,0 +1,131 @@
+status,path,start_sha256,scope
+ M,README.md,8f9ae8804177d2a4a6ff1fbd048c3115c25e8c5c79a6fefcd8836dd0dfefedc7,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Console/Kernel.php,d553398141e5173ba219f5cafcc07278a5d20a9a525b82bbecb6c971bbcf65b8,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Admin/ProgramController.php,088a8f3e4df0b0050475cbbfc6df0d9527401548db07ab6b404e1ac2c59276bb,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Admin/SettingsController.php,37f0540b3dd820ecc56850927004dcaba979126bc6d280edfa30e764f569c30c,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Admin/TimetableController.php,1a684c856bd5b251a72c547041b3f244a8f4ca9082ae48476ba5abbf4ad281dd,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Admin/UserController.php,f3ef0fe5a10766c5e38b8a2fbdfbf312b0eafde6d50a29ae4c8e8c4fed0a203e,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Auth/ForgotPasswordController.php,d78c79d901cea19e0abd03b999f0023abb66c0e031370d12980bc5318fbeb8cc,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Auth/ResetPasswordController.php,6a05c2641457266f38343842fa79a5ea78c5c78433d9315aa16dea42824ded54,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Cashier/PaymentController.php,5fc946748cc43bd2e4da62fc72d5634c7cb767362af2147ece3915b01194721a,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/PasswordSetupController.php,032ab3143da13ecd5fb7f77f68bfd63dc82682a48245eb8e741856c86aa68ee2,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Public/ApplicationController.php,a84e46b3cba922176ab3894289de5572ed798fb5346149e0482ee16ac92ab410,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Registrar/AcademicRecordController.php,4201b333814ea37765716e9be63076090a6b10bed555ebd8e7f36363372efe00,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Registrar/ApplicationController.php,a1b59b4a68c3cde506340976585b72f6131b88241e27c126aba5d1014dc13f65,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Registrar/AppointmentScheduleController.php,c43fd4fbf6fce1c4215e685a566baf7faceb664c5785585b51f92947f1d214f6,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Registrar/EnrollmentController.php,06e1b78da91e0788aecfa625b13b82b319a8f321b4ea1bdb420c0072a6aab302,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Controllers/Student/EnrollmentController.php,20658647d3ee73ee46b933f9785d5296bc9e6266fdee497994cd3275f78e8a9b,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Http/Middleware/EnforceAccountSession.php,17d50aed4545f4092c3519386662ef3457d7c5909c04c1a2826d4eda7fe3e662,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Models/Application.php,60d03fd87e1990dfdb9cb1e0d55b6367c574ba42513705aaa4409ec0a617e2c7,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Models/Setting.php,bd6f210e4cf182d262c794d23d354479dde6aad692634af7faadabc380c616e9,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Providers/ViewServiceProvider.php,2149d3187f5aeeeaf337f45c8ee018c0f0cb03088140fe4762481ebbbbbe9e5d,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Services/AcademicRecordImportService.php,81c47dc3ac27f038a576bdd05791cbb0413673a5017896ff1056fa1344b30d42,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Services/ApplicationCancellationService.php,a30b657d041b4728ec640d545a42496d9c1f48ab93fa63670e0a3366c8a32321,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Services/PortalAccountProvisioningService.php,01dc465053f5721825b2f4c57c8de58f047961018f28d6106eba109f6b5fb763,Pre-existing at start; directory entries expand into the full file manifest.
+ M,app/Services/TimetableService.php,720aa744e950a094e68f4585146fd157eb5b3468c62af1e69de5d9321e5ab3b3,Pre-existing at start; directory entries expand into the full file manifest.
+ M,docs/confirmation-dialog-inventory.md,c3c78be150e170a1a99419332381a5f36016828042872a327c4727721f62a5fd,Pre-existing at start; directory entries expand into the full file manifest.
+ M,docs/design-system.md,9277f8f0442dabe0f21da15ee33a425ff692bf7304f5211b63eb018ce4fc8ef0,Pre-existing at start; directory entries expand into the full file manifest.
+ M,docs/ui-ux-audit.md,0de0535ccbf0597dbac25b2b31787031e3af4dfbdd785cf7d8bc3569324c4bb1,Pre-existing at start; directory entries expand into the full file manifest.
+ M,docs/ui-ux-remediation.md,7df86f2b5dd0657b392ab120c460d155429f318abdafdd351d8e708ec519cea3,Pre-existing at start; directory entries expand into the full file manifest.
+ M,public/css/admin-settings.css,2a8583e86fd71c2055a78ce7d2cae9a6fa4e2f290a5e862abacdc02d4ddffba0,Pre-existing at start; directory entries expand into the full file manifest.
+ M,public/css/application-wizard.css,070367b7a67efbb1297f5cc5e2f9424d0d970fe0e7b9b6c476af1c2841b3f1fe,Pre-existing at start; directory entries expand into the full file manifest.
+ M,public/js/advising-appointments.js,35d590ddca01ae3779ce12428447e7abbfb56a7a9fdd79487b9d59a166e9a7fb,Pre-existing at start; directory entries expand into the full file manifest.
+ M,resources/views/admin/settings/academic.blade.php,ea61a5c5ef6bd6161341e1a50cfc07d07ec91b66a2b1efc7030273b1b4015b9d,Pre-existing at start; directory entries expand into the full file manifest.
+ M,resources/views/partials/advising-slot-picker.blade.php,db0be4c2fa2150f613c6cb43309c4a32e425b30bc0f01e9dab8d447acbf13bcc,Pre-existing at start; directory entries expand into the full file manifest.
+ M,resources/views/public/application/status.blade.php,fb97a4f1937b09303bbfeb84383e0eaf02993da1eaa62ea7836775ff259b791d,Pre-existing at start; directory entries expand into the full file manifest.
+ M,resources/views/registrar/applications/index.blade.php,84d3fd5dbcc35a0181a50a9909de65336d963879a0e4442aac72f606fbbcd9e9,Pre-existing at start; directory entries expand into the full file manifest.
+ M,resources/views/registrar/applications/show.blade.php,b5b1093c6e5b1432af7c64c9d3c23531ea7b21c00136fbff3e83397afb519b72,Pre-existing at start; directory entries expand into the full file manifest.
+ M,resources/views/student/cor/pdf.blade.php,aed01eca51901b6b1f0dbc5318b93f89ce8f0c13a0a5dacced3567ac920ff75a,Pre-existing at start; directory entries expand into the full file manifest.
+ M,resources/views/student/cor/show.blade.php,264b9540ba995880cd467cd3cb0d69358d9d6d274e13d42488ab48eacf5a3185,Pre-existing at start; directory entries expand into the full file manifest.
+ M,routes/web.php,d01cc6bec87977a12580455246a67f5a5cfe164c42446456221d0a393c30bc74,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/CreatesApplication.php,1d986394fc16b1eab9d1d0419007bf842a0c81500d5290f26fb1ee4d58e043d8,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/AppointmentEditingSafetyTest.php,e3c7ef672254bb5c35adce4bebf0b2d7e95a8622142e7ff1693ef26e23723ff2,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/AppointmentFlowTest.php,3b2d865be88eeae04483455ed6f4cfb22e44e5a58f4bc097bb2d83f0a58731a9,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/AppointmentFreeSubmissionTest.php,d6e900ef861a1ea58740174d7f793b6fcc04fc5c908bbc74e7cbf716c2213b26,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/AppointmentLifecycleIntegrityTest.php,86040d39fe4ddcad4f35edd70abfd4498deb31fcac8c4c09e15f42280411d75e,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/AppointmentSchedulingTest.php,b91214c2a6341aebc2134206f605de47b2d75224acab9d171d18270cf4c02d8d,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/AppointmentServiceWorkflowTest.php,efb221adec2de518b434eb440e80df8f857f52168d26ac12a3bdab22f2ebc57f,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/ClaimingAppointmentTest.php,f0f1bc5272a6643522ef2de400c4c598888ce88b2cf5a436627a02637e14c74d,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/ClaimingReleaseTest.php,0da24c418211fb04011143503d5d2d8796854373943eadde716e1be928b23ec1,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/ConsultationIntegrityTest.php,d4fb329180ce2d852684a8aa82feb85afdea7a8781f9eab54fceb5a1effcd350,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/DocumentAssessmentTest.php,d008fd1eb4b424f92e2b834a6e01dbdce3c341e3bfcca96e54fb458ba15980cf,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/DocumentIntegrityTest.php,6d1a651cdc42150f0ca12eebd72592c760d3dc9f1a2bfe2c420e96e7214ace5a,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/DocumentRequestPaymentTrackingTest.php,8fccf35286b76a3be9f140b46d629efc5b3b4cb256f4b3c53ec6cf2f43fde8c5,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/DocumentRequestRemediationTest.php,2bd939e10e5ef806a3b59bad9596fdcc85b3522e6e54aa3e343ce7c014f4b73a,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/DocumentRequestUiTest.php,375ce620a74265df327ff0695157b92323da5f36798e3b9b0351325373ae47d7,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/EnrollmentApprovalLoadTest.php,114eb3acb6cd6ccc0664207eb22fd4e87db44794340abcc08b38c8f8d6152caa,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/EnrollmentAutomaticSectionsTest.php,74073ede49eb935abde8419c3bd0a7f5d6c78b1b5b46e93551f0069d9ac26ef5,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/EnrollmentNotificationRoutingTest.php,557e00f36b80f9e8b27abc2b16e9a805ca24a8f5ddb44f26316b9e05650c0b9f,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/EnrollmentSubjectReplacementWorkflowTest.php,ea386df5a3b3f1361b42657399038191318c80eefd74317949b0d96ffd0b7ab0,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/EnrollmentTransitionConcurrencyTest.php,64979d801dd6ccf154489d56b918b1ab0549112a1b9699a7a3753b0b98c61a5c,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/PdfDownloadsTest.php,9b2bfccb4de045b970ee024c8914126710015adf5a846fcd002047b9f4a62222,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/PortalCorEnrollmentSelectionTest.php,39f3e15cd9f8c8ba4704a743af7df82ca82d80150650dd6bc1f924b1d22fc352,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/PrecommitFlowRegressionTest.php,e21c8dc3981939f37fdf2a7fa41b77923e1ec509919eb3a26f2ec5f62301bb38,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/SidebarNavigationTest.php,ba61c7db9fd3fa09c66d57914e9801767764e4ff25a52f6a60e5e61806575991,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/SubmissionAppointmentTest.php,93549391fd48fe85d59749dbad597568169ea7692c9d3ee170f477dd36cd9d8b,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/TimetableDraftTest.php,37fc14a24bfe62164ba5196f8a604fba9c41292af21d7a2060227cfc1019d2b4,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/UpcomingAppointmentDashboardTest.php,b205257195fac9d89a8b1882b5b592fd82983b28b3c36b30def26d7ddcb68cce,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Feature/WalkInDocumentReleaseTest.php,cd0120c9e582541e3f4f08f4f3d1a846716404489794fad1a7b7eb2280835859,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Support/browser-testing-state.php,5b682ee3ab8f3a74b39f6420806e68421f060ceb07e4c84375da1e9d9229408e,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/Support/enrollment-transition-worker.php,b265a927fc52165b4b8fa1e86a774da5d0a5426ca0011c9c3d3c7521e4b6e184,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/browser/enrollment-journeys.cjs,0dacad9a0a83c77b356308425cea4c31a89a55eb986c53bef39777c76fc69547,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/js/regular-enrollment-auto-selection.test.cjs,584eb622005140e0539e908051afd352d52d9df0feb315cfede1016811ff5c3c,Pre-existing at start; directory entries expand into the full file manifest.
+ M,tests/js/timetable-review.test.cjs,acef525c199d9c6f68c57f1b35c7446a268ecc4ca1de94db84f9b65999f8c92e,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Console/Commands/ProcessAdmissionDeliveries.php,1205158e93a21088cc4835ab849981fca8b908e2e1a360264c826c08bec85d4f,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Http/Controllers/Public/EntranceExaminationController.php,d4c545bef7dc456cc1cf662f1c3d7cf526bdec39b3dc93fb2f414132cc75e165,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Http/Controllers/Staff/,,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Http/Middleware/ApplicantExaminationAccess.php,8827743e081869e59eefdca2fa4bb1d898c80fafb75cbb436cf9f9dc6eb3ec08,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Http/Middleware/PrivateAdmissionResponse.php,7543a1c2f0e5b182dfe658ec176ce6aa9717b8d5985540a4d43c2e77be7c546f,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Models/AdmissionCase.php,577ee78d358f678bd6081357258dff9daeb2f7d1f7e108101e84cf5054d9e383,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Models/EntranceExaminationAttempt.php,b1b508a84c38a806e051cc1af54224186e4e296979843b9d88a78140830eb30c,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Models/EntranceExaminationBooking.php,56f20613eba67e9841d7fbd3da71ba70842695f03d25b458cd8cb3169d7c52bb,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Models/EntranceExaminationSession.php,52795f47cdc1191a423396b30f91471666973d9217e960bc346b268017359f6b,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/AdmissionConfirmationService.php,f7acb73c19b855e7a6c25cbec9ccc064e546805eff8ff3722767423d907bbd17,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/AdmissionDeliveryService.php,fe47aa2f1123ca9f57fd6ca8f4098120946918fe163a688803e4c48db91a23b9,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/AdmissionEligibilityService.php,79cae54ffa866145b5627cda6dfc9bf528a2a61115d5d5b825ff96f71748f7a5,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/AdmissionSettings.php,ffa99969e05d8269bd222ac516ee588421b8b08434965003fdc02814e49b9cb4,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/ApplicantAccountProvisioningService.php,34952b50d3ba0dfd7a2f76c43dcbdbed1e9800b302ada9ca2e2a9d4285562e29,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/ApplicantActivationService.php,b3d29ecf732ba28fe372523a71419c6b9e761bb614a9b7fb9806c740a1b5e95b,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/ApplicantExaminationAccessService.php,537a0be2c53d799bfd1770b0ac5feaf7a8b71333264f761f3ee9397c1dc843e3,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/EntranceExaminationBookingService.php,6fed0276fbf45b10e0ab4f0b9cff0388b573b217a28693f1292c623378fc49b3,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/EntranceExaminationCommand.php,974f8c7f28c3a7787b8ce68349f08f30939430bedef0330dd44ccc7670f223a0,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/EntranceExaminationResultService.php,8d5504c08f48331caf3d0963101a429246ac02694bb9c4e97315b1bf1138b7fb,Pre-existing at start; directory entries expand into the full file manifest.
+??,app/Services/EntranceExaminationScheduleService.php,0b17e7b25067437cd9b0576618736c5c8945afce4eeffbe0187390b61d5f2ca6,Pre-existing at start; directory entries expand into the full file manifest.
+??,config/admission.php,e661b29ef15cb7b6a586c7ef291ebfe16bdaeab1ccdf8f87f6867b958c9540eb,Pre-existing at start; directory entries expand into the full file manifest.
+??,database/migrations/2026_12_07_000001_create_admission_examination_workflow.php,0cdb1062eba70318a1c45da9202d0df86ce138016be4c7f8ba60b788639ac873,Pre-existing at start; directory entries expand into the full file manifest.
+??,database/migrations/2026_12_14_000001_add_admission_delivery_retry_schedule.php,0d363692ba3457e19d549307f86590d3f1b384fb76b126647d11cb117b7acaa7,Pre-existing at start; directory entries expand into the full file manifest.
+??,database/seeders/EntranceExaminationPermissionSeeder.php,71cc6275c7b08014a47eea5a00a6e0e21b9564d80a0203d45e62eab9e744f613,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/admission-entrance-examination-audit-2026-12-05.md,00a01617fb507e2f08fb335b056070823303fb0cf61163024442417b9baa126f,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/admission-phase1-execution-2026-12-05.md,3dfab1d9eb9f14a0224ee1cf65ea139d1632c6d705035669fca6c4d4475d19c0,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/admission-phase1-failures-2026-12-05.csv,b72a2ee97acec3719b3eef5eaddfd1c41035b0febf3462853a6603da7577742b,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/entrance-examination-implementation-2026-12-08.md,500896dc2445c716e0b3f5d8cc1a3d6f737a935d7604fdaf1772505817e9c60f,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/entrance-examination-tracking-fix-plan-2026-12-14.md,926c7d9c0e155cf5898084efa42b0623c8a9e0d36fcec468aaf1421f51ee17f7,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/finalization/,,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/regression-root-causes-2026-12-05.csv,d4ae8bd3127ac970fa489c67768afa0872c9fe028dfe12752d55fcdf54920176,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/regression-stabilization-2026-12-05.md,b41589c32262f7bb7f8efdc55c4ab1f4a2318d72529fe9b0b274bcf46aa38be5,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/second-semester-offerings-2026-12-05.csv,d3661873390c08e9d6120f250fe4144c7c8a86e9df844b06f04271ec45d5eff6,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/superpowers/plans/2026-12-07-public-admission-entrance-exam.md,560ea03b93e637908bcf2765abab06b3e810c4a3399fa2d234ec897e404e796f,Pre-existing at start; directory entries expand into the full file manifest.
+??,docs/ui-ux-polish-plan-2026-12-11.md,a6b13f8535e36b154ab524cbf623cce4e63fd077623c2d15fbb0becdf75e091d,Pre-existing at start; directory entries expand into the full file manifest.
+??,public/css/entrance-examination.css,38c398213338aa350c6cdbfd22092c5caf8bbf6ab580d814ba99fb0ad5de8513,Pre-existing at start; directory entries expand into the full file manifest.
+??,public/js/entrance-examination.js,e6616c8663c3593d2d2f912e21d36fb005373cc00834fb6c4e260c4c86fcb395,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/admin/settings/examination.blade.php,ef0b17f47b96af4ca4932f67235dc8dc2966bfcbbda8504b87660347b4671985,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/emails/entrance-examination-access.blade.php,0395c786d52881d7676b31cf7264d59018fea171d02870e4641d77189568d8e5,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/emails/entrance-examination-approved.blade.php,c2da76c1dae44f7e9d6133e114b07be7d99b16a02140ef0870fcd01445f36202,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/emails/entrance-examination-closure.blade.php,64bef00d14f8b0bc6be37f5e7fdb0d006416d0a8791ee43b34639ce868ade717,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/partials/examination-errors.blade.php,807fc7e248f64a2e2302ff674e42de904dc6323394a13e2ab42ac4814007e306,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/public/application/examination-access.blade.php,0aed392cba746f883c6573fd626dc151e4fd9a092e6cf7df950f668d8fa2e292,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/public/application/examination.blade.php,58c8de3351dcdb2d4f5ab9302f556ac8a0960fc05cd2df2248a0ef85f628dfeb,Pre-existing at start; directory entries expand into the full file manifest.
+??,resources/views/registrar/entrance-examinations/,,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/AdmissionCaseTest.php,0e4133e8fe4ae4bcbd83a52d92112ffad85414e394de098b7feec6db3ce73d73,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/AdmissionSettingsTest.php,0dc6f65d7138781323f979eae00eaf2cc1c248992d904000a0ee8a5d03479ce9,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/EnrollmentAvailabilityTest.php,16f4f36ae0483e67d5dd54040a8f248936b95e8cfb7c424bb6b3f4949646fcd6,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/EntranceExaminationConcurrencyTest.php,a45c2f9bc7f3ad36d5f9dd846d6a2582fc2707564f6384cdaa94145734c37193,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/EntranceExaminationFiltersTest.php,b5dcd42910c1d229fce688f2ee59f9fc9fab9587ffcf81416d006039b8c72e74,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/EntranceExaminationMigrationTest.php,4e555b63dac74ce3b665d6350569cb62f1e5cbf93521ee59c278852f82e4019c,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/EntranceExaminationSecurityTest.php,070e4108c7faace988a112d9d9605d50c86d6bad46780c553e93ac024c563d7e,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/EntranceExaminationTrackingTest.php,598c0babb6b57314536c553b967c11695bcf2e942d95f8b7f9f08488ea43a7a3,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/EntranceExaminationWorkflowTest.php,4ebadca3f9d4b5d86a6cfff957977bd97ad33c77e964d3a2a0b7f45071aa1c0c,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Feature/TestDatabaseGuardTest.php,4fe8a272fa46a462e32662b5a813d1c63c52ee642fe1ea80124a1fc2cda12cdd,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/Support/entrance-examination-worker.php,bca96b80a0934fba88662fb78ff5c04895501e15d2bba7ecf2d36524df9454ce,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/browser/EntranceExaminationBrowserTest.php,8fbb660a551bae62d551383efe577fc9b3f784e49175b8168827e43fb4c0ba36,Pre-existing at start; directory entries expand into the full file manifest.
+??,tests/browser/entrance-examination.cjs,dde60563c6328310cc9bda76aa8a4088079f87852123a08813bf41f92e0010e6,Pre-existing at start; directory entries expand into the full file manifest.

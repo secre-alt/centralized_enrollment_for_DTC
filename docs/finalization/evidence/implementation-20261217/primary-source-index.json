@@ -1,0 +1,59 @@
+{
+  "consulted_utc": "2026-12-17T12:29:55.951833+00:00",
+  "sources": [
+    {
+      "title": "Oracle MySQL 8.4 Windows archive setup",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/windows-install-archive.html",
+      "relevance": "Task-local portable target instance; no system service required."
+    },
+    {
+      "title": "Oracle MySQL Community Server downloads",
+      "url": "https://dev.mysql.com/downloads/mysql/8.4.html",
+      "relevance": "8.4.11 Windows ZIP and published transfer checksum checked against the downloaded archive."
+    },
+    {
+      "title": "Oracle MySQL 8.4 JSON data type",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/json.html",
+      "relevance": "Native JSON object normalization; strict test comparisons normalize member order only."
+    },
+    {
+      "title": "Oracle MySQL TIMESTAMP initialization",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/timestamp-initialization.html",
+      "relevance": "Explicit/default NULL behavior and automatic-update rules underpin REL-04 correction."
+    },
+    {
+      "title": "Composer downloads and maintenance",
+      "url": "https://getcomposer.org/download/",
+      "relevance": "Current tool maintenance guidance; global workstation Composer was not upgraded."
+    },
+    {
+      "title": "OWASP ASVS project",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "relevance": "Use pinned v5.0.0 identifiers and the existing requirement matrix; no certification inferred."
+    },
+    {
+      "title": "OWASP Secure Headers project",
+      "url": "https://github.com/OWASP/www-project-secure-headers",
+      "relevance": "Primary project reference for upcoming header inventory/correction; no implementation claimed yet."
+    },
+    {
+      "title": "Mozilla Set-Cookie reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+      "relevance": "Host-prefixed cookies require secure origin, Secure, root path and no Domain; upcoming batch must test actual enforcement."
+    },
+    {
+      "title": "Mozilla CSP frame-ancestors reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors",
+      "relevance": "Frame policy must preserve legitimate same-origin document previews; upcoming source/browser inventory required."
+    },
+    {
+      "title": "National Privacy Commission: Republic Act 10173",
+      "url": "https://privacy.gov.ph/data-privacy-act/",
+      "relevance": "Sections 11 and 20 consulted for institutional privacy alignment; technical tests do not establish legal compliance."
+    }
+  ],
+  "limits": [
+    "Advisory package URLs are also retained in the native online audit; some vendor advisory pages were inaccessible through the web tool.",
+    "No current-law, staging, compliance or deployment acceptance is inferred from consulting a reference."
+  ]
+}

@@ -1,0 +1,162 @@
+ExpectError: expect(locator).toContainText(expected) failed
+
+Locator: locator('.alert-success')
+Expected substring: "Examination session saved."
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toContainText" locator('.alert-success') with timeout 5000ms
+  - waiting for locator('.alert-success')
+
+    at captureRawStack (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright-core\lib\coreBundle.js:9551:17)
+    at callMatcherAsStep (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright\lib\matchers\expect.js:13342:57)
+    at Object.toContainText (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright\lib\matchers\expect.js:13334:23)
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\entrance-examination.cjs:328:55 {
+  matcherResult: {
+    name: 'toContainText',
+    expected: 'Examination session saved.',
+    message: 'expect(locator).toContainText(expected) failed\n' +
+      '\n' +
+      "Locator: locator('.alert-success')\n" +
+      'Expected substring: "Examination session saved."\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toContainText" locator('.alert-success') with timeout 5000ms\n` +
+      "  - waiting for locator('.alert-success')\n",
+    pass: false,
+    actual: undefined,
+    log: [
+      `  - Expect "toContainText" locator('.alert-success') with timeout 5000ms`,
+      "  - waiting for locator('.alert-success')"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- navigation:\n' +
+      '  - list:\n' +
+      '    - listitem:\n' +
+      '      - link "Toggle navigation":\n' +
+      '        - /url: "#"\n' +
+      '  - list:\n' +
+      '    - listitem:\n' +
+      '      - textbox "Search"\n' +
+      '      - text: Ctrl K\n' +
+      '    - listitem:\n' +
+      '      - button "Enable light mode" [pressed]\n' +
+      '    - listitem:\n' +
+      '      - link "Notifications":\n' +
+      '        - /url: "#"\n' +
+      '- complementary:\n' +
+      '  - link "Admin Logo DTC EMS":\n' +
+      '    - /url: http://127.0.0.1:59906/home\n' +
+      '    - img "Admin Logo"\n' +
+      '    - text: DTC EMS\n' +
+      '  - navigation:\n' +
+      '    - menu:\n' +
+      '      - listitem: Registrar panel\n' +
+      '      - listitem:\n' +
+      '        - link "Dashboard":\n' +
+      '          - /url: http://127.0.0.1:59906/registrar/dashboard\n' +
+      '          - paragraph: Dashboard\n' +
+      '      - listitem:\n' +
+      '        - link "Applications":\n' +
+      '          - /url: http://127.0.0.1:59906/registrar/applications\n' +
+      '          - paragraph: Applications\n' +
+      '      - listitem:\n' +
+      '        - link "Entrance examinations":\n' +
+      '          - /url: http://127.0.0.1:59906/staff/entrance-examinations\n' +
+      '          - paragraph: Entrance examinations\n' +
+      '      - listitem:\n' +
+      '        - link "Review Enrollments":\n' +
+      '          - /url: http://127.0.0.1:59906/registrar/enrollments\n' +
+      '          - paragraph: Review Enrollments\n' +
+      '      - listitem:\n' +
+      '        - link "Students & Alumni":\n' +
+      '          - /url: http://127.0.0.1:59906/registrar/students\n' +
+      '          - paragraph: Students & Alumni\n' +
+      '      - listitem:\n' +
+      '        - link "Academic Import Center":\n' +
+      '          - /url: http://127.0.0.1:59906/registrar/imports\n' +
+      '          - paragraph: Academic Import Center\n' +
+      '      - listitem:\n' +
+      '        - button "Appointments":\n' +
+      '          - paragraph: Appointments\n' +
+      '      - listitem:\n' +
+      '        - link "Document Requests":\n' +
+      '          - /url: http://127.0.0.1:59906/registrar/documents\n' +
+      '          - paragraph: Document Requests\n' +
+      '      - listitem:\n' +
+      '        - link "Payment History":\n' +
+      '          - /url: http://127.0.0.1:59906/registrar/transactions\n' +
+      '          - paragraph: Payment History\n' +
+      '      - listitem: System\n' +
+      '      - listitem:\n' +
+      '        - link "Notifications":\n' +
+      '          - /url: http://127.0.0.1:59906/notifications\n' +
+      '          - paragraph: Notifications\n' +
+      '      - listitem:\n' +
+      '        - link "Help Center":\n' +
+      '          - /url: http://127.0.0.1:59906/help\n' +
+      '          - paragraph: Help Center\n' +
+      '  - button "Open account menu": Vicente McClure PhD Registrar\n' +
+      '- heading "Entrance examinations" [level=4]\n' +
+      '- paragraph: Manage applicant bookings, attendance and official examination results.\n' +
+      '- link "Back to applications":\n' +
+      '  - /url: http://127.0.0.1:59906/registrar/applications\n' +
+      '- text: New examination intake is disabled. Existing case requirements remain in effect.\n' +
+      '- group: Create examination session Choose who can book, then set the schedule and venue.\n' +
+      '- form "Search and filter examination bookings":\n' +
+      '  - searchbox "Search applicant or reference"\n' +
+      '  - button "Filters"\n' +
+      '  - button "Search bookings"\n' +
+      '- heading "Applicant bookings and results" [level=2]\n' +
+      '- text: Showing 1–2 of 2 bookings\n' +
+      '- table:\n' +
+      '  - rowgroup:\n' +
+      '    - row "Applicant Appointment Status Actions":\n' +
+      '      - columnheader "Applicant"\n' +
+      '      - columnheader "Appointment"\n' +
+      '      - columnheader "Status"\n' +
+      '      - columnheader "Actions"\n' +
+      '  - rowgroup:\n' +
+      '    - row "Browser Applicant EXAM-BROWSER-APPLICATION EXAM-4FBQR7DJIP9HX54N 2026-12-16 · 09:00 Examination room A Confirmed Check in":\n' +
+      '      - cell "Browser Applicant EXAM-BROWSER-APPLICATION":\n' +
+      '        - strong: Browser Applicant\n' +
+      '        - text: EXAM-BROWSER-APPLICATION\n' +
+      '      - cell "EXAM-4FBQR7DJIP9HX54N 2026-12-16 · 09:00 Examination room A"\n' +
+      '      - cell "Confirmed"\n' +
+      '      - cell "Check in":\n' +
+      '        - button "Check in"\n' +
+      '    - row "Browser Applicant EXAM-BROWSER-RESULT EXAM-BROWSER-COMPLETED 2026-12-16 · 09:00 Examination room A Completed Pending · Draft":\n' +
+      '      - cell "Browser Applicant EXAM-BROWSER-RESULT":\n' +
+      '        - strong: Browser Applicant\n' +
+      '        - text: EXAM-BROWSER-RESULT\n' +
+      '      - cell "EXAM-BROWSER-COMPLETED 2026-12-16 · 09:00 Examination room A"\n' +
+      '      - cell "Completed"\n' +
+      '      - cell "Pending · Draft":\n' +
+      '        - paragraph: Pending · Draft\n' +
+      '        - group: Record result\n' +
+      '- heading "Recent email delivery" [level=2]\n' +
+      '- table:\n' +
+      '  - rowgroup:\n' +
+      '    - row "Application Message Status Attempts":\n' +
+      '      - columnheader "Application"\n' +
+      '      - columnheader "Message"\n' +
+      '      - columnheader "Status"\n' +
+      '      - columnheader "Attempts"\n' +
+      '  - rowgroup:\n' +
+      '    - row "EXAM-BROWSER-APPLICATION Exam access Pending 0":\n' +
+      '      - cell "EXAM-BROWSER-APPLICATION"\n' +
+      '      - cell "Exam access"\n' +
+      '      - cell "Pending"\n' +
+      '      - cell "0"\n' +
+      '    - row "EXAM-BROWSER-APPLICATION Booking approved Pending 0":\n' +
+      '      - cell "EXAM-BROWSER-APPLICATION"\n' +
+      '      - cell "Booking approved"\n' +
+      '      - cell "Pending"\n' +
+      '      - cell "0"\n' +
+      '- contentinfo: © 2026 Danao Technological College. All rights reserved. Centralized Enrollment System\n' +
+      '- region "Notifications"'
+  }
+}

@@ -1,0 +1,39 @@
+--- starting/tests/Support/ConcurrencyTrace.php
++++ candidate/tests/Support/ConcurrencyTrace.php
+@@ -10,9 +10,10 @@
+         if (! $path) {
+             return;
+         }
+-        $root = realpath(dirname(__DIR__, 2).'/docs/finalization/evidence/phase2/closure');
++        $root = realpath(dirname(__DIR__, 2).'/docs/finalization/evidence');
+         $parent = realpath(dirname($path));
+-        if ($parent !== $root) {
++        if ($root === false || $parent === false
++            || ($parent !== $root && ! str_starts_with($parent, $root.DIRECTORY_SEPARATOR))) {
+             throw new \RuntimeException('Concurrency traces require the audit evidence directory.');
+         }
+         $line = json_encode(['scenario' => $scenario, 'phase' => $phase, 'time' => microtime(true),
+--- starting/tests/Feature/AdmissionSettingsTest.php
++++ candidate/tests/Feature/AdmissionSettingsTest.php
+@@ -44,12 +44,19 @@
+         $updated = app(AdmissionEligibilityService::class)->policyFor('2026-2027', 2, $program->id, 'new_student');
+         $this->assertFalse($updated['distinct_verifier']);
+         $this->assertNotSame($policy['version'], $updated['version']);
+-        $this->assertSame($policy, $case->fresh()->policy_snapshot);
++        // MySQL JSON normalizes object keys; values, types and list order remain exact.
++        $storedPolicy = $case->fresh()->policy_snapshot;
++        ksort($policy);
++        ksort($storedPolicy);
++        $this->assertSame($policy, $storedPolicy);
+         config(['admission.intake_enabled' => true]);
+         $this->put(route('admin.settings.examination.update'), ['intent' => 'disable'])->assertSessionHasNoErrors();
+         $this->assertFalse(app(AdmissionSettings::class)->enabled());
+         $this->assertSame($updated, app(AdmissionEligibilityService::class)->policyFor('2026-2027', 2, $program->id, 'new_student'));
+-        $this->assertSame($policy, $case->fresh()->policy_snapshot);
++        $storedPolicy = $case->fresh()->policy_snapshot;
++        ksort($policy);
++        ksort($storedPolicy);
++        $this->assertSame($policy, $storedPolicy);
+         $this->assertDatabaseCount('audit_logs', 3);
+         $this->assertDatabaseCount('student_profiles', 0);
+     }

@@ -1,0 +1,728 @@
+{
+  "label": "rel03-final-full-1",
+  "command": [
+    "php",
+    "vendor/phpunit/phpunit/phpunit",
+    "--no-coverage",
+    "--do-not-cache-result",
+    "--fail-on-warning",
+    "--fail-on-risky",
+    "--fail-on-skipped",
+    "--fail-on-incomplete",
+    "--log-junit",
+    "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\finalization\\evidence\\phase2\\closure\\rel03-final-full-1-junit.xml",
+    "--log-events-text",
+    "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\finalization\\evidence\\phase2\\closure\\rel03-final-full-1-events.txt"
+  ],
+  "start_utc": "2026-12-16T13:50:14.110924+00:00",
+  "environment": "phpunit.xml forces actual dtc_testing; database suites sequential; original app behavior and deadlines retained.",
+  "status": "PASS",
+  "samples": [
+    {
+      "utc": "2026-12-16T13:50:14.192639+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 0.058,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": null,
+      "available_physical_mib": 880.45,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T13:50:44.234485+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 30.1,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 56.75,
+      "available_physical_mib": 871.81,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T13:51:14.253657+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 60.119,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 54.03,
+      "available_physical_mib": 925.27,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T13:51:44.281131+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 90.147,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 41.6,
+      "available_physical_mib": 851.36,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T13:52:14.292673+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 120.158,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 58.84,
+      "available_physical_mib": 972.97,
+      "memory_load_percent": 87
+    },
+    {
+      "utc": "2026-12-16T13:52:44.300160+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 150.166,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 56.43,
+      "available_physical_mib": 864.02,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T13:53:14.305714+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 180.171,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 53.71,
+      "available_physical_mib": 947.36,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T13:53:44.315464+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 210.181,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 47.19,
+      "available_physical_mib": 890.32,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T13:54:14.327115+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 240.193,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 51.22,
+      "available_physical_mib": 870.91,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T13:54:44.330968+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 270.196,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 46.41,
+      "available_physical_mib": 669.49,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T13:55:14.340407+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 300.206,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 60.47,
+      "available_physical_mib": 914.59,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T13:55:44.354178+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 330.22,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 51.25,
+      "available_physical_mib": 834.39,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T13:56:14.370533+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 360.236,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 57.76,
+      "available_physical_mib": 915.42,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T13:56:44.386095+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 390.252,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 49.56,
+      "available_physical_mib": 895.01,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T13:57:14.388951+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 420.254,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 50.61,
+      "available_physical_mib": 733.62,
+      "memory_load_percent": 90
+    },
+    {
+      "utc": "2026-12-16T13:57:44.401394+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 450.267,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 72.42,
+      "available_physical_mib": 420.4,
+      "memory_load_percent": 94
+    },
+    {
+      "utc": "2026-12-16T13:58:14.417979+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 480.283,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 77.43,
+      "available_physical_mib": 525.66,
+      "memory_load_percent": 93
+    },
+    {
+      "utc": "2026-12-16T13:58:44.427458+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 510.293,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 54.4,
+      "available_physical_mib": 611.93,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T13:59:14.442238+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 540.308,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 60.21,
+      "available_physical_mib": 503.2,
+      "memory_load_percent": 93
+    },
+    {
+      "utc": "2026-12-16T13:59:44.453711+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 570.319,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 60.61,
+      "available_physical_mib": 822.31,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:00:14.474353+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 600.34,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 53.02,
+      "available_physical_mib": 899.01,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T14:00:44.489762+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 630.355,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 65.25,
+      "available_physical_mib": 840.77,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:01:14.500962+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 660.366,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 46.04,
+      "available_physical_mib": 838.47,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:01:44.510747+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 690.376,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 59.43,
+      "available_physical_mib": 833.4,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:02:14.528946+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 720.394,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 58.87,
+      "available_physical_mib": 817.16,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:02:44.540912+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 750.406,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 53.31,
+      "available_physical_mib": 919.44,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T14:03:14.551980+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 780.418,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 56.83,
+      "available_physical_mib": 853.54,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:03:44.567156+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 810.433,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 53.44,
+      "available_physical_mib": 833.46,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:04:14.569546+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 840.435,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 59.46,
+      "available_physical_mib": 870.93,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:04:44.572550+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 870.438,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 50.31,
+      "available_physical_mib": 867.57,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:05:14.580236+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 900.446,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 54.18,
+      "available_physical_mib": 565.86,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:05:44.600619+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 930.47,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 42.3,
+      "available_physical_mib": 702.23,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:06:14.606373+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 960.472,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 48.1,
+      "available_physical_mib": 561.23,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:06:44.621644+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 990.487,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 54.48,
+      "available_physical_mib": 645.65,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:07:14.638416+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1020.504,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 54.41,
+      "available_physical_mib": 595.78,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:07:44.651321+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1050.517,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 53.24,
+      "available_physical_mib": 684.0,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:08:14.668068+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1080.533,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 49.96,
+      "available_physical_mib": 589.96,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:08:44.680414+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1110.546,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 58.85,
+      "available_physical_mib": 703.73,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:09:14.693656+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1140.559,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 44.45,
+      "available_physical_mib": 660.3,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:09:44.710594+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1170.576,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 43.51,
+      "available_physical_mib": 683.12,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:10:14.728001+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1200.593,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 37.74,
+      "available_physical_mib": 562.85,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:10:44.772413+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1230.638,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 43.94,
+      "available_physical_mib": 539.61,
+      "memory_load_percent": 93
+    },
+    {
+      "utc": "2026-12-16T14:11:15.641890+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1261.51,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 87.4,
+      "available_physical_mib": 161.77,
+      "memory_load_percent": 97
+    },
+    {
+      "utc": "2026-12-16T14:11:45.689890+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1291.555,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 83.73,
+      "available_physical_mib": 547.05,
+      "memory_load_percent": 93
+    },
+    {
+      "utc": "2026-12-16T14:12:15.834446+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1321.701,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 96.51,
+      "available_physical_mib": 335.14,
+      "memory_load_percent": 95
+    },
+    {
+      "utc": "2026-12-16T14:12:45.857688+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1351.723,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 82.28,
+      "available_physical_mib": 384.89,
+      "memory_load_percent": 95
+    },
+    {
+      "utc": "2026-12-16T14:13:15.875640+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1381.741,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 93.52,
+      "available_physical_mib": 713.92,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:13:45.901050+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1411.767,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 63.85,
+      "available_physical_mib": 673.75,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:14:15.935811+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1441.801,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 69.3,
+      "available_physical_mib": 629.79,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:14:45.955440+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1471.821,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 71.61,
+      "available_physical_mib": 717.08,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:15:15.978964+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1501.844,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 48.31,
+      "available_physical_mib": 666.08,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:15:45.994800+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1531.86,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 75.55,
+      "available_physical_mib": 384.31,
+      "memory_load_percent": 95
+    },
+    {
+      "utc": "2026-12-16T14:16:16.011544+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1561.879,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 82.09,
+      "available_physical_mib": 610.27,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:16:46.043501+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1591.909,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 57.0,
+      "available_physical_mib": 486.42,
+      "memory_load_percent": 93
+    },
+    {
+      "utc": "2026-12-16T14:17:16.060826+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1621.929,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 57.75,
+      "available_physical_mib": 404.09,
+      "memory_load_percent": 94
+    },
+    {
+      "utc": "2026-12-16T14:17:46.076792+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1651.942,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 72.68,
+      "available_physical_mib": 608.5,
+      "memory_load_percent": 92
+    },
+    {
+      "utc": "2026-12-16T14:18:16.103822+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1681.969,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 76.44,
+      "available_physical_mib": 794.63,
+      "memory_load_percent": 90
+    },
+    {
+      "utc": "2026-12-16T14:18:46.381602+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1712.248,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 63.51,
+      "available_physical_mib": 129.32,
+      "memory_load_percent": 98
+    },
+    {
+      "utc": "2026-12-16T14:19:16.389224+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1742.255,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 80.3,
+      "available_physical_mib": 512.64,
+      "memory_load_percent": 93
+    },
+    {
+      "utc": "2026-12-16T14:19:46.412336+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1772.278,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 62.26,
+      "available_physical_mib": 746.67,
+      "memory_load_percent": 90
+    },
+    {
+      "utc": "2026-12-16T14:20:16.425109+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1802.291,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 43.53,
+      "available_physical_mib": 733.96,
+      "memory_load_percent": 90
+    },
+    {
+      "utc": "2026-12-16T14:20:46.440870+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1832.306,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 46.07,
+      "available_physical_mib": 806.28,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:21:16.451976+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1862.317,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 53.74,
+      "available_physical_mib": 928.78,
+      "memory_load_percent": 88
+    },
+    {
+      "utc": "2026-12-16T14:21:46.467181+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1892.333,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 51.48,
+      "available_physical_mib": 775.62,
+      "memory_load_percent": 90
+    },
+    {
+      "utc": "2026-12-16T14:22:16.469245+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1922.335,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 62.26,
+      "available_physical_mib": 858.43,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:22:46.477550+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1952.343,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 61.51,
+      "available_physical_mib": 872.25,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:23:16.484227+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 1982.35,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 57.65,
+      "available_physical_mib": 804.07,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:23:46.494552+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 2012.36,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 71.27,
+      "available_physical_mib": 805.14,
+      "memory_load_percent": 89
+    },
+    {
+      "utc": "2026-12-16T14:24:16.501533+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 2042.368,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 54.38,
+      "available_physical_mib": 782.64,
+      "memory_load_percent": 90
+    },
+    {
+      "utc": "2026-12-16T14:24:46.509242+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 2072.375,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 62.58,
+      "available_physical_mib": 672.51,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:25:16.527044+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 2102.392,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 67.24,
+      "available_physical_mib": 645.81,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:25:46.540066+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 2132.406,
+      "running": true,
+      "host_cpu_percent_since_previous_sample": 71.52,
+      "available_physical_mib": 716.03,
+      "memory_load_percent": 91
+    },
+    {
+      "utc": "2026-12-16T14:25:56.470593+00:00",
+      "pid": 6196,
+      "elapsed_seconds": 2142.336,
+      "running": false,
+      "host_cpu_percent_since_previous_sample": 65.83,
+      "available_physical_mib": 787.03,
+      "memory_load_percent": 90
+    }
+  ],
+  "source_hashes_before": {
+    "phpunit.xml": "3f7dbb5c434ca4dc2b7a8d33222dc9f45befd34888f6fcdb3dcb1264b3247b5c",
+    "composer.lock": "e3391e9fb7082f889ffee08382cd7e80c9f560a79ec4e04ba21820176210aa08",
+    "package-lock.json": "7ca9694d47182999ede147907c5c4f31545f172c243ea7243cb7e6a7d9cb472d",
+    "tests/Support/ConcurrencyTrace.php": "762898b7bf56e50e0a67ae91897e9ab51910bca763dcc7b170fbf532cd588319",
+    "tests/Support/BrowserSessionTrace.php": "9bbc2e446b288f48320d54b0c33c4e20bf5fce97d8fafb14d1445c85e054cb60",
+    "tests/Support/browser-testing-router.php": "399e5d7b8b38402d3abedfb942e88620e73d13692146a6a789d810940d71eaed",
+    "tests/Feature/EnrollmentReplacementConcurrencyTest.php": "3021ced3b4b9d44fe01b3b41e43206d38fc6e6152a640aaef7c811f2220ee301",
+    "tests/Feature/EnrollmentTransitionConcurrencyTest.php": "89ac5b985b001ed40c9ad13f50bd6225b787b9fddf359667818e8adbfa3586ac",
+    "tests/Support/enrollment-replacement-worker.php": "a45f32ba65f799beabf04de66ae5cfe4a28165c3b544110e739e8fa954522949",
+    "tests/Support/enrollment-transition-worker.php": "8103e6eb563b922edddade72119c5d2c77edd1062fb1ba650b2dbdd8375a6d88",
+    "tests/browser/EntranceExaminationBrowserTest.php": "a8396da8a88fdeb014278532c60872f3733bbf53f5a7843429c65c1c675f8df8",
+    "tests/browser/entrance-examination.cjs": "9f1d2cb29c1edb186d4a0e277823d624ad82ca52905e7c4ac95d8bef094f926c",
+    "app/Http/Middleware/EnforceAccountSession.php": "4ee369923066fc415bb612e355d8a68037dd002ce187545039672d0f0a0b6d48",
+    "app/Exceptions/Handler.php": "aae508b90d3cf545aa4dd63265857c92ca946afaccf3b4c9bb98cf50a6002a43",
+    "app/Http/Kernel.php": "8246d9e0f7aaf7d8379340dd9f6bb8643ff3bdb77334f22ecf3d5a5e4e84fddb",
+    "app/Http/Middleware/StartSession.php": "f2988dfeb342826060d17410f178731a730e0de2683a2c0a19edf1a37f81f608",
+    "tests/Unit/NotificationPollingSessionTest.php": "b3135e1b0c90059c65291db37198e6b5b847c243be8c259cfcaf849d6f403e82",
+    "tests/Feature/NotificationFeedbackSessionTest.php": "a444e231ee13b45a3023bc2ded09015e9cec179eb80fccbecbcabd8022d19ba4"
+  },
+  "process_scoped_system_awake_request": true,
+  "power_settings_changed": false,
+  "exit_code": 0,
+  "end_utc": "2026-12-16T14:25:56.477575+00:00",
+  "duration_seconds": 2142.344,
+  "source_hashes_after": {
+    "phpunit.xml": "3f7dbb5c434ca4dc2b7a8d33222dc9f45befd34888f6fcdb3dcb1264b3247b5c",
+    "composer.lock": "e3391e9fb7082f889ffee08382cd7e80c9f560a79ec4e04ba21820176210aa08",
+    "package-lock.json": "7ca9694d47182999ede147907c5c4f31545f172c243ea7243cb7e6a7d9cb472d",
+    "tests/Support/ConcurrencyTrace.php": "762898b7bf56e50e0a67ae91897e9ab51910bca763dcc7b170fbf532cd588319",
+    "tests/Support/BrowserSessionTrace.php": "9bbc2e446b288f48320d54b0c33c4e20bf5fce97d8fafb14d1445c85e054cb60",
+    "tests/Support/browser-testing-router.php": "399e5d7b8b38402d3abedfb942e88620e73d13692146a6a789d810940d71eaed",
+    "tests/Feature/EnrollmentReplacementConcurrencyTest.php": "3021ced3b4b9d44fe01b3b41e43206d38fc6e6152a640aaef7c811f2220ee301",
+    "tests/Feature/EnrollmentTransitionConcurrencyTest.php": "89ac5b985b001ed40c9ad13f50bd6225b787b9fddf359667818e8adbfa3586ac",
+    "tests/Support/enrollment-replacement-worker.php": "a45f32ba65f799beabf04de66ae5cfe4a28165c3b544110e739e8fa954522949",
+    "tests/Support/enrollment-transition-worker.php": "8103e6eb563b922edddade72119c5d2c77edd1062fb1ba650b2dbdd8375a6d88",
+    "tests/browser/EntranceExaminationBrowserTest.php": "a8396da8a88fdeb014278532c60872f3733bbf53f5a7843429c65c1c675f8df8",
+    "tests/browser/entrance-examination.cjs": "9f1d2cb29c1edb186d4a0e277823d624ad82ca52905e7c4ac95d8bef094f926c",
+    "app/Http/Middleware/EnforceAccountSession.php": "4ee369923066fc415bb612e355d8a68037dd002ce187545039672d0f0a0b6d48",
+    "app/Exceptions/Handler.php": "aae508b90d3cf545aa4dd63265857c92ca946afaccf3b4c9bb98cf50a6002a43",
+    "app/Http/Kernel.php": "8246d9e0f7aaf7d8379340dd9f6bb8643ff3bdb77334f22ecf3d5a5e4e84fddb",
+    "app/Http/Middleware/StartSession.php": "f2988dfeb342826060d17410f178731a730e0de2683a2c0a19edf1a37f81f608",
+    "tests/Unit/NotificationPollingSessionTest.php": "b3135e1b0c90059c65291db37198e6b5b847c243be8c259cfcaf849d6f403e82",
+    "tests/Feature/NotificationFeedbackSessionTest.php": "a444e231ee13b45a3023bc2ded09015e9cec179eb80fccbecbcabd8022d19ba4"
+  },
+  "candidate_unchanged_during_execution": true,
+  "maximum_sampling_gap_seconds": 30.872,
+  "uninterrupted_sampling": true,
+  "awake_request_released": true
+}

@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "completed": [
+    "batch-2b-accessibility-final"
+  ],
+  "current": "batch-2b-broad-browser-final",
+  "database": "Only guarded synthetic dtc_testing on loopback 3307; gates strictly sequential.",
+  "failure": "Native browser execution passes, but retained axe-result review fails on color-contrast: student /portal/enrollment/create light 320px, term label/value. Sequence stopped before targeted/JS/build/full gates.",
+  "native_gate_status": "PASS",
+  "full_php_started": false
+}

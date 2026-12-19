@@ -35,7 +35,7 @@ class AppointmentFreeSubmissionTest extends TestCase
         Setting::set('gcash_name', 'DTC Cashier (test)');
         Setting::set('gcash_number', '09170000000');
         Storage::disk('local')->put('qr.png', 'qr');
-        foreach (['student' => 'portal.appointments.create', 'alumni' => 'portal.documents.create'] as $role => $route) {
+        foreach (['student' => 'portal.documents.create', 'alumni' => 'portal.documents.create'] as $role => $route) {
             $response = $this->actingAs($this->makeUserWithRole($role))->get(route($route))
                 ->assertOk()
                 ->assertSee('css/document-request-flow.css', false)
@@ -60,7 +60,7 @@ class AppointmentFreeSubmissionTest extends TestCase
         OfficeClosure::create(['start_date' => today(), 'end_date' => today()->addDays(30), 'title' => 'Closed', 'type' => 'office_closure', 'is_active' => true, 'is_confirmed' => true]);
         foreach (['student', 'alumni'] as $role) {
             $owner = $this->makeUserWithRole($role);
-            $route = $role === 'alumni' ? 'portal.documents.store' : 'portal.appointments.store';
+            $route = 'portal.documents.store';
             $this->actingAs($owner)->post(route($route), ['purpose' => 'Employment requirements', 'documents' => [['document_type' => 'diploma', 'copies' => 2]],
                 'payment_method' => 'walk_in', 'appointment_slot_id' => 999999, 'user_id' => 999999])->assertSessionHasNoErrors();
             $document = DocumentRequest::where('user_id', $owner->id)->sole();
@@ -69,7 +69,7 @@ class AppointmentFreeSubmissionTest extends TestCase
             $this->assertNull($document->pending_claim_appointment_id);
             $this->assertSame('200.00', $document->fee);
             $this->get(route('portal.documents.index'))->assertOk()->assertSee('D-'.$document->id);
-            $this->get(route('portal.appointments.index'))->assertOk()->assertDontSee('D-'.$document->id.'<', false);
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
         }
         $this->assertDatabaseCount('appointments', 1);
         $this->assertDatabaseCount('appointment_document_items', 0);
@@ -81,8 +81,8 @@ class AppointmentFreeSubmissionTest extends TestCase
         Setting::set('gcash_qr_path', 'qr.png');
         Storage::disk('local')->put('qr.png', 'qr');
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'documents' => [
-            ['document_type' => 'transcript', 'copies' => 1, 'payment_method' => 'gcash_qr', 'reference_number' => 'FIRST', 'proof_of_payment' => UploadedFile::fake()->image('first.png')],
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [
+            ['document_type' => 'tor', 'copies' => 1, 'payment_method' => 'gcash_qr', 'reference_number' => 'FIRST', 'proof_of_payment' => UploadedFile::fake()->image('first.png')],
             ['document_type' => 'diploma', 'copies' => 1, 'payment_method' => 'gcash_qr', 'reference_number' => 'SECOND', 'proof_of_payment' => UploadedFile::fake()->image('second.png', 20, 20)],
         ]])->assertSessionHasNoErrors();
         [$first, $second] = DocumentRequest::orderBy('id')->get()->all();
@@ -163,7 +163,7 @@ class AppointmentFreeSubmissionTest extends TestCase
         Storage::disk('local')->put('qr.png', 'qr');
         foreach (['student', 'alumni'] as $role) {
             $owner = $this->makeUserWithRole($role);
-            $route = $role === 'student' ? 'portal.appointments.store' : 'portal.documents.store';
+            $route = 'portal.documents.store';
             $payload = ['purpose' => 'Employment requirements', 'operation_key' => (string) Str::uuid(), 'documents' => [
                 ['document_type' => 'diploma', 'copies' => 2, 'payment_method' => 'walk_in'],
                 ['document_type' => 'certification', 'copies' => 1],
@@ -199,7 +199,7 @@ class AppointmentFreeSubmissionTest extends TestCase
         foreach (['student', 'alumni'] as $role) {
             $owner = $this->makeUserWithRole($role);
             $cashier = $this->makeUserWithRole('cashier');
-            $this->actingAs($owner)->post(route($role === 'student' ? 'portal.appointments.store' : 'portal.documents.store'), [
+            $this->actingAs($owner)->post(route('portal.documents.store'), [
                 'purpose' => 'Employment requirements',
                 'documents' => [['document_type' => 'diploma', 'copies' => 1], ['document_type' => 'certification', 'copies' => 1]], 'payment_method' => 'walk_in',
             ])->assertSessionHasNoErrors();
@@ -254,10 +254,10 @@ class AppointmentFreeSubmissionTest extends TestCase
         $body = ['purpose' => 'Employment requirements', 'operation_key' => (string) Str::uuid(), 'documents' => [
             ['document_type' => 'diploma', 'copies' => 1, 'payment_method' => 'gcash_qr', 'reference_number' => 'NESTED', 'proof_of_payment' => UploadedFile::fake()->image('nested.png')],
         ]];
-        $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.appointments.store'), $body)->assertSessionHasNoErrors();
-        $this->post(route('portal.appointments.store'), $body)->assertSessionHasNoErrors();
+        $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.documents.store'), $body)->assertSessionHasNoErrors();
+        $this->post(route('portal.documents.store'), $body)->assertSessionHasNoErrors();
         $body['documents'][0]['copies'] = 2;
-        $this->post(route('portal.appointments.store'), $body)->assertSessionHasErrors('operation_key');
+        $this->post(route('portal.documents.store'), $body)->assertSessionHasErrors('operation_key');
         $this->assertDatabaseCount('document_requests', 1);
         $this->assertDatabaseCount('document_payment_proofs', 1);
     }
@@ -270,7 +270,7 @@ class AppointmentFreeSubmissionTest extends TestCase
         \App\Models\AppointmentLifecycleEvent::create(['appointment_id' => $appointment->id, 'actor_id' => $owner->id,
             'operation_key' => $key, 'request_fingerprint' => hash('sha256', 'old'), 'action' => 'submission.booked',
             'previous_version' => null, 'resulting_version' => 1, 'document_item_ids' => [], 'before' => [], 'after' => [], 'outcome' => [], 'created_at' => now()]);
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'operation_key' => $key,
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'operation_key' => $key,
             'document_type' => 'diploma', 'payment_method' => 'walk_in'])->assertSessionHasErrors('operation_key');
         $this->assertDatabaseCount('document_requests', 0);
         $this->assertDatabaseCount('document_workflow_events', 0);
@@ -284,7 +284,7 @@ class AppointmentFreeSubmissionTest extends TestCase
         $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'document_type' => 'tor', 'copies' => 1])->assertSessionHasNoErrors();
         $document = DocumentRequest::sole();
         $document->update(['status' => 'ready']);
-        $this->post(route('portal.documents.pickup-appointment', $document), ['appointment_slot_id' => AppointmentSlot::factory()->create()->id])->assertSessionHasErrors('appointment_slot_id');
+        $this->post(route('portal.documents.pickup-appointment', $document), ['appointment_slot_id' => AppointmentSlot::factory()->create()->id])->assertStatus(410);
         $this->actingAs($this->makeUserWithRole('registrar'))->post(route('registrar.documents.status', $document), ['status' => 'released'])->assertSessionHasErrors('status');
         $this->assertSame('ready', $document->fresh()->status);
         $this->assertNull($document->fresh()->released_at);
@@ -295,7 +295,7 @@ class AppointmentFreeSubmissionTest extends TestCase
     {
         Setting::set('document_fee_diploma', '0');
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'documents' => [['document_type' => 'diploma', 'copies' => 2]],
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [['document_type' => 'diploma', 'copies' => 2]],
             'is_paid' => true, 'payment_status' => 'verified', 'fee' => 500])->assertSessionHasNoErrors();
         $document = DocumentRequest::sole();
         $this->assertTrue($document->paymentSatisfied());
@@ -303,11 +303,11 @@ class AppointmentFreeSubmissionTest extends TestCase
         $this->assertNull($document->receipt_no);
         $this->assertNull($document->proof_of_payment);
         foreach ([0, 11, 'invalid'] as $copies) {
-            $this->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'documents' => [['document_type' => 'diploma', 'copies' => $copies]]])->assertSessionHasErrors('documents.0.copies');
+            $this->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [['document_type' => 'diploma', 'copies' => $copies]]])->assertSessionHasErrors('documents.0.copies');
         }
         $this->assertDatabaseCount('document_requests', 1);
         foreach (['new_applicant', 'registrar', 'cashier', 'admin'] as $role) {
-            $this->actingAs($this->makeUserWithRole($role))->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', ])->assertForbidden();
+            $this->actingAs($this->makeUserWithRole($role))->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', ])->assertForbidden();
         }
     }
 }

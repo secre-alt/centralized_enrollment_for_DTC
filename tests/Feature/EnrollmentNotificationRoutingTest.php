@@ -21,7 +21,8 @@ class EnrollmentNotificationRoutingTest extends TestCase
     public function test_enrollment_review_notification_opens_the_current_review_list_and_modal(): void
     {
         $registrar = $this->makeUserWithRole('registrar');
-        $enrollment = Enrollment::factory()->pending()->create();
+        $enrollment = Enrollment::factory()->pending()->create(['is_paid' => true]);
+        \App\Models\Payment::factory()->create(['enrollment_id' => $enrollment->id]);
         $notification = $this->notificationFor(
             $registrar->id,
             route('registrar.enrollments.index', ['review' => $enrollment->id])
@@ -31,6 +32,8 @@ class EnrollmentNotificationRoutingTest extends TestCase
             ->get(route('notifications.read', $notification))
             ->assertRedirect(route('registrar.enrollments.index', ['review' => $enrollment->id]));
 
+        $this->assertNull($notification->fresh()->read_at);
+        $this->postJson(route('notifications.state', $notification), ['read' => true])->assertOk();
         $this->assertNotNull($notification->fresh()->read_at);
 
         $this->actingAs($registrar)
@@ -60,6 +63,8 @@ class EnrollmentNotificationRoutingTest extends TestCase
             ->get(route('notifications.read', $notification))
             ->assertRedirect(route('registrar.documents.index'));
 
+        $this->assertNull($notification->fresh()->read_at);
+        $this->postJson(route('notifications.state', $notification), ['read' => true])->assertOk();
         $this->assertNotNull($notification->fresh()->read_at);
 
         $this->get(route('registrar.documents.index'))

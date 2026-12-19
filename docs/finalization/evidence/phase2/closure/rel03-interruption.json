@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-12-16T13:30:24.227037+00:00",
+  "run": "rel03-full-2",
+  "raw_record_status": "RUNNING",
+  "last_sample": {
+    "utc": "2026-12-16T11:26:27.404864+00:00",
+    "pid": 6676,
+    "elapsed_seconds": 2735.423,
+    "running": true,
+    "host_cpu_percent_since_previous_sample": 99.99,
+    "available_physical_mib": 106.61,
+    "memory_load_percent": 98
+  },
+  "qualified_status": "INCOMPLETE / terminated; not an uninterrupted pass",
+  "actual_exit_code": null,
+  "cause": "Unconfirmed; last host samples show 98% memory load. Process 6676 and Python gate processes no longer exist; tool session IDs are unavailable.",
+  "raw_evidence_preserved": true
+}

@@ -1,0 +1,1 @@
+PASS: sequential SEC-04 regression gates. Artifact review and qualification remain separate.

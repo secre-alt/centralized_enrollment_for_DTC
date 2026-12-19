@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\Batch0ExaminationPollProbeTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\start\tools\Batch0ExaminationPollProbeTest.php" tests="1" assertions="6" errors="0" failures="1" skipped="0" time="561.236085">
+    <testcase name="test_public_booking_staff_approval_and_responsive_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\start\tools\Batch0ExaminationPollProbeTest.php" line="25" class="Tests\Browser\Batch0ExaminationPollProbeTest" classname="Tests.Browser.Batch0ExaminationPollProbeTest" assertions="6" time="561.236085">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\Batch0ExaminationPollProbeTest::test_public_booking_staff_approval_and_responsive_shells&#13;
+Browser timed out: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/batch0-exam-poll-4ae586f8cb08
+Failed asserting that true is false.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\start\tools\Batch0ExaminationPollProbeTest.php:113</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Unit\NotificationPollingSessionTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" tests="8" assertions="0" errors="8" failures="0" skipped="0" time="0.731612">
+    <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.513243">
+      <testcase name="test_an_older_poll_cannot_overwrite_a_form_save with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="63" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.478629">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save with data set #0&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:66</error>
+      </testcase>
+      <testcase name="test_an_older_poll_cannot_overwrite_a_form_save with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="63" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.034614">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save with data set #1&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:66</error>
+      </testcase>
+    </testsuite>
+    <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.076833">
+      <testcase name="test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="82" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.039594">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #0&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:86</error>
+      </testcase>
+      <testcase name="test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="82" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.037238">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #1&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:86</error>
+      </testcase>
+    </testsuite>
+    <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.069555">
+      <testcase name="test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="112" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.035041">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #0&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:115</error>
+      </testcase>
+      <testcase name="test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="112" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.034514">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #1&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:115</error>
+      </testcase>
+    </testsuite>
+    <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.071982">
+      <testcase name="test_invalidating_a_session_from_polling_still_destroys_it with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="124" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.034280">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it with data set #0&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:127</error>
+      </testcase>
+      <testcase name="test_invalidating_a_session_from_polling_still_destroys_it with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="124" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="0" time="0.037702">
+        <error type="InvalidArgumentException">Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it with data set #1&#13;
+InvalidArgumentException: Driver [controlled] not supported.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:108
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Manager.php:82
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\SessionServiceProvider.php:52
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\RoutingServiceProvider.php:181
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:1144
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:850
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:58
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:120
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php:63
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:55
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php:127</error>
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>

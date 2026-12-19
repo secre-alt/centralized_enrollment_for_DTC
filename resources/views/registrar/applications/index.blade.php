@@ -8,6 +8,9 @@
         <p class="mb-0 u-text-secondary-sm">
             Pre-enrollment applications for Registrar review.
         </p>
+        @can('entrance-exams.view')
+            <a class="btn btn-outline-primary mt-3" href="{{ route('staff.examinations.index') }}">Entrance examinations</a>
+        @endcan
     </div>
 @endsection
 

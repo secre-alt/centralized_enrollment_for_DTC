@@ -1,0 +1,104 @@
+{
+  "verification": "PASS",
+  "application_behavior": "FAIL \u2014 REL-03 remains open in Batch 2",
+  "core_repetitions": 3,
+  "expanded_controls_repetitions": 2,
+  "runs": [
+    {
+      "run": "poll-2",
+      "scenarios": 11,
+      "saved_sessions": 8,
+      "result_version": 3,
+      "result_outcome": "failed",
+      "same_session_file_handler": true,
+      "concurrent_distinct_php_processes": true,
+      "concurrent_order": {
+        "poll_read": 1797374016.513029,
+        "post_read": 1797374017.402039,
+        "post_response": 1797374017.56279,
+        "poll_response": 1797374017.715956
+      },
+      "poll_did_not_renew_activity_marker": true,
+      "console_errors": 0,
+      "network_failures": [
+        {
+          "event": "failed",
+          "path": "/notifications/poll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "event": "failed",
+          "path": "/notifications/poll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "event": "failed",
+          "path": "/notifications/poll",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "real_browser_poll_responses": 14
+    },
+    {
+      "run": "poll-3",
+      "scenarios": 15,
+      "saved_sessions": 8,
+      "result_version": 3,
+      "result_outcome": "failed",
+      "same_session_file_handler": true,
+      "concurrent_distinct_php_processes": true,
+      "concurrent_order": {
+        "poll_read": 1797374211.827731,
+        "post_read": 1797374213.284718,
+        "post_response": 1797374213.411047,
+        "poll_response": 1797374213.524025
+      },
+      "poll_did_not_renew_activity_marker": true,
+      "console_errors": 0,
+      "network_failures": [
+        {
+          "event": "failed",
+          "path": "/notifications/poll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "event": "failed",
+          "path": "/notifications/poll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "event": "failed",
+          "path": "/notifications/poll",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "real_browser_poll_responses": 19
+    },
+    {
+      "run": "poll-4",
+      "scenarios": 15,
+      "saved_sessions": 8,
+      "result_version": 3,
+      "result_outcome": "failed",
+      "same_session_file_handler": true,
+      "concurrent_distinct_php_processes": true,
+      "concurrent_order": {
+        "poll_read": 1797374413.693221,
+        "post_read": 1797374414.972342,
+        "post_response": 1797374415.124145,
+        "poll_response": 1797374415.287425
+      },
+      "poll_did_not_renew_activity_marker": true,
+      "console_errors": 0,
+      "network_failures": [
+        {
+          "event": "failed",
+          "path": "/notifications/poll",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "real_browser_poll_responses": 19
+    }
+  ],
+  "scope": "Real authenticated Edge requests and real middleware on two guarded ephemeral PHP servers; shared file sessions and synthetic dtc_testing. Browser POST redirects are held while polls finish; concurrent case holds one poll after its session read until the other process saves the POST. No live operational records or source changes."
+}

@@ -1,0 +1,32 @@
+{
+    "database": "dtc_testing",
+    "sessions": [
+        {
+            "id": 1,
+            "venue": "Examination room A",
+            "capacity": 10,
+            "status": "published"
+        },
+        {
+            "id": 2,
+            "venue": "Examination room B with a longer venue description",
+            "capacity": 10,
+            "status": "published"
+        },
+        {
+            "id": 3,
+            "venue": "Examination room B with a longer venue description",
+            "capacity": 10,
+            "status": "published"
+        }
+    ],
+    "attempt": {
+        "version": 1,
+        "outcome": "pending",
+        "recorded_by": null,
+        "recorded_at": null
+    },
+    "student_profiles": 0,
+    "payments": 0,
+    "events": 0
+}

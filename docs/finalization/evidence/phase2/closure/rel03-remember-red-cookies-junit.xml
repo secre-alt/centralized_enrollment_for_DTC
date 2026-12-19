@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\Rel03RememberTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\Rel03RememberTest.php" tests="1" assertions="1" errors="0" failures="1" skipped="0" time="15.388487">
+    <testcase name="test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\Rel03RememberTest.php" line="7" class="Tests\Browser\Rel03RememberTest" classname="Tests.Browser.Rel03RememberTest" assertions="1" time="15.388487">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\Rel03RememberTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can&#13;
+Expected response status code [401] but received 200.
+Failed asserting that 200 is identical to 401.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\Rel03RememberTest.php:15</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

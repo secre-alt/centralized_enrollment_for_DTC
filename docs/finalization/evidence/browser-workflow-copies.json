@@ -1,0 +1,62 @@
+[
+  {
+    "source": "storage/framework/testing/browser-flow-0688cd813442",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-0688cd813442",
+    "copied_files": 87,
+    "screenshots": 84
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-1f2c0069148c",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-1f2c0069148c",
+    "copied_files": 4,
+    "screenshots": 2
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-3e47fcf33697",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-3e47fcf33697",
+    "copied_files": 2,
+    "screenshots": 0
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-479144d5f215",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-479144d5f215",
+    "copied_files": 3,
+    "screenshots": 1
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-5bc1e5ba233a",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-5bc1e5ba233a",
+    "copied_files": 4,
+    "screenshots": 2
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-9387ee0022c5",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-9387ee0022c5",
+    "copied_files": 7,
+    "screenshots": 5
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-abf67604126c",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-abf67604126c",
+    "copied_files": 63,
+    "screenshots": 60
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-b1f3068c01a4",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-b1f3068c01a4",
+    "copied_files": 10,
+    "screenshots": 8
+  },
+  {
+    "source": "storage/framework/testing/browser-flow-d48900c6c70a",
+    "evidence": "docs/finalization/evidence/workflow-runs/browser-flow-d48900c6c70a",
+    "copied_files": 3,
+    "screenshots": 1
+  },
+  {
+    "source": "storage/framework/testing/exam-browser-d1b765009759",
+    "evidence": "docs/finalization/evidence/workflow-runs/exam-browser-d1b765009759",
+    "copied_files": 142,
+    "screenshots": 140
+  }
+]

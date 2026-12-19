@@ -1,0 +1,44 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 08:14.408, Memory: 56.00 MB
+
+There was 1 failure:
+
+1) Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    'requires_section_assignment' => false,
++    'id' => 1,
+     'user_id' => 4,
+     'program_id' => 1,
+     'year_level' => 1,
+     'semester' => 1,
++    'school_year' => '2026-2027',
++    'is_irregular' => 0,
+     'subject_ids' => '[1]',
+     'status' => 'pending',
+-    'is_paid' => false,
+-    'school_year' => '2026-2027',
++    'remarks' => null,
++    'is_paid' => 0,
++    'created_at' => '2026-12-18 15:08:01',
+     'updated_at' => '2026-12-18 15:08:01',
+-    'created_at' => '2026-12-18 15:08:01',
+-    'id' => 1,
++    'requires_section_assignment' => 0,
++    'original_cohort_id' => null,
++    'prescribed_subject_ids' => null,
+ ]
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php:91
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 12[0m[37;41m, Failures: 1[0m[37;41m.[0m

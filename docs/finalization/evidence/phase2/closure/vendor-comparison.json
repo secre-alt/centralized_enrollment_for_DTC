@@ -1,0 +1,885 @@
+{
+  "date_utc": "2026-12-15T22:47:03.744005+00:00",
+  "locked_packages": 125,
+  "compared_active_package_files": 12222,
+  "versions_and_source_refs_match": true,
+  "packages": [
+    {
+      "name": "almasaeed2010/adminlte",
+      "files": 2436,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "barryvdh/laravel-dompdf",
+      "files": 8,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "brick/math",
+      "files": 27,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "carbonphp/carbon-doctrine-types",
+      "files": 10,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "dflydev/dot-access-data",
+      "files": 10,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "doctrine/inflector",
+      "files": 54,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "doctrine/lexer",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "dompdf/dompdf",
+      "files": 131,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "dompdf/php-font-lib",
+      "files": 62,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "dompdf/php-svg-lib",
+      "files": 33,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "dragonmantank/cron-expression",
+      "files": 14,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "egulias/email-validator",
+      "files": 90,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "fakerphp/faker",
+      "files": 514,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "filp/whoops",
+      "files": 43,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "fruitcake/php-cors",
+      "files": 5,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "graham-campbell/result-type",
+      "files": 5,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "guzzlehttp/guzzle",
+      "files": 53,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "guzzlehttp/promises",
+      "files": 22,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "guzzlehttp/psr7",
+      "files": 37,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "guzzlehttp/uri-template",
+      "files": 5,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "hamcrest/hamcrest-php",
+      "files": 92,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "jeroennoten/laravel-adminlte",
+      "files": 196,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "laravel/framework",
+      "files": 1955,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "laravel/pint",
+      "files": 8,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "laravel/prompts",
+      "files": 98,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "laravel/sail",
+      "files": 53,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "laravel/sanctum",
+      "files": 27,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "laravel/serializable-closure",
+      "files": 16,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "laravel/tinker",
+      "files": 8,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "league/commonmark",
+      "files": 309,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "league/config",
+      "files": 16,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "league/flysystem",
+      "files": 60,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "league/flysystem-local",
+      "files": 4,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "league/mime-type-detection",
+      "files": 11,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "league/uri",
+      "files": 41,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "league/uri-interfaces",
+      "files": 48,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "masterminds/html5",
+      "files": 29,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "mockery/mockery",
+      "files": 150,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "monolog/monolog",
+      "files": 129,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "myclabs/deep-copy",
+      "files": 30,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "nesbot/carbon",
+      "files": 933,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "nette/schema",
+      "files": 23,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "nette/utils",
+      "files": 39,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "nikic/php-parser",
+      "files": 275,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "nunomaduro/collision",
+      "files": 41,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "nunomaduro/termwind",
+      "files": 39,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phar-io/manifest",
+      "files": 62,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phar-io/version",
+      "files": 25,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phpoption/phpoption",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phpunit/php-code-coverage",
+      "files": 151,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phpunit/php-file-iterator",
+      "files": 9,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phpunit/php-invoker",
+      "files": 9,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phpunit/php-text-template",
+      "files": 9,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phpunit/php-timer",
+      "files": 11,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "phpunit/phpunit",
+      "files": 1055,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/clock",
+      "files": 5,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/container",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/event-dispatcher",
+      "files": 8,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/http-client",
+      "files": 8,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/http-factory",
+      "files": 9,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/http-message",
+      "files": 13,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/log",
+      "files": 11,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psr/simple-cache",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "psy/psysh",
+      "files": 375,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "ralouphie/getallheaders",
+      "files": 4,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "ramsey/collection",
+      "files": 34,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "ramsey/uuid",
+      "files": 118,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sabberworm/php-css-parser",
+      "files": 47,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/cli-parser",
+      "files": 11,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/comparator",
+      "files": 24,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/complexity",
+      "files": 13,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/diff",
+      "files": 20,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/environment",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/exporter",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/global-state",
+      "files": 11,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/lines-of-code",
+      "files": 11,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/object-enumerator",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/object-reflector",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/recursion-context",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/type",
+      "files": 26,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "sebastian/version",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "spatie/backtrace",
+      "files": 31,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "spatie/error-solutions",
+      "files": 123,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "spatie/flare-client-php",
+      "files": 48,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "spatie/ignition",
+      "files": 14,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "spatie/laravel-ignition",
+      "files": 60,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "spatie/laravel-package-tools",
+      "files": 37,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "spatie/laravel-permission",
+      "files": 50,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "staabm/side-effects-detector",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/clock",
+      "files": 13,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/console",
+      "files": 140,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/css-selector",
+      "files": 56,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/deprecation-contracts",
+      "files": 5,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/error-handler",
+      "files": 51,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/event-dispatcher",
+      "files": 14,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/event-dispatcher-contracts",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/finder",
+      "files": 27,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/http-foundation",
+      "files": 119,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/http-kernel",
+      "files": 172,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/mailer",
+      "files": 69,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/mime",
+      "files": 74,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-ctype",
+      "files": 6,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-intl-grapheme",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-intl-idn",
+      "files": 16,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-intl-normalizer",
+      "files": 13,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-mbstring",
+      "files": 13,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-php80",
+      "files": 11,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-php84",
+      "files": 18,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-php85",
+      "files": 10,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-php86",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-time",
+      "files": 5,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/polyfill-uuid",
+      "files": 7,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/process",
+      "files": 27,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/routing",
+      "files": 80,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/service-contracts",
+      "files": 18,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/string",
+      "files": 23,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/translation",
+      "files": 107,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/translation-contracts",
+      "files": 9,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/uid",
+      "files": 33,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/var-dumper",
+      "files": 81,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "symfony/yaml",
+      "files": 18,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "theseer/tokenizer",
+      "files": 15,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "tijsverkoyen/css-to-inline-styles",
+      "files": 8,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "vlucas/phpdotenv",
+      "files": 43,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    },
+    {
+      "name": "voku/portable-ascii",
+      "files": 199,
+      "missing_in_active": [],
+      "extra_in_active": [],
+      "different_bytes": []
+    }
+  ],
+  "package_bytes_match": true,
+  "scope": "Current package files excluding .git metadata; generated vendor/composer and bin launchers are outside package roots. No historical vendor checksum exists; this does not establish historical byte preservation."
+}

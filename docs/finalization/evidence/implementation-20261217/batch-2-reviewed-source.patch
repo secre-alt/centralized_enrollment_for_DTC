@@ -1,0 +1,288 @@
+--- before/app/Http/Controllers/AuthController.php
++++ after/app/Http/Controllers/AuthController.php
+@@ -31,7 +31,7 @@
+         if (RateLimiter::tooManyAttempts($ipLimiterKey, $ipLimit)
+             || RateLimiter::tooManyAttempts($identityLimiterKey, $identityLimit)) {
+             return back()
+-                ->withErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'])
++                ->withErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'], 'signin')
+                 ->onlyInput('email');
+         }
+ 
+@@ -39,7 +39,7 @@
+         RateLimiter::hit($ipLimiterKey, $decaySeconds);
+         RateLimiter::hit($identityLimiterKey, $decaySeconds);
+ 
+-        $credentials = $request->validate([
++        $credentials = $request->validateWithBag('signin', [
+             'email'    => ['required', 'email'],
+             'password' => ['required'],
+         ]);
+@@ -47,7 +47,7 @@
+ 
+         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+             return back()
+-                ->withErrors(['email' => 'Invalid email or password.'])
++                ->withErrors(['email' => 'Invalid email or password.'], 'signin')
+                 ->onlyInput('email');
+         }
+ 
+@@ -64,7 +64,7 @@
+ 
+             return back()->withErrors([
+                 'email' => 'Your account is ' . $user->status . '. Please contact the Administrator.',
+-            ]);
++            ], 'signin');
+         }
+ 
+         return redirect()->intended($this->redirectPath($user));
+--- before/resources/views/partials/signin-modal.blade.php
++++ after/resources/views/partials/signin-modal.blade.php
+@@ -2,6 +2,14 @@
+     DTC EMS — Sign In Modal
+     Trigger: data-signin-modal="trigger" on any element
+ --}}
++
++@php
++    $signInErrors = $errors->getBag('signin');
++    // Session-revocation redirects carry existing default-bag feedback to /login.
++    if (! $signInErrors->any() && request()->routeIs('login')) {
++        $signInErrors = $errors->getBag('default');
++    }
++@endphp
+ 
+ <div
+     id="dtcSignInModal"
+@@ -48,10 +56,10 @@
+         {{-- ── Body ──────────────────────────────────────── --}}
+         <div class="dtc-modal-body">
+ 
+-            @if (session('error') || $errors->any())
++            @if ($signInErrors->any())
+                 <div class="dtc-modal-error" role="alert">
+                     <i data-lucide="alert-circle" aria-hidden="true"></i>
+-                    {{ session('error') ?? $errors->first() }}
++                    {{ $signInErrors->first() }}
+                 </div>
+             @endif
+ 
+@@ -78,18 +86,18 @@
+                             type="email"
+                             id="modal_email"
+                             name="email"
+-                            class="dtc-modal-input @error('email') dtc-modal-input--error @enderror"
++                            class="dtc-modal-input {{ $signInErrors->has('email') ? 'dtc-modal-input--error' : '' }}"
+                             value="{{ old('email') }}"
+                             placeholder="you@example.com"
+                             autocomplete="email"
+                             required
+                         >
+                     </div>
+-                    @error('email')
+-                        @if ($message !== $errors->first())
+-                            <p class="dtc-modal-field-error">{{ $message }}</p>
++                    @if ($signInErrors->has('email'))
++                        @if ($signInErrors->first('email') !== $signInErrors->first())
++                            <p class="dtc-modal-field-error">{{ $signInErrors->first('email') }}</p>
+                         @endif
+-                    @enderror
++                    @endif
+                 </div>
+ 
+                 {{-- Password --}}
+@@ -103,7 +111,7 @@
+                             type="password"
+                             id="modal_password"
+                             name="password"
+-                            class="dtc-modal-input @error('password') dtc-modal-input--error @enderror"
++                            class="dtc-modal-input {{ $signInErrors->has('password') ? 'dtc-modal-input--error' : '' }}"
+                             placeholder="••••••••"
+                             autocomplete="current-password"
+                             required
+--- before/public/js/signin-modal.js
++++ after/public/js/signin-modal.js
+@@ -68,7 +68,7 @@
+ 
+         if (action === 'trigger') {
+             e.preventDefault();
+-            openModal();
++            openModal(el);
+         } else if (action === 'close') {
+             closeModal();
+         }
+@@ -106,7 +106,7 @@
+     }
+ 
+     /* ── Open ────────────────────────────────────────────────── */
+-    function openModal() {
++    function openModal(opener) {
+         if (!modal) return;
+         if (closeTimer) {
+             clearTimeout(closeTimer);
+@@ -114,7 +114,8 @@
+             box.classList.remove('is-closing');
+         }
+ 
+-        previouslyFocused = document.activeElement;
++        if (!modal.hidden) return;
++        previouslyFocused = opener && typeof opener.focus === 'function' ? opener : document.activeElement;
+ 
+         modal.hidden = false;
+         document.body.style.overflow = 'hidden';
+@@ -140,9 +141,13 @@
+             closeTimer = null;
+ 
+             /* Restore focus to the element that opened the modal */
+-            if (previouslyFocused && previouslyFocused.focus) {
+-                previouslyFocused.focus();
+-            }
++            const visible = el => el && el.isConnected && !el.disabled
++                && !el.closest('[hidden], [inert]') && el.getClientRects().length
++                && getComputedStyle(el).visibility !== 'hidden';
++            const candidates = [previouslyFocused,
++                ...document.querySelectorAll('[data-signin-modal="trigger"], .public-navbar-toggle')];
++            const destination = candidates.find(el => el !== document.body && !modal.contains(el) && visible(el));
++            if (destination) destination.focus({ preventScroll: true });
+         }, CLOSE_MS);
+     }
+ 
+--- before/public/css/dtc-theme.css
++++ after/public/css/dtc-theme.css
+@@ -42,6 +42,8 @@
+     --dtc-success: #16A34A;
+     --dtc-warning: #D97706;
+     --dtc-danger: #DC2626;
++    --dtc-error-text: #B91C1C;
++    --dtc-error-surface: #FEF2F2;
+     --dtc-radius-sm: 8px;
+     --dtc-radius-md: 10px;
+     --dtc-radius-lg: 12px;
+@@ -1553,8 +1555,8 @@
+ }
+ 
+ .alert-danger {
+-    background: #FEF2F2 !important;
+-    color: #DC2626 !important;
++    background: var(--dtc-error-surface) !important;
++    color: var(--dtc-error-text) !important;
+     border-left-color: #EF4444 !important;
+ }
+ 
+@@ -2033,6 +2035,8 @@
+     --dtc-success: #4ADE80;
+     --dtc-warning: #FCD34D;
+     --dtc-danger:  #F87171;
++    --dtc-error-text: #FCA5A5;
++    --dtc-error-surface: #1C0A0A;
+ }
+ 
+ body.dtc-dark {
+@@ -3875,7 +3879,7 @@
+ 
+ /* ── Alerts (dark mode) ──────────────────────────────────── */
+ body.dtc-dark .alert-success { background: #14532D !important; color: #86EFAC !important; border-left-color: #22C55E !important; }
+-body.dtc-dark .alert-danger { background: #7F1D1D !important; color: #FCA5A5 !important; border-left-color: #EF4444 !important; }
++body.dtc-dark .alert-danger { background: var(--dtc-error-surface) !important; color: var(--dtc-error-text) !important; border-left-color: #EF4444 !important; }
+ body.dtc-dark .alert-warning { background: #713F12 !important; color: #FDE68A !important; border-left-color: #FFC72C !important; }
+ body.dtc-dark .alert-info { background: #1E3A8A !important; color: #BFDBFE !important; border-left-color: #3B82F6 !important; }
+ 
+--- before/public/css/signin-modal.css
++++ after/public/css/signin-modal.css
+@@ -183,13 +183,13 @@
+     display: flex;
+     align-items: center;
+     gap: 8px;
+-    background: #FEF2F2;
++    background: var(--dtc-error-surface);
+     border: 1px solid #FECACA;
+     border-left: 4px solid #EF4444;
+     border-radius: 10px;
+     padding: 10px 14px;
+     font-size: 13px;
+-    color: #DC2626;
++    color: var(--dtc-error-text);
+     margin-bottom: 16px;
+ }
+ 
+@@ -252,7 +252,7 @@
+ 
+ .dtc-modal-field-error {
+     font-size: 11.5px;
+-    color: #DC2626;
++    color: var(--dtc-error-text);
+     margin: 5px 0 0;
+ }
+ 
+@@ -396,10 +396,10 @@
+ }
+ 
+ body.dtc-dark .dtc-modal-error {
+-    background: rgba(239, 68, 68, 0.12);
++    background: var(--dtc-error-surface);
+     border-color: rgba(239, 68, 68, 0.3);
+     border-left-color: #EF4444;
+-    color: #FCA5A5;
++    color: var(--dtc-error-text);
+ }
+ 
+ html.dtc-dark .dtc-modal-label,
+--- before/public/css/application-wizard.css
++++ after/public/css/application-wizard.css
+@@ -342,7 +342,7 @@
+     gap: 5px;
+     font-size: 12.5px;
+     font-weight: 500;
+-    color: #dc2626;
++    color: var(--dtc-error-text);
+     margin-top: 2px;
+ }
+ .wiz-err-msg i { width: 13px; height: 13px; flex-shrink: 0; }
+--- before/tests/Feature/LoginSecurityRemediationTest.php
++++ after/tests/Feature/LoginSecurityRemediationTest.php
+@@ -38,14 +38,14 @@
+             $this->from(route('login'))
+                 ->post(route('login'), $this->loginData($email, 'wrong-password'))
+                 ->assertRedirect(route('login'))
+-                ->assertSessionHasErrors('email');
++                ->assertSessionHasErrors('email', null, 'signin');
+         }
+ 
+         $response = $this->from(route('login'))
+             ->post(route('login'), $this->loginData(strtolower($email), 'wrong-password'));
+ 
+         $response->assertRedirect(route('login'))
+-            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.']);
++            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'], null, 'signin');
+         $this->assertGuest();
+     }
+ 
+@@ -72,12 +72,12 @@
+         foreach (['one@example.test', 'two@example.test', 'three@example.test'] as $email) {
+             $this->from(route('login'))
+                 ->post(route('login'), $this->loginData($email, 'wrong-password'))
+-                ->assertSessionHasErrors('email');
++                ->assertSessionHasErrors('email', null, 'signin');
+         }
+ 
+         $this->from(route('login'))
+             ->post(route('login'), $this->loginData('four@example.test', 'wrong-password'))
+-            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.']);
++            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'], null, 'signin');
+     }
+ 
+     public function test_modal_error_fallbacks_do_not_insert_server_messages_into_html(): void
+--- before/tests/Feature/AuditFixesTest.php
++++ after/tests/Feature/AuditFixesTest.php
+@@ -83,9 +83,9 @@
+         $user = $this->makeUserWithRole('student', ['password' => Hash::make('Password123!')]);
+         Setting::set('max_login_attempts', 3);
+         for ($i = 0; $i < 3; $i++) {
+-            $this->post(route('login'), ['email' => $user->email, 'password' => 'wrong'])->assertSessionHasErrors('email');
+-        }
+-        $this->post(route('login'), ['email' => $user->email, 'password' => 'Password123!'])->assertSessionHasErrors('email');
++            $this->post(route('login'), ['email' => $user->email, 'password' => 'wrong'])->assertSessionHasErrors('email', null, 'signin');
++        }
++        $this->post(route('login'), ['email' => $user->email, 'password' => 'Password123!'])->assertSessionHasErrors('email', null, 'signin');
+         $this->assertGuest();
+         Setting::set('max_login_attempts', 4);
+         $this->post(route('login'), ['email' => $user->email, 'password' => 'Password123!'])->assertSessionHasNoErrors();

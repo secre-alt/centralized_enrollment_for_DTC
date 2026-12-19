@@ -108,7 +108,10 @@ class DocumentAssessmentTest extends TestCase
             $this->assertSame('24.50', $document->fee);
             $this->assertFalse($document->is_paid);
             $this->assertSame($registrar->id, $document->assessed_by);
-            $this->post(route('registrar.documents.status', $document), ['status' => 'processing'])->assertSessionHasNoErrors();
+            $this->post(route('registrar.documents.status', $document), ['status' => 'processing'])->assertSessionHasErrors('payment');
+            $this->actingAs($this->makeUserWithRole('cashier'))->post(route('cashier.document-payments.verify-walk-in', $document),
+                ['amount_received' => $document->fee, 'receipt_no' => 'ASSESS-'.$document->id])->assertSessionHasNoErrors();
+            $this->actingAs($registrar)->post(route('registrar.documents.status', $document), ['status' => 'processing'])->assertSessionHasNoErrors();
             $this->assertSame('processing', $document->fresh()->status);
         }
         $this->assertDatabaseCount('appointments', 0);
@@ -168,7 +171,9 @@ class DocumentAssessmentTest extends TestCase
         $this->assertFalse($document->fresh()->assessment_required);
         $this->assertTrue($document->assessmentSatisfied());
         $this->actingAs($this->makeUserWithRole('registrar'))->post(route('registrar.documents.status', $document), ['status' => 'processing'])
-            ->assertSessionHasNoErrors();
+            ->assertSessionHasErrors('payment');
+        $this->assertSame('submitted', $document->fresh()->status);
+        $this->assertFalse($document->fresh()->assessment_required);
         $this->assertSame('75.00', $document->fresh()->fee);
     }
 

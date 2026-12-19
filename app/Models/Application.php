@@ -199,6 +199,11 @@ class Application extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    public function admissionCase()
+    {
+        return $this->hasOne(AdmissionCase::class);
+    }
+
     /**
      * The Registrar/Admin user who reviewed this application (nullable until reviewed).
      */
@@ -271,6 +276,32 @@ class Application extends Model
      */
     public function getProgressTimeline(?Enrollment $enrollment = null): array
     {
+        if (($case = $this->admissionCase) && ! in_array($this->status, ['revision_required', 'rejected', 'cancelled'], true)) {
+            $booking = $case->bookings()->latest('id')->first();
+            $active = $this->user?->status === 'active' && $this->user?->email_verified_at;
+            $steps = [
+                ['submitted', 'Application submitted', true, 'Your application was received.', $this->created_at],
+                ['review', 'Admission confirmation', $case->status === 'confirmed', 'The Registrar verifies your documents and freshman/new-student classification.', $case->confirmed_at],
+                ['booking', 'Examination booking', $booking !== null, 'Use the private email link to request an examination appointment.', null],
+                ['booking_approval', 'Booking approval', $booking && in_array($booking->status, ['confirmed', 'checked_in', 'completed']), 'Wait for Admin or Registrar approval before attending.', null],
+                ['attendance', 'Physical examination', $booking?->status === 'completed', 'Attend the scheduled examination. Attendance does not establish a passing result.', null],
+                ['result', 'Verified result release', $case->qualification === 'cleared', 'View your released outcome through your private examination access link.', null],
+                ['activation', 'Account activation', $active, 'A released, verified passing result allows account activation.', null],
+            ];
+            $timeline = [];
+            $current = false;
+            foreach ($steps as [$key, $label, $done, $description, $timestamp]) {
+                $status = $done ? 'completed' : ($current ? 'pending' : 'current');
+                $current = $current || ! $done;
+                $timeline[] = compact('key', 'label', 'description', 'status', 'timestamp');
+            }
+            $timeline[] = $active ? $this->enrollmentTimelineStep($enrollment) : [
+                'key' => 'enrollment', 'label' => 'Enrollment and payment', 'description' => 'Activate your qualified applicant account before enrolling.',
+                'status' => 'pending', 'timestamp' => null,
+            ];
+
+            return $timeline;
+        }
         $timeline = [
             ['key' => 'submitted', 'label' => 'Application submitted', 'description' => 'Your application was received.', 'status' => 'completed', 'timestamp' => $this->created_at],
             ['key' => 'review', 'label' => 'Registrar review', 'description' => 'The Registrar is reviewing your application.', 'status' => 'pending', 'timestamp' => null],
@@ -452,6 +483,9 @@ class Application extends Model
      */
     public function getStatusDescription(): string
     {
+        if ($this->admissionCase?->status === 'confirmed' && ! in_array($this->status, ['revision_required', 'rejected', 'cancelled'], true)) {
+            return 'Your admission documents are confirmed. Examination qualification and account activation are separate from enrollment and payment.';
+        }
         return match ($this->status) {
             'submitted' => 'Your application has been submitted and is awaiting Registrar review.',
             'under_review' => 'Your application is currently being reviewed by the Registrar. No action is needed from you at this time.',
@@ -473,6 +507,10 @@ class Application extends Model
 
     public function getStatusNextStep(?Enrollment $enrollment = null): string
     {
+        if ($this->admissionCase && ! in_array($this->status, ['revision_required', 'rejected', 'cancelled'], true)
+            && (! ($this->user?->status === 'active' && $this->user?->email_verified_at) || in_array($this->admissionCase->qualification, ['revoked', 'reconciliation_required'], true))) {
+            return $this->admissionCase->tracking()['message'];
+        }
         return match ($this->status) {
             'submitted' => 'No action is needed while the Registrar reviews your application. Check this page for updates.',
             'under_review' => 'Your application is being reviewed. Monitor this status and follow any instructions from the Registrar.',

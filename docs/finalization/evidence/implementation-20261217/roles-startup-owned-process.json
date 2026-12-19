@@ -1,0 +1,17 @@
+﻿{
+    "recorded_utc":  "2026-12-18T00:16:04.7435971Z",
+    "runner":  {
+                   "Id":  17704,
+                   "StartTime":  "\/Date(1797552207661)\/",
+                   "CPU":  8.734375,
+                   "WorkingSetMiB":  2.61,
+                   "PrivateMiB":  12.53
+               },
+    "children":  {
+                     "ProcessId":  4232,
+                     "ParentProcessId":  17704,
+                     "Name":  "php.exe",
+                     "CommandLine":  "php vendor/phpunit/phpunit/phpunit --configuration docs/finalization/evidence/implementation-20261217/phpunit-mysql84.xml --no-coverage --do-not-cache-result --stop-on-defect --fail-on-all-issues --fail-on-skipped --fail-on-incomplete tests/browser/AdmissionEnrollmentBrowserTest.php --filter=roles --log-junit docs/finalization/evidence/implementation-20261217/batch-1-roles-target-junit.xml --log-events-text docs/finalization/evidence/implementation-20261217/batch-1-roles-target-events.txt",
+                     "CreationDate":  "\/Date(1797552659043)\/"
+                 }
+}

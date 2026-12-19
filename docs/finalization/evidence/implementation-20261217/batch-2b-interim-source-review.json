@@ -1,0 +1,76 @@
+{
+  "compared_owners": 16,
+  "changed": [
+    {
+      "file": "resources/views/vendor/adminlte/partials/sidebar/left-sidebar.blade.php",
+      "before_sha256": "b454b6e5d8023353d7cfb24fffbb28d3c36b374880bfc41cc53d91681694c391",
+      "after_sha256": "9e08e6042878ac1a03d9970c845d41199aa1b72703e7d2cae27a9706fe861968"
+    },
+    {
+      "file": "resources/views/admin/dashboard.blade.php",
+      "before_sha256": "4db4aa604316ff46e33d202b3cd187042fb30bc0e7741df2303ad412d72c0845",
+      "after_sha256": "c5be35fc0bd1a7fee504790c39a1baf9b6e23b5dd143abec171f0d2f57a62a7e"
+    },
+    {
+      "file": "resources/views/registrar/dashboard.blade.php",
+      "before_sha256": "bb3df4ae52a03214897ab270c737a7c7cdfc3d4106db6d012947f77d8d4c1918",
+      "after_sha256": "47da6466ed2a2a5d0659d94328f1f557ae711cbb34753e26754ff9074385e979"
+    },
+    {
+      "file": "resources/views/cashier/dashboard.blade.php",
+      "before_sha256": "0d3aa10ea7cd441e553addb0999475a6d8b721cb8a2c44051e97c0170b3830bb",
+      "after_sha256": "9c4a4688a62385024e23c2ceee611b983c30cdb7751a2cd630245a3966d032e5"
+    },
+    {
+      "file": "resources/views/admin/programs/index.blade.php",
+      "before_sha256": "e6c476abbb20dd23f21d4cb7b1172014f25244a5ae068eac46fab5a3d5dd9530",
+      "after_sha256": "bade3e9d532114f59de75b03e061e8e3962ea7df5d7ef382919144da61ecbe01"
+    },
+    {
+      "file": "public/css/dtc-theme.css",
+      "before_sha256": "10e1f80b9868b2373b5b5caea86d43b91497f546a4343542e7d9ff4f29841b28",
+      "after_sha256": "37c7611d7acded70c7ede6380470f0659e479686c3fe8bb7bf2e2ad10a25132a"
+    },
+    {
+      "file": "public/css/utilities.css",
+      "before_sha256": "5c339e3445b1d1565cb826b4d12fe13dbee19d8a295b512d06dedbc162b17f9c",
+      "after_sha256": "eea6b665360b5e3ae632c81bf6e0778b7b78930222c8182908066b921b221a1c"
+    },
+    {
+      "file": "public/css/profile.css",
+      "before_sha256": "35c9346b66fa3ac6f6b56310cd5b8491ea004831fecd5acec9e3566cfff7c74e",
+      "after_sha256": "6645d6618f7db39dda5e19244e24653a55e5b3bf413b8a2955bfe20178196628"
+    },
+    {
+      "file": "public/css/dashboard-profile.css",
+      "before_sha256": "f5a150d7622a77059bbb39d6f8844e5cb14bb843bf6b45f11b4ee505d7312e16",
+      "after_sha256": "0147a09462a72410abaff8cebf38a89df6bf6307689c38d769af61bd38cd5b9d"
+    },
+    {
+      "file": "public/css/student-dashboard.css",
+      "before_sha256": "f548c7688c45dd4b98b081a63ed61aff416731a4f35be9d1479d543d26b7f209",
+      "after_sha256": "5ae70842636b3464b8ef6297915da3e4259bad9f135a7a276bdef2fe68e55f3c"
+    },
+    {
+      "file": "tests/Feature/SidebarNavigationTest.php",
+      "before_sha256": "ba61c7db9fd3fa09c66d57914e9801767764e4ff25a52f6a60e5e61806575991",
+      "after_sha256": "c0378db7e25036c4b08ae7a3a48fbc2f42f0db0b10d7071cf9fa68f420aea70d"
+    },
+    {
+      "file": "resources/views/portal/student/dashboard.blade.php",
+      "before_sha256": "1b07dd6fb22da6c76e4b1036dcb7a5b326aa60bb8f228a3936eb245e82d99933",
+      "after_sha256": "4650969b7841d7c7175d5f278e26cc6acb21dc064220e040e61c02e4aa4cf44f"
+    },
+    {
+      "file": "resources/views/portal/alumni/dashboard.blade.php",
+      "before_sha256": "c90f21564b0aa0e0d107c6424756fa74cf4461e33becfb7a4f1fb809068328e5",
+      "after_sha256": "ec1417c62f13f70776cb211e73af9f880e267da849bb434df8692f8d7e132ecd"
+    },
+    {
+      "file": "resources/views/portal/new-applicant/dashboard.blade.php",
+      "before_sha256": "218548e8422f74d78b01bd5cfbbfba13b1b0ae57faafdbf9bcae93fe7132db2d",
+      "after_sha256": "4a50ff8ced7e15833b4766947a90d9bfadda980d17c9927879c2a2df524c18bb"
+    }
+  ],
+  "unchanged_owners": 2
+}

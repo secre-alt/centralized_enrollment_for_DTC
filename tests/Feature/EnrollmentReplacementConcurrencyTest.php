@@ -66,6 +66,7 @@ class EnrollmentReplacementConcurrencyTest extends TestCase
         mkdir($directory, 0777, true);
         $processes = [];
         $pipes = [];
+        \Tests\Support\ConcurrencyTrace::record($directory, 'parent-start');
         try {
             DB::beginTransaction();
             ClassSchedule::whereKey($offering->id)->lockForUpdate()->firstOrFail();
@@ -90,7 +91,9 @@ class EnrollmentReplacementConcurrencyTest extends TestCase
                 }
             } while (! $waiting && microtime(true) < $deadline);
             $this->assertTrue($waiting, 'Both workers must be waiting concurrently on the offering row lock.');
+            \Tests\Support\ConcurrencyTrace::record($directory, 'both-workers-lock-wait', ['ids' => $ids]);
             DB::commit();
+            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-committed');
             foreach ($processes as $process) {
                 $deadline = microtime(true) + 20;
                 while (proc_get_status($process)['running'] && microtime(true) < $deadline) {
@@ -104,6 +107,7 @@ class EnrollmentReplacementConcurrencyTest extends TestCase
             $this->assertArrayHasKey('replacements', json_decode($rejected[0], true)['errors'] ?? [], json_encode($results));
             $this->assertSame(1, EnrollmentSubjectOffering::where('class_schedule_id', $offering->id)->count());
         } finally {
+            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-finally', ['waiting' => $waiting ?? false]);
             if (DB::transactionLevel()) {
                 DB::rollBack();
             }

@@ -1,0 +1,90 @@
+{
+  "fixture": "shared-accessibility-8e86310ef895",
+  "states": 240,
+  "complete_240_states": true,
+  "defect_counts": {
+    "axe-no-unresolved-violations": 6
+  },
+  "axe_node_observations": 6,
+  "grouped_observations": [
+    {
+      "rule": "target-size",
+      "role": "registrar",
+      "url": "/registrar/dashboard",
+      "theme": "light",
+      "target": [
+        ".nav-treeview > .nav-item:nth-child(1) > .nav-link"
+      ],
+      "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 208px by 4px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.",
+      "widths": [
+        1366
+      ]
+    },
+    {
+      "rule": "target-size",
+      "role": "registrar",
+      "url": "/registrar/dashboard",
+      "theme": "light",
+      "target": [
+        ".nav-treeview > .nav-item:nth-child(2) > .nav-link"
+      ],
+      "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 208px by 12.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 12.6px instead of at least 24px.",
+      "widths": [
+        1920
+      ]
+    },
+    {
+      "rule": "target-size",
+      "role": "registrar",
+      "url": "/registrar/dashboard",
+      "theme": "dark",
+      "target": [
+        ".nav-treeview > .nav-item:nth-child(1) > .nav-link"
+      ],
+      "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 208px by 9.1px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 9.2px instead of at least 24px.",
+      "widths": [
+        1920
+      ]
+    },
+    {
+      "rule": "target-size",
+      "role": "student",
+      "url": "/portal/dashboard",
+      "theme": "light",
+      "target": [
+        ".has-treeview.nav-item:nth-child(3) > .nav-treeview.nav > .nav-item:nth-child(1) > .nav-link"
+      ],
+      "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 208px by 6.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 6.6px instead of at least 24px.",
+      "widths": [
+        1920
+      ]
+    },
+    {
+      "rule": "target-size",
+      "role": "alumni",
+      "url": "/portal/dashboard",
+      "theme": "light",
+      "target": [
+        ".has-treeview.nav-item:nth-child(3) > .nav-treeview.nav > .nav-item:nth-child(2) > .nav-link"
+      ],
+      "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 208px by 23.7px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.6px instead of at least 24px.",
+      "widths": [
+        1920
+      ]
+    },
+    {
+      "rule": "target-size",
+      "role": "new_applicant",
+      "url": "/portal/dashboard",
+      "theme": "light",
+      "target": [
+        ".nav-treeview > .nav-item:nth-child(2) > .nav-link"
+      ],
+      "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 208px by 23.7px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.6px instead of at least 24px.",
+      "widths": [
+        1366
+      ]
+    }
+  ],
+  "errors": []
+}

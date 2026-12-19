@@ -1,0 +1,62 @@
+{
+    "database": "dtc_testing",
+    "sessions": [
+        {
+            "id": 1,
+            "venue": "Examination room A",
+            "capacity": 10,
+            "status": "published"
+        },
+        {
+            "id": 2,
+            "venue": "Examination room B with a longer venue description",
+            "capacity": 10,
+            "status": "published"
+        },
+        {
+            "id": 3,
+            "venue": "Examination room B with a longer venue description",
+            "capacity": 10,
+            "status": "published"
+        },
+        {
+            "id": 4,
+            "venue": "Closure control",
+            "capacity": 25,
+            "status": "published"
+        },
+        {
+            "id": 5,
+            "venue": "Closure interleaved",
+            "capacity": 25,
+            "status": "published"
+        },
+        {
+            "id": 6,
+            "venue": "Closure three polls",
+            "capacity": 25,
+            "status": "published"
+        },
+        {
+            "id": 7,
+            "venue": "Closure concurrent",
+            "capacity": 25,
+            "status": "published"
+        },
+        {
+            "id": 8,
+            "venue": "Closure slow",
+            "capacity": 25,
+            "status": "published"
+        }
+    ],
+    "attempt": {
+        "version": 3,
+        "outcome": "failed",
+        "recorded_by": 2,
+        "recorded_at": "2026-12-15T22:41:13.000000Z"
+    },
+    "student_profiles": 0,
+    "payments": 0,
+    "events": 7
+}

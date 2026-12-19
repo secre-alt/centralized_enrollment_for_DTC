@@ -1,0 +1,2 @@
+AssertionError [ERR_ASSERTION]: reduce real-toggle 0: unreadable theme-transition frame
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\theme-contrast.cjs:55:20

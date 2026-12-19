@@ -83,9 +83,9 @@ class AuditFixesTest extends TestCase
         $user = $this->makeUserWithRole('student', ['password' => Hash::make('Password123!')]);
         Setting::set('max_login_attempts', 3);
         for ($i = 0; $i < 3; $i++) {
-            $this->post(route('login'), ['email' => $user->email, 'password' => 'wrong'])->assertSessionHasErrors('email');
+            $this->post(route('login'), ['email' => $user->email, 'password' => 'wrong'])->assertSessionHasErrors('email', null, 'signin');
         }
-        $this->post(route('login'), ['email' => $user->email, 'password' => 'Password123!'])->assertSessionHasErrors('email');
+        $this->post(route('login'), ['email' => $user->email, 'password' => 'Password123!'])->assertSessionHasErrors('email', null, 'signin');
         $this->assertGuest();
         Setting::set('max_login_attempts', 4);
         $this->post(route('login'), ['email' => $user->email, 'password' => 'Password123!'])->assertSessionHasNoErrors();

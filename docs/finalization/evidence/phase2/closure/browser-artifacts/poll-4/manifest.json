@@ -1,0 +1,121 @@
+{
+  "source": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework\\testing\\exam-closure-7b35e85cd4a6",
+  "files": [
+    {
+      "file": "browser.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "bytes": 60,
+      "sha256": "41d9a7980f2ca85e28707d913c89f211fbba92b409003722d27d37c778b4b2b4"
+    },
+    {
+      "file": "ClosureBrowserTest.php",
+      "bytes": 11183,
+      "sha256": "8468eb07479559419ab7f25985b66f94e368aaa16434225b302c7d19188850bb"
+    },
+    {
+      "file": "database-proof.json",
+      "bytes": 1507,
+      "sha256": "1bad34b5586946636376c946f09d5f608f6992c2f9b9c184fec0cb6d16fe57f7"
+    },
+    {
+      "file": "probe-results.json",
+      "bytes": 8703,
+      "sha256": "3590457fee41abb87ac5634fff700911d89f1e04aa6dd46635fd4ef2eb9cea43"
+    },
+    {
+      "file": "probe.cjs",
+      "bytes": 12239,
+      "sha256": "cae3859584fadbc5b949e3a0488410dd2f809cd8b8917fafe717ba49988b2d0d"
+    },
+    {
+      "file": "profile-language-control.png",
+      "bytes": 141679,
+      "sha256": "fb44e89c791cc8ba27675993ccca4593e7826046b05f81af8bdbc2bf5698f99f"
+    },
+    {
+      "file": "profile-language-interleaved.png",
+      "bytes": 135164,
+      "sha256": "61aa7a1f5e4bf9b6ab750a8e8203542a15d279b7cf98ff2ddae1e9b4b79b1f80"
+    },
+    {
+      "file": "result-failed-interleaved.png",
+      "bytes": 109359,
+      "sha256": "bf6a708da17a19ba071b544111af61f080cb8d2a908b7cabd4a4c0be5f4f54f7"
+    },
+    {
+      "file": "result-passed-control.png",
+      "bytes": 118311,
+      "sha256": "8497c7701fa1970aa2751ffee495a5e68f118258835e8abb589f374aadb6111a"
+    },
+    {
+      "file": "result-stale-control.png",
+      "bytes": 120176,
+      "sha256": "4f8a225e566597817bcce225608448596c852536859d590d8205d6666d74f0dd"
+    },
+    {
+      "file": "result-stale-interleaved.png",
+      "bytes": 109368,
+      "sha256": "ec1628744fc7b6e96bb3af2cca2ec0bad5eda6dbb620561b7da33b1af5de65df"
+    },
+    {
+      "file": "result-validation-control.png",
+      "bytes": 115029,
+      "sha256": "ecb2812dec8e74dc39e581cf684029a34f90c3bc347c3627a0d1db2f4a31dafa"
+    },
+    {
+      "file": "result-validation-interleaved.png",
+      "bytes": 109359,
+      "sha256": "bf6a708da17a19ba071b544111af61f080cb8d2a908b7cabd4a4c0be5f4f54f7"
+    },
+    {
+      "file": "router.php",
+      "bytes": 3271,
+      "sha256": "c86c372251cac1c63a35fe8a3e0c64ef4a40f22b63d7b02275a08612c01a0207"
+    },
+    {
+      "file": "save-concurrent.png",
+      "bytes": 109766,
+      "sha256": "dbcc2234781cd01b85500f2458c10dba9050bef47d6d92e69df22ab57cc3173f"
+    },
+    {
+      "file": "save-control.png",
+      "bytes": 118201,
+      "sha256": "a80d527be3be4c58ab4748ba282e1a8c9e4142324c3152c96c6cbdf147e03d2a"
+    },
+    {
+      "file": "save-interleaved.png",
+      "bytes": 109756,
+      "sha256": "9a4f3d22ece9259c3bd137c7960dbba23703de9e97be19b24aa8bfdae358b771"
+    },
+    {
+      "file": "save-slow-network.png",
+      "bytes": 109766,
+      "sha256": "dbcc2234781cd01b85500f2458c10dba9050bef47d6d92e69df22ab57cc3173f"
+    },
+    {
+      "file": "save-three-polls.png",
+      "bytes": 109756,
+      "sha256": "9a4f3d22ece9259c3bd137c7960dbba23703de9e97be19b24aa8bfdae358b771"
+    },
+    {
+      "file": "session-events.jsonl",
+      "bytes": 59391,
+      "sha256": "d2142d7386cabbd75ec707e8dccd75e699c912cad16ae601981d3e3950532e47"
+    },
+    {
+      "file": "validation-control.png",
+      "bytes": 181239,
+      "sha256": "3ac3cda60de2822ebfd0505e15324a1bb4ac029f140efa5988d802799701aee6"
+    },
+    {
+      "file": "validation-interleaved.png",
+      "bytes": 109766,
+      "sha256": "dbcc2234781cd01b85500f2458c10dba9050bef47d6d92e69df22ab57cc3173f"
+    }
+  ],
+  "excluded": "sessions, uploads, tokens, raw server request logs"
+}

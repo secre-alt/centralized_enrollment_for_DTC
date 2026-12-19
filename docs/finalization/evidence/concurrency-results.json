@@ -1,0 +1,375 @@
+{
+  "classes": {
+    "Tests\\Feature\\AppointmentSlotConcurrencyTest": {
+      "tests": 3,
+      "assertions": 36,
+      "failures": 0,
+      "seconds": 73.895039
+    },
+    "Tests\\Feature\\ClaimingAppointmentConcurrencyTest": {
+      "tests": 15,
+      "assertions": 187,
+      "failures": 0,
+      "seconds": 301.55049699999995
+    },
+    "Tests\\Feature\\ConsultationConcurrencyTest": {
+      "tests": 8,
+      "assertions": 114,
+      "failures": 0,
+      "seconds": 186.921606
+    },
+    "Tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest": {
+      "tests": 2,
+      "assertions": 26,
+      "failures": 0,
+      "seconds": 40.498534
+    },
+    "Tests\\Feature\\EnrollmentReplacementConcurrencyTest": {
+      "tests": 1,
+      "assertions": 12,
+      "failures": 0,
+      "seconds": 18.651546
+    },
+    "Tests\\Feature\\EnrollmentTransitionConcurrencyTest": {
+      "tests": 9,
+      "assertions": 164,
+      "failures": 0,
+      "seconds": 145.472454
+    },
+    "Tests\\Feature\\EntranceExaminationConcurrencyTest": {
+      "tests": 1,
+      "assertions": 40,
+      "failures": 0,
+      "seconds": 20.599474
+    },
+    "Tests\\Feature\\TimetablePublishConcurrencyTest": {
+      "tests": 1,
+      "assertions": 12,
+      "failures": 0,
+      "seconds": 15.877676
+    }
+  },
+  "cases": [
+    {
+      "class": "Tests\\Feature\\AppointmentSlotConcurrencyTest",
+      "test": "test_booking_waits_for_capacity_update_and_slot_deletion",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\AppointmentSlotConcurrencyTest.php",
+      "assertions": 13,
+      "seconds": 21.837153,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\AppointmentSlotConcurrencyTest",
+      "test": "test_waiting_booking_is_rejected_after_staff_confirms_closure",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\AppointmentSlotConcurrencyTest.php",
+      "assertions": 9,
+      "seconds": 29.719064,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\AppointmentSlotConcurrencyTest",
+      "test": "test_student_and_alumni_competing_for_last_submission_slot_cannot_overbook",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\AppointmentSlotConcurrencyTest.php",
+      "assertions": 14,
+      "seconds": 22.338822,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_two_slots_cannot_reserve_the_same_document",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 13,
+      "seconds": 15.627121,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_claim_and_submission_share_last_slot_capacity",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 11,
+      "seconds": 14.944938,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_claim_waiting_for_cashier_verification_reads_committed_payment_state",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 9,
+      "seconds": 19.194343,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_two_registrars_cannot_release_the_same_document_twice",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 16,
+      "seconds": 18.564881,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_concurrent_partial_handovers_preserve_both_releases_and_complete_once",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 14,
+      "seconds": 27.132737,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_release_rechecks_payment_after_waiting_on_a_document_lock",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 10,
+      "seconds": 20.995762,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_competing_confirmations_have_one_versioned_outcome",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 13,
+      "seconds": 19.065064,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_walk_in_registrars_cannot_release_legacy_alumni_document_twice",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 14,
+      "seconds": 20.127967,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_walk_in_and_historical_handover_cannot_both_release",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 14,
+      "seconds": 22.575641,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_identical_walk_in_commands_return_one_recorded_release",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 11,
+      "seconds": 19.028631,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_edit_competing_with_confirmation_rejects_the_stale_command",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 12,
+      "seconds": 21.412084,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_identical_concurrent_booking_commands_replay_one_recorded_outcome",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 12,
+      "seconds": 20.020252,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_identical_concurrent_standalone_submissions_create_one_set",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 13,
+      "seconds": 20.465226,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_identical_concurrent_ready_commands_create_one_event_and_notice",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 13,
+      "seconds": 22.201868,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ClaimingAppointmentConcurrencyTest",
+      "test": "test_competing_ready_commands_allow_only_one_transition",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ClaimingAppointmentConcurrencyTest.php",
+      "assertions": 12,
+      "seconds": 20.193982,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_two_consultation_bookings_wait_on_the_same_slot_and_only_one_gets_the_last_seat",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 15,
+      "seconds": 29.954431,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_two_reschedules_competing_for_the_last_seat_preserve_the_losing_reservation",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 16,
+      "seconds": 45.663104,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_booking_and_rescheduling_share_the_last_consultation_seat",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 14,
+      "seconds": 24.779849,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_check_in_and_requester_cancellation_cannot_both_commit",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 17,
+      "seconds": 18.195153,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_slot_move_and_booking_cannot_change_an_existing_reservation_schedule",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 15,
+      "seconds": 18.126773,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_waiting_booking_reads_committed_capacity_reduction",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 9,
+      "seconds": 15.60117,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_waiting_reschedule_reads_service_deactivation_and_keeps_its_original_slot",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 11,
+      "seconds": 17.150765,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\ConsultationConcurrencyTest",
+      "test": "test_waiting_bookings_and_reschedules_see_committed_closures",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php",
+      "assertions": 17,
+      "seconds": 17.450361,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest",
+      "test": "test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php",
+      "assertions": 13,
+      "seconds": 22.524932,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest",
+      "test": "test_last_seat_with_historical_enrollments_and_older_snapshots",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php",
+      "assertions": 13,
+      "seconds": 17.973602,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentReplacementConcurrencyTest",
+      "test": "test_simultaneous_submissions_cannot_overbook_the_last_seat",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentReplacementConcurrencyTest.php",
+      "assertions": 12,
+      "seconds": 18.651546,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_manual_section_assignments_compete_for_one_seat",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 16,
+      "seconds": 15.492821,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_complete_block_assignments_compete_for_one_seat",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 16,
+      "seconds": 16.943382,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_duplicate_approval_commits_once_and_preserves_payment",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 16,
+      "seconds": 15.252998,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_recovery_and_refund_confirmation_cannot_both_commit",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 26,
+      "seconds": 16.489067,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_recovery_and_new_submission_leave_only_one_active_enrollment",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 17,
+      "seconds": 15.76368,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_duplicate_refund_confirmation_records_only_one_confirmation",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 20,
+      "seconds": 14.995422,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_duplicate_recovery_creates_only_one_revision_and_audit_record",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 24,
+      "seconds": 18.321061,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_close_commits_before_waiting_new_submissions_and_both_are_rejected",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 14,
+      "seconds": 18.70146,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest",
+      "test": "test_term_switch_rejects_both_waiting_stale_semester_submissions",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php",
+      "assertions": 15,
+      "seconds": 13.512563,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\EntranceExaminationConcurrencyTest",
+      "test": "test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EntranceExaminationConcurrencyTest.php",
+      "assertions": 40,
+      "seconds": 20.599474,
+      "passed": true
+    },
+    {
+      "class": "Tests\\Feature\\TimetablePublishConcurrencyTest",
+      "test": "test_two_publishers_wait_on_same_lock_and_only_one_can_take_shared_room",
+      "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\TimetablePublishConcurrencyTest.php",
+      "assertions": 12,
+      "seconds": 15.877676,
+      "passed": true
+    }
+  ],
+  "scope": "Name-matched concurrency classes in clean local full suite. Actual lock-wait assertions and worker designs are in the referenced source; not exhaustive interleavings or target-engine/staging acceptance."
+}

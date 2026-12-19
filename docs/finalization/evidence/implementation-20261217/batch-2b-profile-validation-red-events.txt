@@ -1,0 +1,1410 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Browser\ProfilePasswordValidationBrowserTest::journeys for test method Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys)
+Data Provider Method Finished for Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys:
+- Tests\Browser\ProfilePasswordValidationBrowserTest::journeys
+Test Suite Loaded (1 test)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Browser\ProfilePasswordValidationBrowserTest, 1 test)
+Test Suite Started (Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys, 1 test)
+Test Preparation Started (Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Before Test Method Called (Tests\Browser\ProfilePasswordValidationBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\ProfilePasswordValidationBrowserTest::setUp
+Test Prepared (Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Failed (Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+AssertionError [ERR_ASSERTION]: Rejected profile-password accessibility defects; raw results retained.
++ actual - expected
+
++ [
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 320
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 375
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 430
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 768
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1366
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1920
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 320
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 375
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 430
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 768
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1366
++   },
++   {
++     role: 'admin',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1920
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 320
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 375
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 430
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 768
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1366
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1920
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 320
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 375
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 430
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 768
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1366
++   },
++   {
++     role: 'registrar',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1920
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 320
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 375
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 430
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 768
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1366
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1920
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 320
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 375
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 430
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 768
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1366
++   },
++   {
++     role: 'cashier',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1920
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 320
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 375
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 430
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 768
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1366
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1920
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 320
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 375
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 430
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 768
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1366
++   },
++   {
++     role: 'student',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1920
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 320
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 375
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 430
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 768
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1366
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1920
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 320
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 375
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 430
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 768
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1366
++   },
++   {
++     role: 'alumni',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1920
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 320
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 375
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 430
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 768
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1366
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'light',
++     width: 1920
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 320
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 375
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 430
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 768
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1366
++   },
++   {
++     role: 'new_applicant',
++     rules: [
++       {
++         id: 'color-contrast',
++         nodes: [
++           {
++             summary: 'Fix any of the following:\n' +
++               '  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1',
++             target: [
++               '.alert > span'
++             ]
++           }
++         ]
++       }
++     ],
++     theme: 'dark',
++     width: 1920
++   }
++ ]
+- []
+
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\profile-validation\profile-errors.cjs:74:12
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs/finalization/evidence/browser-isolated-6a070d380b01
+Failed asserting that 1 is identical to 0.
+After Test Method Called (Tests\Browser\ProfilePasswordValidationBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\ProfilePasswordValidationBrowserTest::tearDown
+Test Finished (Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Suite Finished (Tests\Browser\ProfilePasswordValidationBrowserTest::test_real_browser_admission_and_enrollment_journeys, 1 test)
+After Last Test Method Called (Tests\Browser\ProfilePasswordValidationBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\ProfilePasswordValidationBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\ProfilePasswordValidationBrowserTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 1)

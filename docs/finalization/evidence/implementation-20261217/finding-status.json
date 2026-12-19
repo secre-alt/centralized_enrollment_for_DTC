@@ -1,0 +1,257 @@
+{
+  "project": "DTC EMS",
+  "starting_remaining_findings": 28,
+  "historical_closed": [
+    "REL-03"
+  ],
+  "findings": [
+    {
+      "id": "SEC-01",
+      "priority": "P1",
+      "title": "Locked production PHP packages have current advisories",
+      "status": "CLOSED: patched lock and qualified local regression; deployed dependency audit pending",
+      "batch": "1",
+      "evidence": "implementation-20261217/batch-1-report.md"
+    },
+    {
+      "id": "REL-01",
+      "priority": "P1",
+      "title": "Admission retry code and local schema disagree",
+      "status": "PARTIAL: isolated upgrade and regression qualified; operational deployment not performed",
+      "batch": "1",
+      "evidence": "implementation-20261217/batch-1-report.md"
+    },
+    {
+      "id": "REL-02",
+      "priority": "P2",
+      "title": "Local/test MariaDB 10.4 is past maintenance and differs from the declared target",
+      "status": "PARTIAL: MySQL 8.4 local regression qualified; actual runtime/staging transition pending",
+      "batch": "1",
+      "evidence": "implementation-20261217/batch-1-report.md"
+    },
+    {
+      "id": "REL-03",
+      "priority": "P2",
+      "title": "Background notification poll consumes redirected success feedback",
+      "status": "CLOSED: qualified automated correction",
+      "batch": "Authorized prerequisite",
+      "evidence": "phase2/closure/rel03-results.json"
+    },
+    {
+      "id": "UX-01",
+      "priority": "P1",
+      "title": "Accountless examination error opens unrelated sign-in dialog",
+      "status": "CLOSED: named sign-in feedback and accountless recovery separation; local regression qualified",
+      "batch": "2",
+      "evidence": "implementation-20261217/batch-2-report.md"
+    },
+    {
+      "id": "A11Y-01",
+      "priority": "P1",
+      "title": "Error text fails WCAG 1.4.3 contrast",
+      "status": "CLOSED: scoped inline/modal/toast contrast qualified; other SC 1.4.3 failures remain under A11Y-05",
+      "batch": "2",
+      "evidence": "implementation-20261217/batch-2-report.md"
+    },
+    {
+      "id": "A11Y-03",
+      "priority": "P1",
+      "title": "Sidebar ARIA menu/list structure is invalid",
+      "status": "CLOSED: scoped local correction and regression qualified; manual and staging acceptance remain",
+      "batch": "2b",
+      "evidence": "implementation-20261217/batch-2b-report.md"
+    },
+    {
+      "id": "A11Y-04",
+      "priority": "P1",
+      "title": "Compact action links lose their accessible names",
+      "status": "CLOSED: scoped local correction and regression qualified; manual and staging acceptance remain",
+      "batch": "2b",
+      "evidence": "implementation-20261217/batch-2b-report.md"
+    },
+    {
+      "id": "A11Y-05",
+      "priority": "P1",
+      "title": "Shared muted/secondary text fails contrast",
+      "status": "CLOSED: scoped local correction and regression qualified; manual and staging acceptance remain",
+      "batch": "2b",
+      "evidence": "implementation-20261217/batch-2b-report.md"
+    },
+    {
+      "id": "A11Y-06",
+      "priority": "P2",
+      "title": "Account-menu accessible name excludes its visible label",
+      "status": "CLOSED: scoped local correction and regression qualified; manual and staging acceptance remain",
+      "batch": "2b",
+      "evidence": "implementation-20261217/batch-2b-report.md"
+    },
+    {
+      "id": "A11Y-07",
+      "priority": "P1",
+      "title": "Password visibility controls have 16px targets without adequate spacing",
+      "status": "CLOSED: scoped local correction and regression qualified; manual and staging acceptance remain",
+      "batch": "2b",
+      "evidence": "implementation-20261217/batch-2b-report.md"
+    },
+    {
+      "id": "A11Y-08",
+      "priority": "P2",
+      "title": "Inline timetable link relies on insufficient color distinction",
+      "status": "CLOSED: scoped local correction and regression qualified; manual and staging acceptance remain",
+      "batch": "2b",
+      "evidence": "implementation-20261217/batch-2b-report.md"
+    },
+    {
+      "id": "A11Y-09",
+      "priority": "P2",
+      "title": "Mobile sign-in dialog loses its focus-return destination",
+      "status": "CLOSED: live status/landing focus restoration, trap, resize and backdrop checks qualified",
+      "batch": "2",
+      "evidence": "implementation-20261217/batch-2-report.md"
+    },
+    {
+      "id": "DATA-01",
+      "priority": "P1",
+      "title": "Four verified collections lack verification dates",
+      "status": "OPEN",
+      "batch": "5"
+    },
+    {
+      "id": "DATA-02",
+      "priority": "P2",
+      "title": "Historical active records lack offerings; nine also lack a school year",
+      "status": "OPEN",
+      "batch": "5"
+    },
+    {
+      "id": "REC-01",
+      "priority": "P1",
+      "title": "Web SQL export is not a consistent complete recovery backup",
+      "status": "OPEN",
+      "batch": "5"
+    },
+    {
+      "id": "SEC-02",
+      "priority": "P1",
+      "title": "Password-only access and no common/breached-password screening",
+      "status": "OPEN: institutional release blocker",
+      "batch": "4",
+      "evidence": "implementation-20261217/institutional-decisions.json"
+    },
+    {
+      "id": "SEC-03",
+      "priority": "P1",
+      "title": "Global browser security headers absent in local samples/config",
+      "status": "OPEN",
+      "batch": "3"
+    },
+    {
+      "id": "SEC-04",
+      "priority": "P1",
+      "title": "Docker combined access log records capability URLs",
+      "status": "OPEN",
+      "batch": "3"
+    },
+    {
+      "id": "SEC-07",
+      "priority": "P1",
+      "title": "Authentication outcome and authorization-denial audit gaps",
+      "status": "OPEN",
+      "batch": "3"
+    },
+    {
+      "id": "SEC-05",
+      "priority": "P2",
+      "title": "Session cookie lacks required host prefix for ASVS L2",
+      "status": "OPEN",
+      "batch": "3"
+    },
+    {
+      "id": "SEC-06",
+      "priority": "P2",
+      "title": "Legacy GET notification action changes read state",
+      "status": "CLOSED: locally qualified nonmutating GET/HEAD and explicit CSRF-protected POST",
+      "batch": "3",
+      "evidence": "implementation-20261217/batch-3-sec06-report.md"
+    },
+    {
+      "id": "UI-01",
+      "priority": "P2",
+      "title": "Visible product identity still uses DTC EMS",
+      "status": "SUPERSEDED: retain DTC EMS per explicit user decision",
+      "batch": "6",
+      "evidence": "implementation-20261217/batch-0-decision.md"
+    },
+    {
+      "id": "UI-02",
+      "priority": "P2",
+      "title": "Desktop dashboard status/action words split mid-word",
+      "status": "OPEN",
+      "batch": "6"
+    },
+    {
+      "id": "A11Y-02",
+      "priority": "P2",
+      "title": "Homepage lacks main landmark and skips heading levels",
+      "status": "OPEN",
+      "batch": "6"
+    },
+    {
+      "id": "PERF-01",
+      "priority": "P2",
+      "title": "Slow local mobile lab paint; production capacity unknown",
+      "status": "OPEN",
+      "batch": "7"
+    },
+    {
+      "id": "PERF-02",
+      "priority": "P2",
+      "title": "Enrollment PDF loads the complete archive without a bound",
+      "status": "OPEN",
+      "batch": "7"
+    },
+    {
+      "id": "DES-01",
+      "priority": "P3",
+      "title": "Large cascade with many override declarations",
+      "status": "OPEN",
+      "batch": "6"
+    },
+    {
+      "id": "DOC-01",
+      "priority": "P3",
+      "title": "Repository stack guidance contradicts actual runtime",
+      "status": "OPEN",
+      "batch": "6"
+    },
+    {
+      "id": "REL-04",
+      "priority": "P1",
+      "title": "MySQL pending-payment timestamp contract and NULL-sensitive Cashier caller",
+      "status": "CLOSED: local timestamp/schema/caller regression qualified; deployment migration pending",
+      "batch": "1: confirmed target-engine prerequisite",
+      "evidence": "implementation-20261217/batch-1-report.md"
+    },
+    {
+      "id": "FIN-01",
+      "priority": "P1",
+      "title": "Cashier paid counts and recent-row presentation include unverified or wrong-period payments",
+      "status": "CLOSED: local verified/date/method summary and rendered regression qualified",
+      "batch": "1: required Cashier caller correction",
+      "evidence": "implementation-20261217/batch-1-report.md"
+    },
+    {
+      "id": "A11Y-10",
+      "priority": "P2",
+      "title": "Mobile dashboard avatar link obstructed by photo control",
+      "status": "CLOSED: scoped pointer and geometry regression qualified",
+      "batch": "2b",
+      "evidence": "implementation-20261217/batch-2b-report.md"
+    }
+  ],
+  "additional_confirmed_findings": [
+    "REL-04",
+    "FIN-01",
+    "A11Y-10"
+  ]
+}

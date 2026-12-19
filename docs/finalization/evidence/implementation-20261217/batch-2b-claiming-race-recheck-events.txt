@@ -1,0 +1,27 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Test Suite Loaded (15 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (1 test)
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Feature\ClaimingAppointmentConcurrencyTest, 1 test)
+Test Preparation Started (Tests\Feature\ClaimingAppointmentConcurrencyTest::test_edit_competing_with_confirmation_rejects_the_stale_command)
+Before Test Method Called (Tests\Feature\ClaimingAppointmentConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ClaimingAppointmentConcurrencyTest::setUp
+Test Prepared (Tests\Feature\ClaimingAppointmentConcurrencyTest::test_edit_competing_with_confirmation_rejects_the_stale_command)
+After Test Method Called (Tests\Feature\ClaimingAppointmentConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ClaimingAppointmentConcurrencyTest::tearDown
+Test Passed (Tests\Feature\ClaimingAppointmentConcurrencyTest::test_edit_competing_with_confirmation_rejects_the_stale_command)
+Test Finished (Tests\Feature\ClaimingAppointmentConcurrencyTest::test_edit_competing_with_confirmation_rejects_the_stale_command)
+After Last Test Method Called (Tests\Feature\ClaimingAppointmentConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\ClaimingAppointmentConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\ClaimingAppointmentConcurrencyTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

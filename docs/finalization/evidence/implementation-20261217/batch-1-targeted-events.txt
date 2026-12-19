@@ -1,0 +1,1572 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Unit\NameNormalizerTest::nameExamples for test method Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names)
+Data Provider Method Finished for Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names:
+- Tests\Unit\NameNormalizerTest::nameExamples
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Data Provider Method Called (Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates for test method Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates)
+Data Provider Method Finished for Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates:
+- Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates
+Test Suite Loaded (977 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (137 tests)
+Test Runner Execution Started (137 tests)
+Test Suite Started (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 137 tests)
+Test Suite Started (Unit, 14 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest, 13 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+After Last Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDownAfterClass
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest, 13 tests)
+Test Suite Started (Tests\Unit\PdfResourceSecurityTest, 1 test)
+Test Preparation Started (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+Before Test Method Called (Tests\Unit\PdfResourceSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\PdfResourceSecurityTest::setUp
+Test Prepared (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+After Test Method Called (Tests\Unit\PdfResourceSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\PdfResourceSecurityTest::tearDown
+Test Passed (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+Test Finished (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+After Last Test Method Called (Tests\Unit\PdfResourceSecurityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Unit\PdfResourceSecurityTest::tearDownAfterClass
+Test Suite Finished (Tests\Unit\PdfResourceSecurityTest, 1 test)
+Test Suite Finished (Unit, 14 tests)
+Test Suite Started (Feature, 123 tests)
+Test Suite Started (Tests\Feature\AccountSessionSecurityTest, 5 tests)
+Test Preparation Started (Tests\Feature\AccountSessionSecurityTest::test_locking_an_account_rejects_its_existing_session_and_later_unlock_does_not_restore_it)
+Before Test Method Called (Tests\Feature\AccountSessionSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::setUp
+Test Prepared (Tests\Feature\AccountSessionSecurityTest::test_locking_an_account_rejects_its_existing_session_and_later_unlock_does_not_restore_it)
+After Test Method Called (Tests\Feature\AccountSessionSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::tearDown
+Test Passed (Tests\Feature\AccountSessionSecurityTest::test_locking_an_account_rejects_its_existing_session_and_later_unlock_does_not_restore_it)
+Test Finished (Tests\Feature\AccountSessionSecurityTest::test_locking_an_account_rejects_its_existing_session_and_later_unlock_does_not_restore_it)
+Test Preparation Started (Tests\Feature\AccountSessionSecurityTest::test_admin_reset_revokes_only_the_target_sessions_and_tokens)
+Before Test Method Called (Tests\Feature\AccountSessionSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::setUp
+Test Prepared (Tests\Feature\AccountSessionSecurityTest::test_admin_reset_revokes_only_the_target_sessions_and_tokens)
+After Test Method Called (Tests\Feature\AccountSessionSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::tearDown
+Test Passed (Tests\Feature\AccountSessionSecurityTest::test_admin_reset_revokes_only_the_target_sessions_and_tokens)
+Test Finished (Tests\Feature\AccountSessionSecurityTest::test_admin_reset_revokes_only_the_target_sessions_and_tokens)
+Test Preparation Started (Tests\Feature\AccountSessionSecurityTest::test_old_remember_cookie_cannot_authenticate_after_a_password_reset)
+Before Test Method Called (Tests\Feature\AccountSessionSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::setUp
+Test Prepared (Tests\Feature\AccountSessionSecurityTest::test_old_remember_cookie_cannot_authenticate_after_a_password_reset)
+After Test Method Called (Tests\Feature\AccountSessionSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::tearDown
+Test Passed (Tests\Feature\AccountSessionSecurityTest::test_old_remember_cookie_cannot_authenticate_after_a_password_reset)
+Test Finished (Tests\Feature\AccountSessionSecurityTest::test_old_remember_cookie_cannot_authenticate_after_a_password_reset)
+Test Preparation Started (Tests\Feature\AccountSessionSecurityTest::test_temporary_password_requires_a_valid_change_before_access_is_restored)
+Before Test Method Called (Tests\Feature\AccountSessionSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::setUp
+Test Prepared (Tests\Feature\AccountSessionSecurityTest::test_temporary_password_requires_a_valid_change_before_access_is_restored)
+After Test Method Called (Tests\Feature\AccountSessionSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::tearDown
+Test Passed (Tests\Feature\AccountSessionSecurityTest::test_temporary_password_requires_a_valid_change_before_access_is_restored)
+Test Finished (Tests\Feature\AccountSessionSecurityTest::test_temporary_password_requires_a_valid_change_before_access_is_restored)
+Test Preparation Started (Tests\Feature\AccountSessionSecurityTest::test_profile_password_errors_do_not_flash_secrets_and_valid_changes_keep_the_current_session)
+Before Test Method Called (Tests\Feature\AccountSessionSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::setUp
+Test Prepared (Tests\Feature\AccountSessionSecurityTest::test_profile_password_errors_do_not_flash_secrets_and_valid_changes_keep_the_current_session)
+After Test Method Called (Tests\Feature\AccountSessionSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::tearDown
+Test Passed (Tests\Feature\AccountSessionSecurityTest::test_profile_password_errors_do_not_flash_secrets_and_valid_changes_keep_the_current_session)
+Test Finished (Tests\Feature\AccountSessionSecurityTest::test_profile_password_errors_do_not_flash_secrets_and_valid_changes_keep_the_current_session)
+After Last Test Method Called (Tests\Feature\AccountSessionSecurityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AccountSessionSecurityTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AccountSessionSecurityTest, 5 tests)
+Test Suite Started (Tests\Feature\AdmissionCaseTest, 7 tests)
+Test Preparation Started (Tests\Feature\AdmissionCaseTest::test_examination_schema_is_additive_and_keeps_existing_appointment_owner_required)
+Before Test Method Called (Tests\Feature\AdmissionCaseTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::setUp
+Test Prepared (Tests\Feature\AdmissionCaseTest::test_examination_schema_is_additive_and_keeps_existing_appointment_owner_required)
+After Test Method Called (Tests\Feature\AdmissionCaseTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDown
+Test Passed (Tests\Feature\AdmissionCaseTest::test_examination_schema_is_additive_and_keeps_existing_appointment_owner_required)
+Test Finished (Tests\Feature\AdmissionCaseTest::test_examination_schema_is_additive_and_keeps_existing_appointment_owner_required)
+Test Preparation Started (Tests\Feature\AdmissionCaseTest::test_disabling_intake_does_not_clear_existing_requirement)
+Before Test Method Called (Tests\Feature\AdmissionCaseTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::setUp
+Test Prepared (Tests\Feature\AdmissionCaseTest::test_disabling_intake_does_not_clear_existing_requirement)
+After Test Method Called (Tests\Feature\AdmissionCaseTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDown
+Test Passed (Tests\Feature\AdmissionCaseTest::test_disabling_intake_does_not_clear_existing_requirement)
+Test Finished (Tests\Feature\AdmissionCaseTest::test_disabling_intake_does_not_clear_existing_requirement)
+Test Preparation Started (Tests\Feature\AdmissionCaseTest::test_unconfirmed_case_cannot_book)
+Before Test Method Called (Tests\Feature\AdmissionCaseTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::setUp
+Test Prepared (Tests\Feature\AdmissionCaseTest::test_unconfirmed_case_cannot_book)
+After Test Method Called (Tests\Feature\AdmissionCaseTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDown
+Test Passed (Tests\Feature\AdmissionCaseTest::test_unconfirmed_case_cannot_book)
+Test Finished (Tests\Feature\AdmissionCaseTest::test_unconfirmed_case_cannot_book)
+Test Preparation Started (Tests\Feature\AdmissionCaseTest::test_a_cleared_label_without_released_verified_result_does_not_allow_activation)
+Before Test Method Called (Tests\Feature\AdmissionCaseTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::setUp
+Test Prepared (Tests\Feature\AdmissionCaseTest::test_a_cleared_label_without_released_verified_result_does_not_allow_activation)
+After Test Method Called (Tests\Feature\AdmissionCaseTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDown
+Test Passed (Tests\Feature\AdmissionCaseTest::test_a_cleared_label_without_released_verified_result_does_not_allow_activation)
+Test Finished (Tests\Feature\AdmissionCaseTest::test_a_cleared_label_without_released_verified_result_does_not_allow_activation)
+Test Preparation Started (Tests\Feature\AdmissionCaseTest::test_scope_cannot_be_rewritten_after_case_creation)
+Before Test Method Called (Tests\Feature\AdmissionCaseTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::setUp
+Test Prepared (Tests\Feature\AdmissionCaseTest::test_scope_cannot_be_rewritten_after_case_creation)
+After Test Method Called (Tests\Feature\AdmissionCaseTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDown
+Test Passed (Tests\Feature\AdmissionCaseTest::test_scope_cannot_be_rewritten_after_case_creation)
+Test Finished (Tests\Feature\AdmissionCaseTest::test_scope_cannot_be_rewritten_after_case_creation)
+Test Preparation Started (Tests\Feature\AdmissionCaseTest::test_missing_policy_is_unresolved_even_with_intake_enabled)
+Before Test Method Called (Tests\Feature\AdmissionCaseTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::setUp
+Test Prepared (Tests\Feature\AdmissionCaseTest::test_missing_policy_is_unresolved_even_with_intake_enabled)
+After Test Method Called (Tests\Feature\AdmissionCaseTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDown
+Test Passed (Tests\Feature\AdmissionCaseTest::test_missing_policy_is_unresolved_even_with_intake_enabled)
+Test Finished (Tests\Feature\AdmissionCaseTest::test_missing_policy_is_unresolved_even_with_intake_enabled)
+Test Preparation Started (Tests\Feature\AdmissionCaseTest::test_populated_history_cannot_be_dropped_by_rollback)
+Before Test Method Called (Tests\Feature\AdmissionCaseTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::setUp
+Test Prepared (Tests\Feature\AdmissionCaseTest::test_populated_history_cannot_be_dropped_by_rollback)
+After Test Method Called (Tests\Feature\AdmissionCaseTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDown
+Test Passed (Tests\Feature\AdmissionCaseTest::test_populated_history_cannot_be_dropped_by_rollback)
+Test Finished (Tests\Feature\AdmissionCaseTest::test_populated_history_cannot_be_dropped_by_rollback)
+After Last Test Method Called (Tests\Feature\AdmissionCaseTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AdmissionCaseTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AdmissionCaseTest, 7 tests)
+Test Suite Started (Tests\Feature\AdmissionRequirementsTest, 2 tests)
+Test Preparation Started (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+Before Test Method Called (Tests\Feature\AdmissionRequirementsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::setUp
+Test Prepared (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+After Test Method Called (Tests\Feature\AdmissionRequirementsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::tearDown
+Test Passed (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+Test Finished (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+Test Preparation Started (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+Before Test Method Called (Tests\Feature\AdmissionRequirementsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::setUp
+Test Prepared (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+After Test Method Called (Tests\Feature\AdmissionRequirementsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::tearDown
+Test Passed (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+Test Finished (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+After Last Test Method Called (Tests\Feature\AdmissionRequirementsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AdmissionRequirementsTest, 2 tests)
+Test Suite Started (Tests\Feature\AdmissionRetryMigrationTest, 1 test)
+Test Preparation Started (Tests\Feature\AdmissionRetryMigrationTest::test_retry_schedule_upgrade_preserves_existing_delivery_and_verified_payment)
+Before Test Method Called (Tests\Feature\AdmissionRetryMigrationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionRetryMigrationTest::setUp
+Test Prepared (Tests\Feature\AdmissionRetryMigrationTest::test_retry_schedule_upgrade_preserves_existing_delivery_and_verified_payment)
+After Test Method Called (Tests\Feature\AdmissionRetryMigrationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionRetryMigrationTest::tearDown
+Test Passed (Tests\Feature\AdmissionRetryMigrationTest::test_retry_schedule_upgrade_preserves_existing_delivery_and_verified_payment)
+Test Finished (Tests\Feature\AdmissionRetryMigrationTest::test_retry_schedule_upgrade_preserves_existing_delivery_and_verified_payment)
+After Last Test Method Called (Tests\Feature\AdmissionRetryMigrationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AdmissionRetryMigrationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AdmissionRetryMigrationTest, 1 test)
+Test Suite Started (Tests\Feature\AdmissionSettingsTest, 3 tests)
+Test Preparation Started (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+Before Test Method Called (Tests\Feature\AdmissionSettingsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::setUp
+Test Prepared (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+Test Failed (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+Failed asserting that two arrays are identical.
+After Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDown
+Test Finished (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+Test Preparation Started (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+Before Test Method Called (Tests\Feature\AdmissionSettingsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::setUp
+Test Prepared (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+After Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDown
+Test Passed (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+Test Finished (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+Test Preparation Started (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+Before Test Method Called (Tests\Feature\AdmissionSettingsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::setUp
+Test Prepared (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+After Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDown
+Test Passed (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+Test Finished (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+After Last Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AdmissionSettingsTest, 3 tests)
+Test Suite Started (Tests\Feature\CashierNotificationPollingTest, 4 tests)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+After Last Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\CashierNotificationPollingTest, 4 tests)
+Test Suite Started (Tests\Feature\EnrollmentReplacementConcurrencyTest, 1 test)
+Test Preparation Started (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+Before Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+Test Errored (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+Concurrency traces require the audit evidence directory.
+After Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDown
+Test Finished (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+After Last Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentReplacementConcurrencyTest, 1 test)
+Test Suite Started (Tests\Feature\EnrollmentTransitionConcurrencyTest, 3 tests)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Test Errored (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Concurrency traces require the audit evidence directory.
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Test Errored (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Concurrency traces require the audit evidence directory.
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Test Errored (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Concurrency traces require the audit evidence directory.
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+After Last Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest, 3 tests)
+Test Suite Started (Tests\Feature\EntranceExaminationConcurrencyTest, 1 test)
+Test Preparation Started (Tests\Feature\EntranceExaminationConcurrencyTest::test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation)
+Before Test Method Called (Tests\Feature\EntranceExaminationConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationConcurrencyTest::test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation)
+After Test Method Called (Tests\Feature\EntranceExaminationConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationConcurrencyTest::test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation)
+Test Finished (Tests\Feature\EntranceExaminationConcurrencyTest::test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation)
+After Last Test Method Called (Tests\Feature\EntranceExaminationConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EntranceExaminationConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EntranceExaminationConcurrencyTest, 1 test)
+Test Suite Started (Tests\Feature\EntranceExaminationFiltersTest, 1 test)
+Test Preparation Started (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+Before Test Method Called (Tests\Feature\EntranceExaminationFiltersTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationFiltersTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+After Test Method Called (Tests\Feature\EntranceExaminationFiltersTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationFiltersTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+Test Finished (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+After Last Test Method Called (Tests\Feature\EntranceExaminationFiltersTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EntranceExaminationFiltersTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EntranceExaminationFiltersTest, 1 test)
+Test Suite Started (Tests\Feature\EntranceExaminationMigrationTest, 1 test)
+Test Preparation Started (Tests\Feature\EntranceExaminationMigrationTest::test_existing_appointment_and_payment_rows_survive_additive_upgrade)
+Before Test Method Called (Tests\Feature\EntranceExaminationMigrationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationMigrationTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationMigrationTest::test_existing_appointment_and_payment_rows_survive_additive_upgrade)
+After Test Method Called (Tests\Feature\EntranceExaminationMigrationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationMigrationTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationMigrationTest::test_existing_appointment_and_payment_rows_survive_additive_upgrade)
+Test Finished (Tests\Feature\EntranceExaminationMigrationTest::test_existing_appointment_and_payment_rows_survive_additive_upgrade)
+After Last Test Method Called (Tests\Feature\EntranceExaminationMigrationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EntranceExaminationMigrationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EntranceExaminationMigrationTest, 1 test)
+Test Suite Started (Tests\Feature\EntranceExaminationSecurityTest, 16 tests)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_session_filter_can_reach_older_choices_and_keeps_the_selected_session)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_session_filter_can_reach_older_choices_and_keeps_the_selected_session)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_session_filter_can_reach_older_choices_and_keeps_the_selected_session)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_session_filter_can_reach_older_choices_and_keeps_the_selected_session)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_reference_and_email_and_staff_session_do_not_authorize_public_booking)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_reference_and_email_and_staff_session_do_not_authorize_public_booking)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_reference_and_email_and_staff_session_do_not_authorize_public_booking)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_reference_and_email_and_staff_session_do_not_authorize_public_booking)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_public_picker_restores_the_session_and_handles_invalid_old_input)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_public_picker_restores_the_session_and_handles_invalid_old_input)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_public_picker_restores_the_session_and_handles_invalid_old_input)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_public_picker_restores_the_session_and_handles_invalid_old_input)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_link_get_is_safe_and_exchange_is_one_time_independent_of_staff_login)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_link_get_is_safe_and_exchange_is_one_time_independent_of_staff_login)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_link_get_is_safe_and_exchange_is_one_time_independent_of_staff_login)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_link_get_is_safe_and_exchange_is_one_time_independent_of_staff_login)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_renewal_invalidates_old_sessions_and_email_changes_invalidate_links)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_renewal_invalidates_old_sessions_and_email_changes_invalidate_links)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_renewal_invalidates_old_sessions_and_email_changes_invalidate_links)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_renewal_invalidates_old_sessions_and_email_changes_invalidate_links)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_cashier_cannot_gain_result_authority)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_cashier_cannot_gain_result_authority)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_cashier_cannot_gain_result_authority)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_cashier_cannot_gain_result_authority)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_second_booking_in_a_different_session_is_rejected)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_second_booking_in_a_different_session_is_rejected)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_second_booking_in_a_different_session_is_rejected)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_second_booking_in_a_different_session_is_rejected)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_database_rejects_duplicate_active_booking)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_database_rejects_duplicate_active_booking)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_database_rejects_duplicate_active_booking)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_database_rejects_duplicate_active_booking)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_disabled_intake_does_not_allow_ordinary_approval)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_disabled_intake_does_not_allow_ordinary_approval)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_disabled_intake_does_not_allow_ordinary_approval)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_disabled_intake_does_not_allow_ordinary_approval)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_staff_workspace_renders_in_the_existing_shell)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_staff_workspace_renders_in_the_existing_shell)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_staff_workspace_renders_in_the_existing_shell)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_staff_workspace_renders_in_the_existing_shell)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_released_failure_does_not_provision_or_clear_admission)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_released_failure_does_not_provision_or_clear_admission)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_released_failure_does_not_provision_or_clear_admission)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_released_failure_does_not_provision_or_clear_admission)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_revocation_invalidates_unused_activation_and_preserves_result_history)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_revocation_invalidates_unused_activation_and_preserves_result_history)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_revocation_invalidates_unused_activation_and_preserves_result_history)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_revocation_invalidates_unused_activation_and_preserves_result_history)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_unresolved_case_blocks_secondary_role_enrollment_and_imported_account_provisioning)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_unresolved_case_blocks_secondary_role_enrollment_and_imported_account_provisioning)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_unresolved_case_blocks_secondary_role_enrollment_and_imported_account_provisioning)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_unresolved_case_blocks_secondary_role_enrollment_and_imported_account_provisioning)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_full_or_closed_session_cannot_be_booked_and_is_hidden)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_full_or_closed_session_cannot_be_booked_and_is_hidden)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_full_or_closed_session_cannot_be_booked_and_is_hidden)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_full_or_closed_session_cannot_be_booked_and_is_hidden)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_delivery_failure_preserves_intent_and_retry_does_not_create_accounts)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_delivery_failure_preserves_intent_and_retry_does_not_create_accounts)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_delivery_failure_preserves_intent_and_retry_does_not_create_accounts)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_delivery_failure_preserves_intent_and_retry_does_not_create_accounts)
+Test Preparation Started (Tests\Feature\EntranceExaminationSecurityTest::test_closure_preview_includes_exam_and_requires_a_new_preview_when_bookings_change)
+Before Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationSecurityTest::test_closure_preview_includes_exam_and_requires_a_new_preview_when_bookings_change)
+After Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationSecurityTest::test_closure_preview_includes_exam_and_requires_a_new_preview_when_bookings_change)
+Test Finished (Tests\Feature\EntranceExaminationSecurityTest::test_closure_preview_includes_exam_and_requires_a_new_preview_when_bookings_change)
+After Last Test Method Called (Tests\Feature\EntranceExaminationSecurityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EntranceExaminationSecurityTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EntranceExaminationSecurityTest, 16 tests)
+Test Suite Started (Tests\Feature\EntranceExaminationTrackingTest, 10 tests)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_manual_lookup_is_limited_and_signed_status_displays_owned_schedule)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_manual_lookup_is_limited_and_signed_status_displays_owned_schedule)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_manual_lookup_is_limited_and_signed_status_displays_owned_schedule)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_manual_lookup_is_limited_and_signed_status_displays_owned_schedule)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_matching_session_has_direct_tracking_and_renewed_session_loses_access)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_matching_session_has_direct_tracking_and_renewed_session_loses_access)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_matching_session_has_direct_tracking_and_renewed_session_loses_access)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_matching_session_has_direct_tracking_and_renewed_session_loses_access)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_foreign_session_cannot_show_another_applicants_schedule)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_foreign_session_cannot_show_another_applicants_schedule)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_foreign_session_cannot_show_another_applicants_schedule)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_foreign_session_cannot_show_another_applicants_schedule)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_closure_and_past_session_override_attendance_guidance_on_both_pages)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_closure_and_past_session_override_attendance_guidance_on_both_pages)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_closure_and_past_session_override_attendance_guidance_on_both_pages)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_closure_and_past_session_override_attendance_guidance_on_both_pages)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_result_privacy_and_terminal_decisions_take_precedence_over_exam_steps)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_result_privacy_and_terminal_decisions_take_precedence_over_exam_steps)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_result_privacy_and_terminal_decisions_take_precedence_over_exam_steps)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_result_privacy_and_terminal_decisions_take_precedence_over_exam_steps)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_revoked_recovery_queues_nothing_and_obsolete_intent_stops_retrying)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_revoked_recovery_queues_nothing_and_obsolete_intent_stops_retrying)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_revoked_recovery_queues_nothing_and_obsolete_intent_stops_retrying)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_revoked_recovery_queues_nothing_and_obsolete_intent_stops_retrying)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_approval_notice_is_idempotent_and_does_not_renew_the_applicant_session)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_approval_notice_is_idempotent_and_does_not_renew_the_applicant_session)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_approval_notice_is_idempotent_and_does_not_renew_the_applicant_session)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_approval_notice_is_idempotent_and_does_not_renew_the_applicant_session)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_transport_retries_are_delayed_bounded_and_require_authorized_staff_retry)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_transport_retries_are_delayed_bounded_and_require_authorized_staff_retry)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_transport_retries_are_delayed_bounded_and_require_authorized_staff_retry)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_transport_retries_are_delayed_bounded_and_require_authorized_staff_retry)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_verified_non_freshman_approval_requires_staff_evidence_when_intake_is_enabled)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_verified_non_freshman_approval_requires_staff_evidence_when_intake_is_enabled)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_verified_non_freshman_approval_requires_staff_evidence_when_intake_is_enabled)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_verified_non_freshman_approval_requires_staff_evidence_when_intake_is_enabled)
+Test Preparation Started (Tests\Feature\EntranceExaminationTrackingTest::test_missing_policy_fails_explicitly_and_confirmation_rejects_a_different_classification)
+Before Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationTrackingTest::test_missing_policy_fails_explicitly_and_confirmation_rejects_a_different_classification)
+After Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationTrackingTest::test_missing_policy_fails_explicitly_and_confirmation_rejects_a_different_classification)
+Test Finished (Tests\Feature\EntranceExaminationTrackingTest::test_missing_policy_fails_explicitly_and_confirmation_rejects_a_different_classification)
+After Last Test Method Called (Tests\Feature\EntranceExaminationTrackingTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EntranceExaminationTrackingTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EntranceExaminationTrackingTest, 10 tests)
+Test Suite Started (Tests\Feature\EntranceExaminationWorkflowTest, 1 test)
+Test Preparation Started (Tests\Feature\EntranceExaminationWorkflowTest::test_confirmation_booking_attendance_and_draft_pass_do_not_create_an_account)
+Before Test Method Called (Tests\Feature\EntranceExaminationWorkflowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationWorkflowTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationWorkflowTest::test_confirmation_booking_attendance_and_draft_pass_do_not_create_an_account)
+After Test Method Called (Tests\Feature\EntranceExaminationWorkflowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationWorkflowTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationWorkflowTest::test_confirmation_booking_attendance_and_draft_pass_do_not_create_an_account)
+Test Finished (Tests\Feature\EntranceExaminationWorkflowTest::test_confirmation_booking_attendance_and_draft_pass_do_not_create_an_account)
+After Last Test Method Called (Tests\Feature\EntranceExaminationWorkflowTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EntranceExaminationWorkflowTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EntranceExaminationWorkflowTest, 1 test)
+Test Suite Started (Tests\Feature\IrregularEnrollmentTest, 1 test)
+Test Preparation Started (Tests\Feature\IrregularEnrollmentTest::test_transferee_can_choose_a_standard_load_without_changing_admission_classification)
+Before Test Method Called (Tests\Feature\IrregularEnrollmentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\IrregularEnrollmentTest::setUp
+Test Prepared (Tests\Feature\IrregularEnrollmentTest::test_transferee_can_choose_a_standard_load_without_changing_admission_classification)
+After Test Method Called (Tests\Feature\IrregularEnrollmentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\IrregularEnrollmentTest::tearDown
+Test Passed (Tests\Feature\IrregularEnrollmentTest::test_transferee_can_choose_a_standard_load_without_changing_admission_classification)
+Test Finished (Tests\Feature\IrregularEnrollmentTest::test_transferee_can_choose_a_standard_load_without_changing_admission_classification)
+After Last Test Method Called (Tests\Feature\IrregularEnrollmentTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\IrregularEnrollmentTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\IrregularEnrollmentTest, 1 test)
+Test Suite Started (Tests\Feature\LoginSecurityRemediationTest, 6 tests)
+Test Preparation Started (Tests\Feature\LoginSecurityRemediationTest::test_login_succeeds_without_an_external_challenge)
+Before Test Method Called (Tests\Feature\LoginSecurityRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::setUp
+Test Prepared (Tests\Feature\LoginSecurityRemediationTest::test_login_succeeds_without_an_external_challenge)
+After Test Method Called (Tests\Feature\LoginSecurityRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::tearDown
+Test Passed (Tests\Feature\LoginSecurityRemediationTest::test_login_succeeds_without_an_external_challenge)
+Test Finished (Tests\Feature\LoginSecurityRemediationTest::test_login_succeeds_without_an_external_challenge)
+Test Preparation Started (Tests\Feature\LoginSecurityRemediationTest::test_login_limits_normalized_identity_and_ip_without_disclosing_account_existence)
+Before Test Method Called (Tests\Feature\LoginSecurityRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::setUp
+Test Prepared (Tests\Feature\LoginSecurityRemediationTest::test_login_limits_normalized_identity_and_ip_without_disclosing_account_existence)
+After Test Method Called (Tests\Feature\LoginSecurityRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::tearDown
+Test Passed (Tests\Feature\LoginSecurityRemediationTest::test_login_limits_normalized_identity_and_ip_without_disclosing_account_existence)
+Test Finished (Tests\Feature\LoginSecurityRemediationTest::test_login_limits_normalized_identity_and_ip_without_disclosing_account_existence)
+Test Preparation Started (Tests\Feature\LoginSecurityRemediationTest::test_successful_authentication_clears_identity_bucket_but_keeps_ip_bucket)
+Before Test Method Called (Tests\Feature\LoginSecurityRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::setUp
+Test Prepared (Tests\Feature\LoginSecurityRemediationTest::test_successful_authentication_clears_identity_bucket_but_keeps_ip_bucket)
+After Test Method Called (Tests\Feature\LoginSecurityRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::tearDown
+Test Passed (Tests\Feature\LoginSecurityRemediationTest::test_successful_authentication_clears_identity_bucket_but_keeps_ip_bucket)
+Test Finished (Tests\Feature\LoginSecurityRemediationTest::test_successful_authentication_clears_identity_bucket_but_keeps_ip_bucket)
+Test Preparation Started (Tests\Feature\LoginSecurityRemediationTest::test_ip_limit_cannot_be_evaded_by_rotating_login_identifiers)
+Before Test Method Called (Tests\Feature\LoginSecurityRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::setUp
+Test Prepared (Tests\Feature\LoginSecurityRemediationTest::test_ip_limit_cannot_be_evaded_by_rotating_login_identifiers)
+After Test Method Called (Tests\Feature\LoginSecurityRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::tearDown
+Test Passed (Tests\Feature\LoginSecurityRemediationTest::test_ip_limit_cannot_be_evaded_by_rotating_login_identifiers)
+Test Finished (Tests\Feature\LoginSecurityRemediationTest::test_ip_limit_cannot_be_evaded_by_rotating_login_identifiers)
+Test Preparation Started (Tests\Feature\LoginSecurityRemediationTest::test_modal_error_fallbacks_do_not_insert_server_messages_into_html)
+Before Test Method Called (Tests\Feature\LoginSecurityRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::setUp
+Test Prepared (Tests\Feature\LoginSecurityRemediationTest::test_modal_error_fallbacks_do_not_insert_server_messages_into_html)
+After Test Method Called (Tests\Feature\LoginSecurityRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::tearDown
+Test Passed (Tests\Feature\LoginSecurityRemediationTest::test_modal_error_fallbacks_do_not_insert_server_messages_into_html)
+Test Finished (Tests\Feature\LoginSecurityRemediationTest::test_modal_error_fallbacks_do_not_insert_server_messages_into_html)
+Test Preparation Started (Tests\Feature\LoginSecurityRemediationTest::test_trusted_hosts_are_exact_and_include_configured_application_host)
+Before Test Method Called (Tests\Feature\LoginSecurityRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::setUp
+Test Prepared (Tests\Feature\LoginSecurityRemediationTest::test_trusted_hosts_are_exact_and_include_configured_application_host)
+After Test Method Called (Tests\Feature\LoginSecurityRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::tearDown
+Test Passed (Tests\Feature\LoginSecurityRemediationTest::test_trusted_hosts_are_exact_and_include_configured_application_host)
+Test Finished (Tests\Feature\LoginSecurityRemediationTest::test_trusted_hosts_are_exact_and_include_configured_application_host)
+After Last Test Method Called (Tests\Feature\LoginSecurityRemediationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\LoginSecurityRemediationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\LoginSecurityRemediationTest, 6 tests)
+Test Suite Started (Tests\Feature\ModernizationSecurityTest, 9 tests)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_production_role_seeding_never_provisions_a_known_password_account)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_production_role_seeding_never_provisions_a_known_password_account)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_production_role_seeding_never_provisions_a_known_password_account)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_production_role_seeding_never_provisions_a_known_password_account)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_local_role_seeding_remains_idempotent)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_local_role_seeding_remains_idempotent)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_local_role_seeding_remains_idempotent)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_local_role_seeding_remains_idempotent)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_search_rejects_malformed_or_unbounded_queries_and_accepts_empty_queries)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_search_rejects_malformed_or_unbounded_queries_and_accepts_empty_queries)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_search_rejects_malformed_or_unbounded_queries_and_accepts_empty_queries)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_search_rejects_malformed_or_unbounded_queries_and_accepts_empty_queries)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_paid_enrollment_and_receipt_history)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_paid_enrollment_and_receipt_history)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_paid_enrollment_and_receipt_history)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_paid_enrollment_and_receipt_history)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_financial_actor_identity)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_financial_actor_identity)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_financial_actor_identity)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_account_removal_preserves_financial_actor_identity)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_unused_staff_account_can_still_be_removed)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_unused_staff_account_can_still_be_removed)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_unused_staff_account_can_still_be_removed)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_unused_staff_account_can_still_be_removed)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_legacy_subject_identity_survives_subject_and_program_removal_attempts)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_legacy_subject_identity_survives_subject_and_program_removal_attempts)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_legacy_subject_identity_survives_subject_and_program_removal_attempts)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_legacy_subject_identity_survives_subject_and_program_removal_attempts)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_credited_subject_documentation_survives_curriculum_removal)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_credited_subject_documentation_survives_curriculum_removal)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_credited_subject_documentation_survives_curriculum_removal)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_credited_subject_documentation_survives_curriculum_removal)
+Test Preparation Started (Tests\Feature\ModernizationSecurityTest::test_unused_curriculum_subject_can_still_be_removed)
+Before Test Method Called (Tests\Feature\ModernizationSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::setUp
+Test Prepared (Tests\Feature\ModernizationSecurityTest::test_unused_curriculum_subject_can_still_be_removed)
+After Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDown
+Test Passed (Tests\Feature\ModernizationSecurityTest::test_unused_curriculum_subject_can_still_be_removed)
+Test Finished (Tests\Feature\ModernizationSecurityTest::test_unused_curriculum_subject_can_still_be_removed)
+After Last Test Method Called (Tests\Feature\ModernizationSecurityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\ModernizationSecurityTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\ModernizationSecurityTest, 9 tests)
+Test Suite Started (Tests\Feature\NotificationExperienceTest, 12 tests)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+After Last Test Method Called (Tests\Feature\NotificationExperienceTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\NotificationExperienceTest, 12 tests)
+Test Suite Started (Tests\Feature\NotificationFeedbackSessionTest, 5 tests)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+After Last Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\NotificationFeedbackSessionTest, 5 tests)
+Test Suite Started (Tests\Feature\NotificationSessionInactivityTest, 4 tests)
+Test Preparation Started (Tests\Feature\NotificationSessionInactivityTest::test_polling_preserves_the_original_deadline_and_expires_an_idle_visible_session)
+Before Test Method Called (Tests\Feature\NotificationSessionInactivityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::setUp
+Test Prepared (Tests\Feature\NotificationSessionInactivityTest::test_polling_preserves_the_original_deadline_and_expires_an_idle_visible_session)
+After Test Method Called (Tests\Feature\NotificationSessionInactivityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::tearDown
+Test Passed (Tests\Feature\NotificationSessionInactivityTest::test_polling_preserves_the_original_deadline_and_expires_an_idle_visible_session)
+Test Finished (Tests\Feature\NotificationSessionInactivityTest::test_polling_preserves_the_original_deadline_and_expires_an_idle_visible_session)
+Test Preparation Started (Tests\Feature\NotificationSessionInactivityTest::test_genuine_activity_renews_the_server_deadline_but_cashier_polling_does_not)
+Before Test Method Called (Tests\Feature\NotificationSessionInactivityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::setUp
+Test Prepared (Tests\Feature\NotificationSessionInactivityTest::test_genuine_activity_renews_the_server_deadline_but_cashier_polling_does_not)
+After Test Method Called (Tests\Feature\NotificationSessionInactivityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::tearDown
+Test Passed (Tests\Feature\NotificationSessionInactivityTest::test_genuine_activity_renews_the_server_deadline_but_cashier_polling_does_not)
+Test Finished (Tests\Feature\NotificationSessionInactivityTest::test_genuine_activity_renews_the_server_deadline_but_cashier_polling_does_not)
+Test Preparation Started (Tests\Feature\NotificationSessionInactivityTest::test_locked_and_revoked_accounts_cannot_continue_polling)
+Before Test Method Called (Tests\Feature\NotificationSessionInactivityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::setUp
+Test Prepared (Tests\Feature\NotificationSessionInactivityTest::test_locked_and_revoked_accounts_cannot_continue_polling)
+After Test Method Called (Tests\Feature\NotificationSessionInactivityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::tearDown
+Test Passed (Tests\Feature\NotificationSessionInactivityTest::test_locked_and_revoked_accounts_cannot_continue_polling)
+Test Finished (Tests\Feature\NotificationSessionInactivityTest::test_locked_and_revoked_accounts_cannot_continue_polling)
+Test Preparation Started (Tests\Feature\NotificationSessionInactivityTest::test_login_initializes_activity_and_expired_html_requests_cannot_renew_it)
+Before Test Method Called (Tests\Feature\NotificationSessionInactivityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::setUp
+Test Prepared (Tests\Feature\NotificationSessionInactivityTest::test_login_initializes_activity_and_expired_html_requests_cannot_renew_it)
+After Test Method Called (Tests\Feature\NotificationSessionInactivityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::tearDown
+Test Passed (Tests\Feature\NotificationSessionInactivityTest::test_login_initializes_activity_and_expired_html_requests_cannot_renew_it)
+Test Finished (Tests\Feature\NotificationSessionInactivityTest::test_login_initializes_activity_and_expired_html_requests_cannot_renew_it)
+After Last Test Method Called (Tests\Feature\NotificationSessionInactivityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\NotificationSessionInactivityTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\NotificationSessionInactivityTest, 4 tests)
+Test Suite Started (Tests\Feature\PdfDownloadsTest, 3 tests)
+Test Preparation Started (Tests\Feature\PdfDownloadsTest::test_cashier_download_reuses_receipt_eligibility)
+Before Test Method Called (Tests\Feature\PdfDownloadsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PdfDownloadsTest::setUp
+Test Prepared (Tests\Feature\PdfDownloadsTest::test_cashier_download_reuses_receipt_eligibility)
+After Test Method Called (Tests\Feature\PdfDownloadsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PdfDownloadsTest::tearDown
+Test Passed (Tests\Feature\PdfDownloadsTest::test_cashier_download_reuses_receipt_eligibility)
+Test Finished (Tests\Feature\PdfDownloadsTest::test_cashier_download_reuses_receipt_eligibility)
+Test Preparation Started (Tests\Feature\PdfDownloadsTest::test_academic_summary_and_saved_timetable_are_staff_only)
+Before Test Method Called (Tests\Feature\PdfDownloadsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PdfDownloadsTest::setUp
+Test Prepared (Tests\Feature\PdfDownloadsTest::test_academic_summary_and_saved_timetable_are_staff_only)
+After Test Method Called (Tests\Feature\PdfDownloadsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PdfDownloadsTest::tearDown
+Test Passed (Tests\Feature\PdfDownloadsTest::test_academic_summary_and_saved_timetable_are_staff_only)
+Test Finished (Tests\Feature\PdfDownloadsTest::test_academic_summary_and_saved_timetable_are_staff_only)
+Test Preparation Started (Tests\Feature\PdfDownloadsTest::test_appointment_pdf_keeps_portal_ownership_with_secondary_staff_role)
+Before Test Method Called (Tests\Feature\PdfDownloadsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PdfDownloadsTest::setUp
+Test Prepared (Tests\Feature\PdfDownloadsTest::test_appointment_pdf_keeps_portal_ownership_with_secondary_staff_role)
+After Test Method Called (Tests\Feature\PdfDownloadsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PdfDownloadsTest::tearDown
+Test Passed (Tests\Feature\PdfDownloadsTest::test_appointment_pdf_keeps_portal_ownership_with_secondary_staff_role)
+Test Finished (Tests\Feature\PdfDownloadsTest::test_appointment_pdf_keeps_portal_ownership_with_secondary_staff_role)
+After Last Test Method Called (Tests\Feature\PdfDownloadsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\PdfDownloadsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\PdfDownloadsTest, 3 tests)
+Test Suite Started (Tests\Feature\PdfPresentationTest, 3 tests)
+Test Preparation Started (Tests\Feature\PdfPresentationTest::test_populated_and_empty_exports_render_with_escaped_text_and_clear_status)
+Before Test Method Called (Tests\Feature\PdfPresentationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PdfPresentationTest::setUp
+Test Prepared (Tests\Feature\PdfPresentationTest::test_populated_and_empty_exports_render_with_escaped_text_and_clear_status)
+After Test Method Called (Tests\Feature\PdfPresentationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PdfPresentationTest::tearDown
+Test Passed (Tests\Feature\PdfPresentationTest::test_populated_and_empty_exports_render_with_escaped_text_and_clear_status)
+Test Finished (Tests\Feature\PdfPresentationTest::test_populated_and_empty_exports_render_with_escaped_text_and_clear_status)
+Test Preparation Started (Tests\Feature\PdfPresentationTest::test_portal_ownership_is_checked_before_loading_appointment_relations)
+Before Test Method Called (Tests\Feature\PdfPresentationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PdfPresentationTest::setUp
+Test Prepared (Tests\Feature\PdfPresentationTest::test_portal_ownership_is_checked_before_loading_appointment_relations)
+After Test Method Called (Tests\Feature\PdfPresentationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PdfPresentationTest::tearDown
+Test Passed (Tests\Feature\PdfPresentationTest::test_portal_ownership_is_checked_before_loading_appointment_relations)
+Test Finished (Tests\Feature\PdfPresentationTest::test_portal_ownership_is_checked_before_loading_appointment_relations)
+Test Preparation Started (Tests\Feature\PdfPresentationTest::test_download_routes_keep_the_existing_role_boundaries)
+Before Test Method Called (Tests\Feature\PdfPresentationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PdfPresentationTest::setUp
+Test Prepared (Tests\Feature\PdfPresentationTest::test_download_routes_keep_the_existing_role_boundaries)
+After Test Method Called (Tests\Feature\PdfPresentationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PdfPresentationTest::tearDown
+Test Passed (Tests\Feature\PdfPresentationTest::test_download_routes_keep_the_existing_role_boundaries)
+Test Finished (Tests\Feature\PdfPresentationTest::test_download_routes_keep_the_existing_role_boundaries)
+After Last Test Method Called (Tests\Feature\PdfPresentationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\PdfPresentationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\PdfPresentationTest, 3 tests)
+Test Suite Started (Tests\Feature\PublicApplicationEducationTest, 1 test)
+Test Preparation Started (Tests\Feature\PublicApplicationEducationTest::test_admission_form_renders_the_eight_step_sections_and_education_inputs)
+Before Test Method Called (Tests\Feature\PublicApplicationEducationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationEducationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationEducationTest::test_admission_form_renders_the_eight_step_sections_and_education_inputs)
+After Test Method Called (Tests\Feature\PublicApplicationEducationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationEducationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationEducationTest::test_admission_form_renders_the_eight_step_sections_and_education_inputs)
+Test Finished (Tests\Feature\PublicApplicationEducationTest::test_admission_form_renders_the_eight_step_sections_and_education_inputs)
+After Last Test Method Called (Tests\Feature\PublicApplicationEducationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\PublicApplicationEducationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\PublicApplicationEducationTest, 1 test)
+Test Suite Started (Tests\Feature\PublicApplicationStatusPageTest, 2 tests)
+Test Preparation Started (Tests\Feature\PublicApplicationStatusPageTest::test_status_lookup_form_uses_admission_page_layout_and_preserves_lookup_fields)
+Before Test Method Called (Tests\Feature\PublicApplicationStatusPageTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationStatusPageTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationStatusPageTest::test_status_lookup_form_uses_admission_page_layout_and_preserves_lookup_fields)
+After Test Method Called (Tests\Feature\PublicApplicationStatusPageTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationStatusPageTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationStatusPageTest::test_status_lookup_form_uses_admission_page_layout_and_preserves_lookup_fields)
+Test Finished (Tests\Feature\PublicApplicationStatusPageTest::test_status_lookup_form_uses_admission_page_layout_and_preserves_lookup_fields)
+Test Preparation Started (Tests\Feature\PublicApplicationStatusPageTest::test_manual_status_lookup_fields_remain_available_and_match_admission_wizard)
+Before Test Method Called (Tests\Feature\PublicApplicationStatusPageTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationStatusPageTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationStatusPageTest::test_manual_status_lookup_fields_remain_available_and_match_admission_wizard)
+After Test Method Called (Tests\Feature\PublicApplicationStatusPageTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationStatusPageTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationStatusPageTest::test_manual_status_lookup_fields_remain_available_and_match_admission_wizard)
+Test Finished (Tests\Feature\PublicApplicationStatusPageTest::test_manual_status_lookup_fields_remain_available_and_match_admission_wizard)
+After Last Test Method Called (Tests\Feature\PublicApplicationStatusPageTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\PublicApplicationStatusPageTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\PublicApplicationStatusPageTest, 2 tests)
+Test Suite Started (Tests\Feature\SecurityAuditRemediationTest, 14 tests)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_requires_the_correct_unexpired_secret_token)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_requires_the_correct_unexpired_secret_token)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_requires_the_correct_unexpired_secret_token)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_requires_the_correct_unexpired_secret_token)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_survives_refresh_and_reference_is_sent_for_session_recovery)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_survives_refresh_and_reference_is_sent_for_session_recovery)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_survives_refresh_and_reference_is_sent_for_session_recovery)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_confirmation_survives_refresh_and_reference_is_sent_for_session_recovery)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_application_submission_redirects_to_a_working_secret_confirmation)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_application_submission_redirects_to_a_working_secret_confirmation)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_application_submission_redirects_to_a_working_secret_confirmation)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_application_submission_redirects_to_a_working_secret_confirmation)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_applicant_can_request_activation_without_having_the_original_link)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_applicant_can_request_activation_without_having_the_original_link)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_applicant_can_request_activation_without_having_the_original_link)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_applicant_can_request_activation_without_having_the_original_link)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_is_throttled_by_ip_and_resumes_after_window)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_is_throttled_by_ip_and_resumes_after_window)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_is_throttled_by_ip_and_resumes_after_window)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_is_throttled_by_ip_and_resumes_after_window)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_ip_limit_cannot_be_evaded_by_changing_reference)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_ip_limit_cannot_be_evaded_by_changing_reference)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_ip_limit_cannot_be_evaded_by_changing_reference)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_status_lookup_ip_limit_cannot_be_evaded_by_changing_reference)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_status_limiter_keys_do_not_contain_lookup_identity)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_status_limiter_keys_do_not_contain_lookup_identity)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_status_limiter_keys_do_not_contain_lookup_identity)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_status_limiter_keys_do_not_contain_lookup_identity)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_untrusted_backup_upload_is_rejected_without_executing_sql)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_untrusted_backup_upload_is_rejected_without_executing_sql)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_untrusted_backup_upload_is_rejected_without_executing_sql)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_untrusted_backup_upload_is_rejected_without_executing_sql)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_backup_creation_and_download_remain_available_to_admins)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_backup_creation_and_download_remain_available_to_admins)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_backup_creation_and_download_remain_available_to_admins)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_backup_creation_and_download_remain_available_to_admins)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_backup_restore_requires_admin_authorization)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_backup_restore_requires_admin_authorization)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_backup_restore_requires_admin_authorization)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_backup_restore_requires_admin_authorization)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_approval_creates_account_notifies_student_and_repeated_approval_has_no_side_effects)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_approval_creates_account_notifies_student_and_repeated_approval_has_no_side_effects)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_approval_creates_account_notifies_student_and_repeated_approval_has_no_side_effects)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_approval_creates_account_notifies_student_and_repeated_approval_has_no_side_effects)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_approval_notification_failure_does_not_undo_committed_approval)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_approval_notification_failure_does_not_undo_committed_approval)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_approval_notification_failure_does_not_undo_committed_approval)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_approval_notification_failure_does_not_undo_committed_approval)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_one_admin_notification_failure_does_not_block_other_admins_or_applicant)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_one_admin_notification_failure_does_not_block_other_admins_or_applicant)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_one_admin_notification_failure_does_not_block_other_admins_or_applicant)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_one_admin_notification_failure_does_not_block_other_admins_or_applicant)
+Test Preparation Started (Tests\Feature\SecurityAuditRemediationTest::test_database_failure_during_approval_keeps_application_unapproved)
+Before Test Method Called (Tests\Feature\SecurityAuditRemediationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::setUp
+Test Prepared (Tests\Feature\SecurityAuditRemediationTest::test_database_failure_during_approval_keeps_application_unapproved)
+After Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDown
+Test Passed (Tests\Feature\SecurityAuditRemediationTest::test_database_failure_during_approval_keeps_application_unapproved)
+Test Finished (Tests\Feature\SecurityAuditRemediationTest::test_database_failure_during_approval_keeps_application_unapproved)
+After Last Test Method Called (Tests\Feature\SecurityAuditRemediationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\SecurityAuditRemediationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\SecurityAuditRemediationTest, 14 tests)
+Test Suite Started (Tests\Feature\WorkflowEmailNotificationTest, 7 tests)
+Test Preparation Started (Tests\Feature\WorkflowEmailNotificationTest::test_failed_enqueue_can_retry_without_duplicate_notification_or_email)
+Before Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::setUp
+Test Prepared (Tests\Feature\WorkflowEmailNotificationTest::test_failed_enqueue_can_retry_without_duplicate_notification_or_email)
+After Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDown
+Test Passed (Tests\Feature\WorkflowEmailNotificationTest::test_failed_enqueue_can_retry_without_duplicate_notification_or_email)
+Test Finished (Tests\Feature\WorkflowEmailNotificationTest::test_failed_enqueue_can_retry_without_duplicate_notification_or_email)
+Test Preparation Started (Tests\Feature\WorkflowEmailNotificationTest::test_queued_mailable_retries_execution_and_skips_already_sent_duplicates)
+Before Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::setUp
+Test Prepared (Tests\Feature\WorkflowEmailNotificationTest::test_queued_mailable_retries_execution_and_skips_already_sent_duplicates)
+After Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDown
+Test Passed (Tests\Feature\WorkflowEmailNotificationTest::test_queued_mailable_retries_execution_and_skips_already_sent_duplicates)
+Test Finished (Tests\Feature\WorkflowEmailNotificationTest::test_queued_mailable_retries_execution_and_skips_already_sent_duplicates)
+Test Preparation Started (Tests\Feature\WorkflowEmailNotificationTest::test_rolled_back_workflow_does_not_enqueue_mail_or_keep_notification)
+Before Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::setUp
+Test Prepared (Tests\Feature\WorkflowEmailNotificationTest::test_rolled_back_workflow_does_not_enqueue_mail_or_keep_notification)
+After Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDown
+Test Passed (Tests\Feature\WorkflowEmailNotificationTest::test_rolled_back_workflow_does_not_enqueue_mail_or_keep_notification)
+Test Finished (Tests\Feature\WorkflowEmailNotificationTest::test_rolled_back_workflow_does_not_enqueue_mail_or_keep_notification)
+Test Preparation Started (Tests\Feature\WorkflowEmailNotificationTest::test_user_workflow_update_creates_in_app_notification_and_queues_email)
+Before Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::setUp
+Test Prepared (Tests\Feature\WorkflowEmailNotificationTest::test_user_workflow_update_creates_in_app_notification_and_queues_email)
+After Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDown
+Test Passed (Tests\Feature\WorkflowEmailNotificationTest::test_user_workflow_update_creates_in_app_notification_and_queues_email)
+Test Finished (Tests\Feature\WorkflowEmailNotificationTest::test_user_workflow_update_creates_in_app_notification_and_queues_email)
+Test Preparation Started (Tests\Feature\WorkflowEmailNotificationTest::test_duplicate_event_does_not_queue_duplicate_email)
+Before Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::setUp
+Test Prepared (Tests\Feature\WorkflowEmailNotificationTest::test_duplicate_event_does_not_queue_duplicate_email)
+After Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDown
+Test Passed (Tests\Feature\WorkflowEmailNotificationTest::test_duplicate_event_does_not_queue_duplicate_email)
+Test Finished (Tests\Feature\WorkflowEmailNotificationTest::test_duplicate_event_does_not_queue_duplicate_email)
+Test Preparation Started (Tests\Feature\WorkflowEmailNotificationTest::test_operator_can_retry_failed_enqueue_but_not_already_queued_mail)
+Before Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::setUp
+Test Prepared (Tests\Feature\WorkflowEmailNotificationTest::test_operator_can_retry_failed_enqueue_but_not_already_queued_mail)
+After Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDown
+Test Passed (Tests\Feature\WorkflowEmailNotificationTest::test_operator_can_retry_failed_enqueue_but_not_already_queued_mail)
+Test Finished (Tests\Feature\WorkflowEmailNotificationTest::test_operator_can_retry_failed_enqueue_but_not_already_queued_mail)
+Test Preparation Started (Tests\Feature\WorkflowEmailNotificationTest::test_missing_email_keeps_in_app_notification_without_queueing_mail)
+Before Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::setUp
+Test Prepared (Tests\Feature\WorkflowEmailNotificationTest::test_missing_email_keeps_in_app_notification_without_queueing_mail)
+After Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDown
+Test Passed (Tests\Feature\WorkflowEmailNotificationTest::test_missing_email_keeps_in_app_notification_without_queueing_mail)
+Test Finished (Tests\Feature\WorkflowEmailNotificationTest::test_missing_email_keeps_in_app_notification_without_queueing_mail)
+After Last Test Method Called (Tests\Feature\WorkflowEmailNotificationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\WorkflowEmailNotificationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\WorkflowEmailNotificationTest, 7 tests)
+Test Suite Finished (Feature, 123 tests)
+Test Suite Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 137 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 2)

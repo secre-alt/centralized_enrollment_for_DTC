@@ -1,0 +1,82 @@
+{
+  "status": "REVIEW REQUIRED - retained case identities; additional assertion differences need explanation",
+  "retained_cases": 991,
+  "before_assertions": 14421,
+  "current_assertions": 14475,
+  "added_sidebar_assertions": 24,
+  "assertion_changes": [
+    {
+      "class": "Tests.Feature.FormLabelAssociationTest",
+      "case": "test_admin_forms_and_hidden_dialogs_have_resolvable_labels",
+      "before": 766,
+      "after": 782,
+      "delta": 16
+    },
+    {
+      "class": "Tests.Feature.FormLabelAssociationTest",
+      "case": "test_registrar_forms_have_resolvable_labels",
+      "before": 350,
+      "after": 360,
+      "delta": 10
+    },
+    {
+      "class": "Tests.Feature.FormLabelAssociationTest",
+      "case": "test_student_enrollment_labels_cover_unlocked_and_locked_programs",
+      "before": 112,
+      "after": 116,
+      "delta": 4
+    },
+    {
+      "class": "Tests.Feature.SidebarNavigationTest",
+      "case": "test_sidebar_icon_structure_and_unread_counts with data set #0",
+      "before": 43,
+      "after": 49,
+      "delta": 6
+    },
+    {
+      "class": "Tests.Feature.SidebarNavigationTest",
+      "case": "test_sidebar_icon_structure_and_unread_counts with data set #1",
+      "before": 43,
+      "after": 49,
+      "delta": 6
+    },
+    {
+      "class": "Tests.Feature.SidebarNavigationTest",
+      "case": "test_sidebar_icon_structure_and_unread_counts with data set #2",
+      "before": 43,
+      "after": 49,
+      "delta": 6
+    },
+    {
+      "class": "Tests.Feature.SidebarNavigationTest",
+      "case": "test_sidebar_icon_structure_and_unread_counts with data set #3",
+      "before": 43,
+      "after": 49,
+      "delta": 6
+    }
+  ],
+  "additional_differences": [
+    {
+      "class": "Tests.Feature.FormLabelAssociationTest",
+      "case": "test_admin_forms_and_hidden_dialogs_have_resolvable_labels",
+      "before": 766,
+      "after": 782,
+      "delta": 16
+    },
+    {
+      "class": "Tests.Feature.FormLabelAssociationTest",
+      "case": "test_registrar_forms_have_resolvable_labels",
+      "before": 350,
+      "after": 360,
+      "delta": 10
+    },
+    {
+      "class": "Tests.Feature.FormLabelAssociationTest",
+      "case": "test_student_enrollment_labels_cover_unlocked_and_locked_programs",
+      "before": 112,
+      "after": 116,
+      "delta": 4
+    }
+  ],
+  "scope": "Browser gates are separately executed outside the default Unit/Feature suite. No case removed, skipped or replaced."
+}

@@ -37,6 +37,11 @@ class ResetPasswordController extends Controller
             'password_confirmation' => ['required'],
         ]);
 
+        $case = app(\App\Services\ApplicantActivationService::class)->caseForEmail($request->input('email'));
+        if ($case && ($case->application->user?->status !== 'active' || ! $case->application->user?->email_verified_at)) {
+            return back()->withErrors(['email' => 'Use the eligible applicant activation link to set your password.']);
+        }
+
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function ($user, $password) {

@@ -1,0 +1,15 @@
+{
+  "purpose": "Supplemental full raw axe exports at the two original scan widths; not a replacement for six-width geometry/screenshots.",
+  "source_sha256": {
+    "docs\\finalization\\evidence\\implementation-20261217\\broad-browser\\FinalizationBrowserTest.php": "bbf9129f5641d346fc227112b42e07dc16cdd9667c147206a071a7de26768397",
+    "docs\\finalization\\evidence\\tools\\browser-audit.cjs": "10498c0a92b885554e5b33c535795ece08defdf528ef2b96bd3ef57efbc8e5d4"
+  },
+  "prepared_sha256": {
+    "docs\\finalization\\evidence\\implementation-20261217\\raw-browser\\raw-axe.cjs": "1eac2f8faa0afd838ad8935a4afa78808a996bec1f633ac1d56e262287c90f5b",
+    "docs\\finalization\\evidence\\implementation-20261217\\raw-browser\\RawAccessibilityBrowserTest.php": "441c2477ed15d88e93299a811e750341010950ba0333c44e04c361461bc1f942"
+  },
+  "inverse_diff_restores_sources": true,
+  "preserved": "All original role/page inventory, browser operations, deadlines, guards and assertions; new export-count assertions only.",
+  "execution": "Not yet executed. Must wait for the current sequential database gate to finish.",
+  "final_metadata_correction": "Console case count derives from the two actual scan widths; original metadata and source proof remain in the earlier review."
+}

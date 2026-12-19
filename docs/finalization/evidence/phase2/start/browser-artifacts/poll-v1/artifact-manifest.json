@@ -1,0 +1,97 @@
+{
+  "date_utc": "2026-12-15T15:47:44.174843+00:00",
+  "source": "storage\\framework\\testing\\batch0-exam-poll-4ae586f8cb08",
+  "archive": "docs\\finalization\\evidence\\phase2\\start\\browser-artifacts\\poll-v1",
+  "files": [
+    {
+      "file": "browser-environment.json",
+      "bytes": 215,
+      "sha256": "0524940d79a149e8de74cabaeaf7c207300d75f87b71e7a9fac1d59577b6a519"
+    },
+    {
+      "file": "browser.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "registrar-axe-dark-320.png",
+      "bytes": 185709,
+      "sha256": "fee949c326a7e42cd3cf9072ff72a71ab03bb3cf536c8a9abc59bb75789f9ec1"
+    },
+    {
+      "file": "registrar-axe-dark-375.png",
+      "bytes": 182231,
+      "sha256": "6cc9599e71eaef3f4655619d14805794bebe9cc4d7aacf8819d4808d9fc58960"
+    },
+    {
+      "file": "registrar-axe-dark-430.png",
+      "bytes": 181959,
+      "sha256": "59982fc3e3ffc3631331efcd2de680cd689b82e1c499ab12dd7b9644d173f001"
+    },
+    {
+      "file": "registrar-axe-light-1366.png",
+      "bytes": 212557,
+      "sha256": "beb48bf5be11c01634c8761fea21a1a30dfeb986d36a1827fae1143baaa2d16d"
+    },
+    {
+      "file": "registrar-axe-light-1920.png",
+      "bytes": 218188,
+      "sha256": "d63fdf0ecff15026c4efa6cc6f11f8078cd3f59d3d4345aa9ac390599cbef90d"
+    },
+    {
+      "file": "registrar-axe-light-320.png",
+      "bytes": 183323,
+      "sha256": "778fb8814d8677c9b4e524f66b39e8c03f0c4629aeed3e5075fdbe91cf4faafd"
+    },
+    {
+      "file": "registrar-axe-light-375.png",
+      "bytes": 179774,
+      "sha256": "5b4c20a99f031422c8254283a373608c40cc52e6bbd6ab55b11b3a0dee2a7e8e"
+    },
+    {
+      "file": "registrar-axe-light-430.png",
+      "bytes": 179946,
+      "sha256": "f393977d4b177e185931e6df5daba24f0fd519c08c59a9fa5d19989c5436da80"
+    },
+    {
+      "file": "registrar-axe-light-768.png",
+      "bytes": 182717,
+      "sha256": "e9936fe0eb5e2714c9f620c3c7ae7970234d0cacf475e28f0e78d7db2e787a70"
+    },
+    {
+      "file": "viewport-results.json",
+      "bytes": 20864,
+      "sha256": "434b20d654ccff4394437e036b6560ecffb9956959990d7b897196d5721b3bb7"
+    },
+    {
+      "file": "examination-poll-probe.cjs",
+      "bytes": 30968,
+      "sha256": "639e7b6711e7e26802504367629f4769dafbaa6caa2c6eda35e339412159f377"
+    },
+    {
+      "file": "Batch0ExaminationPollProbeTest.php",
+      "bytes": 8904,
+      "sha256": "dd98c6257860b69fd9f116d79625f3c90a84cd17106708d8a0dff6cca362501a"
+    }
+  ],
+  "png_count": 9,
+  "viewport_results": 140,
+  "exported_axe_scans": 0,
+  "axe_rule_occurrences": {},
+  "copied_assertion_lines": {
+    "entrance-examination.cjs": {
+      "source_lines_retained": true,
+      "limit": "Source-line presence is not runtime branch coverage; focused transport mode omits the duplicate viewport loop."
+    },
+    "EntranceExaminationBrowserTest.php": {
+      "source_lines_retained": true,
+      "limit": "Source-line presence is not runtime branch coverage; focused transport mode omits the duplicate viewport loop."
+    }
+  },
+  "excluded": "Session files, credentials, uploads, and server request logs."
+}

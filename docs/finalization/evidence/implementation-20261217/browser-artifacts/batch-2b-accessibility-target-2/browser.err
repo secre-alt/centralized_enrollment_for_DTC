@@ -1,0 +1,5 @@
+AssertionError [ERR_ASSERTION]: Shared accessibility defects remain; see results.json and raw axe scans.
+
+6 !== 0
+
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\shared-accessibility.cjs:177:12

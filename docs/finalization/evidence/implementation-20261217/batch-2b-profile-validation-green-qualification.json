@@ -1,0 +1,28 @@
+{
+  "status": "PASS - actual rejected action and scoped error-state accessibility",
+  "states": 72,
+  "php_tests": 1,
+  "php_assertions": 12,
+  "native_elapsed": "02:56.760",
+  "native_peak_mib": 56,
+  "actual_password_hashes_unchanged": true,
+  "no_payments_created": true,
+  "raw_scoped_axe_violations": 0,
+  "error_contrast": {
+    "light": {
+      "scans": 36,
+      "minimum": 5.91,
+      "maximum": 5.91
+    },
+    "dark": {
+      "scans": 36,
+      "minimum": 10.08,
+      "maximum": 10.08
+    }
+  },
+  "source_unchanged": true,
+  "limits": [
+    "Six rejected actions, not successful password changes or manual assistive-technology acceptance.",
+    "Raw axe scope is the password form and error alert; final shared and broad gates remain separate."
+  ]
+}

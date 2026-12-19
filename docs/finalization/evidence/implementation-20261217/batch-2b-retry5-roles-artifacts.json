@@ -1,0 +1,325 @@
+{
+  "run": "batch-2b-retry5-roles",
+  "kind": "roles",
+  "checks": 60,
+  "files": [
+    {
+      "file": "admin-_admin_dashboard-dark-390.png",
+      "bytes": 77794,
+      "sha256": "173454ff65255caf95234d721f919cfe2278a1fa3bcb457ea6f83498c6a857ed"
+    },
+    {
+      "file": "admin-_admin_dashboard-light-1366.png",
+      "bytes": 115392,
+      "sha256": "18f2ae699af34e134214e19ba85fa396bc1984b07dc2aaee757671ab304572f2"
+    },
+    {
+      "file": "admin-_admin_programs-dark-390.png",
+      "bytes": 31480,
+      "sha256": "1f7e011293d810e15f8d4c3818411f2e7dc014d0859264027a312894b6f4e67b"
+    },
+    {
+      "file": "admin-_admin_programs-light-1366.png",
+      "bytes": 74139,
+      "sha256": "cbb34c635c0703e09548e4a79b927a345821320fc43e1be0e7165d942b8b70d3"
+    },
+    {
+      "file": "admin-_admin_settings-dark-390.png",
+      "bytes": 121972,
+      "sha256": "4e61a32686a82a5776e803f6cea8c1a47e682297dfb245e9189820341a9689fe"
+    },
+    {
+      "file": "admin-_admin_settings-light-1366.png",
+      "bytes": 152164,
+      "sha256": "ac3c838117d5a1a021b297db2fd4be5dffa12cbda721cc2001101d66007ef2f1"
+    },
+    {
+      "file": "admin-_admin_users-dark-390.png",
+      "bytes": 76402,
+      "sha256": "a2ed21d21926132740a746fba62a28b87bc77828d9e640d76b9032fafe5a0db2"
+    },
+    {
+      "file": "admin-_admin_users-light-1366.png",
+      "bytes": 109229,
+      "sha256": "6ce2b37ab342e8e2e0b79865f04e7cca5cf423000ed2786d41a74bcf023adbc6"
+    },
+    {
+      "file": "admin-_help-dark-390.png",
+      "bytes": 49701,
+      "sha256": "13fb35754588103ba3f4d1a3f1b42b5a76b642306159d46543476c4003e51753"
+    },
+    {
+      "file": "admin-_help-light-1366.png",
+      "bytes": 90076,
+      "sha256": "a40b4e25b370fb53bede3c9af0cdff303f2bab515eeea50d1561d5a6f11e134f"
+    },
+    {
+      "file": "alumni-_portal_dashboard-dark-390.png",
+      "bytes": 46705,
+      "sha256": "23bb2ad0585702242aefdd585f3919a17da30453074b6ebb591c194f9194fb25"
+    },
+    {
+      "file": "alumni-_portal_dashboard-light-1366.png",
+      "bytes": 70611,
+      "sha256": "61ab78251b1eab479c94af9b7f0e874713dd12e014de73ab3091b6780c2db086"
+    },
+    {
+      "file": "alumni-_portal_documents-dark-390.png",
+      "bytes": 30630,
+      "sha256": "c4bf63f07c98397d88d49fe32b632ea8d63e408f39d55473d8787d94c09ed5a3"
+    },
+    {
+      "file": "alumni-_portal_documents-light-1366.png",
+      "bytes": 56974,
+      "sha256": "a4c6f73f8e42e083ada354a62e75d7719b323105810f3acc9fa68a03fed784fd"
+    },
+    {
+      "file": "alumni-_portal_documents_create-dark-390.png",
+      "bytes": 44709,
+      "sha256": "f23f726adbdf269e7eb9a6d2d653cf3d4bdb039becaf11d88bb30f3117cbb3ce"
+    },
+    {
+      "file": "alumni-_portal_documents_create-light-1366.png",
+      "bytes": 117502,
+      "sha256": "21add2960a7f05f0f8357363096408632f81412ccafb222e1797f850e0ab8300"
+    },
+    {
+      "file": "alumni-_portal_profile-dark-390.png",
+      "bytes": 62159,
+      "sha256": "d9b4a92f146b10d75af764d8c3d5ebd699b831d1cb4b789b1e80ee7d94738d47"
+    },
+    {
+      "file": "alumni-_portal_profile-light-1366.png",
+      "bytes": 84389,
+      "sha256": "7940666e6a0efd15b718f1041554633467def4beb0f480ac96ab854da064a339"
+    },
+    {
+      "file": "alumni-_portal_transactions-dark-390.png",
+      "bytes": 35423,
+      "sha256": "2830410e5febf6b391758f10c9f09df1474839ceb5da4357a09db630a572d90d"
+    },
+    {
+      "file": "alumni-_portal_transactions-light-1366.png",
+      "bytes": 59948,
+      "sha256": "d50342d96923ce94960e76bafca9b054ea5b4bbea87d2401a2c620d433c8a4a6"
+    },
+    {
+      "file": "browser.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "bytes": 49,
+      "sha256": "ba3ce5f85f596d0cdda3b7cb1cdbe30570919d309d74c1d0231ffb5cbd0d57aa"
+    },
+    {
+      "file": "cashier-_cashier_dashboard-dark-390.png",
+      "bytes": 56085,
+      "sha256": "efac0af77ca0fd637bf82bb6e2d1533499c9320a972eb69638f88825b8ac8e06"
+    },
+    {
+      "file": "cashier-_cashier_dashboard-light-1366.png",
+      "bytes": 86692,
+      "sha256": "dbc18f910ac6cbc1f1fa5bd56624b10c7da3eca35d705bc59eef12c4869cc30c"
+    },
+    {
+      "file": "cashier-_cashier_document-payments-dark-390.png",
+      "bytes": 31777,
+      "sha256": "87a0d07701f10cd684fb9e21fb0cc962db18ed6db7f85a0c5a0d1b9eb4c00ed6"
+    },
+    {
+      "file": "cashier-_cashier_document-payments-light-1366.png",
+      "bytes": 59968,
+      "sha256": "3f58c61641beedbc17bd43f0ed20d3fd1ec5f69b2026d0a6ffeb7adec0113847"
+    },
+    {
+      "file": "cashier-_cashier_payments-dark-390.png",
+      "bytes": 31916,
+      "sha256": "344a0e0ae0dd9420ff259491aae1d6b9db33d64785e44e54807ded3e70d72381"
+    },
+    {
+      "file": "cashier-_cashier_payments-light-1366.png",
+      "bytes": 61650,
+      "sha256": "67ed9f757c48180b0a3fb60e31927b4f3b479326685275fb755e35c7e3c499d2"
+    },
+    {
+      "file": "cashier-_help-dark-390.png",
+      "bytes": 38511,
+      "sha256": "d642b3636b46e7893d578e71ee15e36e3daaee76c0e1b66b68b42703e3eb083a"
+    },
+    {
+      "file": "cashier-_help-light-1366.png",
+      "bytes": 69047,
+      "sha256": "9d3a6c1248fd13c7844db1dfb5dd77839ec9e57270b52c46a8d5d14f9034412b"
+    },
+    {
+      "file": "cashier-_reports_payments-dark-390.png",
+      "bytes": 57342,
+      "sha256": "817a2a9c201f52b55476c7dd32417e2b8aba81a72cbc514d8ea0b676ec50f852"
+    },
+    {
+      "file": "cashier-_reports_payments-light-1366.png",
+      "bytes": 86882,
+      "sha256": "dfbdbac1570afd6f558f2e51541459dc343247daa783c7cd4aaa7cce8aa2d483"
+    },
+    {
+      "file": "new_applicant-_help-dark-390.png",
+      "bytes": 45389,
+      "sha256": "1d777bb18e439c3f4b8e69e5cec9895f9127161ad02c92fe306778898ae41a37"
+    },
+    {
+      "file": "new_applicant-_help-light-1366.png",
+      "bytes": 72902,
+      "sha256": "717c5c1c0267c1d4382e5313c22c8ba8d25bf9f37b5b5160aa9f4c2c6d31b1f5"
+    },
+    {
+      "file": "new_applicant-_portal_application-dark-390.png",
+      "bytes": 108989,
+      "sha256": "3387c202a95e71174755771c3bfb9bb182e94e4fdd357f1120ccbbbe52b23118"
+    },
+    {
+      "file": "new_applicant-_portal_application-light-1366.png",
+      "bytes": 129749,
+      "sha256": "fbb89d6dafca6b735f58b0d6ec388353b15d3d7b786545f4006d7bb994b81faf"
+    },
+    {
+      "file": "new_applicant-_portal_dashboard-dark-390.png",
+      "bytes": 76047,
+      "sha256": "67ccc9dd7fafe81d1c78d048eaaa5bebc0ee4943e835389dd2649a236b6641dc"
+    },
+    {
+      "file": "new_applicant-_portal_dashboard-light-1366.png",
+      "bytes": 97852,
+      "sha256": "e585c3f3a5d0ae98e5cc316054ab4fbe5a93783c619d7107b79b97a1a865c15f"
+    },
+    {
+      "file": "new_applicant-_portal_enrollment_create-dark-390.png",
+      "bytes": 74511,
+      "sha256": "1ac371d113651b6b40188b8370d8f5815d4609e8150badd3d5b5075a7280bc49"
+    },
+    {
+      "file": "new_applicant-_portal_enrollment_create-light-1366.png",
+      "bytes": 96442,
+      "sha256": "7262af5d780ae1276dc868a1bc61cafac784456483463ba5cdf4c9b6ea118de7"
+    },
+    {
+      "file": "new_applicant-_portal_profile-dark-390.png",
+      "bytes": 63604,
+      "sha256": "2dbf978c6cb1079080abb29584b4e0afe3c5baf88f097de73fb2baa0d43300fc"
+    },
+    {
+      "file": "new_applicant-_portal_profile-light-1366.png",
+      "bytes": 87591,
+      "sha256": "1b40d045e92a58b5a0bd2224ede8c9b55cbbb9467a7c14fb83b1b31b55ac6cbf"
+    },
+    {
+      "file": "registrar-_help-dark-390.png",
+      "bytes": 42382,
+      "sha256": "99f345aef65ca7ba1fe9566597d3dd4e0fd73437b97ecc049f133b0e33f1ce96"
+    },
+    {
+      "file": "registrar-_help-light-1366.png",
+      "bytes": 77096,
+      "sha256": "ae11fa63d0d49a33702d3f79e97f3b32a60ffe6dacc1513907bbb63fbad37879"
+    },
+    {
+      "file": "registrar-_registrar_appointments_slots-dark-390.png",
+      "bytes": 42798,
+      "sha256": "3de240ab5ad0dcaa41c7c04a9d150061376a3935d49775ff4edb8166c8d255ac"
+    },
+    {
+      "file": "registrar-_registrar_appointments_slots-light-1366.png",
+      "bytes": 81849,
+      "sha256": "5f96f47c168cc08bfd7897cfbae45b60b0180f6a3a406ed147360aa1c4e815bf"
+    },
+    {
+      "file": "registrar-_registrar_dashboard-dark-390.png",
+      "bytes": 67650,
+      "sha256": "ccb8ec059c56b4b59508eefa7949a410348533dc0905de5dcf3c3c3bbbdb4f72"
+    },
+    {
+      "file": "registrar-_registrar_dashboard-light-1366.png",
+      "bytes": 104389,
+      "sha256": "a5131c7c3488733446d7a877c806e8b3ff7f08a28189feb538e7d59ce9c16bbe"
+    },
+    {
+      "file": "registrar-_registrar_documents-dark-390.png",
+      "bytes": 25253,
+      "sha256": "dac0561ff19824b1208106c5d4b4f42deaa8e8b96aeacc512d1dfad28a3b236e"
+    },
+    {
+      "file": "registrar-_registrar_documents-light-1366.png",
+      "bytes": 63008,
+      "sha256": "71da200703b25b40950f8b82574fe28632de41a173a441b2475f3dcd996997a0"
+    },
+    {
+      "file": "registrar-_registrar_enrollments-dark-390.png",
+      "bytes": 26387,
+      "sha256": "33abafd6b131fedff11513d73a769181c0e38f72ff8ba57e6ebd68d3a9e108c5"
+    },
+    {
+      "file": "registrar-_registrar_enrollments-light-1366.png",
+      "bytes": 60957,
+      "sha256": "d4b5adc2a1d6ea421972125dccf4ce6f94094f79259e07bbc11dfba4b5b2cf77"
+    },
+    {
+      "file": "role-pages-results.json",
+      "bytes": 57436,
+      "sha256": "7b91dff667f52dce8dae35164746d1029b7affd3908f7f071eb94d67caa9a062"
+    },
+    {
+      "file": "student-_portal_dashboard-dark-390.png",
+      "bytes": 105522,
+      "sha256": "1bb56c4b95e9440a973d553769d537d27afd4df25c7de0dc7f6d8bc1274867f1"
+    },
+    {
+      "file": "student-_portal_dashboard-light-1366.png",
+      "bytes": 122299,
+      "sha256": "9f3241a890e65299960f09aace5668cad0a05f8e51efd60f66b0bb815982d66c"
+    },
+    {
+      "file": "student-_portal_documents-dark-390.png",
+      "bytes": 30787,
+      "sha256": "16eb5821dc004bb8d14f15689c35ad8c85c894bf18b6ba8e87d96625f152035e"
+    },
+    {
+      "file": "student-_portal_documents-light-1366.png",
+      "bytes": 60724,
+      "sha256": "a95ee1b4d11acfa608a15fc7d7a98dfc4bd9ff45fde7b0fe4f2bd3c542379117"
+    },
+    {
+      "file": "student-_portal_enrollment-dark-390.png",
+      "bytes": 38895,
+      "sha256": "05b7911d13fd6643abcb6436707f03ad3698e074c4b85da312841ed357abbc2e"
+    },
+    {
+      "file": "student-_portal_enrollment-light-1366.png",
+      "bytes": 69982,
+      "sha256": "ce5004cb8fef5787a0a32dbf68be2bed173d32e9c97ee5b52372a52e5b923387"
+    },
+    {
+      "file": "student-_portal_profile-dark-390.png",
+      "bytes": 63393,
+      "sha256": "79ae5c4da30ca5817c78db44fe6e306b2ec54081f5de7c289b9315d22ff40df4"
+    },
+    {
+      "file": "student-_portal_profile-light-1366.png",
+      "bytes": 83631,
+      "sha256": "5805da3c67cef3a1c6b30c1d5a7a973b1506291b10d2347a2c3d69695fd14e67"
+    },
+    {
+      "file": "student-_portal_transactions-dark-390.png",
+      "bytes": 35352,
+      "sha256": "10e9ed9911e988b3dae1ada70a8054bb8df25cd0c82ac9308542766412d1b700"
+    },
+    {
+      "file": "student-_portal_transactions-light-1366.png",
+      "bytes": 63794,
+      "sha256": "b206e9f5b360fb1cacec98d4c44f53eb718a6fc1c685317ac9f55395d21d32a6"
+    }
+  ],
+  "coverage": "Six roles, five pages each, light 1366px/dark 390px; guest CSRF and three portal/staff denials. Not all routes or all widths.",
+  "privacy": "HTTP server logs, sessions, uploads and environment variables excluded. Examination trace sources redact access tokens and omit query strings.",
+  "limits": "Synthetic local HTTP/Edge evidence, not staging, whole-site accessibility, cross-engine or institutional acceptance."
+}

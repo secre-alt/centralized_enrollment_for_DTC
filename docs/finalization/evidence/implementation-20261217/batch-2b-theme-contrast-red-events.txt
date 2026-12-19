@@ -1,0 +1,36 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Browser\ThemeContrastBrowserTest::journeys for test method Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys)
+Data Provider Method Finished for Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys:
+- Tests\Browser\ThemeContrastBrowserTest::journeys
+Test Suite Loaded (1 test)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Browser\ThemeContrastBrowserTest, 1 test)
+Test Suite Started (Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys, 1 test)
+Test Preparation Started (Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Before Test Method Called (Tests\Browser\ThemeContrastBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\ThemeContrastBrowserTest::setUp
+Test Prepared (Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Failed (Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+AssertionError [ERR_ASSERTION]: reduce real-toggle 0: unreadable theme-transition frame
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\theme-contrast.cjs:55:20
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs/finalization/evidence/browser-isolated-9bc2aaf3baf1
+Failed asserting that 1 is identical to 0.
+After Test Method Called (Tests\Browser\ThemeContrastBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\ThemeContrastBrowserTest::tearDown
+Test Finished (Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Suite Finished (Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys, 1 test)
+After Last Test Method Called (Tests\Browser\ThemeContrastBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\ThemeContrastBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\ThemeContrastBrowserTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 1)

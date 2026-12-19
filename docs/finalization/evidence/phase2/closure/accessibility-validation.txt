@@ -1,0 +1,12 @@
+{
+  "scans": 12,
+  "violated_rules": [
+    "aria-required-children",
+    "color-contrast",
+    "listitem",
+    "label-content-name-mismatch"
+  ],
+  "incomplete_rules": [
+    "color-contrast"
+  ]
+}

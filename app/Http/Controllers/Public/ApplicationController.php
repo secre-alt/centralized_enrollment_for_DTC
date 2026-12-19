@@ -690,6 +690,8 @@ class ApplicationController extends Controller
                     'status' => 'submitted',
                 ]);
 
+                app(\App\Services\AdmissionConfirmationService::class)->snapshot($application);
+
                 /*
                  * Store only documents that:
                  *
@@ -783,6 +785,8 @@ class ApplicationController extends Controller
                 ->with('application_just_submitted', true)
                 ->with('success', 'Application submitted.');
 
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            return back()->withInput()->withErrors($exception->errors());
         } catch (\Throwable $exception) {
             /*
              * If database/storage processing fails, return the applicant
@@ -1014,19 +1018,54 @@ class ApplicationController extends Controller
         return $this->showApplicationStatus($application);
     }
 
-    private function showApplicationStatus(Application $application, bool $canCorrectEmail = false)
+    private function showApplicationStatus(Application $application, bool $emailAuthorized = false)
     {
-        $application->loadMissing(['program', 'documents', 'user.studentProfile', 'user.enrollments.payment']);
+        $application->loadMissing(['program', 'documents', 'user.studentProfile', 'user.enrollments.payment', 'admissionCase']);
         $enrollment = $application->getEnrollmentForProgress();
-        $canCorrectEmail = $canCorrectEmail && $application->status === 'revision_required' && $application->user_id === null;
+        $hasExamSession = app(\App\Services\ApplicantExaminationAccessService::class)->matches(request(), $application->id);
+        $canViewExamDetails = $emailAuthorized || $hasExamSession;
+        $examTracking = $application->admissionCase?->tracking();
+        $examBooking = $canViewExamDetails ? ($examTracking['booking'] ?? null) : null;
+        $progressTimeline = $application->getProgressTimeline($enrollment);
+        if ($examTracking && $examTracking['result'] && ! $canViewExamDetails
+            && ! in_array($application->admissionCase->qualification, ['revoked', 'reconciliation_required'], true)
+            && ! in_array($application->status, ['revision_required', 'rejected', 'cancelled'], true)) {
+            $examTracking['label'] = 'Examination result available';
+            $examTracking['status'] = 'info';
+            $examTracking['message'] = 'Open your private examination access to view your released result and next steps.';
+            foreach ($progressTimeline as &$step) {
+                if (in_array($step['key'], ['result', 'activation', 'enrollment'], true)) {
+                    $step['status'] = $step['key'] === 'result' ? 'current' : 'pending';
+                    $step['timestamp'] = null;
+                    $step['description'] = 'Open your private examination access for your result and next steps.';
+                }
+            }
+            unset($step);
+        }
+        $canRequestExamAccess = false;
+        if ($application->admissionCase) {
+            try {
+                app(\App\Services\AdmissionEligibilityService::class)->assertCaseOperation($application->admissionCase, 'book');
+                $canRequestExamAccess = true;
+            } catch (\Illuminate\Validation\ValidationException $exception) {
+                // The public recovery response remains generic; unavailable cases get no new intent.
+            }
+        }
+        $canCorrectEmail = $emailAuthorized && $application->status === 'revision_required' && $application->user_id === null;
 
         return response()->view('public.application.status', [
             'application' => $application,
+            'examBooking' => $examBooking,
+            'examTracking' => $examTracking,
+            'hasExamSession' => $hasExamSession,
+            'canViewExamDetails' => $canViewExamDetails,
+            'canRequestExamAccess' => $canRequestExamAccess,
             'enrollment' => $enrollment,
-            'progressTimeline' => $application->getProgressTimeline($enrollment),
+            'progressTimeline' => $progressTimeline,
             'nextStep' => $application->status === 'revision_required' && ! $canCorrectEmail
                 ? 'Review the Registrar remarks and contact the Registrar about the requested correction. Email corrections are available through the current link in your notification email.'
-                : $application->getStatusNextStep($enrollment),
+                : ($examTracking && (! $canViewExamDetails || ! ($application->user?->status === 'active' && $application->user?->email_verified_at))
+                    ? $examTracking['message'] : $application->getStatusNextStep($enrollment)),
             'canCorrectEmail' => $canCorrectEmail,
             'emailCorrectionUrl' => $canCorrectEmail
                 ? URL::temporarySignedRoute('public.application.status.email-correction', now()->addDays(7), [

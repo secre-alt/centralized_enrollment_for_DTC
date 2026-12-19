@@ -1,0 +1,12 @@
+{
+    "last_error": {
+        "type": 1,
+        "message": "Allowed memory size of 536870912 bytes exhausted (tried to allocate 2097152 bytes)",
+        "file": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\vendor\\dompdf\\dompdf\\src\\Css\\Style.php",
+        "line": 1856
+    },
+    "peak_allocated_bytes": 538968064,
+    "memory_limit": "512M",
+    "max_execution_time": "0",
+    "scope": "Early shutdown diagnostic for isolated synthetic PDF characterization only."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS - local SEC-06 regression; production approval withheld",
+  "full": "992 tests / 14492 assertions, native 52:05.843, 166 MiB, max monitoring gap 30.416 s",
+  "target": "28 tests / 414 assertions",
+  "javascript": "112 passed",
+  "build": "64 modules; initial restricted sandbox attempt failed and is retained",
+  "browser": "Cashier 12 states; role 60 checks; examination 140 checks; public feedback 60 states; modal 64 fixture states",
+  "limits": [
+    "No staging or production validation",
+    "Manual assistive-technology and whole-site accessibility acceptance remain open",
+    "Other Batch 3 security findings remain open"
+  ],
+  "case_inventory": "batch-3-sec06-case-inventory.json"
+}

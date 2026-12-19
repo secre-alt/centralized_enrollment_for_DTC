@@ -1,0 +1,54 @@
+﻿{
+    "utc":  "2026-12-18T04:57:10.6973050Z",
+    "records":  [
+                    {
+                        "name":  "mysqld.exe",
+                        "pid":  18048,
+                        "parent_pid":  9188,
+                        "created":  "2026-12-17T10:15:10.2535180Z",
+                        "task_script_path":  false,
+                        "headless":  false,
+                        "parent_task_script_path":  false,
+                        "known_current_gate_or_mysql":  true,
+                        "kernel_seconds":  4172.375,
+                        "user_seconds":  5817.781
+                    },
+                    {
+                        "name":  "python.exe",
+                        "pid":  15992,
+                        "parent_pid":  10260,
+                        "created":  "2026-12-18T04:21:33.9026280Z",
+                        "task_script_path":  true,
+                        "headless":  false,
+                        "parent_task_script_path":  false,
+                        "known_current_gate_or_mysql":  false,
+                        "kernel_seconds":  0.594,
+                        "user_seconds":  0.453
+                    },
+                    {
+                        "name":  "php.exe",
+                        "pid":  28272,
+                        "parent_pid":  15992,
+                        "created":  "2026-12-18T04:21:34.3290670Z",
+                        "task_script_path":  false,
+                        "headless":  false,
+                        "parent_task_script_path":  true,
+                        "known_current_gate_or_mysql":  true,
+                        "kernel_seconds":  54.047,
+                        "user_seconds":  143.641
+                    },
+                    {
+                        "name":  "python.exe",
+                        "pid":  32860,
+                        "parent_pid":  17828,
+                        "created":  "2026-12-18T04:22:10.1629460Z",
+                        "task_script_path":  true,
+                        "headless":  false,
+                        "parent_task_script_path":  false,
+                        "known_current_gate_or_mysql":  false,
+                        "kernel_seconds":  0.219,
+                        "user_seconds":  0.391
+                    }
+                ],
+    "limit":  "Read-only, includes relative task script paths and additional browser process names missing from the first query. No command lines or user URLs recorded; no process stopped."
+}

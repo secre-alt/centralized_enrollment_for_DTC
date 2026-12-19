@@ -102,6 +102,26 @@ if (app()->environment('ui-testing')) {
     Route::post('/portal-activation', [PortalActivationController::class, 'store'])->middleware('throttle:10,1')->name('portal.activation.store');
 
     // ── PUBLIC APPLICATION / PRE-ENROLLMENT ─────────────────────────────────────
+    Route::prefix('apply/examination')->name('public.examination.')
+        ->middleware([\App\Http\Middleware\PrivateAdmissionResponse::class, 'throttle:20,1'])->group(function () {
+            Route::get('/access/{token}', [\App\Http\Controllers\Public\EntranceExaminationController::class, 'access'])->where('token', '[a-f0-9]{64}')->name('access');
+            Route::post('/access', [\App\Http\Controllers\Public\EntranceExaminationController::class, 'exchange'])->name('exchange');
+            Route::post('/request-access', [\App\Http\Controllers\Public\EntranceExaminationController::class, 'requestAccess'])->middleware('throttle:5,1')->name('request');
+            Route::middleware(\App\Http\Middleware\ApplicantExaminationAccess::class)->group(function () {
+                Route::get('/', [\App\Http\Controllers\Public\EntranceExaminationController::class, 'index'])->name('index');
+                Route::post('/bookings', [\App\Http\Controllers\Public\EntranceExaminationController::class, 'book'])->name('book');
+            });
+        });
+    Route::prefix('staff/entrance-examinations')->name('staff.examinations.')
+        ->middleware(['auth', 'role:admin|registrar', \App\Http\Middleware\PrivateAdmissionResponse::class])->group(function () {
+            Route::get('/', [\App\Http\Controllers\Staff\EntranceExaminationController::class, 'index'])->name('index');
+            Route::post('/deliveries/{delivery}/retry', [\App\Http\Controllers\Staff\EntranceExaminationController::class, 'retryDelivery'])->whereNumber('delivery')->name('deliveries.retry');
+            Route::post('/applications/{application}/confirm', [\App\Http\Controllers\Staff\EntranceExaminationController::class, 'confirm'])->name('confirm');
+            Route::post('/sessions', [\App\Http\Controllers\Staff\EntranceExaminationController::class, 'createSession'])->name('sessions.store');
+            Route::post('/bookings/{booking}/{action}', [\App\Http\Controllers\Staff\EntranceExaminationController::class, 'booking'])->where('action', 'confirm|check_in|complete')->name('booking');
+            Route::post('/results/{attempt}/{action}', [\App\Http\Controllers\Staff\EntranceExaminationController::class, 'result'])->where('action', 'record|verify|release|revoke')->name('result');
+        });
+
     Route::prefix('apply')->name('public.application.')->group(function () {
         Route::get('/', [ApplicationController::class, 'create'])->name('create');
         Route::get('/locations/regions', [\App\Http\Controllers\Public\ApplicationLocationController::class, 'regions'])->name('locations.regions');
@@ -111,12 +131,12 @@ if (app()->environment('ui-testing')) {
         Route::post('/', [ApplicationController::class, 'store'])->middleware('throttle:application-submission')->name('store');
         Route::get('/success', [ApplicationController::class, 'success'])->name('success');
         Route::post('/cancel', [\App\Http\Controllers\Public\ApplicationCancellationController::class, 'request'])->middleware('throttle:5,1')->name('cancel');
-        Route::get('/status', [ApplicationController::class, 'statusForm'])->name('status.form');
-        Route::get('/status/{application}/email-link', [ApplicationController::class, 'statusFromEmail'])->middleware(['signed', 'throttle:20,1'])->name('status.email');
+        Route::get('/status', [ApplicationController::class, 'statusForm'])->middleware(\App\Http\Middleware\PrivateAdmissionResponse::class)->name('status.form');
+        Route::get('/status/{application}/email-link', [ApplicationController::class, 'statusFromEmail'])->middleware([\App\Http\Middleware\PrivateAdmissionResponse::class, 'signed', 'throttle:20,1'])->name('status.email');
         Route::post('/status/{application}/email-correction', [ApplicationController::class, 'requestEmailCorrection'])->middleware(['signed', 'throttle:5,1'])->name('status.email-correction');
         Route::get('/status/email-change/{emailChange}/{token}', [ApplicationController::class, 'confirmEmailCorrection'])->middleware('throttle:20,1')->name('status.email-change.confirm');
         Route::post('/status/email-change/{emailChange}/{token}', [ApplicationController::class, 'completeEmailCorrection'])->middleware('throttle:5,1')->name('status.email-change.complete');
-        Route::post('/status', [ApplicationController::class, 'status'])->middleware('throttle:application-status-lookup')->name('status');
+        Route::post('/status', [ApplicationController::class, 'status'])->middleware([\App\Http\Middleware\PrivateAdmissionResponse::class, 'throttle:application-status-lookup'])->name('status');
     });
     
     // ── NOTIFICATIONS & SEARCH (all roles) ───────────────────────────────────────
@@ -169,6 +189,7 @@ if (app()->environment('ui-testing')) {
     Route::delete('/settings/favicon',   [SettingsController::class, 'removeFavicon'])->name('settings.favicon.remove');
     Route::get('/settings/academic',     [SettingsController::class, 'academic'])->name('settings.academic');
     Route::put('/settings/academic',     [SettingsController::class, 'updateAcademic'])->name('settings.academic.update');
+    Route::put('/settings/examination', [SettingsController::class, 'updateExamination'])->name('settings.examination.update');
     Route::get('/settings/payment',      [SettingsController::class, 'payment'])->name('settings.payment');
     Route::put('/settings/payment',      [SettingsController::class, 'updatePayment'])->name('settings.payment.update');
     Route::post('/settings/payment/qr',  [SettingsController::class, 'uploadQr'])->name('settings.payment.qr');

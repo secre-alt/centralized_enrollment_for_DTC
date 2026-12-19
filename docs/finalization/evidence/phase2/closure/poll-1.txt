@@ -1,0 +1,32 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 03:36.007, Memory: 56.00 MB
+
+There was 1 failure:
+
+1) Tests\Browser\ClosureBrowserTest::test_public_booking_staff_approval_and_responsive_shells
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\probe.cjs:105:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/exam-closure-dde5ed983485
+Failed asserting that 1 is identical to 0.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\ClosureBrowserTest.php:123
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 7[0m[37;41m, Failures: 1[0m[37;41m.[0m

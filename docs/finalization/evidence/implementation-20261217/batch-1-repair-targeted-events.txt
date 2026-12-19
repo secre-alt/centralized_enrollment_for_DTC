@@ -1,0 +1,140 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Unit\NameNormalizerTest::nameExamples for test method Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names)
+Data Provider Method Finished for Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names:
+- Tests\Unit\NameNormalizerTest::nameExamples
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Data Provider Method Called (Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates for test method Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates)
+Data Provider Method Finished for Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates:
+- Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates
+Test Suite Loaded (979 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (9 tests)
+Test Runner Execution Started (9 tests)
+Test Suite Started (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 9 tests)
+Test Suite Started (Unit, 2 tests)
+Test Suite Started (Tests\Unit\ConcurrencyTraceTest, 2 tests)
+Test Preparation Started (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Prepared (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Passed (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Finished (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Preparation Started (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Prepared (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Passed (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Finished (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Suite Finished (Tests\Unit\ConcurrencyTraceTest, 2 tests)
+Test Suite Finished (Unit, 2 tests)
+Test Suite Started (Feature, 7 tests)
+Test Suite Started (Tests\Feature\AdmissionSettingsTest, 3 tests)
+Test Preparation Started (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+Before Test Method Called (Tests\Feature\AdmissionSettingsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::setUp
+Test Prepared (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+After Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDown
+Test Passed (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+Test Finished (Tests\Feature\AdmissionSettingsTest::test_admin_can_save_policy_disable_intake_and_preserve_existing_case)
+Test Preparation Started (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+Before Test Method Called (Tests\Feature\AdmissionSettingsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::setUp
+Test Prepared (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+After Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDown
+Test Passed (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+Test Finished (Tests\Feature\AdmissionSettingsTest::test_settings_reject_unauthorized_incomplete_and_stale_policy_updates)
+Test Preparation Started (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+Before Test Method Called (Tests\Feature\AdmissionSettingsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::setUp
+Test Prepared (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+After Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDown
+Test Passed (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+Test Finished (Tests\Feature\AdmissionSettingsTest::test_intake_cannot_be_enabled_with_uncovered_public_programs)
+After Last Test Method Called (Tests\Feature\AdmissionSettingsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AdmissionSettingsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AdmissionSettingsTest, 3 tests)
+Test Suite Started (Tests\Feature\EnrollmentReplacementConcurrencyTest, 1 test)
+Test Preparation Started (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+Before Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+After Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+Test Finished (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+After Last Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentReplacementConcurrencyTest, 1 test)
+Test Suite Started (Tests\Feature\EnrollmentTransitionConcurrencyTest, 3 tests)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+After Last Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest, 3 tests)
+Test Suite Finished (Feature, 7 tests)
+Test Suite Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 9 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

@@ -1,0 +1,56 @@
+criterion,level,status,evidence_or_next_step
+1.1.1,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+1.2.1,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.2.2,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.2.3,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.2.4,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.2.5,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.3.1,A,Failed requirement,A11Y-03/A11Y-04: authenticated sidebar required-child/list semantics and compact action names fail in observed states.
+1.3.2,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.3.3,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.3.4,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.3.5,AA,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+1.4.1,A,Failed requirement,A11Y-08: Admin Programs inline Timetables link has no non-color distinction and only 1.58:1 contrast with surrounding text.
+1.4.2,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.4.3,AA,Failed requirement,A11Y-01/A11Y-05: error text 4.41:1 and authenticated muted text as low as 2.56:1 in observed states.
+1.4.4,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.4.5,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.4.10,AA,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+1.4.11,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.4.12,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+1.4.13,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.1.1,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.1.2,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.1.4,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.2.1,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.2.2,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.3.1,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.4.1,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.4.2,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.4.3,A,Partial verification,A11Y-09: mobile sign-in focus returns to body in eight width/theme cases; dialog Tab containment passes twelve. Full-process WCAG focus-order review remains incomplete.
+2.4.4,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.4.5,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.4.6,AA,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.4.7,AA,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.4.11,AA,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+2.5.1,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.5.2,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.5.3,A,Failed requirement,A11Y-06: account-menu aria-label excludes visible user/name-role label at desktop width; decorative-avatar warning is a separate review candidate.
+2.5.4,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.5.7,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+2.5.8,AA,Failed requirement,A11Y-07: shared profile password visibility controls measure 16x16px with insufficient neighboring-target spacing; avatar obstruction warnings require separate review.
+3.1.1,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+3.1.2,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.2.1,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.2.2,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.2.3,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.2.4,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.2.6,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.3.1,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+3.3.2,A,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.
+3.3.3,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.3.4,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.3.7,A,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+3.3.8,AA,Not tested,"Requires criterion-specific review across complete processes, assistive technology and deployed browsers."
+4.1.2,A,Failed requirement,A11Y-03/A11Y-04: authenticated sidebar required-child/list semantics and compact action names fail in observed states.
+4.1.3,AA,Partial verification,Automated axe/geometry or initial keyboard traversal only; see browser evidence. No whole-criterion pass.

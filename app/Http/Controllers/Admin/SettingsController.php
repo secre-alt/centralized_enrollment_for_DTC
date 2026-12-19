@@ -140,9 +140,17 @@ class SettingsController extends Controller
         return view('admin.settings.academic', [
             'settings'      => $this->settings(),
             'activeTab'     => 'academic',
+            'examSettings' => app(\App\Services\AdmissionSettings::class)->current(),
+            'examPrograms' => \App\Models\Program::orderBy('name')->get(),
             'programsCount' => \App\Models\Program::count(),
             'subjectsCount' => \App\Models\CourseSubject::count(),
         ]);
+    }
+
+    public function updateExamination(Request $request, \App\Services\AdmissionSettings $settings)
+    {
+        $settings->save($request->user(), $request->all());
+        return redirect()->route('admin.settings.academic')->with('status', 'Entrance examination settings saved.');
     }
 
     /** PUT /admin/settings/academic */
@@ -170,20 +178,23 @@ class SettingsController extends Controller
             'current_school_year.regex' => 'Enter the current academic year in YYYY-YYYY format.',
         ]);
 
-        Setting::updateOrCreate(['key' => 'current_school_year'], ['value' => $request->current_school_year]);
-        Setting::updateOrCreate(['key' => 'current_semester'],    ['value' => $request->current_semester]);
-        Setting::updateOrCreate(['key' => 'semester_starts_on'],  ['value' => $request->input('semester_starts_on')]);
-        Setting::updateOrCreate(['key' => 'semester_ends_on'],    ['value' => $request->input('semester_ends_on')]);
-        Setting::updateOrCreate(['key' => 'enrollment_open'],     ['value' => $request->boolean('enrollment_open') ? '1' : '0']);
-        Setting::updateOrCreate(['key' => 'registrar_name'],      ['value' => $request->registrar_name]);
+        DB::transaction(function () use ($request) {
+            Setting::whereIn('key', Setting::ACADEMIC_KEYS)->orderBy('key')->lockForUpdate()->get();
+            Setting::updateOrCreate(['key' => 'current_school_year'], ['value' => $request->current_school_year]);
+            Setting::updateOrCreate(['key' => 'current_semester'],    ['value' => $request->current_semester]);
+            Setting::updateOrCreate(['key' => 'semester_starts_on'],  ['value' => $request->input('semester_starts_on')]);
+            Setting::updateOrCreate(['key' => 'semester_ends_on'],    ['value' => $request->input('semester_ends_on')]);
+            Setting::updateOrCreate(['key' => 'enrollment_open'],     ['value' => $request->boolean('enrollment_open') ? '1' : '0']);
+            Setting::updateOrCreate(['key' => 'registrar_name'],      ['value' => $request->registrar_name]);
 
-        \App\Models\AuditLog::create([
-            'user_id'     => auth()->id(),
-            'action'      => 'settings.academic.updated',
-            'description' => "Updated academic settings — SY {$request->current_school_year}, {$request->current_semester} semester, enrollment " . ($request->boolean('enrollment_open') ? 'open' : 'closed') . '.',
-            'ip_address'  => $request->ip(),
-            'user_agent'  => $request->userAgent(),
-        ]);
+            \App\Models\AuditLog::create([
+                'user_id'     => auth()->id(),
+                'action'      => 'settings.academic.updated',
+                'description' => "Updated academic settings — SY {$request->current_school_year}, {$request->current_semester} semester, enrollment " . ($request->boolean('enrollment_open') ? 'open' : 'closed') . '.',
+                'ip_address'  => $request->ip(),
+                'user_agent'  => $request->userAgent(),
+            ]);
+        }, 3);
 
         return redirect()->route('admin.settings.academic')
             ->with('status', 'Academic settings saved.');

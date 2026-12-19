@@ -1,0 +1,51 @@
+{
+  "status": "PASS - local Apache access-log correction regression; SEC-04 remains partial/open",
+  "date": "2026-12-20",
+  "branch": "main",
+  "commit": "337ba62adac40cb09dfa55f6f63f6ae6d506669b",
+  "php": "992 tests / 14492 assertions; 1:08:56.972; 166 MiB",
+  "retained_test_cases": 992,
+  "changed_case_assertion_counts": 0,
+  "javascript": 112,
+  "build_modules": 64,
+  "gates": {
+    "batch-3-sec04-javascript": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 1.418
+    },
+    "batch-3-sec04-build": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 2.347
+    },
+    "batch-3-sec04-retry-full": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 30.361
+    },
+    "batch-3-sec04-retry-cashier-dashboard": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 30.017
+    },
+    "batch-3-sec04-retry-roles": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 30.009
+    },
+    "batch-3-sec04-retry-examination": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 30.019
+    },
+    "batch-3-sec04-retry-public-feedback": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 30.018
+    },
+    "batch-3-sec04-retry-portal-modals": {
+      "status": "PASS",
+      "maximum_sampling_gap_seconds": 9.805
+    }
+  },
+  "apache_sha256": "eca622894e54b9c262bba22f43af9df6571b3edc9fc77463320109bc8819c5e6",
+  "limitations": [
+    "Apache fixture is Windows 2.4.58, not deployed Linux image",
+    "Other logging layers and operational retention remain unverified",
+    "No staging, production or institutional acceptance"
+  ]
+}

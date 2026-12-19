@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml" tests="5" assertions="119" errors="0" failures="0" skipped="0" time="143.713082">
+    <testsuite name="Feature" tests="5" assertions="119" errors="0" failures="0" skipped="0" time="143.713082">
+      <testsuite name="Tests\Feature\EnrollmentReplacementConcurrencyTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentReplacementConcurrencyTest.php" tests="1" assertions="12" errors="0" failures="0" skipped="0" time="31.389681">
+        <testcase name="test_simultaneous_submissions_cannot_overbook_the_last_seat" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentReplacementConcurrencyTest.php" line="33" class="Tests\Feature\EnrollmentReplacementConcurrencyTest" classname="Tests.Feature.EnrollmentReplacementConcurrencyTest" assertions="12" time="31.389681"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\EnrollmentTransitionConcurrencyTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php" tests="3" assertions="48" errors="0" failures="0" skipped="0" time="79.354146">
+        <testcase name="test_manual_section_assignments_compete_for_one_seat" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php" line="58" class="Tests\Feature\EnrollmentTransitionConcurrencyTest" classname="Tests.Feature.EnrollmentTransitionConcurrencyTest" assertions="16" time="29.366016"/>
+        <testcase name="test_complete_block_assignments_compete_for_one_seat" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php" line="76" class="Tests\Feature\EnrollmentTransitionConcurrencyTest" classname="Tests.Feature.EnrollmentTransitionConcurrencyTest" assertions="16" time="26.197903"/>
+        <testcase name="test_duplicate_approval_commits_once_and_preserves_payment" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentTransitionConcurrencyTest.php" line="94" class="Tests\Feature\EnrollmentTransitionConcurrencyTest" classname="Tests.Feature.EnrollmentTransitionConcurrencyTest" assertions="16" time="23.790227"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\EntranceExaminationFiltersTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationFiltersTest.php" tests="1" assertions="59" errors="0" failures="0" skipped="0" time="32.969256">
+        <testcase name="test_filters_combine_and_result_stages_are_exclusive" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationFiltersTest.php" line="20" class="Tests\Feature\EntranceExaminationFiltersTest" classname="Tests.Feature.EntranceExaminationFiltersTest" assertions="59" time="32.969256"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

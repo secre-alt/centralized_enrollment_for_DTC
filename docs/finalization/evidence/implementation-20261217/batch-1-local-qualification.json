@@ -1,0 +1,38 @@
+{
+  "date_utc": "2026-12-18T02:02:57.543869+00:00",
+  "status": "PASS - local Batch 1 gates",
+  "production_approval": false,
+  "full_tests": 984,
+  "full_assertions": 14363,
+  "javascript_tests": 112,
+  "role_checks": 60,
+  "role_security_boundaries": 4,
+  "examination_checks": 140,
+  "gcash_php_assertions": 17,
+  "source_scope": "All full-gate hashed inputs unchanged except the separately qualified standalone browser fixture. Existing JS/build application and asset inputs still match current hashes.",
+  "preservation": "6954 starting files: 6936 unchanged, 18 reviewed modifications, none missing or unexpected. Ignored environment files match their separately dated later observation.",
+  "failed_runs_retained": [
+    "batch-1-roles-target",
+    "batch-1-roles-runtime-recheck",
+    "batch-1-full-target-3"
+  ],
+  "causality_limit": "Two startup failures preceded measured headroom recovery; passing retry does not establish exclusive causality.",
+  "gcash_artifacts": [
+    {
+      "file": "browser.out",
+      "sha256": "b88f37dc5b9592281b872835e33f42c40c1a65afc94fe5138e9001fb64b6bb79",
+      "bytes": 85
+    },
+    {
+      "file": "browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "gcash-rejected-resubmit-mobile.png",
+      "sha256": "06b7a9123e59d157ec50dcda28832fd253d84410a717136397dea0a68c90207a",
+      "bytes": 105934
+    }
+  ],
+  "remaining": "REL-01 operational migration and REL-02 actual runtime/staging transition remain external deployment prerequisites. SEC-02 institutional MFA/recovery decision remains a release blocker. Accessibility, remaining corrective batches, final random/full, staging and UAT remain incomplete."
+}

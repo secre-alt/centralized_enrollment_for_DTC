@@ -1,0 +1,16 @@
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 0 installs, 5 updates, 0 removals
+  - Downloading nesbot/carbon (3.15.1)
+  - Downloading guzzlehttp/psr7 (2.13.6)
+  - Downloading guzzlehttp/guzzle (7.17.0)
+  - Downloading laravel/framework (v13.44.1)
+  - Downloading masterminds/html5 (2.10.1)
+  - Downgrading nesbot/carbon (3.15.2 => 3.15.1): Extracting archive
+  - Downgrading guzzlehttp/psr7 (2.13.7 => 2.13.6): Extracting archive
+  - Downgrading guzzlehttp/guzzle (7.18.0 => 7.17.0): Extracting archive
+  - Downgrading laravel/framework (v13.46.0 => v13.44.1): Extracting archive
+  - Downgrading masterminds/html5 (2.13.0 => 2.10.1): Extracting archive
+Generating optimized autoload files
+88 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!

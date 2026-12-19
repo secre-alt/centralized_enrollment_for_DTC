@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "retained_cases": 991,
+  "before_assertions": 14421,
+  "current_assertions": 14475,
+  "explanation": "Sidebar markup adds two stable IDs, dtcSidebarUserName and dtcSidebarUserRole, per authenticated page. FormLabelAssociationTest asserts uniqueness for every rendered ID: 8 admin renders add 16 assertions, 5 registrar renders add 10, and 2 student renders add 4. The four sidebar dataset cases add six explicit checks each (24). 24 + 16 + 10 + 4 = 54, matching the total increase. No assertions or case identities removed.",
+  "inventory": "batch-2b-retry5-full-inventory.json"
+}

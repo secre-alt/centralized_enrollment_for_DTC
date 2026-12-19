@@ -253,11 +253,12 @@ class ProgramController extends Controller
             'instructor_name' => $validated['instructor_name'] ?? null,
         ];
 
+        $academic = Setting::academicSettings(true);
         app(\App\Services\TimetableService::class)->assertManualSchedule(
             array_merge($validated, $scheduleData),
             (int) ($validated['hosting_program_id'] ?? $subject->program_id),
-            trim((string) Setting::get('current_school_year', '')),
-            ['1st' => 1, '2nd' => 2, 'Summer' => 3][(string) Setting::get('current_semester', '')] ?? null
+            trim((string) ($academic['current_school_year'] ?? '')),
+            ['1st' => 1, '2nd' => 2, 'Summer' => 3][(string) ($academic['current_semester'] ?? '')] ?? null
         );
 
         if (! empty($validated['section_code'])) {
@@ -267,12 +268,12 @@ class ProgramController extends Controller
                 ]);
             }
 
-            $schoolYear = trim((string) Setting::get('current_school_year', ''));
+            $schoolYear = trim((string) ($academic['current_school_year'] ?? ''));
             $semester = [
                 '1st' => 1,
                 '2nd' => 2,
                 'Summer' => 3,
-            ][(string) Setting::get('current_semester', '')] ?? null;
+            ][(string) ($academic['current_semester'] ?? '')] ?? null;
 
             if ($schoolYear === '' || $semester === null) {
                 throw ValidationException::withMessages([

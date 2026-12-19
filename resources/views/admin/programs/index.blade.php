@@ -8,7 +8,7 @@
         <div>
             <h4 class="mb-0 font-weight-bold u-text" >Programs & Subjects</h4>
             <p class="mb-0 u-text-secondary-sm" >
-                Manage academic programs and their subjects · <a href="{{ route('admin.timetables.index') }}">Timetables</a>
+                Manage academic programs and their subjects · <a class="u-inline-link" href="{{ route('admin.timetables.index') }}">Timetables</a>
             </p>
         </div>
         <button type="button" class="dtc-btn dtc-btn-primary dtc-header-btn dtc-program-add" aria-label="Add program" data-toggle="modal" data-target="#addProgramModal">

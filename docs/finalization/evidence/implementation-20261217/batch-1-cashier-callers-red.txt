@@ -1,0 +1,194 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+[41;37mF[0m[41;37mF[0m                                                                  2 / 2 (100%)
+
+Time: 00:25.079, Memory: 80.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\CashierDashboardPaymentStateTest::test_pending_proof_has_no_collection_date_and_is_not_presented_as_paid
+Expected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.
+
+The following exception occurred during the last request:
+
+Error: Call to a member function format() on null in C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework\views\66c103167262f7b64da92f9cfe1a131b.php:188
+Stack trace:
+#0 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(133): require()
+#1 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(134): Illuminate\Filesystem\Filesystem::{closure:Illuminate\Filesystem\Filesystem::getRequire():130}()
+#2 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(54): Illuminate\Filesystem\Filesystem->getRequire()
+#3 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(72): Illuminate\View\Engines\PhpEngine->evaluatePath()
+#4 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get()
+#5 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#6 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#7 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Response.php(83): Illuminate\View\View->render()
+#8 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Response.php(41): Illuminate\Http\Response->setContent()
+#9 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(935): Illuminate\Http\Response->__construct()
+#10 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(902): Illuminate\Routing\Router::toResponse()
+#11 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router->prepareResponse()
+#12 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():821}()
+#13 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\RoleMiddleware.php(23): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}()
+#14 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\RoleMiddleware->handle()
+#15 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(49): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#16 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Routing\Middleware\SubstituteBindings->handle()
+#17 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(62): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#18 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\Authenticate->handle()
+#19 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(103): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#20 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle()
+#21 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(47): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#22 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\View\Middleware\ShareErrorsFromSession->handle()
+#23 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\EnforceAccountSession.php(68): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#24 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\EnforceAccountSession->handle()
+#25 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\SetApplicationLocale.php(25): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#26 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\SetApplicationLocale->handle()
+#27 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(113): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#28 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\StartSession.php(21): Illuminate\Session\Middleware\StartSession->handleStatefulRequest()
+#29 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(62): App\Http\Middleware\StartSession->handleStatefulRequest()
+#30 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Session\Middleware\StartSession->handle()
+#31 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(33): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#32 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle()
+#33 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(75): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#34 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\EncryptCookies->handle()
+#35 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#36 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then()
+#37 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(802): Illuminate\Routing\Router->runRouteWithinStack()
+#38 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(768): Illuminate\Routing\Router->runRoute()
+#39 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(758): Illuminate\Routing\Router->dispatchToRoute()
+#40 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(202): Illuminate\Routing\Router->dispatch()
+#41 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():199}()
+#42 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}()
+#43 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#44 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle()
+#45 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#46 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(52): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#47 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\TrimStrings->handle()
+#48 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#49 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePostSize->handle()
+#50 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#51 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
+#52 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(59): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#53 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\HandleCors->handle()
+#54 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#55 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustProxies->handle()
+#56 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustHosts.php(82): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#57 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustHosts->handle()
+#58 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#59 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(177): Illuminate\Pipeline\Pipeline->then()
+#60 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(146): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#61 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(594): Illuminate\Foundation\Http\Kernel->handle()
+#62 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(352): Illuminate\Foundation\Testing\TestCase->call()
+#63 C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\CashierDashboardPaymentStateTest.php(21): Illuminate\Foundation\Testing\TestCase->get()
+#64 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(1346): Tests\Feature\CashierDashboardPaymentStateTest->test_pending_proof_has_no_collection_date_and_is_not_presented_as_paid()
+#65 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(1383): PHPUnit\Framework\TestCase->invokeTestMethod()
+#66 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#67 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(98): PHPUnit\Framework\TestCase->runBare()
+#68 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run()
+#69 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestSuite.php(379): PHPUnit\Framework\TestCase->run()
+#70 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestSuite.php(379): PHPUnit\Framework\TestSuite->run()
+#71 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestSuite.php(379): PHPUnit\Framework\TestSuite->run()
+#72 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#73 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run()
+#74 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run()
+#75 {main}
+
+Next Spatie\LaravelIgnition\Exceptions\ViewException: Call to a member function format() on null in C:\Users\JEREMY\centralized_enrollment_for_DTC\resources\views\cashier\dashboard.blade.php:100
+Stack trace:
+#0 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(133): require()
+#1 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(134): Illuminate\Filesystem\Filesystem::{closure:Illuminate\Filesystem\Filesystem::getRequire():130}()
+#2 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(54): Illuminate\Filesystem\Filesystem->getRequire()
+#3 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(72): Illuminate\View\Engines\PhpEngine->evaluatePath()
+#4 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get()
+#5 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#6 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#7 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Response.php(83): Illuminate\View\View->render()
+#8 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Response.php(41): Illuminate\Http\Response->setContent()
+#9 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(935): Illuminate\Http\Response->__construct()
+#10 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(902): Illuminate\Routing\Router::toResponse()
+#11 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router->prepareResponse()
+#12 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():821}()
+#13 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\RoleMiddleware.php(23): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}()
+#14 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\RoleMiddleware->handle()
+#15 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(49): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#16 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Routing\Middleware\SubstituteBindings->handle()
+#17 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(62): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#18 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\Authenticate->handle()
+#19 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(103): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#20 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle()
+#21 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(47): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#22 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\View\Middleware\ShareErrorsFromSession->handle()
+#23 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\EnforceAccountSession.php(68): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#24 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\EnforceAccountSession->handle()
+#25 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\SetApplicationLocale.php(25): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#26 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\SetApplicationLocale->handle()
+#27 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(113): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#28 C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Http\Middleware\StartSession.php(21): Illuminate\Session\Middleware\StartSession->handleStatefulRequest()
+#29 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(62): App\Http\Middleware\StartSession->handleStatefulRequest()
+#30 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Session\Middleware\StartSession->handle()
+#31 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(33): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#32 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle()
+#33 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(75): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#34 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\EncryptCookies->handle()
+#35 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#36 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then()
+#37 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(802): Illuminate\Routing\Router->runRouteWithinStack()
+#38 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(768): Illuminate\Routing\Router->runRoute()
+#39 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Router.php(758): Illuminate\Routing\Router->dispatchToRoute()
+#40 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(202): Illuminate\Routing\Router->dispatch()
+#41 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():199}()
+#42 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}()
+#43 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#44 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle()
+#45 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#46 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(52): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+#47 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\TrimStrings->handle()
+#48 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#49 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePostSize->handle()
+#50 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#51 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
+#52 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(59): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#53 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\HandleCors->handle()
+#54 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#55 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustProxies->handle()
+#56 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustHosts.php(82): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#57 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustHosts->handle()
+#58 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}()
+#59 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(177): Illuminate\Pipeline\Pipeline->then()
+#60 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(146): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#61 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(594): Illuminate\Foundation\Http\Kernel->handle()
+#62 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(352): Illuminate\Foundation\Testing\TestCase->call()
+#63 C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\CashierDashboardPaymentStateTest.php(21): Illuminate\Foundation\Testing\TestCase->get()
+#64 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(1346): Tests\Feature\CashierDashboardPaymentStateTest->test_pending_proof_has_no_collection_date_and_is_not_presented_as_paid()
+#65 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(1383): PHPUnit\Framework\TestCase->invokeTestMethod()
+#66 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#67 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(98): PHPUnit\Framework\TestCase->runBare()
+#68 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run()
+#69 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestSuite.php(379): PHPUnit\Framework\TestCase->run()
+#70 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestSuite.php(379): PHPUnit\Framework\TestSuite->run()
+#71 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\Framework\TestSuite.php(379): PHPUnit\Framework\TestSuite->run()
+#72 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#73 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run()
+#74 C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run()
+#75 {main}
+
+----------------------------------------------------------------------------------
+
+Call to a member function format() on null
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:50
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:189
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:16
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\CashierDashboardPaymentStateTest.php:21
+
+2) Tests\Feature\CashierDashboardPaymentStateTest::test_paid_counts_require_verification_current_year_and_the_recorded_method
+Failed asserting that [paidThisMonth] matches the expected value.
+Failed asserting that 5 matches expected 2.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:50
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:1358
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\CashierDashboardPaymentStateTest.php:54
+
+[37;41mFAILURES![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 3[0m[37;41m, Failures: 2[0m[37;41m.[0m

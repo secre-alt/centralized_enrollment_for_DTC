@@ -1,0 +1,48 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 01:38.198, Memory: 56.00 MB
+
+There was 1 failure:
+
+1) Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells
+locator.click: Timeout 15000ms exceeded.
+Call log:
+\u{001B}[2m  - waiting for locator('[data-widget="pushmenu"]').first()\u{001B}[22m
+\u{001B}[2m    - locator resolved to <a href="#" class="nav-link" data-widget="pushmenu" data-enable-remember="true">…</a>\u{001B}[22m
+\u{001B}[2m  - attempting click action\u{001B}[22m
+\u{001B}[2m    2 × waiting for element to be visible, enabled and stable\u{001B}[22m
+\u{001B}[2m      - element is visible, enabled and stable\u{001B}[22m
+\u{001B}[2m      - scrolling into view if needed\u{001B}[22m
+\u{001B}[2m      - done scrolling\u{001B}[22m
+\u{001B}[2m      - <img alt="Admin Logo" class="brand-image" src="http://127.0.0.1:50304/vendor/adminlte/dist/img/DTC-LOGO.webp"/> from <aside class="main-sidebar sidebar-no-expand sidebar-dark-primary elevation-4">…</aside> subtree intercepts pointer events\u{001B}[22m
+\u{001B}[2m    - retrying click action\u{001B}[22m
+\u{001B}[2m    - waiting 20ms\u{001B}[22m
+\u{001B}[2m    2 × waiting for element to be visible, enabled and stable\u{001B}[22m
+\u{001B}[2m      - element is visible, enabled and stable\u{001B}[22m
+\u{001B}[2m      - scrolling into view if needed\u{001B}[22m
+\u{001B}[2m      - done scrolling\u{001B}[22m
+\u{001B}[2m      - <img alt="Admin Logo" class="brand-image" src="http://127.0.0.1:50304/vendor/adminlte/dist/img/DTC-LOGO.webp"/> from <aside class="main-sidebar sidebar-no-expand sidebar-dark-primary elevation-4">…</aside> subtree intercepts pointer events\u{001B}[22m
+\u{001B}[2m    - retrying click action\u{001B}[22m
+\u{001B}[2m      - waiting 100ms\u{001B}[22m
+\u{001B}[2m    28 × waiting for element to be visible, enabled and stable\u{001B}[22m
+\u{001B}[2m       - element is visible, enabled and stable\u{001B}[22m
+\u{001B}[2m       - scrolling into view if needed\u{001B}[22m
+\u{001B}[2m       - done scrolling\u{001B}[22m
+\u{001B}[2m       - <img alt="Admin Logo" class="brand-image" src="http://127.0.0.1:50304/vendor/adminlte/dist/img/DTC-LOGO.webp"/> from <aside class="main-sidebar sidebar-no-expand sidebar-dark-primary elevation-4">…</aside> subtree intercepts pointer events\u{001B}[22m
+\u{001B}[2m     - retrying click action\u{001B}[22m
+\u{001B}[2m       - waiting 500ms\u{001B}[22m
+
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\shared-accessibility.cjs:84:97
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/shared-accessibility-4bf092445d7f
+Failed asserting that 1 is identical to 0.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php:87
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 9[0m[37;41m, Failures: 1[0m[37;41m.[0m

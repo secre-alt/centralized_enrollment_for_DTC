@@ -1,0 +1,575 @@
+[Sat Dec 19 00:12:06 2026] PHP 8.4.28 Development Server (http://127.0.0.1:52338) started
+[Sat Dec 19 00:12:08 2026] 127.0.0.1:52350 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52350 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52353 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52353 [200]: GET /css/pwa-loading.css
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52354 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52355 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52356 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52353 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52354 [200]: GET /css/welcome.css
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52357 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52355 [200]: GET /vendor/lucide/lucide.min.js
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52356 [200]: GET /js/pwa.js
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52358 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52357 [200]: GET /css/public-navbar.css
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52359 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52358 [200]: GET /css/signin-modal.css
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52354 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52360 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52359 [200]: GET /css/dtc-theme.css
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52356 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52357 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52358 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52355 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52359 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52360 [200]: GET /images/DTC-LOGO.webp
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52360 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52361 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52361 [200]: GET /js/signin-modal.js
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52361 Closing
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52362 Accepted
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52362 [200]: GET /js/dtc-app.js
+[Sat Dec 19 00:12:09 2026] 127.0.0.1:52362 Closing
+[Sat Dec 19 00:12:10 2026] 127.0.0.1:52365 Accepted
+[Sat Dec 19 00:12:10 2026] 127.0.0.1:52365 [200]: GET /js/welcome-interactive.js
+[Sat Dec 19 00:12:10 2026] 127.0.0.1:52365 Closing
+[Sat Dec 19 00:12:10 2026] 127.0.0.1:52366 Accepted
+[Sat Dec 19 00:12:10 2026] 127.0.0.1:52366 [200]: GET /images/dtc-building.webp
+[Sat Dec 19 00:12:10 2026] 127.0.0.1:52366 Closing
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52392 Accepted
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52392 [200]: GET /favicon.ico
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52392 Closing
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52393 Accepted
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52393 [200]: GET /sw.js
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52393 Closing
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52394 Accepted
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52394 [200]: GET /offline.html
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52394 Closing
+[Sat Dec 19 00:12:11 2026] 127.0.0.1:52395 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52395 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52397 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52397 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52399 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52400 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52399 [200]: GET /css/pwa-loading.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52400 [200]: GET /js/pwa.js
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52401 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52402 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52401 [200]: GET /vendor/overlayScrollbars/css/OverlayScrollbars.min.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52403 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52402 [200]: GET /vendor/adminlte/dist/css/adminlte.min.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52399 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52400 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52404 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52403 [200]: GET /vendor/lucide/lucide.min.js
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52405 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52404 [200]: GET /css/dtc-theme.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52401 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52406 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52405 [200]: GET /css/dtc-dark-global.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52404 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52405 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52402 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52407 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52406 [200]: GET /css/dtc-search.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52408 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52407 [200]: GET /css/utilities.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52403 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52409 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52408 [200]: GET /css/responsive.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52410 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52409 [200]: GET /css/dtc-filters.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52406 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52411 Accepted
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52410 [200]: GET /css/notifications.css
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52407 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52408 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52409 Closing
+[Sat Dec 19 00:12:12 2026] 127.0.0.1:52410 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52411 [200]: GET /css/student-welcome.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52411 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52412 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52412 [200]: GET /css/dashboard-summaries.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52413 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52412 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52413 [200]: GET /css/student-cor.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52413 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52414 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52414 [200]: GET /css/profile.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52415 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52414 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52416 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52415 [200]: GET /css/dashboard-profile.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52416 [200]: GET /css/student-dashboard.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52417 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52417 [200]: GET /css/dtc-layout.css?v=1796000196
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52415 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52418 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52416 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52417 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52419 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52418 [200]: GET /css/portal-modals.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52419 [200]: GET /css/confirmation-dialogs.css?v=1796000196
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52418 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52419 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52420 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52422 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52420 [200]: GET /vendor/adminlte/dist/img/DTC-LOGO.webp
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52422 [200]: GET /vendor/jquery/jquery.min.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52420 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52422 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52423 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52423 [200]: GET /vendor/bootstrap/js/bootstrap.bundle.min.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52424 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52424 [200]: GET /vendor/overlayScrollbars/js/jquery.overlayScrollbars.min.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52423 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52424 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52425 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52425 [200]: GET /vendor/adminlte/dist/js/adminlte.min.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52426 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52426 [200]: GET /js/session-feedback.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52425 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52426 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52427 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52427 [200]: GET /js/dtc-app.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52428 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52428 [200]: GET /js/table-rows.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52427 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52428 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52429 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52429 [200]: GET /js/dtc-filters.js
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52430 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52430 [200]: GET /css/password-guidance.css
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52429 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52430 Closing
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52431 Accepted
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52431 [200]: GET /js/dashboard-avatar.js?v=1796000197
+[Sat Dec 19 00:12:13 2026] 127.0.0.1:52431 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52457 Accepted
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52457 [200]: GET /pwa/icon-192.png
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52458 Accepted
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52458 [200]: GET /js/notification-toasts.js
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52459 Accepted
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52457 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52460 Accepted
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52458 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52461 Accepted
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52459 [200]: GET /js/student-welcome.js
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52460 [200]: GET /js/cashier-notification-polling.js
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52461 [200]: GET /js/dtc-feedback.js?v=1796000197
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52462 Accepted
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52459 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52460 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52461 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52462 [200]: GET /js/notifications.js
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52462 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52463 Accepted
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52463 [200]: GET /js/password-guidance.js
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52463 Closing
+[Sat Dec 19 00:12:14 2026] 127.0.0.1:52465 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52465 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52466 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52467 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52466 [200]: GET /favicon.ico
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52467 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52466 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52470 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52470 [200]: GET /css/pwa-loading.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52471 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52472 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52471 [200]: GET /js/pwa.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52473 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52472 [200]: GET /vendor/overlayScrollbars/css/OverlayScrollbars.min.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52470 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52474 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52473 [200]: GET /vendor/adminlte/dist/css/adminlte.min.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52475 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52474 [200]: GET /vendor/lucide/lucide.min.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52471 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52475 [200]: GET /css/dtc-theme.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52472 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52476 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52477 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52475 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52473 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52476 [200]: GET /css/dtc-dark-global.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52477 [200]: GET /css/dtc-search.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52474 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52476 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52477 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52478 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52478 [200]: GET /css/utilities.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52478 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52479 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52480 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52479 [200]: GET /css/responsive.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52480 [200]: GET /css/dtc-filters.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52481 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52479 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52480 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52481 [200]: GET /css/notifications.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52482 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52481 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52483 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52482 [200]: GET /css/enrollment-create.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52483 [200]: GET /css/student-welcome.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52484 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52484 [200]: GET /css/dtc-layout.css?v=1796000196
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52482 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52485 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52483 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52486 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52484 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52485 [200]: GET /css/portal-modals.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52486 [200]: GET /css/confirmation-dialogs.css?v=1796000196
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52487 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52487 [200]: GET /vendor/adminlte/dist/img/DTC-LOGO.webp
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52485 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52486 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52487 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52488 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52488 [200]: GET /vendor/jquery/jquery.min.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52488 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52489 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52489 [200]: GET /vendor/bootstrap/js/bootstrap.bundle.min.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52490 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52490 [200]: GET /vendor/overlayScrollbars/js/jquery.overlayScrollbars.min.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52489 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52490 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52491 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52492 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52491 [200]: GET /vendor/adminlte/dist/js/adminlte.min.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52492 [200]: GET /js/session-feedback.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52491 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52492 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52493 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52493 [200]: GET /js/dtc-app.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52494 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52493 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52494 [200]: GET /js/table-rows.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52494 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52495 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52496 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52497 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52498 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52495 [200]: GET /js/dtc-filters.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52496 [200]: GET /css/password-guidance.css
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52497 [200]: GET /pwa/icon-192.png
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52498 [200]: GET /js/notification-toasts.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52499 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52500 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52499 [200]: GET /js/student-welcome.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52495 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52500 [200]: GET /js/cashier-notification-polling.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52496 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52497 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52498 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52499 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52500 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52501 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52502 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52503 Accepted
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52501 [200]: GET /js/dtc-feedback.js?v=1796000197
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52502 [200]: GET /js/notifications.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52503 [200]: GET /js/password-guidance.js
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52501 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52502 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52503 Closing
+[Sat Dec 19 00:12:15 2026] 127.0.0.1:52504 Accepted
+[Sat Dec 19 00:12:16 2026] 127.0.0.1:52504 Closing
+[Sat Dec 19 00:12:16 2026] 127.0.0.1:52505 Accepted
+[Sat Dec 19 00:12:16 2026] 127.0.0.1:52505 [200]: GET /favicon.ico
+[Sat Dec 19 00:12:16 2026] 127.0.0.1:52505 Closing
+[Sat Dec 19 00:12:17 2026] 127.0.0.1:52507 Accepted
+[Sat Dec 19 00:12:17 2026] 127.0.0.1:52507 [200]: GET /sw.js
+[Sat Dec 19 00:12:17 2026] 127.0.0.1:52507 Closing
+[Sat Dec 19 00:12:21 2026] 127.0.0.1:52508 Accepted
+[Sat Dec 19 00:12:21 2026] 127.0.0.1:52508 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52510 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52510 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52514 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52514 [200]: GET /css/pwa-loading.css
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52515 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52516 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52517 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52514 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52515 [200]: GET /css/welcome.css
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52518 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52516 [200]: GET /vendor/lucide/lucide.min.js
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52517 [200]: GET /js/pwa.js
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52519 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52518 [200]: GET /css/public-navbar.css
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52520 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52519 [200]: GET /css/signin-modal.css
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52515 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52520 [200]: GET /css/dtc-theme.css
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52517 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52518 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52519 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52520 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52516 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52521 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52521 [200]: GET /images/DTC-LOGO.webp
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52521 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52522 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52522 [200]: GET /js/signin-modal.js
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52522 Closing
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52523 Accepted
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52523 [200]: GET /js/dtc-app.js
+[Sat Dec 19 00:12:26 2026] 127.0.0.1:52523 Closing
+[Sat Dec 19 00:12:28 2026] 127.0.0.1:52528 Accepted
+[Sat Dec 19 00:12:28 2026] 127.0.0.1:52528 [200]: GET /js/welcome-interactive.js
+[Sat Dec 19 00:12:28 2026] 127.0.0.1:52528 Closing
+[Sat Dec 19 00:12:28 2026] 127.0.0.1:52529 Accepted
+[Sat Dec 19 00:12:28 2026] 127.0.0.1:52529 [200]: GET /images/dtc-building.webp
+[Sat Dec 19 00:12:28 2026] 127.0.0.1:52529 Closing
+[Sat Dec 19 00:12:28 2026] 127.0.0.1:52532 Accepted
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52532 [200]: GET /sw.js
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52532 Closing
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52533 Accepted
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52533 [200]: GET /offline.html
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52533 Closing
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52534 Accepted
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52534 [200]: GET /favicon.ico
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52534 Closing
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52535 Accepted
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52535 Closing
+[Sat Dec 19 00:12:29 2026] 127.0.0.1:52537 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52537 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52539 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52540 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52541 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52542 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52539 [200]: GET /css/pwa-loading.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52543 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52540 [200]: GET /vendor/overlayScrollbars/css/OverlayScrollbars.min.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52541 [200]: GET /vendor/lucide/lucide.min.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52542 [200]: GET /js/pwa.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52544 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52543 [200]: GET /vendor/adminlte/dist/css/adminlte.min.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52544 [200]: GET /css/dtc-dark-global.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52539 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52545 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52540 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52542 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52544 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52546 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52547 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52548 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52545 [200]: GET /css/dtc-theme.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52546 [200]: GET /css/dtc-search.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52547 [200]: GET /css/utilities.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52548 [200]: GET /css/responsive.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52541 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52549 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52549 [200]: GET /css/dtc-filters.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52545 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52546 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52547 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52548 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52550 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52549 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52543 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52551 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52552 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52553 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52554 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52555 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52550 [200]: GET /css/notifications.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52551 [200]: GET /css/student-welcome.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52552 [200]: GET /css/dashboard-summaries.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52553 [200]: GET /css/student-cor.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52554 [200]: GET /css/profile.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52555 [200]: GET /css/dashboard-profile.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52550 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52551 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52552 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52553 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52554 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52555 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52556 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52557 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52558 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52559 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52556 [200]: GET /css/student-dashboard.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52557 [200]: GET /css/dtc-layout.css?v=1796000196
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52558 [200]: GET /css/portal-modals.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52559 [200]: GET /css/confirmation-dialogs.css?v=1796000196
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52556 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52557 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52558 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52559 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52560 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52561 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52560 [200]: GET /vendor/adminlte/dist/img/DTC-LOGO.webp
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52561 [200]: GET /vendor/jquery/jquery.min.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52560 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52561 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52563 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52563 [200]: GET /vendor/bootstrap/js/bootstrap.bundle.min.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52564 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52564 [200]: GET /vendor/overlayScrollbars/js/jquery.overlayScrollbars.min.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52563 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52564 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52565 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52565 [200]: GET /vendor/adminlte/dist/js/adminlte.min.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52566 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52566 [200]: GET /js/session-feedback.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52565 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52566 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52567 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52567 [200]: GET /js/dtc-app.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52568 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52567 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52568 [200]: GET /js/table-rows.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52568 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52569 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52569 [200]: GET /js/dtc-filters.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52570 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52570 [200]: GET /css/password-guidance.css
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52569 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52570 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52571 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52571 [200]: GET /js/dashboard-avatar.js?v=1796000197
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52572 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52571 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52573 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52574 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52572 [200]: GET /pwa/icon-192.png
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52575 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52573 [200]: GET /js/notification-toasts.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52574 [200]: GET /js/student-welcome.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52576 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52575 [200]: GET /js/cashier-notification-polling.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52577 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52576 [200]: GET /js/dtc-feedback.js?v=1796000197
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52572 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52577 [200]: GET /js/notifications.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52573 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52574 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52578 Accepted
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52575 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52576 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52577 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52578 [200]: GET /js/password-guidance.js
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52578 Closing
+[Sat Dec 19 00:12:30 2026] 127.0.0.1:52579 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52579 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52580 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52581 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52580 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52581 [200]: GET /favicon.ico
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52581 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52584 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52584 [200]: GET /css/pwa-loading.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52585 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52585 [200]: GET /js/pwa.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52586 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52584 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52585 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52587 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52588 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52586 [200]: GET /vendor/overlayScrollbars/css/OverlayScrollbars.min.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52587 [200]: GET /vendor/adminlte/dist/css/adminlte.min.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52588 [200]: GET /vendor/lucide/lucide.min.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52589 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52589 [200]: GET /css/dtc-theme.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52586 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52590 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52589 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52591 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52590 [200]: GET /css/dtc-dark-global.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52591 [200]: GET /css/dtc-search.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52588 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52590 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52591 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52592 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52592 [200]: GET /css/utilities.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52592 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52593 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52594 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52593 [200]: GET /css/responsive.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52594 [200]: GET /css/dtc-filters.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52595 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52595 [200]: GET /css/notifications.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52593 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52594 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52587 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52595 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52596 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52597 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52596 [200]: GET /css/enrollment-create.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52597 [200]: GET /css/student-welcome.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52598 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52598 [200]: GET /css/dtc-layout.css?v=1796000196
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52596 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52597 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52598 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52599 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52600 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52599 [200]: GET /css/portal-modals.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52600 [200]: GET /css/confirmation-dialogs.css?v=1796000196
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52601 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52601 [200]: GET /vendor/adminlte/dist/img/DTC-LOGO.webp
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52599 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52600 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52601 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52602 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52602 [200]: GET /vendor/jquery/jquery.min.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52602 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52603 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52603 [200]: GET /vendor/bootstrap/js/bootstrap.bundle.min.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52604 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52603 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52604 [200]: GET /vendor/overlayScrollbars/js/jquery.overlayScrollbars.min.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52604 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52605 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52606 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52605 [200]: GET /vendor/adminlte/dist/js/adminlte.min.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52606 [200]: GET /js/session-feedback.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52605 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52606 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52607 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52608 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52607 [200]: GET /js/dtc-app.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52608 [200]: GET /js/table-rows.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52607 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52608 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52609 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52609 [200]: GET /js/dtc-filters.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52609 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52610 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52611 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52612 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52610 [200]: GET /css/password-guidance.css
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52611 [200]: GET /pwa/icon-192.png
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52612 [200]: GET /js/notification-toasts.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52613 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52613 [200]: GET /js/student-welcome.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52610 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52614 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52611 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52612 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52613 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52615 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52614 [200]: GET /js/cashier-notification-polling.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52615 [200]: GET /js/dtc-feedback.js?v=1796000197
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52616 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52616 [200]: GET /js/notifications.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52614 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52615 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52616 Closing
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52617 Accepted
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52617 [200]: GET /js/password-guidance.js
+[Sat Dec 19 00:12:31 2026] 127.0.0.1:52617 Closing
+[Sat Dec 19 00:12:32 2026] 127.0.0.1:52618 Accepted
+[Sat Dec 19 00:12:32 2026] 127.0.0.1:52618 Closing
+[Sat Dec 19 00:12:32 2026] 127.0.0.1:52619 Accepted
+[Sat Dec 19 00:12:32 2026] 127.0.0.1:52619 [200]: GET /favicon.ico
+[Sat Dec 19 00:12:32 2026] 127.0.0.1:52619 Closing
+[Sat Dec 19 00:12:33 2026] 127.0.0.1:52625 Accepted
+[Sat Dec 19 00:12:33 2026] 127.0.0.1:52625 [200]: GET /sw.js
+[Sat Dec 19 00:12:33 2026] 127.0.0.1:52625 Closing
+[Sat Dec 19 00:12:37 2026] 127.0.0.1:52631 Accepted
+[Sat Dec 19 00:12:37 2026] 127.0.0.1:52631 Closing

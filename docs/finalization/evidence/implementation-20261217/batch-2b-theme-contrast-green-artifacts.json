@@ -1,0 +1,32 @@
+{
+  "fixture": "browser-isolated-2d9ceb8107be",
+  "status": "PASS",
+  "cycles": 16,
+  "files": [
+    {
+      "file": "browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "sha256": "e818cb906fd925eacc99b287712f59a8c6e128d29629061c922dd7d936566ce8"
+    },
+    {
+      "file": "theme-contrast-no-preference.png",
+      "sha256": "69065d9d1b551ff3884ffe8bad137aaf79a766cabc9edcbcb8d0856e1420b3bc"
+    },
+    {
+      "file": "theme-contrast-reduce.png",
+      "sha256": "69065d9d1b551ff3884ffe8bad137aaf79a766cabc9edcbcb8d0856e1420b3bc"
+    },
+    {
+      "file": "theme-contrast-results.json",
+      "sha256": "9696abbaeac8d98569fcfd62976d436a025e5f368ea2e351537b75a137fca4ad"
+    }
+  ],
+  "excluded": [
+    "sessions",
+    "uploads",
+    "server logs"
+  ]
+}

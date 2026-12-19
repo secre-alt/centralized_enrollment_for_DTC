@@ -1,0 +1,27 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Test Suite Loaded (2 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (1 test)
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest, 1 test)
+Test Preparation Started (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold)
+Before Test Method Called (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold)
+After Test Method Called (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold)
+Test Finished (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold)
+After Last Test Method Called (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

@@ -96,7 +96,8 @@ class UpcomingAppointmentDashboardTest extends TestCase
             DocumentRequest::create(['user_id' => $student->id, 'appointment_id' => $appointment->id, 'document_type' => $type, 'copies' => 1]);
         }
         $this->actingAs($student)->get(route('portal.dashboard'))->assertOk()->assertDontSee('Upcoming Appointment');
-        $this->get(route('portal.appointments.index'))->assertOk()->assertSee('Transcript of Records')->assertSee('Diploma')->assertSee('Certification');
+        $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records')->assertSee('Diploma')->assertSee('Certification');
         $this->assertSame(['Transcript of Records', 'Diploma', 'Certification'], $appointment->fresh()->document_labels->all());
     }
 

@@ -1,0 +1,18 @@
+{
+  "tests": 958,
+  "assertions": 14175,
+  "same_test_identifiers": true,
+  "failures": [
+    {
+      "class": "Tests.Feature.ConsultationConcurrencyTest",
+      "name": "test_waiting_bookings_and_reschedules_see_committed_closures",
+      "failure": "Tests\\Feature\\ConsultationConcurrencyTest::test_waiting_bookings_and_reschedules_see_committed_closures\r\nEvery consultation worker must wait on the held MySQL lock.\nFailed asserting that false is true.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php:221\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php:171"
+    },
+    {
+      "class": "Tests.Feature.EnrollmentAutomaticSectionsConcurrencyTest",
+      "name": "test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold",
+      "failure": "Tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold\r\nEnrollment worker timed out.\nFailed asserting that true is false.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php:100\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php:33"
+    }
+  ],
+  "skips": 0
+}

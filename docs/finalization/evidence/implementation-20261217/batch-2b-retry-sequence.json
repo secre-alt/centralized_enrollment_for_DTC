@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "completed": [
+    "batch-2b-retry-accessibility",
+    "batch-2b-retry-broad-browser",
+    "batch-2b-retry-sidebar",
+    "batch-2b-retry-javascript",
+    "batch-2b-retry-build"
+  ],
+  "current": "batch-2b-retry-full",
+  "database": "Only guarded synthetic dtc_testing on loopback 3307; gates strictly sequential."
+}

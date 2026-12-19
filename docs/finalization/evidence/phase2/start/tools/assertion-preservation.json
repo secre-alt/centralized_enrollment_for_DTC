@@ -1,0 +1,10 @@
+{
+  "original_js_assertion_lines_retained": true,
+  "original_php_assertion_lines_retained": true,
+  "fixture": "Current original entrance-examination browser fixture; copies only, actual dtc_testing guarded.",
+  "expected": "Original success assertion should fail if controlled file-session flash loss occurs; persistence proof collected before assertion.",
+  "planned_registrar_axe_widths": [320, 375, 430, 768, 1366, 1920],
+  "planned_registrar_axe_themes": ["light", "dark"],
+  "planned_registrar_axe_scans": 12,
+  "execution": "Prepared after passing full PHP and original browser control. All copied workflow/geometry assertions, viewport matrix and settling delays retained. Duplicate per-viewport PNGs omitted in this diagnostic only: the unchanged control already captured 140; diagnostic captures 12 Registrar axe states plus final feedback. No original test modified; same 420-second browser deadline."
+}

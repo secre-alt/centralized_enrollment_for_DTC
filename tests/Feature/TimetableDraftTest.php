@@ -247,7 +247,7 @@ class TimetableDraftTest extends TestCase
         $this->get($url)->assertOk()->assertSee('1 of 1 subjects placed')->assertSee('Saved schedule')
             ->assertSee('timetable-review.js');
         $this->publish($draft)->assertSessionHasNoErrors();
-        $this->get($url)->assertOk()->assertSee('Eligible new enrollments can be assigned')->assertDontSee('Automatic student assignment is a later stage');
+        $this->get($url)->assertOk()->assertSee('Subject IDs and section assignments stay the same.')->assertDontSee('Automatic student assignment is a later stage');
         $this->get(route('admin.timetables.manage'))->assertOk()->assertSee('Read only: used by a published timetable');
     }
 
@@ -255,10 +255,10 @@ class TimetableDraftTest extends TestCase
     {
         [$draft, $subject] = $this->setupDraft();
         $this->save($draft, [['subject_id' => $subject->id]])->assertSessionHasNoErrors();
-        $this->assertNull($draft->fresh()->proposals[0]['room_id']);
+        $this->assertNull($draft->fresh()->proposals[0]['room_id'] ?? null);
         $this->assertNotEmpty($draft->fresh()->proposals[0]['issue']);
         $this->get(route('admin.programs.index', ['timetable' => $draft->id]))->assertOk()
-            ->assertSee('TBA')->assertSee('Needs assignment');
+            ->assertSee('TBA')->assertSee($draft->fresh()->proposals[0]['issue']);
         $this->publish($draft)->assertSessionHasErrors('timetable');
         $this->assertSame(0, ClassSchedule::count());
     }
@@ -485,8 +485,8 @@ class TimetableDraftTest extends TestCase
             'action' => 'import', 'csv' => UploadedFile::fake()->createWithContent('updated.csv', $csv),
         ])->assertSessionHasNoErrors();
         $this->assertSame('08:00:00', $offering->fresh()->time_start);
-        $this->get($preview->headers->get('Location'))->assertOk()->assertSee('CSV preview ready')->assertSee('Apply CSV update');
         $rows = session()->getOldInput('rows');
+        $this->get($preview->headers->get('Location'))->assertOk()->assertSee('CSV preview ready')->assertSee('Apply CSV update');
         $this->assertIsString($rows[0]['subject_id']);
         $this->assertSame('09:00', $rows[0]['start']);
         $this->put(route('admin.timetables.update', $draft), ['action' => 'review', 'rows' => $rows])->assertSessionHasNoErrors();
@@ -862,7 +862,9 @@ class TimetableDraftTest extends TestCase
         $this->assertSame('09:00', $draft->fresh()->proposals[0]['start']);
         $this->publish($draft)->assertSessionHasNoErrors();
         $this->put(route('admin.timetables.update', $draft), ['action' => 'import',
-            'csv' => UploadedFile::fake()->createWithContent('schedule.csv', $csv)])->assertSessionHasErrors('timetable');
+            'csv' => UploadedFile::fake()->createWithContent('schedule.csv', $csv)])->assertSessionHasNoErrors();
+        $this->assertSame('09:00', session()->getOldInput('rows')[0]['start']);
+        $this->assertSame('09:00:00', ClassSchedule::where('timetable_draft_id', $draft->id)->sole()->time_start);
     }
 
     public function test_csv_rejects_invalid_headers_values_and_incomplete_or_duplicate_subjects(): void

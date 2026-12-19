@@ -1,0 +1,35 @@
+[
+  {
+    "label": "composer-validate",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "composer",
+      "validate",
+      "--strict",
+      "--no-check-publish"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "platform-requirements",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "composer",
+      "check-platform-reqs"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "new-test-syntax",
+    "command": [
+      "php",
+      "-l",
+      "tests/Feature/AdmissionRetryMigrationTest.php"
+    ],
+    "exit_code": 0
+  }
+]

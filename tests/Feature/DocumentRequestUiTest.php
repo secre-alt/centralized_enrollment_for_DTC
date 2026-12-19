@@ -70,17 +70,9 @@ class DocumentRequestUiTest extends TestCase
             $directory = storage_path('framework/testing');
             if (! is_dir($directory)) mkdir($directory, 0755, true);
             file_put_contents($directory.'/document-history-'.$role.'.html', $historyPage->getContent());
-            $appointmentHistory = $this->get(route('portal.appointments.index'))->assertOk()
-                ->assertSee('No document appointments')
-                ->assertSee('Past claiming bookings')
-                ->assertSee('Book a Registrar consultation')
-                ->assertSee('dr-history-empty-actions', false)
-                ->assertDontSee('class="dr-history-intro"', false)
-                ->assertDontSee('Historical submission appointments appear below.');
-            file_put_contents($directory.'/document-appointment-history-'.$role.'.html', $appointmentHistory->getContent());
-            $this->get(route('portal.claiming-appointments.index'))->assertOk()
-                ->assertSee('No claiming history')->assertSee('Back to appointments')
-                ->assertDontSee('Historical records remain below.');
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.claiming-appointments.index'))->assertRedirect(route('portal.documents.index'));
+
         }
     }
 
@@ -126,8 +118,8 @@ class DocumentRequestUiTest extends TestCase
             $history->assertSee('href="'.route('portal.documents.create').'"', false)
                 ->assertSee('href="'.route('portal.documents.index').'"', false)
                 ->assertSee('href="'.route('portal.advising.index', ['section' => 'booking']).'"', false)
-                ->assertSee('href="'.route('portal.appointments.index').'"', false);
-            $this->get(route('portal.appointments.index'))->assertOk();
+                ->assertSee('href="'.route('portal.advising.index', ['section' => 'appointments']).'"', false);
+            $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'));
             $owner->assignRole('cashier');
             $this->get(route('portal.payments.document', $foreign))->assertForbidden();
             $this->get(route('portal.documents.payment.proof', $foreign))->assertForbidden();

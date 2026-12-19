@@ -1,0 +1,54 @@
+[
+  {
+    "file": "composer-update.txt",
+    "sha256": "60ba6215c545d75837e9fa6c36fb216286e2c03bdd0b63e6a59bddcfadea00ae"
+  },
+  {
+    "file": "composer-update-dry-run.txt",
+    "sha256": "62b0bd2458dc9477b280bff4e925490c84bba28749ed4fade353f676a61f6ff7"
+  },
+  {
+    "file": "composer-audit-after.json",
+    "sha256": "851e471fba40aa9f3097e61faea3df7fb5583a200d95e5dd571aabfc22cc75d7"
+  },
+  {
+    "file": "composer-audit-after-stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "composer-validate.txt",
+    "sha256": "617d39e3b4752168f63039991b7e1efaca11e54a1f5a9153d93b0d4efe91fe05"
+  },
+  {
+    "file": "platform-requirements.txt",
+    "sha256": "1bc7589d7e08a5b990c9b8bfab4db78af308a8e05ae537cab3a6cbb8c15d9075"
+  },
+  {
+    "file": "retry-upgrade-mariadb.txt",
+    "sha256": "e0c77b13adad4f5db7bbddddea284b78fa128216a4bfb838b1701d770f4651ca"
+  },
+  {
+    "file": "retry-upgrade-mariadb-junit.xml",
+    "sha256": "24712d2fe16cc130e03969e43ade433735e0c1a4601ac27e046f3865c08e951c"
+  },
+  {
+    "file": "mysql-initialize.txt",
+    "sha256": "5127b7450afc09deac40d8fc1dab1e062e68cc40cb60f0e7eb1f3b45108a0dc0"
+  },
+  {
+    "file": "mysql-target-runtime.json",
+    "sha256": "89ce304c6bb3f86b1a8b6a55513afd3ac36bde5df4b0350b76c30893d3a3e69a"
+  },
+  {
+    "file": "phpunit-target.xml",
+    "sha256": "fd704620bcc215c7a59b14e144df065e40cbdbd5a707ca50f908d3a2db997dcb"
+  },
+  {
+    "file": "withdrawn-batch1-composer.lock",
+    "sha256": "337961293bb0b20f042f341acbecabe2b61cdb8aca8c12726ac984a47f0d2b6c"
+  },
+  {
+    "file": "withdrawn-AdmissionDeliveryRetryMigrationTest.php",
+    "sha256": "d20f368220277cad47eec7d6010de3d9d9b8b8cfdc4c18f37c2bac8345e484a2"
+  }
+]

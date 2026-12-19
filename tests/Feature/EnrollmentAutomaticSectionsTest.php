@@ -118,7 +118,7 @@ class EnrollmentAutomaticSectionsTest extends TestCase
             ->assertViewHas('enrollments', fn ($rows) => $rows->contains('id', $enrollment->id));
         $this->get(route('registrar.enrollments.show', $enrollment))->assertOk()->assertSee('Assign sections')->assertSee('name="section_choices['.$subjects->first()->id.']"', false)
             ->assertSee('rg-enrollment-summary')->assertSee('rg-enrollment-subject-row')
-            ->assertSee('Assign sections before payment.')
+            ->assertSee('Assign one section to every subject before payment.')
             ->assertDontSee('Registrar review is available after the Cashier verifies the enrollment fee.')
             ->assertSee('form="approve-enrollment-'.$enrollment->id.'"', false);
     }
@@ -418,8 +418,13 @@ class EnrollmentAutomaticSectionsTest extends TestCase
             'school_year' => '2026-2027', 'semester' => 1, 'status' => 'rejected', 'is_paid' => true]);
         $payment = Payment::factory()->create(['enrollment_id' => $old->id, 'status' => 'verified', 'refund_status' => 'pending']);
         $before = $payment->fresh()->getRawOriginal();
-        $held = $this->submit($student, $subjects);
-        $this->get(route('portal.enrollment.payment-info', $held))->assertOk()->assertSee('Sections needed before payment')
+        $old->replacementRequests()->create(['requested_by' => $this->makeUserWithRole('registrar')->id,
+            'status' => 'refund_requested', 'reason' => 'Student requested refund follow-up.', 'baseline_is_irregular' => false]);
+        // Exercise an existing held record; new submissions now resume the paid rejection.
+        $held = Enrollment::factory()->pending()->create(['user_id' => $student->id,
+            'program_id' => $subjects->first()->program_id, 'school_year' => '2026-2027', 'semester' => 1,
+            'subject_ids' => $subjects->pluck('id')->all(), 'requires_section_assignment' => true]);
+        $this->actingAs($student)->get(route('portal.enrollment.payment-info', $held))->assertOk()->assertSee('Sections needed before payment')
             ->assertSee('Payment is blocked pending reconciliation.')->assertDontSee('name="proof_of_payment"', false);
         $this->assertSame($before, $payment->fresh()->getRawOriginal());
     }

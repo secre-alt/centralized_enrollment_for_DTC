@@ -4,21 +4,21 @@ This inventory describes the current source architecture and the measured public
 
 ## Foundations found
 
-| Area | Existing implementation |
-|---|---|
-| Main theme stylesheet | `public/css/dtc-theme.css` |
-| Brand primary | `--dtc-primary: #0F4CDB` |
-| Accent | `--dtc-accent: #FFC72C` |
-| Light surfaces | `--dtc-bg: #F5F7FA`, `--dtc-surface: #FFFFFF`, `--dtc-surface-soft: #F8FAFC` |
-| Text and borders | `--dtc-text: #1E293B`, secondary `#526174`, muted `#66758A`, border `#E2E8F0` |
-| Semantic colors | success `#16A34A`, warning `#D97706`, danger `#DC2626` |
-| Shape and effects | 8/10/12/16px radius tokens, two shadows, 160ms transition token |
-| Typography | Poppins in public DTC UI; AdminLTE configuration also permits Source Sans Pro |
-| Icons | Lucide `data-lucide`; Font Awesome assets remain installed with AdminLTE |
-| Authenticated shell | `resources/views/vendor/adminlte/master.blade.php`, `adminlte::page` |
-| Public shell | `resources/views/layouts/public.blade.php` and `resources/views/auth/welcome.blade.php` |
-| Theme state | `public/js/auth-theme.js`, `dtc-ems-theme` storage key, `dtc-dark` class |
-| Shared components | `resources/views/components/dtc/` (page header, stat card, status badge, empty state, toast, confirm modal, student welcome, avatar, password guidance) |
+| Area                  | Existing implementation                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Main theme stylesheet | `public/css/dtc-theme.css`                                                                                                                              |
+| Brand primary         | `--dtc-primary: #0F4CDB`                                                                                                                                |
+| Accent                | `--dtc-accent: #FFC72C`                                                                                                                                 |
+| Light surfaces        | `--dtc-bg: #F5F7FA`, `--dtc-surface: #FFFFFF`, `--dtc-surface-soft: #F8FAFC`                                                                            |
+| Text and borders      | `--dtc-text: #1E293B`, secondary `#526174`, muted `#66758A`, border `#E2E8F0`                                                                           |
+| Semantic colors       | success `#16A34A`, warning `#D97706`, danger `#DC2626`                                                                                                  |
+| Shape and effects     | 8/10/12/16px radius tokens, two shadows, 160ms transition token                                                                                         |
+| Typography            | Poppins in public DTC UI; AdminLTE configuration also permits Source Sans Pro                                                                           |
+| Icons                 | Lucide `data-lucide`; Font Awesome assets remain installed with AdminLTE                                                                                |
+| Authenticated shell   | `resources/views/vendor/adminlte/master.blade.php`, `adminlte::page`                                                                                    |
+| Public shell          | `resources/views/layouts/public.blade.php` and `resources/views/auth/welcome.blade.php`                                                                 |
+| Theme state           | `public/js/auth-theme.js`, `dtc-ems-theme` storage key, `dtc-dark` class                                                                                |
+| Shared components     | `resources/views/components/dtc/` (page header, stat card, status badge, empty state, toast, confirm modal, student welcome, avatar, password guidance) |
 
 ## Theme and rendered evidence
 

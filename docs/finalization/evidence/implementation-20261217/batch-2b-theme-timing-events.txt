@@ -1,0 +1,31 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Browser\ThemeTimingBrowserTest::journeys for test method Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys)
+Data Provider Method Finished for Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys:
+- Tests\Browser\ThemeTimingBrowserTest::journeys
+Test Suite Loaded (1 test)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Browser\ThemeTimingBrowserTest, 1 test)
+Test Suite Started (Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys, 1 test)
+Test Preparation Started (Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Before Test Method Called (Tests\Browser\ThemeTimingBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\ThemeTimingBrowserTest::setUp
+Test Prepared (Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+After Test Method Called (Tests\Browser\ThemeTimingBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\ThemeTimingBrowserTest::tearDown
+Test Passed (Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Finished (Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Suite Finished (Tests\Browser\ThemeTimingBrowserTest::test_real_browser_admission_and_enrollment_journeys, 1 test)
+After Last Test Method Called (Tests\Browser\ThemeTimingBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\ThemeTimingBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\ThemeTimingBrowserTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

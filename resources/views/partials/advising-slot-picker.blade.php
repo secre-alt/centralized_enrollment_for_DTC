@@ -4,8 +4,9 @@
     $calendarEnd = \Carbon\CarbonImmutable::parse($calendarDates->last() ?? $calendarStart)->startOfMonth();
     $selectedAppointmentDate = $slotDays->has($selectedAppointmentDate) ? $selectedAppointmentDate : $calendarDates->first();
     $calendarMonth = substr($selectedAppointmentDate ?? $calendarStart->toDateString(), 0, 7);
+    $slotInputName = $slotInputName ?? 'appointment_slot_id';
 @endphp
-<div class="dp dp--compact dp--calendar dtc-advising-slot-picker" data-advising-slot-picker>
+<div class="dp dp--compact dp--calendar dtc-advising-slot-picker" data-advising-slot-picker data-slot-input-name="{{ $slotInputName }}">
     <div class="dp-calendar">
         <div class="dp-head">
             <span class="dp-label" id="advising-date-label">Choose a date</span>
@@ -47,9 +48,10 @@
                     @foreach($daySlots as $slot)
                         @php $start = \Carbon\Carbon::parse($slot->start_time)->format('g:i A'); $end = \Carbon\Carbon::parse($slot->end_time)->format('g:i A'); @endphp
                         <label class="dp-time">
-                            <input class="dp-input dr-visually-hidden" type="radio" name="appointment_slot_id" value="{{ $slot->id }}" data-date="{{ $day->format('D, M j, Y') }}" data-time="{{ $start }} to {{ $end }}" @checked((string) $selectedSlotId === (string) $slot->id) @if($selectedAppointmentDate === $date && $loop->first) required @endif>
+                            <input class="dp-input dr-visually-hidden" type="radio" name="{{ $slotInputName }}" value="{{ $slot->id }}" data-date="{{ $day->format('D, M j, Y') }}" data-time="{{ $start }} to {{ $end }}" @checked((string) $selectedSlotId === (string) $slot->id) @if($selectedAppointmentDate === $date && $loop->first) required @endif>
                             <span class="dp-time-start">{{ $start }}</span>
                             <span class="dp-time-end">to {{ $end }}</span>
+                            @if($slot->venue ?? null)<span class="dp-time-end exam-session-venue">{{ $slot->venue }}</span>@endif
                             <span class="dp-time-flag">{{ (string) ($currentSlotId ?? '') === (string) $slot->id ? 'Current time' : 'Available' }}</span>
                             <span class="dp-time-check" aria-hidden="true"></span>
                         </label>

@@ -10,7 +10,7 @@
 }
 .dtc-current-term-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .dtc-term-identity { display:flex; align-items:center; gap:16px; min-width:0; }
-.dtc-term-icon { display:flex; align-items:center; justify-content:center; width:50px; height:50px; flex:0 0 50px; border:1px solid color-mix(in srgb,var(--dtc-primary) 25%,var(--dtc-border)); border-radius:14px; background:var(--dtc-primary-soft); color:var(--dtc-primary); }
+.dtc-term-icon { display:flex; align-items:center; justify-content:center; width:50px; height:50px; flex:0 0 50px; border:1px solid color-mix(in srgb,var(--dtc-primary) 25%,var(--dtc-border)); border-radius:14px; background:var(--dtc-primary-soft); color:var(--dtc-on-primary-soft); }
 .dtc-term-icon svg { width:21px; height:21px; }
 .dtc-current-term-kicker { color:var(--dtc-text-secondary); font-size:12px; font-weight:400; letter-spacing: 0; text-transform: none; }
 .dtc-current-term-heading h2 {
@@ -21,7 +21,7 @@
 }
 .dtc-term-badge { display:inline-flex; align-items:center; gap:7px; flex-shrink:0; padding:7px 12px; border:1px solid var(--dtc-border); border-radius:999px; background:var(--dtc-surface-soft); color:var(--dtc-text-secondary); font-size:12px; font-weight:500; }
 .dtc-term-badge > span { width:7px; height:7px; border-radius:50%; background:currentColor; }
-.dtc-term-badge.is-in_progress,.dtc-term-badge.is-upcoming { background:var(--dtc-primary-soft); color:var(--dtc-primary); border-color:color-mix(in srgb,var(--dtc-primary) 30%,var(--dtc-border)); }
+.dtc-term-badge.is-in_progress,.dtc-term-badge.is-upcoming { background:var(--dtc-primary-soft); color:var(--dtc-on-primary-soft); border-color:color-mix(in srgb,var(--dtc-primary) 30%,var(--dtc-border)); }
 .dtc-term-badge.is-in_progress > span { box-shadow:0 0 0 4px color-mix(in srgb,var(--dtc-primary) 20%,transparent); }
 .dtc-term-dates { display:flex; justify-content:space-between; gap:16px; margin-top:28px; }
 .dtc-term-dates > div { display:grid; gap:4px; }
@@ -51,7 +51,7 @@
 .dtc-term-progress-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-top:12px; color:var(--dtc-text-secondary); font-size:13px; line-height:20px; font-variant-numeric:tabular-nums; }
 .dtc-term-progress-meta strong { color:var(--dtc-text); font-weight:600; }
 .dtc-term-footer { display:flex; justify-content:flex-end; margin-top:26px; padding-top:24px; border-top:1px solid var(--dtc-border); }
-.dtc-term-footer a { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:42px; padding:10px 16px; border:1px solid color-mix(in srgb,var(--dtc-primary) 25%,var(--dtc-border)); border-radius:12px; color:var(--dtc-primary); font-size:12px; font-weight:500; text-decoration:none; }
+.dtc-term-footer a { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:42px; padding:10px 16px; border:1px solid color-mix(in srgb,var(--dtc-primary) 25%,var(--dtc-border)); border-radius:12px; color:var(--dtc-on-primary-soft); font-size:12px; font-weight:500; text-decoration:none; }
 .dtc-term-footer a:hover { background:var(--dtc-primary-soft); }
 .dtc-term-footer a:focus-visible { outline:2px solid var(--dtc-primary); outline-offset:3px; }
 .dtc-term-footer svg { width:15px; height:15px; }
@@ -154,10 +154,10 @@ body.dtc-dark .dtc-term-empty {
     display: none;
     content: none;
 }
-.dtc-enrollment-eyebrow { display: block; margin-bottom: 10px; color: var(--dtc-primary); font-size: 12px; font-weight:400; letter-spacing: 0; text-transform: none; }
+.dtc-enrollment-eyebrow { display: block; margin-bottom: 10px; color: var(--dtc-on-primary-soft); font-size: 12px; font-weight:400; letter-spacing: 0; text-transform: none; }
 .dtc-enrollment-card .dtc-enrollment-card-header h2 { margin: 0; color: var(--dtc-text); font-size: clamp(19px, 1.7vw, 26px); font-weight:600; letter-spacing: -.025em; line-height: 1.25; }
 .dtc-enrollment-card .dtc-enrollment-card-header p { margin: 9px 0 0; color: var(--dtc-text-secondary); font-size: 12px; line-height: 1.6; }
-.dtc-enrollment-card .dtc-enrollment-status { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin-top: 1px; padding: 8px 11px; border: 1px solid var(--dtc-border); border-radius: 999px; background: var(--dtc-primary-soft); color: var(--dtc-primary); font-size: 12px; font-weight:500; white-space: nowrap; }
+.dtc-enrollment-card .dtc-enrollment-status { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin-top: 1px; padding: 8px 11px; border: 1px solid var(--dtc-border); border-radius: 999px; background: var(--dtc-primary-soft); color: var(--dtc-on-primary-soft); font-size: 12px; font-weight:500; white-space: nowrap; }
 .dtc-enrollment-status > span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .dtc-enrollment-card .dtc-enrollment-status.is-complete { border-color: color-mix(in srgb, var(--dtc-success) 30%, var(--dtc-border)); background: color-mix(in srgb, var(--dtc-success) 10%, var(--dtc-surface)); color: var(--dtc-success); }
 .dtc-enrollment-card .dtc-enrollment-card-body { padding: 30px 28px 28px !important; }
@@ -177,7 +177,7 @@ body.dtc-dark .dtc-term-empty {
 .dtc-enrollment-card .dtc-enrollment-step-copy > span { color: var(--dtc-text-secondary); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .dtc-enrollment-card .dtc-enrollment-step[data-step-state="pending"] .dtc-enrollment-step-copy strong { color: var(--dtc-text-secondary); }
 .dtc-enrollment-card .dtc-enrollment-step[data-step-state="rejected"] .dtc-enrollment-step-copy strong { color: var(--dtc-danger); }
-.dtc-enrollment-card .dtc-enrollment-notice { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding: 18px; border: 1px solid var(--dtc-border); border-radius: 14px; background: var(--dtc-primary-soft); color: var(--dtc-primary); }
+.dtc-enrollment-card .dtc-enrollment-notice { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding: 18px; border: 1px solid var(--dtc-border); border-radius: 14px; background: var(--dtc-primary-soft); color: var(--dtc-on-primary-soft); }
 .dtc-enrollment-card .dtc-enrollment-notice > svg { box-sizing: content-box; width: 19px; height: 19px; flex: 0 0 19px; padding: 11px; border-radius: 50%; background: var(--journey-blue); color: #fff; }
 .dtc-enrollment-card .dtc-enrollment-notice.is-active { background: var(--dtc-surface-soft); color: var(--dtc-text-secondary); border-radius: 8px; }
 .dtc-enrollment-card .dtc-enrollment-notice.is-active > svg { padding: 0; border-radius: 0; background: transparent; color: var(--dtc-text-secondary); }

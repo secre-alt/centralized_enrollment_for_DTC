@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\rel03-gates.py", line 18, in <module>
+    assert status == 'PASS', 'Investigate Gate A before progressing.'
+           ^^^^^^^^^^^^^^^^
+AssertionError: Investigate Gate A before progressing.

@@ -1,0 +1,26 @@
+{
+  "recorded_client_date": "2026-12-15",
+  "files": [
+    {
+      "path": "docs/ui-ux-remediation.md",
+      "sha256": "7df86f2b5dd0657b392ab120c460d155429f318abdafdd351d8e708ec519cea3"
+    },
+    {
+      "path": "public/css/entrance-examination.css",
+      "sha256": "38c398213338aa350c6cdbfd22092c5caf8bbf6ab580d814ba99fb0ad5de8513"
+    },
+    {
+      "path": "resources/views/registrar/entrance-examinations/index.blade.php",
+      "sha256": "c007266a6ec7226fd8fccf34fd42de6731d7226c6d4c7d8b45a2d432d5614a86"
+    },
+    {
+      "path": "tests/browser/EntranceExaminationBrowserTest.php",
+      "sha256": "8fbb660a551bae62d551383efe577fc9b3f784e49175b8168827e43fb4c0ba36"
+    },
+    {
+      "path": "tests/browser/entrance-examination.cjs",
+      "sha256": "dde60563c6328310cc9bda76aa8a4088079f87852123a08813bf41f92e0010e6"
+    }
+  ],
+  "note": "Externally changed files retained; follow-up browser results belong to the continued snapshot."
+}

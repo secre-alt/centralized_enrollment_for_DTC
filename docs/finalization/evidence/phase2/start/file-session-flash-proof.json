@@ -1,0 +1,23 @@
+{
+    "observations": [
+        {
+            "interleaved_poll": false,
+            "success_in_rendered_response": true,
+            "same_cookie_id_asserted": true,
+            "file_exists_asserted": true,
+            "session_file_changed_during_poll": false
+        },
+        {
+            "interleaved_poll": true,
+            "success_in_rendered_response": false,
+            "same_cookie_id_asserted": true,
+            "file_exists_asserted": true,
+            "session_file_changed_during_poll": true
+        }
+    ],
+    "saved_sessions": 2,
+    "creation_events": 2,
+    "handler": "Illuminate\\Session\\FileSessionHandler",
+    "redirector_rebound_to_each_fresh_store": true,
+    "scope": "In-process HTTP kernel, actingAs Registrar, actual file handler, stable encrypted test cookie with JSON credentials and a freshly resolved store per request. Not live HTTP, a trace of the timed-out browser, or simultaneous writes."
+}

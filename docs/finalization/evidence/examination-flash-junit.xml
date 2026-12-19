@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\FinalizationExaminationFlashTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\tools\FinalizationExaminationFlashTest.php" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="12.905320">
+    <testcase name="test_characterize_notification_poll_between_save_and_redirect" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\tools\FinalizationExaminationFlashTest.php" line="18" class="Tests\Browser\FinalizationExaminationFlashTest" classname="Tests.Browser.FinalizationExaminationFlashTest" assertions="13" time="12.905320"/>
+  </testsuite>
+</testsuites>

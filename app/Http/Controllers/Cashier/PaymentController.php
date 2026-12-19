@@ -157,6 +157,7 @@ class PaymentController extends Controller
         $receiptNo = 'OR-' . date('Ymd') . '-' . Str::upper(Str::random(5));
 
         DB::transaction(function () use ($enrollment, $amount, $receiptNo) {
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser($enrollment->user_id, $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
             User::whereKey($enrollment->user_id)->lockForUpdate()->firstOrFail();
             $lockedEnrollment = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
 
@@ -277,6 +278,8 @@ class PaymentController extends Controller
         abort_unless($userId, 404);
 
         DB::transaction(function () use ($payment, $receiptNo, $userId) {
+            $scope = Enrollment::findOrFail($payment->enrollment_id);
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser($userId, $scope->school_year, (int) $scope->semester, (int) $scope->program_id);
             User::whereKey($userId)->lockForUpdate()->firstOrFail();
             $lockedEnrollment = Enrollment::whereKey($payment->enrollment_id)->lockForUpdate()->firstOrFail();
             $lockedPayment = Payment::whereKey($payment->id)->lockForUpdate()->firstOrFail();

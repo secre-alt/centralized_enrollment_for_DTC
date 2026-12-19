@@ -1,0 +1,125 @@
+--- starting/app/Http/Controllers/Cashier/DashboardController.php
++++ candidate/app/Http/Controllers/Cashier/DashboardController.php
+@@ -5,22 +5,27 @@
+ use App\Http\Controllers\Controller;
+ use App\Models\Enrollment;
+ use App\Models\Payment;
++use App\Services\Reports\PaymentReportFilters;
+ 
+ class DashboardController extends Controller
+ {
+     public function index()
+     {
+-        $todayCollection   = Payment::where('status', 'verified')->whereDate('paid_at', today())->sum('amount')
++        $todayCollection = Payment::where('status', 'verified')->whereDate('paid_at', today())->sum('amount')
+             - Payment::where('refund_status', 'refunded')->whereDate('refunded_at', today())->sum('refund_amount');
+-        $pendingPayments   = Enrollment::whereIn('status', ['pending', 'approved'])
++        $pendingPayments = Enrollment::whereIn('status', ['pending', 'approved'])
+             ->where('is_paid', false)
+             ->whereDoesntHave('payment', fn ($query) => $query->where('status', 'verified'))
+             ->count();
+-        $paidThisMonth     = Payment::whereMonth('paid_at', now()->month)->count();
+-        $walkinPayments    = Payment::whereMonth('paid_at', now()->month)->count();
+-        $totalRevenue      = Payment::where('status', 'verified')->sum('amount')
++        $month = PaymentReportFilters::fromArray([]);
++        $monthlyPayments = Payment::where('status', 'verified')
++            ->where('paid_at', '>=', $month->from->setTimezone(config('app.timezone'))->format('Y-m-d H:i:s'))
++            ->where('paid_at', '<', $month->until->setTimezone(config('app.timezone'))->format('Y-m-d H:i:s'));
++        $paidThisMonth = (clone $monthlyPayments)->count();
++        $walkinPayments = (clone $monthlyPayments)->where('payment_method', 'walk_in')->count();
++        $totalRevenue = Payment::where('status', 'verified')->sum('amount')
+             - Payment::where('refund_status', 'refunded')->sum('refund_amount');
+-        $totalPaid         = Payment::count();
++        $totalPaid = Payment::where('status', 'verified')->count();
+         $totalTransactions = Payment::count();
+ 
+         $recentPayments = Payment::with('enrollment.user', 'enrollment.program')
+@@ -37,4 +42,4 @@
+             'recentPayments'
+         ));
+     }
+-}+}
+--- starting/resources/views/cashier/dashboard.blade.php
++++ candidate/resources/views/cashier/dashboard.blade.php
+@@ -82,7 +82,7 @@
+                         @forelse ($recentPayments as $payment)
+                         <tr>
+                             <td data-summary-label="{{ __('dashboard.receipt_number') }}" style="font-size:12px; font-weight:600; color:var(--dtc-primary);">
+-                                {{ $payment->receipt_no }}
++                                {{ $payment->isVerified() ? ($payment->receipt_no ?? '—') : '—' }}
+                             </td>
+                             <td data-summary-label="{{ __('dashboard.payer') }}">
+                                 <div  class="u-flex-center-gap-10">
+@@ -97,15 +97,17 @@
+                                 ₱{{ number_format($payment->amount, 2) }}
+                             </td>
+                             <td data-summary-label="{{ __('dashboard.date') }}" class="u-text-xxs-secondary">
+-                                {{ $payment->paid_at->format('M d, Y') }}
++                                {{ $payment->isVerified() ? (optional($payment->paid_at)->format('M d, Y') ?? '—') : '—' }}
+                             </td>
+                             <td data-summary-label="{{ __('dashboard.status') }}">
+                                 @if ($payment->refundIsPending())
+                                     <x-dtc.status-badge status="Refund Follow-up" />
+                                 @elseif ($payment->refundIsComplete())
+                                     <x-dtc.status-badge status="Refunded" />
++                                @elseif ($payment->isVerified())
++                                    <x-dtc.status-badge status="Paid" />
+                                 @else
+-                                    <x-dtc.status-badge status="Paid" />
++                                    <x-dtc.status-badge :status="$payment->status" />
+                                 @endif
+                             </td>
+                         </tr>
+--- starting/tests/Support/ConcurrencyTrace.php
++++ candidate/tests/Support/ConcurrencyTrace.php
+@@ -10,9 +10,10 @@
+         if (! $path) {
+             return;
+         }
+-        $root = realpath(dirname(__DIR__, 2).'/docs/finalization/evidence/phase2/closure');
++        $root = realpath(dirname(__DIR__, 2).'/docs/finalization/evidence');
+         $parent = realpath(dirname($path));
+-        if ($parent !== $root) {
++        if ($root === false || $parent === false
++            || ($parent !== $root && ! str_starts_with($parent, $root.DIRECTORY_SEPARATOR))) {
+             throw new \RuntimeException('Concurrency traces require the audit evidence directory.');
+         }
+         $line = json_encode(['scenario' => $scenario, 'phase' => $phase, 'time' => microtime(true),
+--- starting/tests/Feature/AdmissionSettingsTest.php
++++ candidate/tests/Feature/AdmissionSettingsTest.php
+@@ -44,12 +44,19 @@
+         $updated = app(AdmissionEligibilityService::class)->policyFor('2026-2027', 2, $program->id, 'new_student');
+         $this->assertFalse($updated['distinct_verifier']);
+         $this->assertNotSame($policy['version'], $updated['version']);
+-        $this->assertSame($policy, $case->fresh()->policy_snapshot);
++        // MySQL JSON normalizes object keys; values, types and list order remain exact.
++        $storedPolicy = $case->fresh()->policy_snapshot;
++        ksort($policy);
++        ksort($storedPolicy);
++        $this->assertSame($policy, $storedPolicy);
+         config(['admission.intake_enabled' => true]);
+         $this->put(route('admin.settings.examination.update'), ['intent' => 'disable'])->assertSessionHasNoErrors();
+         $this->assertFalse(app(AdmissionSettings::class)->enabled());
+         $this->assertSame($updated, app(AdmissionEligibilityService::class)->policyFor('2026-2027', 2, $program->id, 'new_student'));
+-        $this->assertSame($policy, $case->fresh()->policy_snapshot);
++        $storedPolicy = $case->fresh()->policy_snapshot;
++        ksort($policy);
++        ksort($storedPolicy);
++        $this->assertSame($policy, $storedPolicy);
+         $this->assertDatabaseCount('audit_logs', 3);
+         $this->assertDatabaseCount('student_profiles', 0);
+     }
+--- starting/tests/Feature/AcademicRecordManagementTest.php
++++ candidate/tests/Feature/AcademicRecordManagementTest.php
+@@ -56,7 +56,10 @@
+         $this->assertNull($record->fresh()->first_name);
+         $this->assertSame($owner->name, $owner->fresh()->name);
+         $audit = AuditLog::where('action', 'academic_record.updated')->latest('id')->firstOrFail();
+-        $this->assertSame(['before' => null, 'after' => 2], $audit->metadata['changes']['year_level']);
++        // Native JSON object key order differs between MySQL and MariaDB.
++        $yearChange = $audit->metadata['changes']['year_level'];
++        ksort($yearChange);
++        $this->assertSame(['after' => 2, 'before' => null], $yearChange);
+         foreach ([['enrolled_ay', '2026-2027'], ['academic_status', 'inactive'], ['email', 'changed@example.test']] as [$field, $value]) {
+             $this->put(route('registrar.students.update', $record), array_replace($payload, [$field => $value]))->assertSessionHasErrors($field);
+         }

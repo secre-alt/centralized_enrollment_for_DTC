@@ -1,0 +1,68 @@
+[
+    {
+        "Id":  12,
+        "ProviderName":  "Microsoft-Windows-UserModePowerService",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T13:27:23.2213706Z"
+    },
+    {
+        "Id":  507,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T13:27:17.4399951Z"
+    },
+    {
+        "Id":  506,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T13:12:40.0751601Z"
+    },
+    {
+        "Id":  12,
+        "ProviderName":  "Microsoft-Windows-UserModePowerService",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T12:57:33.4976702Z"
+    },
+    {
+        "Id":  507,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T12:57:10.6616779Z"
+    },
+    {
+        "Id":  506,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T12:12:28.7794178Z"
+    },
+    {
+        "Id":  507,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T12:12:28.7689182Z"
+    },
+    {
+        "Id":  506,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T11:22:52.4905675Z"
+    },
+    {
+        "Id":  507,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T11:22:52.4813566Z"
+    },
+    {
+        "Id":  506,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T11:20:22.2982347Z"
+    },
+    {
+        "Id":  507,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "LevelDisplayName":  "Information",
+        "UTC":  "2026-12-16T11:20:22.2858757Z"
+    }
+]

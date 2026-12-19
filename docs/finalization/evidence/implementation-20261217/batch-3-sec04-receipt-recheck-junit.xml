@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\PortalPaymentHistoryEnhancementsTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\PortalPaymentHistoryEnhancementsTest.php" tests="1" assertions="19" errors="0" failures="0" skipped="0" time="48.691113">
+    <testcase name="test_receipt_download_rejects_ineligible_payments_and_does_not_invent_receipt_numbers" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\PortalPaymentHistoryEnhancementsTest.php" line="147" class="Tests\Feature\PortalPaymentHistoryEnhancementsTest" classname="Tests.Feature.PortalPaymentHistoryEnhancementsTest" assertions="19" time="48.691113"/>
+  </testsuite>
+</testsuites>

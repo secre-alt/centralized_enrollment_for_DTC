@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\Batch0FileSessionFlashTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\start\tools\Batch0FileSessionFlashTest.php" tests="1" assertions="20" errors="0" failures="0" skipped="0" time="21.333468">
+    <testcase name="test_characterize_file_session_poll_interleaving_with_a_stable_cookie" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\start\tools\Batch0FileSessionFlashTest.php" line="29" class="Tests\Browser\Batch0FileSessionFlashTest" classname="Tests.Browser.Batch0FileSessionFlashTest" assertions="20" time="21.333468"/>
+  </testsuite>
+</testsuites>

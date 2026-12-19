@@ -17,6 +17,13 @@ trait CreatesApplication
 
         $app->make(Kernel::class)->bootstrap();
 
+        $app['db']->connection()->beforeExecuting(function ($query, $bindings, $connection) {
+            if (preg_match('/^\s*(?:drop|truncate|delete|alter)\b/i', $query)
+                && $connection->getPdo()->query('SELECT DATABASE()')->fetchColumn() !== 'dtc_testing') {
+                throw new \RuntimeException('Destructive tests require the actual dtc_testing database.');
+            }
+        });
+
         return $app;
     }
 }

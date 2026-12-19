@@ -1,0 +1,20 @@
+﻿{
+    "recorded_utc":  "2026-12-18T00:24:24.6190538Z",
+    "owned_php":  {
+                      "ProcessId":  4232,
+                      "ParentProcessId":  17704,
+                      "ExecutablePath":  "C:\\php84\\php.exe",
+                      "KernelModeTime":  121250000,
+                      "UserModeTime":  33125000,
+                      "WorkingSetSize":  11489280,
+                      "PageFileUsage":  37332,
+                      "ThreadCount":  2,
+                      "CreationDate":  "\/Date(1797552659043)\/"
+                  },
+    "memory_kib":  {
+                       "TotalVisibleMemorySize":  8162616,
+                       "FreePhysicalMemory":  62936,
+                       "TotalVirtualMemorySize":  33328440,
+                       "FreeVirtualMemory":  5765976
+                   }
+}

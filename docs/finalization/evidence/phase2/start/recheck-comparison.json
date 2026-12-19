@@ -1,0 +1,73 @@
+{
+  "date_utc": "2026-12-15T15:25:26.412186+00:00",
+  "same_958_identifiers": true,
+  "reference": {
+    "tests": 958,
+    "assertions": 14190,
+    "failures": [],
+    "errors": 0,
+    "skipped": 0
+  },
+  "earlier_failed_full": {
+    "tests": 958,
+    "assertions": 14175,
+    "failures": [
+      {
+        "classname": "Tests.Feature.ConsultationConcurrencyTest",
+        "name": "test_waiting_bookings_and_reschedules_see_committed_closures",
+        "message": "Tests\\Feature\\ConsultationConcurrencyTest::test_waiting_bookings_and_reschedules_see_committed_closures\r\nEvery consultation worker must wait on the held MySQL lock.\nFailed asserting that false is true.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php:221\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\ConsultationConcurrencyTest.php:171"
+      },
+      {
+        "classname": "Tests.Feature.EnrollmentAutomaticSectionsConcurrencyTest",
+        "name": "test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold",
+        "message": "Tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold\r\nEnrollment worker timed out.\nFailed asserting that true is false.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php:100\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php:33"
+      }
+    ],
+    "errors": 0,
+    "skipped": 0
+  },
+  "earlier_failed_focused": {
+    "tests": 12,
+    "assertions": 92,
+    "failures": [
+      {
+        "classname": "Tests.Feature.EnrollmentAutomaticSectionsConcurrencyTest",
+        "name": "test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold",
+        "message": "Tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold\r\nBoth enrollment workers must reach a controlled lock wait. {\"0.err\":\"\",\"0.out\":\"\",\"1.err\":\"\",\"1.out\":\"\"}\nFailed asserting that false is true.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php:93\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentAutomaticSectionsConcurrencyTest.php:33"
+      }
+    ],
+    "errors": 0,
+    "skipped": 0
+  },
+  "standalone_enrollment": {
+    "tests": 1,
+    "assertions": 13,
+    "failures": [],
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused_recheck": {
+    "tests": 12,
+    "assertions": 99,
+    "failures": [],
+    "errors": 0,
+    "skipped": 0
+  },
+  "full_recheck": {
+    "tests": 958,
+    "assertions": 14187,
+    "failures": [],
+    "errors": 0,
+    "skipped": 0
+  },
+  "assertion_differences": [
+    {
+      "classname": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "name": "test_recovery_and_refund_confirmation_cannot_both_commit",
+      "reference_assertions": 26,
+      "current_assertions": 23
+    }
+  ],
+  "installed_locked_versions_and_source_refs_match": 125,
+  "limits": "A passing rerun does not establish the precise cause of prior timing failures; original vendor byte hashes unavailable."
+}

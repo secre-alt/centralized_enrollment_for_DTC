@@ -218,7 +218,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="font-weight-bold">Recent Notifications</span>
                 <a href="{{ route('notifications.index') }}"
-                   style="font-size:12px; color:var(--dtc-primary); text-decoration:none; font-weight:600;">
+                   style="font-size:12px; color:var(--dtc-on-primary-soft); text-decoration:none; font-weight:600;">
                     View All
                 </a>
             </div>

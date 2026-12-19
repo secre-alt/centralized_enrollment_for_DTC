@@ -11,13 +11,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const dateRail = form.querySelector('[data-advising-date-rail]');
     const datePanels = [...form.querySelectorAll('[data-advising-date-panel]')];
     const pickedTime = form.querySelector('[data-advising-picked]');
+    const slotInputName = form.querySelector('[data-advising-slot-picker]').dataset.slotInputName || 'appointment_slot_id';
+    const slotSelector = `input[name="${slotInputName}"]`;
     let current = Math.min(Number(form.dataset.startStep || 0), stepButtons.length - 1);
 
     function showDate(date) {
         datePanels.forEach(panel => {
             const active = panel.dataset.advisingDatePanel === date;
             panel.hidden = !active;
-            const slots = [...panel.querySelectorAll('input[name="appointment_slot_id"]')];
+            const slots = [...panel.querySelectorAll(slotSelector)];
             slots.forEach((slot, index) => { slot.required = active && index === 0; });
             if (!active) slots.forEach(slot => { slot.checked = false; });
         });
@@ -25,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updatePickedTime() {
-        const selected = form.querySelector('input[name="appointment_slot_id"]:checked');
+        const selected = form.querySelector(`${slotSelector}:checked`);
         pickedTime.textContent = selected ? `${selected.dataset.date} · ${selected.dataset.time}` : 'Choose an open time.';
         pickedTime.classList.toggle('has-value', !!selected);
     }
@@ -50,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dateRail.addEventListener('change', event => {
         if (event.target.name === 'appointment_date') showDate(event.target.value);
     });
-    form.querySelectorAll('input[name="appointment_slot_id"]').forEach(slot => slot.addEventListener('change', updatePickedTime));
+    form.querySelectorAll(slotSelector).forEach(slot => slot.addEventListener('change', updatePickedTime));
     const months = [...dateRail.querySelectorAll('[data-calendar-month]')];
     const previousMonth = form.querySelector('[data-calendar-prev]');
     const nextMonth = form.querySelector('[data-calendar-next]');
@@ -67,6 +69,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectedDate = dateRail.querySelector('input[name="appointment_date"]:checked') || dateRail.querySelector('input[name="appointment_date"]:not(:disabled)');
     if (selectedDate && !selectedDate.checked) selectedDate.checked = true;
     if (selectedDate) showDate(selectedDate.value);
+    const enhancement = form.querySelector('[data-advising-enhancement]');
+    const fallback = form.querySelector('[data-advising-fallback]');
+    if (enhancement && fallback) {
+        enhancement.disabled = false;
+        enhancement.hidden = false;
+        fallback.querySelector('select').disabled = true;
+        fallback.hidden = true;
+    }
     if (!panels.length) return;
 
     next.addEventListener('click', () => {

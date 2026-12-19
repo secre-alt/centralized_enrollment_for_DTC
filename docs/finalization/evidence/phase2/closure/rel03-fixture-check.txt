@@ -1,0 +1,37 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+.............[31;1mE[0m[31;1mE[0m.                                                  16 / 16 (100%)
+
+Time: 00:13.539, Memory: 80.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls
+Illuminate\Validation\ValidationException: The academic term changed or is unsupported. Reload Academic Settings before saving examination intake.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Validation\ValidationException.php:70
+C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Services\AdmissionSettings.php:57
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Services\AdmissionSettings.php:45
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:27
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:44
+
+2) Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords
+Illuminate\Validation\ValidationException: The academic term changed or is unsupported. Reload Academic Settings before saving examination intake.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Validation\ValidationException.php:70
+C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Services\AdmissionSettings.php:57
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Services\AdmissionSettings.php:45
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:27
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:58
+
+[37;41mERRORS![0m
+[37;41mTests: 16[0m[37;41m, Assertions: 67[0m[37;41m, Errors: 2[0m[37;41m.[0m

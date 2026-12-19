@@ -1,0 +1,22 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+[31;1mE[0m                                                                   1 / 1 (100%)
+
+Time: 00:30.832, Memory: 56.00 MB
+
+There was 1 error:
+
+1) Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells
+BadMethodCallException: Call to undefined method App\Models\ClassSchedule::factory()
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:69
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:38
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2920
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2936
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php:43
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 5[0m[37;41m, Errors: 1[0m[37;41m.[0m

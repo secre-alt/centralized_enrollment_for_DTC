@@ -55,7 +55,8 @@ class ClaimingAppointmentTest extends TestCase
                     $this->assertEquals($before[$index][$field], $document->getAttributes()[$field]);
                 }
             }
-            $this->get('/portal/claiming-appointments')->assertOk()->assertSee('Claiming appointment #'.$claim->id)->assertSee('Transcript of Records');
+            $this->get('/portal/claiming-appointments')->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records');
         }
         $this->assertDatabaseCount('appointment_payments', 4);
     }
@@ -128,9 +129,9 @@ class ClaimingAppointmentTest extends TestCase
         $this->put(route('portal.appointments.update', $claim), [])->assertStatus(410);
         $this->post(route('portal.appointments.cancel', $claim))->assertStatus(410);
         $this->post(route('portal.appointments.payment.gcash', $claim), [])->assertStatus(422);
-        $this->get(route('portal.payments.appointment', $claim))->assertRedirect(route('portal.claiming-appointments.index'));
+        $this->get(route('portal.payments.appointment', $claim))->assertRedirect(route('portal.documents.index'));
         $this->post(route('portal.documents.pickup-appointment', $document),
-            ['appointment_slot_id' => AppointmentSlot::factory()->create()->id])->assertSessionHasErrors('appointment_slot_id');
+            ['appointment_slot_id' => AppointmentSlot::factory()->create()->id])->assertStatus(410);
         $this->actingAs($this->makeUserWithRole('registrar'))
             ->post(route('registrar.appointments.confirm', $claim))->assertStatus(410);
         $this->assertFalse($claim->canBeConfirmed());
@@ -169,8 +170,9 @@ class ClaimingAppointmentTest extends TestCase
         $mine = $this->document($owner);
         $this->actingAs($other)->historicalClaiming(['appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'document_ids' => [$private->id]])->assertSessionHasNoErrors();
-        $this->actingAs($owner)->get('/portal/claiming-appointments')->assertOk()
-            ->assertViewHas('appointments', fn ($appointments) => $appointments->isEmpty())
+        $this->actingAs($owner)->get('/portal/claiming-appointments')->assertRedirect(route('portal.documents.index'));
+        $this->get(route('portal.documents.index'))->assertOk()
+            ->assertViewHas('requests', fn ($requests) => $requests->contains('id', $mine->id) && ! $requests->contains('id', $private->id))
             ->assertDontSee('Book a claiming appointment');
     }
 }

@@ -1,0 +1,91 @@
+﻿{
+    "sampled_at":  "2026-12-15T17:59:53.2689222+08:00",
+    "processes":  [
+                      {
+                          "Id":  21552,
+                          "ProcessName":  "mysqld",
+                          "CPU":  13985.40625,
+                          "WorkingSet64":  9437184
+                      },
+                      {
+                          "Id":  2416,
+                          "ProcessName":  "php",
+                          "CPU":  1.796875,
+                          "WorkingSet64":  16465920
+                      },
+                      {
+                          "Id":  14196,
+                          "ProcessName":  "php",
+                          "CPU":  17.21875,
+                          "WorkingSet64":  1269760
+                      },
+                      {
+                          "Id":  23204,
+                          "ProcessName":  "php",
+                          "CPU":  253.3125,
+                          "WorkingSet64":  2543616
+                      },
+                      {
+                          "Id":  30000,
+                          "ProcessName":  "php",
+                          "CPU":  2.140625,
+                          "WorkingSet64":  16171008
+                      },
+                      {
+                          "Id":  31324,
+                          "ProcessName":  "php",
+                          "CPU":  118.90625,
+                          "WorkingSet64":  229376
+                      },
+                      {
+                          "Id":  7708,
+                          "ProcessName":  "powershell",
+                          "CPU":  116.15625,
+                          "WorkingSet64":  2285568
+                      },
+                      {
+                          "Id":  14940,
+                          "ProcessName":  "powershell",
+                          "CPU":  2.09375,
+                          "WorkingSet64":  79384576
+                      },
+                      {
+                          "Id":  22864,
+                          "ProcessName":  "powershell",
+                          "CPU":  5.984375,
+                          "WorkingSet64":  1765376
+                      },
+                      {
+                          "Id":  26648,
+                          "ProcessName":  "powershell",
+                          "CPU":  1.265625,
+                          "WorkingSet64":  1789952
+                      },
+                      {
+                          "Id":  27692,
+                          "ProcessName":  "powershell",
+                          "CPU":  0.78125,
+                          "WorkingSet64":  172032
+                      },
+                      {
+                          "Id":  34532,
+                          "ProcessName":  "powershell",
+                          "CPU":  13.796875,
+                          "WorkingSet64":  2764800
+                      }
+                  ],
+    "counters":  [
+                     {
+                         "Path":  "\\\\jem\\memory\\available mbytes",
+                         "CookedValue":  735
+                     },
+                     {
+                         "Path":  "\\\\jem\\processor(_total)\\% processor time",
+                         "CookedValue":  91.709584988147924
+                     },
+                     {
+                         "Path":  "\\\\jem\\physicaldisk(_total)\\avg. disk sec/transfer",
+                         "CookedValue":  0.00021361672727272728
+                     }
+                 ]
+}

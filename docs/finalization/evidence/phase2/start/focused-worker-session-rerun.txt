@@ -1,0 +1,20 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+......[41;37mF[0m.....                                                      12 / 12 (100%)
+
+Time: 14:35.973, Memory: 86.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold
+Both enrollment workers must reach a controlled lock wait. {"0.err":"","0.out":"","1.err":"","1.out":""}
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest.php:93
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest.php:33
+
+[37;41mFAILURES![0m
+[37;41mTests: 12[0m[37;41m, Assertions: 92[0m[37;41m, Failures: 1[0m[37;41m.[0m

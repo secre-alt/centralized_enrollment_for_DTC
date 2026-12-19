@@ -1,0 +1,46 @@
+{
+  "source": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework\\testing\\exam-closure-dde5ed983485",
+  "files": [
+    {
+      "file": "browser.err",
+      "bytes": 334,
+      "sha256": "95fe0f23f63101aa838b1ae4e720082b3196c9165e8b8e0f69ecb6789481c8ed"
+    },
+    {
+      "file": "browser.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "ClosureBrowserTest.php",
+      "bytes": 10199,
+      "sha256": "0ddd886f381fea1214c7e018b9cee3e8d85144af88d312a7d04e04b409530ad8"
+    },
+    {
+      "file": "probe-results.json",
+      "bytes": 3524,
+      "sha256": "a851eec1e08dcfb8fe6779508405cab33e6b3185868899eb4d0324a38fcf22e0"
+    },
+    {
+      "file": "probe.cjs",
+      "bytes": 10753,
+      "sha256": "8faa8083b2c9a4708967eb3ba0607cce7499e732b506ec4b5fb4804dc9a0a3c4"
+    },
+    {
+      "file": "router.php",
+      "bytes": 3271,
+      "sha256": "c86c372251cac1c63a35fe8a3e0c64ef4a40f22b63d7b02275a08612c01a0207"
+    },
+    {
+      "file": "save-control.png",
+      "bytes": 128133,
+      "sha256": "a530323c60f1cda1fa77e51442de98bc4bc82248a773ecb5d1e5197471b63642"
+    },
+    {
+      "file": "session-events.jsonl",
+      "bytes": 939,
+      "sha256": "51eb42a3425c1e6b02c585a86ae36123046afa870e93e8d9db21a77613b8da81"
+    }
+  ],
+  "excluded": "sessions, uploads, tokens, raw server request logs"
+}

@@ -1,0 +1,68 @@
+{
+  "manifest_unchanged": true,
+  "removed_packages": [],
+  "changes": [
+    {
+      "package": "guzzlehttp/guzzle",
+      "before": "7.17.0",
+      "after": "7.19.1"
+    },
+    {
+      "package": "guzzlehttp/psr7",
+      "before": "2.13.6",
+      "after": "2.13.8"
+    },
+    {
+      "package": "laravel/framework",
+      "before": "v13.44.1",
+      "after": "v13.48.0"
+    },
+    {
+      "package": "masterminds/html5",
+      "before": "2.10.1",
+      "after": "2.13.0"
+    },
+    {
+      "package": "nesbot/carbon",
+      "before": "3.15.1",
+      "after": "3.15.2"
+    },
+    {
+      "package": "symfony/error-handler",
+      "before": "v7.4.22",
+      "after": "v7.4.27"
+    },
+    {
+      "package": "symfony/http-foundation",
+      "before": "v7.4.24",
+      "after": "v7.4.27"
+    },
+    {
+      "package": "symfony/http-kernel",
+      "before": "v7.4.24",
+      "after": "v7.4.27"
+    },
+    {
+      "package": "symfony/mailer",
+      "before": "v7.4.24",
+      "after": "v7.4.27"
+    },
+    {
+      "package": "symfony/mime",
+      "before": "v7.4.24",
+      "after": "v7.4.27"
+    },
+    {
+      "package": "symfony/polyfill-php83",
+      "before": null,
+      "after": "v1.44.1"
+    },
+    {
+      "package": "symfony/routing",
+      "before": "v7.4.24",
+      "after": "v7.4.27"
+    }
+  ],
+  "symfony_release_line_preserved": true,
+  "new_polyfill": "Required by the patched Symfony components; no application API dependency added."
+}

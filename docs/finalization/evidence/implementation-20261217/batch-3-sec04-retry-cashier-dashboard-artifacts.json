@@ -1,0 +1,113 @@
+{
+  "files": [
+    {
+      "file": "browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "sha256": "7bf7d2b142c0b9da960be59b837649b09a8dd9062c26064963dfd8dae56114d2"
+    },
+    {
+      "file": "cashier-payments-dark-1366-axe.json",
+      "sha256": "882b9a35df9f1696a4d34ee561bffb51b90b040cac4acf63501ad22a37170bf7"
+    },
+    {
+      "file": "cashier-payments-dark-1366.png",
+      "sha256": "40b35dc2fc18b506cb8beb690df49855e9931267e147a192297fe4047749fa0f"
+    },
+    {
+      "file": "cashier-payments-dark-1920-axe.json",
+      "sha256": "1c853832e500c13a33b50a39e70d01af310646fc17d86f4523e2736bc4bc6fd0"
+    },
+    {
+      "file": "cashier-payments-dark-1920.png",
+      "sha256": "e3f87acecdc9c3b7fc1b81d3869e3dc94305ca93342ea03a1a90fe3d366803d9"
+    },
+    {
+      "file": "cashier-payments-dark-320-axe.json",
+      "sha256": "7c457519b73afd0b82daa9f9101e0d0c3e5a485802180d0f0263b10773654455"
+    },
+    {
+      "file": "cashier-payments-dark-320.png",
+      "sha256": "1b94b5ccc83b4d7d0c78db69ab3622f1433ce7d23304e38841a63dce922a8c0a"
+    },
+    {
+      "file": "cashier-payments-dark-375-axe.json",
+      "sha256": "89dfc0d0e0b71c1cf057dd04fcd52bfd55049aad4e990029454db6645f117de2"
+    },
+    {
+      "file": "cashier-payments-dark-375.png",
+      "sha256": "8ad7112dceea6507da623b0d1d243c819df2067ff3146bd0bfcc8fad468644ee"
+    },
+    {
+      "file": "cashier-payments-dark-430-axe.json",
+      "sha256": "daa3c0b0b1465933a3f8eb6abbfc534c6d682fda1852cc6884d451577eca40be"
+    },
+    {
+      "file": "cashier-payments-dark-430.png",
+      "sha256": "eab222861c15dd9534e715aef9374e205ee7016529ce01ca9c7f7cef070cd9f1"
+    },
+    {
+      "file": "cashier-payments-dark-768-axe.json",
+      "sha256": "e474fa5a0f768ff8099a15f2f77764713049bd18f31c682c8d67d84821d82395"
+    },
+    {
+      "file": "cashier-payments-dark-768.png",
+      "sha256": "a900329bccc67475f30d34741f761c0d711c6eecbefd1eb654c2f568e3b3c776"
+    },
+    {
+      "file": "cashier-payments-light-1366-axe.json",
+      "sha256": "42bc34e300dd46d5231b55670415933ee5babec2d7cd04d188d97b71e16d9eb5"
+    },
+    {
+      "file": "cashier-payments-light-1366.png",
+      "sha256": "562b78f843c08beafc24da963314ee0cfcb48405b863de92510a5860da0b4ac8"
+    },
+    {
+      "file": "cashier-payments-light-1920-axe.json",
+      "sha256": "9d5293e7028d4f2ad0e25c42498093834bb3e2a92eec1477653f122c275cc633"
+    },
+    {
+      "file": "cashier-payments-light-1920.png",
+      "sha256": "75f2450666655ccb2a5f559cc010b51cc1e10630839316dded01b5e0bc0e50f4"
+    },
+    {
+      "file": "cashier-payments-light-320-axe.json",
+      "sha256": "84207099d56d7051929691d9ff04d7b3cb68d44a2c40b61ef32372a5dc35ade7"
+    },
+    {
+      "file": "cashier-payments-light-320.png",
+      "sha256": "24d6f165950297d49e8084ef680ef9d7e024eed6564843f3e182d14dcfb151ea"
+    },
+    {
+      "file": "cashier-payments-light-375-axe.json",
+      "sha256": "91948ff90fa9b062106928bd03376e543cbb8730cbf1d774a144388539589912"
+    },
+    {
+      "file": "cashier-payments-light-375.png",
+      "sha256": "86a2b733f885a1adfcb60233806a5cb00281404165550b31058a797bdb9aba0a"
+    },
+    {
+      "file": "cashier-payments-light-430-axe.json",
+      "sha256": "50836d3c21a167a6c671a39b8e74cb9f0c3835d11c482a86efed9d8a6b597be1"
+    },
+    {
+      "file": "cashier-payments-light-430.png",
+      "sha256": "29ff7595e0cbf6afd863acdc51665b560b051d4b633915506dd665385e024ad9"
+    },
+    {
+      "file": "cashier-payments-light-768-axe.json",
+      "sha256": "f8005b3c059f566b866a28f9cc448c7963ad1b991423d628f03f02502d2febf0"
+    },
+    {
+      "file": "cashier-payments-light-768.png",
+      "sha256": "50235595b0b8af549303c6eba9a1b5491820ba5d520b1dc59a251be8f9a98249"
+    },
+    {
+      "file": "results.json",
+      "sha256": "fb67f88d3361e25b30a88e8bcee265c09c8b1c9b42efc67747932b3e8a103b2a"
+    }
+  ],
+  "limits": "Synthetic local Edge; raw axe observations retained; no whole-site accessibility acceptance. Sessions/uploads/server logs excluded."
+}

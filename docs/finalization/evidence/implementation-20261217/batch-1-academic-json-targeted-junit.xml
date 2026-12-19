@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml" tests="1" assertions="23" errors="0" failures="0" skipped="0" time="21.827585">
+    <testsuite name="Feature" tests="1" assertions="23" errors="0" failures="0" skipped="0" time="21.827585">
+      <testsuite name="Tests\Feature\AcademicRecordManagementTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicRecordManagementTest.php" tests="1" assertions="23" errors="0" failures="0" skipped="0" time="21.827585">
+        <testcase name="test_linked_legacy_record_can_save_without_guessing_names_and_protects_original_year" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicRecordManagementTest.php" line="40" class="Tests\Feature\AcademicRecordManagementTest" classname="Tests.Feature.AcademicRecordManagementTest" assertions="23" time="21.827585"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

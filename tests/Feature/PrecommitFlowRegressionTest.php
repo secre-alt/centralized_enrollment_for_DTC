@@ -80,10 +80,10 @@ class PrecommitFlowRegressionTest extends TestCase
     {
         $student = $this->makeUserWithRole('student');
         $appointment = Appointment::factory()->create(['user_id' => $student->id, 'appointment_slot_id' => $this->slot()->id, 'status' => 'confirmed']);
-        $this->actingAs($student)->get(route('portal.appointments.index'))->assertOk()
-            ->assertSee('Confirmed')->assertDontSee('class="dr-track"', false)->assertDontSee('Preparing');
+        $this->actingAs($student)->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'))
+            ->assertSee(route('portal.documents.index'), false)->assertDontSee('class="dr-track"', false)->assertDontSee('Preparing');
         $this->document($student, ['appointment_id' => $appointment->id, 'status' => 'processing']);
-        $this->get(route('portal.appointments.index'))->assertOk()->assertDontSee('class="dr-track"', false)->assertSee(route('portal.documents.index'), false);
+        $this->get(route('portal.appointments.index'))->assertRedirect(route('portal.documents.index'))->assertDontSee('class="dr-track"', false)->assertSee(route('portal.documents.index'), false);
         $this->get(route('portal.documents.index'))->assertOk()->assertSee('dr-document-track')->assertSee('Processing');
     }
 
@@ -95,11 +95,11 @@ class PrecommitFlowRegressionTest extends TestCase
         $request = $this->document($alumni, ['appointment_id' => $old->id, 'status' => 'ready', 'is_paid' => true, 'payment_status' => 'verified']);
         $this->actingAs($alumni)->get(route('portal.documents.index'))->assertOk()->assertSee('No appointment is required.')->assertDontSee('data-pickup-form', false);
         $url = route('portal.documents.pickup-appointment', $request);
-        $this->post($url, ['appointment_slot_id' => $slot->id])->assertSessionHasErrors('appointment_slot_id');
+        $this->post($url, ['appointment_slot_id' => $slot->id])->assertStatus(410);
         $newId = $request->fresh()->appointment_id;
         $this->assertSame($old->id, $newId);
         $this->assertSame('cancelled', $old->fresh()->status);
-        $this->post($url, ['appointment_slot_id' => $slot->id])->assertSessionHasErrors('appointment_slot_id');
+        $this->post($url, ['appointment_slot_id' => $slot->id])->assertStatus(410);
         $this->assertSame($newId, $request->fresh()->appointment_id);
         $this->actingAs($this->makeUserWithRole('alumni'))->post($url, ['appointment_slot_id' => $slot->id])->assertForbidden();
     }
@@ -111,7 +111,7 @@ class PrecommitFlowRegressionTest extends TestCase
         foreach ([['status' => 'ready'], ['status' => 'processing', 'is_paid' => true, 'payment_status' => 'verified']] as $attributes) {
             $old = Appointment::factory()->create(['user_id' => $alumni->id, 'appointment_slot_id' => $slot->id, 'status' => 'cancelled']);
             $request = $this->document($alumni, array_merge(['appointment_id' => $old->id], $attributes));
-            $this->actingAs($alumni)->post(route('portal.documents.pickup-appointment', $request), ['appointment_slot_id' => $slot->id])->assertSessionHasErrors('appointment_slot_id');
+            $this->actingAs($alumni)->post(route('portal.documents.pickup-appointment', $request), ['appointment_slot_id' => $slot->id])->assertStatus(410);
             $this->assertSame($old->id, $request->fresh()->appointment_id);
         }
     }
@@ -125,6 +125,6 @@ class PrecommitFlowRegressionTest extends TestCase
         $request = $this->document($alumni, ['appointment_id' => $old->id, 'status' => 'ready', 'is_paid' => true, 'payment_status' => 'verified']);
         $this->actingAs($alumni)->get(route('portal.documents.index'))->assertOk()
             ->assertSee('No appointment is required.')->assertDontSee('data-pickup-form', false);
-        $this->post(route('portal.documents.pickup-appointment', $request), ['appointment_slot_id' => $slot->id])->assertSessionHasErrors('appointment_slot_id');
+        $this->post(route('portal.documents.pickup-appointment', $request), ['appointment_slot_id' => $slot->id])->assertStatus(410);
     }
 }

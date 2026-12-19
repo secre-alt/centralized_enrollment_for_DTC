@@ -1,0 +1,14 @@
+{
+  "resources/views/portal/student/dashboard.blade.php": {
+    "sha256": "1b07dd6fb22da6c76e4b1036dcb7a5b326aa60bb8f228a3936eb245e82d99933",
+    "bytes": 18037
+  },
+  "resources/views/portal/alumni/dashboard.blade.php": {
+    "sha256": "c90f21564b0aa0e0d107c6424756fa74cf4461e33becfb7a4f1fb809068328e5",
+    "bytes": 12015
+  },
+  "resources/views/portal/new-applicant/dashboard.blade.php": {
+    "sha256": "218548e8422f74d78b01bd5cfbbfba13b1b0ae57faafdbf9bcae93fe7132db2d",
+    "bytes": 14510
+  }
+}

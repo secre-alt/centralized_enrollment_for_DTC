@@ -2,6 +2,8 @@
 
 **Status:** Partial public-page baseline and remediation; not a release certification. **Date:** 2026-11-28 (Asia/Manila).
 
+**December 11 follow-up:** The final November public pass resolved the intermediate carousel target-size finding described below. New admission/examination polish and isolated authenticated browser evidence are tracked in [the remediation record](ui-ux-remediation.md). Older statements that authenticated pages were untested describe the November audit, not the newer examination checks. Broader role acceptance and production readiness remain unverified.
+
 ## Scope and safety
 
 Discovery reviewed Laravel routes, Blade layouts, AdminLTE configuration, CSS/JS, shared components, and installed dependencies. Browser coverage: **6 public pages**, each at five requested viewports and two theme preferences, for **60 completed renders and 60 screenshots**. Screens: `/`, `/login`, `/apply`, `/apply/status`, `/forgot-password`, `/request-activation`. Before evidence and measurements are in [`ui-ux-evidence/baseline`](ui-ux-evidence/baseline/); intermediate evidence is in [`ui-ux-evidence/after-final`](ui-ux-evidence/after-final/); the latest complete pass is in [`ui-ux-evidence/final`](ui-ux-evidence/final/). The original 120 baseline/intermediate screenshots were preserved; 60 final screenshots were added.

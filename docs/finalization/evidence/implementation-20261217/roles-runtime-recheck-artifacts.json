@@ -1,0 +1,42 @@
+{
+  "run": "batch-1-roles-runtime-recheck",
+  "status": "FAIL",
+  "php_tests": 1,
+  "php_assertions": 8,
+  "browser_checks_completed": 0,
+  "native_duration": "20:12.581",
+  "php_peak_mib": 56,
+  "duration_seconds": 1300.297,
+  "maximum_sampling_gap_seconds": 50.569,
+  "candidate_unchanged": true,
+  "files": [
+    {
+      "file": "browser.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "server.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "server.err",
+      "bytes": 634,
+      "sha256": "1504564fb1ee3b3491c2b2487c6246815cd61d05fba8e3afc18ff86d280dfa88"
+    },
+    {
+      "file": "role-pages-results.json",
+      "bytes": 96,
+      "sha256": "c4eaaea84963ba3dbbae431d9b6ab97e3ad6385cab2bef0f24f7e50a41e9572e"
+    }
+  ],
+  "confirmed_error": "HTTP server exceeded explicit 60-second cap during framework bootstrap; original 330-second browser watchdog expired.",
+  "causality_limit": "Severe host resource pressure observed; exclusive cause of bootstrap slowness unestablished.",
+  "user_response": "User will free workstation memory; no applications closed or settings changed by audit."
+}

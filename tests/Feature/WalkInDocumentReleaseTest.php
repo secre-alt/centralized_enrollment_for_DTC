@@ -189,9 +189,10 @@ class WalkInDocumentReleaseTest extends TestCase
         $document = $this->document($owner);
         $slot = \App\Models\AppointmentSlot::factory()->create();
         $body = ['document_ids' => [$document->id], 'appointment_slot_id' => $slot->id, 'operation_key' => (string) Str::uuid()];
-        $this->actingAs($owner)->post(route('portal.claiming-appointments.store'), $body)->assertSessionHasErrors('appointment_slot_id');
-        $this->post(route('portal.documents.pickup-appointment', $document), $body)->assertSessionHasErrors('appointment_slot_id');
-        $this->get(route('portal.claiming-appointments.index'))->assertOk()->assertDontSee('Book a claiming appointment');
+        $this->actingAs($owner)->post(route('portal.claiming-appointments.store'), $body)->assertStatus(410);
+        $this->post(route('portal.documents.pickup-appointment', $document), $body)->assertStatus(410);
+        $this->get(route('portal.claiming-appointments.index'))->assertRedirect(route('portal.documents.index'));
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records')->assertDontSee('Book a claiming appointment');
         $this->assertDatabaseCount('appointments', 0);
         $this->assertNull($document->fresh()->pending_claim_appointment_id);
     }
@@ -327,7 +328,7 @@ class WalkInDocumentReleaseTest extends TestCase
             'operation_key' => $body['operation_key'], 'request_fingerprint' => app(\App\Services\AppointmentLifecycle::class)->fingerprint($request, 'claim.released'),
             'action' => 'claim.released', 'previous_version' => 0, 'resulting_version' => 1,
             'document_item_ids' => [], 'before' => [], 'after' => [], 'outcome' => [], 'created_at' => now()]);
-        $this->actingAs($registrar)->post($url, $body)->assertSessionHasNoErrors()->assertRedirect();
+        $this->actingAs($registrar)->post($url, $body)->assertStatus(410);
         $this->assertNull($document->fresh()->released_at);
         $this->assertSame('released', $document->fresh()->status);
         $this->assertDatabaseCount('appointment_lifecycle_events', 1);

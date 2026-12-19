@@ -1,0 +1,11 @@
+{
+  "required_reports": 14,
+  "documents_link_checked": 16,
+  "local_links_checked": 115,
+  "broken_local_links": [],
+  "finding_ids_and_priorities_unchanged": true,
+  "artifact_files_verified": 317,
+  "python_helpers_syntax": "PASS",
+  "pass": true,
+  "limits": "Local existence, finding identity, manifest hashes and syntax only; not WCAG, external links or institutional acceptance."
+}

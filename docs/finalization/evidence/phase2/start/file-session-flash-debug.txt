@@ -1,0 +1,20 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 00:20.511, Memory: 66.00 MB
+
+There was 1 failure:
+
+1) Tests\Browser\Batch0FileSessionFlashTest::test_characterize_file_session_poll_interleaving_with_a_stable_cookie
+Failed asserting that null matches expected 'Examination session saved.'.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:1602
+C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\start\tools\Batch0FileSessionFlashTest.php:66
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 11[0m[37;41m, Failures: 1[0m[37;41m.[0m

@@ -1,0 +1,11 @@
+{
+  "reason": "User clarified Batch 0 only while the scope question was pending. Premature Batch 1 changes withdrawn.",
+  "original_lockfile_restored": true,
+  "new_upgrade_test_removed_from_suite": true,
+  "isolated_mysql_shutdown": true,
+  "shared_mariadb_changed": false,
+  "vendor_restore": "complete; all locked package versions and source references match",
+  "installed_packages_checked": 125,
+  "isolated_mysql_port_closed": true,
+  "vendor_verification_limit": "Restored from the exact original lock; compared package versions and source references. No pre-update byte hash of ignored vendor files exists, so byte-for-byte preservation of any undocumented vendor customization is not asserted."
+}

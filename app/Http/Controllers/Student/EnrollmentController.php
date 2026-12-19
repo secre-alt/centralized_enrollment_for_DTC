@@ -32,7 +32,8 @@ class EnrollmentController extends Controller
     {
         $user = Auth::user();
         $fee = Setting::get('enrollment_fee', 500);
-        $term = $this->configuredAcademicTerm();
+        $academic = Setting::academicSettings();
+        $term = $this->configuredAcademicTerm($academic);
 
         if ($paidEnrollment = $this->paidEnrollmentForResubmission($user->id, $term)) {
             if ($paidEnrollment->replacementRequests()->where('status', 'reopen_requested')->exists()) {
@@ -41,6 +42,10 @@ class EnrollmentController extends Controller
 
             return redirect()->route('portal.enrollment.rejected-subjects', $paidEnrollment)
                 ->with('info', 'Your verified payment is already attached to this enrollment. Choose available sections or approved equivalents to resubmit it for Registrar review without paying again.');
+        }
+
+        if (($academic['enrollment_open'] ?? '0') !== '1') {
+            return redirect()->route('portal.enrollment.index')->with('error', 'Enrollment is currently closed.');
         }
 
         if ($user->hasRole('new_applicant')) {
@@ -155,12 +160,6 @@ class EnrollmentController extends Controller
         ]);
 
         $isIrregular = $request->boolean('is_irregular');
-        $term = $this->configuredAcademicTerm();
-        if (! $term) {
-            throw ValidationException::withMessages([
-                'semester' => 'The current academic year and semester are not configured. Please contact the Registrar.',
-            ]);
-        }
 
         // ── Reject duplicate subject submissions outright.
         if (count($validated['subject_ids']) !== count(array_unique($validated['subject_ids']))) {
@@ -193,7 +192,15 @@ class EnrollmentController extends Controller
         }
 
         // ── Guard: no duplicate active enrollments
-        $enrollment = DB::transaction(function () use ($user, $validated, $isIrregular, $term) {
+        $enrollment = DB::transaction(function () use ($user, $validated, $isIrregular) {
+            $academic = Setting::academicSettings(true);
+            $term = $this->configuredAcademicTerm($academic);
+            if (! $term) {
+                throw ValidationException::withMessages([
+                    'semester' => 'The current academic year and semester are not configured. Please contact the Registrar.',
+                ]);
+            }
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser($user->id, $term['school_year'], (int) $term['semester'], (int) $validated['program_id']);
             User::whereKey($user->id)->lockForUpdate()->firstOrFail();
 
             // Serialize JSON curriculum references with subject deletion and recheck after locking.
@@ -227,6 +234,10 @@ class EnrollmentController extends Controller
 
             if ($existingEnrollment) {
                 return null;
+            }
+
+            if (($academic['enrollment_open'] ?? '0') !== '1') {
+                throw ValidationException::withMessages(['enrollment' => 'Enrollment is currently closed.']);
             }
 
             if ((int) $validated['semester'] !== (int) $term['semester']) {
@@ -355,14 +366,14 @@ class EnrollmentController extends Controller
     }
 
     /** Resolve the active term from Registrar-managed academic settings. */
-    private function configuredAcademicTerm(): ?array
+    private function configuredAcademicTerm(array $academic): ?array
     {
-        $schoolYear = trim((string) Setting::get('current_school_year', ''));
+        $schoolYear = trim((string) ($academic['current_school_year'] ?? ''));
         $semester = [
             '1st' => 1,
             '2nd' => 2,
             'Summer' => 3,
-        ][(string) Setting::get('current_semester', '')] ?? null;
+        ][(string) ($academic['current_semester'] ?? '')] ?? null;
 
         if ($schoolYear === '' || $semester === null) {
             return null;
@@ -402,6 +413,7 @@ class EnrollmentController extends Controller
         ]);
 
         $changed = DB::transaction(function () use ($enrollment, $validated, $replacementService) {
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser(Auth::id(), $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
             User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
             $locked = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
             if ((int) $locked->user_id !== (int) Auth::id() || $locked->status !== 'pending'
@@ -515,6 +527,7 @@ class EnrollmentController extends Controller
         ]);
 
         $case = DB::transaction(function () use ($enrollment, $validated, $replacementService) {
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser(Auth::id(), $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
             User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
             $locked = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
             $payments = Payment::where('enrollment_id', $locked->id)->orderBy('id')->lockForUpdate()->get();
@@ -699,6 +712,7 @@ class EnrollmentController extends Controller
         ]);
 
         $case = DB::transaction(function () use ($enrollment, $validated, $replacementService) {
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser(Auth::id(), $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
             User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
             $lockedEnrollment = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
             if ((int) $lockedEnrollment->user_id !== (int) Auth::id()
@@ -933,6 +947,7 @@ class EnrollmentController extends Controller
         $proofPath = null;
         try {
             $result = DB::transaction(function () use ($enrollment, $request, $validated, &$proofPath) {
+                app(\App\Services\AdmissionEligibilityService::class)->lockForUser(Auth::id(), $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
                 User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
                 $lockedEnrollment = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
 

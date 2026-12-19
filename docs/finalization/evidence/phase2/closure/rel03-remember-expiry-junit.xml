@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="16.845319">
+    <testsuite name="Feature" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="16.845319">
+      <testsuite name="Tests\Feature\NotificationFeedbackSessionTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="16.845319">
+        <testcase name="test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" line="110" class="Tests\Feature\NotificationFeedbackSessionTest" classname="Tests.Feature.NotificationFeedbackSessionTest" assertions="14" time="16.845319"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

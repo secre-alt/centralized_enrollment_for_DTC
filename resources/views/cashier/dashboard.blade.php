@@ -10,7 +10,7 @@
             <h4 class="mb-0 font-weight-bold">{{ __('dashboard.cashier_title') }}</h4>
             <p class="mb-0 u-text-secondary-sm" >{{ __('dashboard.manage_payments_receipts') }}</p>
         </div>
-        <a href="{{ route('cashier.payments.index') }}" class="dtc-btn dtc-btn-primary dtc-header-btn">
+        <a href="{{ route('cashier.payments.index') }}" class="dtc-btn dtc-btn-primary dtc-header-btn" aria-label="{{ __('dashboard.process_payments') }}">
             <i data-lucide="banknote"></i>
             <span class="dtc-header-btn-label">{{ __('dashboard.process_payments') }}</span>
         </a>
@@ -64,7 +64,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="font-weight-bold">{{ __('dashboard.recent_payments') }}</span>
                 <a href="{{ route('cashier.payments.index') }}"
-                   style="font-size:12px; color:var(--dtc-primary); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
+                   style="font-size:12px; color:var(--dtc-on-primary-soft); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -81,8 +81,8 @@
                     <tbody>
                         @forelse ($recentPayments as $payment)
                         <tr>
-                            <td data-summary-label="{{ __('dashboard.receipt_number') }}" style="font-size:12px; font-weight:600; color:var(--dtc-primary);">
-                                {{ $payment->receipt_no }}
+                            <td data-summary-label="{{ __('dashboard.receipt_number') }}" style="font-size:12px; font-weight:600; color:var(--dtc-on-primary-soft);">
+                                {{ $payment->isVerified() ? ($payment->receipt_no ?? '—') : '—' }}
                             </td>
                             <td data-summary-label="{{ __('dashboard.payer') }}">
                                 <div  class="u-flex-center-gap-10">
@@ -97,15 +97,17 @@
                                 ₱{{ number_format($payment->amount, 2) }}
                             </td>
                             <td data-summary-label="{{ __('dashboard.date') }}" class="u-text-xxs-secondary">
-                                {{ $payment->paid_at->format('M d, Y') }}
+                                {{ $payment->isVerified() ? (optional($payment->paid_at)->format('M d, Y') ?? '—') : '—' }}
                             </td>
                             <td data-summary-label="{{ __('dashboard.status') }}">
                                 @if ($payment->refundIsPending())
                                     <x-dtc.status-badge status="Refund Follow-up" />
                                 @elseif ($payment->refundIsComplete())
                                     <x-dtc.status-badge status="Refunded" />
-                                @else
+                                @elseif ($payment->isVerified())
                                     <x-dtc.status-badge status="Paid" />
+                                @else
+                                    <x-dtc.status-badge :status="$payment->status" />
                                 @endif
                             </td>
                         </tr>
@@ -122,7 +124,7 @@
             </div>
             @if ($recentPayments->isNotEmpty())
                 <div class="card-footer u-panel-footer">
-                    <a href="{{ route('cashier.payments.index') }}" class="u-text-sm" style="color:var(--dtc-primary); text-decoration:none;">{{ __('dashboard.view_all_payments') }}</a>
+                    <a href="{{ route('cashier.payments.index') }}" class="u-text-sm" style="color:var(--dtc-on-primary-soft); text-decoration:none;">{{ __('dashboard.view_all_payments') }}</a>
                 </div>
             @endif
         </div>
@@ -182,7 +184,7 @@
             <div class="card-body">
                 <div class="row text-center">
                     <div class="col-6 col-md-3 mb-3 mb-md-0">
-                        <div style="font-size:22px; font-weight:600; color:var(--dtc-primary);">{{ $totalTransactions }}</div>
+                        <div style="font-size:22px; font-weight:600; color:var(--dtc-on-primary-soft);">{{ $totalTransactions }}</div>
                         <div class="u-text-xxs-secondary-bold">{{ __('dashboard.total_transactions') }}</div>
                     </div>
                     <div class="col-6 col-md-3 mb-3 mb-md-0">

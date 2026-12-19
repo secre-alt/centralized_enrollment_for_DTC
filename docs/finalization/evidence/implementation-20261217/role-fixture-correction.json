@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-18T01:09:08.202799+00:00",
+  "file": "tests/browser/AdmissionEnrollmentBrowserTest.php",
+  "before_sha256": "d46336e25b8d8689817177018a310d8751542c4155254ec74c8835f60242f9ac",
+  "after_sha256": "acfb456c230e7c9b480222726977ec3bf3e46c5643c5bc4646808803d56e2647",
+  "original_archive": "docs/finalization/evidence/implementation-20261217/originals/tests/browser/AdmissionEnrollmentBrowserTest.php",
+  "only_change": "Explicit 60-second test HTTP server cap matching docker/php.ini; all other source bytes identical.",
+  "unchanged_navigation_timeout_ms": 60000,
+  "unchanged_browser_watchdog_seconds": 330,
+  "technical_justification": "Red run: first /login returned HTTP 500 at inherited 30-second Composer autoload timeout, zero role checks, then browser watchdog failure. Existing examination fixture already uses an explicit HTTP runtime cap. No application or production setting changed; no test assertion/expectation removed or relaxed.",
+  "full_suite_scope": "All full-gate and red-role source hashes matched before this one-file correction. Only an unconfigured standalone browser fixture changes; app/config/database/routes/resources/public and configured Unit/Feature/Support inputs remain unchanged. Full 984-case result is retained for those identical inputs; browser requalification remains mandatory.",
+  "remaining_limits": "Does not correct workstation pressure or establish production startup performance; controlled retry pending."
+}

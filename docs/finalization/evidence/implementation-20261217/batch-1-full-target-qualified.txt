@@ -1,0 +1,26 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+.............................................[41;37mF[0m
+
+Time: 00:31.267, Memory: 92.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\AcademicRecordManagementTest::test_linked_legacy_record_can_save_without_guessing_names_and_protects_original_year
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
++    'after' => 2,
+     'before' => null,
+-    'after' => 2,
+ ]
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicRecordManagementTest.php:59
+
+[37;41mFAILURES![0m
+[37;41mTests: 46[0m[37;41m, Assertions: 2932[0m[37;41m, Failures: 1[0m[37;41m.[0m

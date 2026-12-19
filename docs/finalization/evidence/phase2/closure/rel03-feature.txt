@@ -1,0 +1,24 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+[41;37mF[0m..                                                                 3 / 3 (100%)
+
+Time: 00:15.804, Memory: 80.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls
+Failed asserting that null matches expected 'Examination session saved.'.
+
+The following errors occurred during the last request:
+
+Entrance examination settings are incomplete for this term and program. Contact the Registrar before resubmitting; your admission has not been cleared.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:1602
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:38
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 26[0m[37;41m, Failures: 1[0m[37;41m.[0m

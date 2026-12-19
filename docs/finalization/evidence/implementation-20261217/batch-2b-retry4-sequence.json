@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "completed": [],
+  "current": "batch-2b-retry4-full",
+  "database": "Only guarded synthetic dtc_testing on loopback 3307; gates strictly sequential."
+}

@@ -43,7 +43,7 @@
     <h2>{{ $enrollment->program->name }}</h2>
     <p>
         {{ $enrollment->semester == 1 ? 'First' : ($enrollment->semester == 2 ? 'Second' : 'Summer') }} Semester
-        A.Y. {{ $enrollment->school_year ?? \App\Models\Setting::get('current_school_year', now()->year . '-' . (now()->year + 1)) }}
+        A.Y. {{ $enrollment->school_year ?: 'Not recorded' }}
     </p>
     @php $sections = $offeringAssignments->filter(fn ($assignment) => $assignment->classSchedule?->is_active)->map(fn ($assignment) => $assignment->classSchedule->section_code)->filter()->unique()->sort()->values(); @endphp
     @if($sections->isNotEmpty())<p>Year {{ $enrollment->year_level }} · {{ $sections->count() === 1 ? 'Section' : 'Sections' }} {{ $sections->join(', ') }}</p>@endif

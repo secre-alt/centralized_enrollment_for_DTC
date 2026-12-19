@@ -23,6 +23,14 @@ class SidebarNavigationTest extends TestCase
         $document = new \DOMDocument();
         @$document->loadHTML($response->getContent());
         $xpath = new \DOMXPath($document);
+        $sidebarList = $xpath->query('//aside//ul[contains(@class,"nav-sidebar")]')->item(0);
+        $this->assertNotNull($sidebarList);
+        $this->assertFalse($sidebarList->hasAttribute('role'));
+        $accountToggle = $xpath->query('//aside//button[@id="dtcSidebarProfileToggle"]')->item(0);
+        $this->assertNotNull($accountToggle);
+        $this->assertSame('dtcSidebarUserName dtcSidebarUserRole', $accountToggle->getAttribute('aria-labelledby'));
+        $this->assertSame($user->name, trim($xpath->query('//*[@id="dtcSidebarUserName"]')->item(0)->textContent));
+        $this->assertSame('Student', trim($xpath->query('//*[@id="dtcSidebarUserRole"]')->item(0)->textContent));
         $links = $xpath->query('//aside//ul[contains(@class,"nav-sidebar")]//a[contains(@class,"nav-link")]');
         foreach ($links as $link) {
             $this->assertSame(1, $xpath->query('./span[@class="dtc-sidebar-icon-slot"]', $link)->length);
@@ -69,6 +77,6 @@ class SidebarNavigationTest extends TestCase
 
     public static function unreadCounts(): array
     {
-        return [[0, '0'], [4, '4'], [24, '24'], [120, '99+']];
+        return [[0, '0'], [4, '4'], [24, '9+'], [120, '9+']];
     }
 }

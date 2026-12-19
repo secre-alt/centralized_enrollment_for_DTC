@@ -101,6 +101,9 @@ class ApplicationCancellationService
             }
 
             if ($approve) {
+                if (\App\Models\AdmissionCase::where('application_id', $application->id)->where('status', 'confirmed')->exists()) {
+                    throw ValidationException::withMessages(['cancellation' => 'Confirmed examination admissions require an approved cancellation and booking reconciliation procedure.']);
+                }
                 if (! in_array($application->status, self::REQUESTABLE_STATUSES, true)
                     || $application->user_id !== null) {
                     throw ValidationException::withMessages([

@@ -1,0 +1,346 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Unit\NameNormalizerTest::nameExamples for test method Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names)
+Data Provider Method Finished for Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names:
+- Tests\Unit\NameNormalizerTest::nameExamples
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Feature\CashierDashboardPaymentStateTest::unverifiedPayments for test method Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid)
+Data Provider Method Finished for Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid:
+- Tests\Feature\CashierDashboardPaymentStateTest::unverifiedPayments
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Data Provider Method Called (Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates for test method Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates)
+Data Provider Method Finished for Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates:
+- Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates
+Test Suite Loaded (992 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (28 tests)
+Test Runner Execution Started (28 tests)
+Test Suite Started (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 28 tests)
+Test Suite Started (Feature, 28 tests)
+Test Suite Started (Tests\Feature\CashierNotificationPollingTest, 4 tests)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_open_cashier_dashboard_can_poll_and_receive_new_notifications_without_reloading_the_page)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_polling_is_cashier_only_and_never_returns_another_users_notifications)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_retried_event_creation_is_idempotent_for_each_cashier)
+Test Preparation Started (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+Before Test Method Called (Tests\Feature\CashierNotificationPollingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::setUp
+Test Prepared (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+After Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDown
+Test Passed (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+Test Finished (Tests\Feature\CashierNotificationPollingTest::test_notification_polling_rejects_an_invalid_cursor)
+After Last Test Method Called (Tests\Feature\CashierNotificationPollingTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\CashierNotificationPollingTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\CashierNotificationPollingTest, 4 tests)
+Test Suite Started (Tests\Feature\EnrollmentNotificationRoutingTest, 6 tests)
+Test Preparation Started (Tests\Feature\EnrollmentNotificationRoutingTest::test_enrollment_review_notification_opens_the_current_review_list_and_modal)
+Before Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::setUp
+Test Prepared (Tests\Feature\EnrollmentNotificationRoutingTest::test_enrollment_review_notification_opens_the_current_review_list_and_modal)
+After Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::tearDown
+Test Passed (Tests\Feature\EnrollmentNotificationRoutingTest::test_enrollment_review_notification_opens_the_current_review_list_and_modal)
+Test Finished (Tests\Feature\EnrollmentNotificationRoutingTest::test_enrollment_review_notification_opens_the_current_review_list_and_modal)
+Test Preparation Started (Tests\Feature\EnrollmentNotificationRoutingTest::test_legacy_enrollment_detail_notification_is_migrated_to_current_review_flow)
+Before Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::setUp
+Test Prepared (Tests\Feature\EnrollmentNotificationRoutingTest::test_legacy_enrollment_detail_notification_is_migrated_to_current_review_flow)
+After Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::tearDown
+Test Passed (Tests\Feature\EnrollmentNotificationRoutingTest::test_legacy_enrollment_detail_notification_is_migrated_to_current_review_flow)
+Test Finished (Tests\Feature\EnrollmentNotificationRoutingTest::test_legacy_enrollment_detail_notification_is_migrated_to_current_review_flow)
+Test Preparation Started (Tests\Feature\EnrollmentNotificationRoutingTest::test_document_request_notification_opens_the_registrar_document_requests_page)
+Before Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::setUp
+Test Prepared (Tests\Feature\EnrollmentNotificationRoutingTest::test_document_request_notification_opens_the_registrar_document_requests_page)
+After Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::tearDown
+Test Passed (Tests\Feature\EnrollmentNotificationRoutingTest::test_document_request_notification_opens_the_registrar_document_requests_page)
+Test Finished (Tests\Feature\EnrollmentNotificationRoutingTest::test_document_request_notification_opens_the_registrar_document_requests_page)
+Test Preparation Started (Tests\Feature\EnrollmentNotificationRoutingTest::test_stale_and_external_notification_links_fall_back_to_safe_pages)
+Before Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::setUp
+Test Prepared (Tests\Feature\EnrollmentNotificationRoutingTest::test_stale_and_external_notification_links_fall_back_to_safe_pages)
+After Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::tearDown
+Test Passed (Tests\Feature\EnrollmentNotificationRoutingTest::test_stale_and_external_notification_links_fall_back_to_safe_pages)
+Test Finished (Tests\Feature\EnrollmentNotificationRoutingTest::test_stale_and_external_notification_links_fall_back_to_safe_pages)
+Test Preparation Started (Tests\Feature\EnrollmentNotificationRoutingTest::test_notification_read_route_cannot_be_used_for_another_users_notification)
+Before Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::setUp
+Test Prepared (Tests\Feature\EnrollmentNotificationRoutingTest::test_notification_read_route_cannot_be_used_for_another_users_notification)
+After Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::tearDown
+Test Passed (Tests\Feature\EnrollmentNotificationRoutingTest::test_notification_read_route_cannot_be_used_for_another_users_notification)
+Test Finished (Tests\Feature\EnrollmentNotificationRoutingTest::test_notification_read_route_cannot_be_used_for_another_users_notification)
+Test Preparation Started (Tests\Feature\EnrollmentNotificationRoutingTest::test_registrar_dashboard_only_shows_the_current_users_notifications)
+Before Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::setUp
+Test Prepared (Tests\Feature\EnrollmentNotificationRoutingTest::test_registrar_dashboard_only_shows_the_current_users_notifications)
+After Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::tearDown
+Test Passed (Tests\Feature\EnrollmentNotificationRoutingTest::test_registrar_dashboard_only_shows_the_current_users_notifications)
+Test Finished (Tests\Feature\EnrollmentNotificationRoutingTest::test_registrar_dashboard_only_shows_the_current_users_notifications)
+After Last Test Method Called (Tests\Feature\EnrollmentNotificationRoutingTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentNotificationRoutingTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentNotificationRoutingTest, 6 tests)
+Test Suite Started (Tests\Feature\NotificationExperienceTest, 13 tests)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_dropdown_shows_latest_five_without_marking_them_read_for_every_role)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_search_type_and_read_filters_run_before_pagination_and_remain_private)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_legacy_notification_read_get_and_head_do_not_change_read_state)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_legacy_notification_read_get_and_head_do_not_change_read_state)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_legacy_notification_read_get_and_head_do_not_change_read_state)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_legacy_notification_read_get_and_head_do_not_change_read_state)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_mark_all_and_delete_read_do_not_touch_other_users_or_unread_history)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_unavailable_external_and_unauthorized_destinations_fall_back)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_page_recovers_after_deleting_last_result_and_preserves_filters)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_new_read_state_endpoint_rejects_stale_csrf_and_guests)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_old_receipt_notifications_open_current_modal_for_staff_only)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_payment_review_notifications_open_current_modal_for_staff_only)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_every_role_can_poll_only_their_own_notifications_without_marking_read)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_payment_notifications_open_owned_payment_page_and_legacy_links_redirect)
+Test Preparation Started (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+Before Test Method Called (Tests\Feature\NotificationExperienceTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::setUp
+Test Prepared (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+After Test Method Called (Tests\Feature\NotificationExperienceTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDown
+Test Passed (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+Test Finished (Tests\Feature\NotificationExperienceTest::test_payment_endpoint_returns_the_same_full_page_for_normal_and_ajax_requests_securely)
+After Last Test Method Called (Tests\Feature\NotificationExperienceTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\NotificationExperienceTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\NotificationExperienceTest, 13 tests)
+Test Suite Started (Tests\Feature\NotificationFeedbackSessionTest, 5 tests)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely)
+Test Preparation Started (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+Before Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::setUp
+Test Prepared (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+After Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDown
+Test Passed (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+Test Finished (Tests\Feature\NotificationFeedbackSessionTest::test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can)
+After Last Test Method Called (Tests\Feature\NotificationFeedbackSessionTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\NotificationFeedbackSessionTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\NotificationFeedbackSessionTest, 5 tests)
+Test Suite Finished (Feature, 28 tests)
+Test Suite Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 28 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

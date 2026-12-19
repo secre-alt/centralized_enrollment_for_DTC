@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-17T22:24:35.378101+00:00",
+  "starting_files": 6954,
+  "changed_existing_files": [
+    "app/Http/Controllers/Cashier/DashboardController.php",
+    "composer.lock",
+    "docs/finalization/change-log.md",
+    "docs/finalization/implementation-plan.md",
+    "docs/finalization/implementation-progress.md",
+    "docs/finalization/master-audit-report.md",
+    "docs/finalization/production-readiness-checklist.md",
+    "docs/finalization/regression-test-matrix.md",
+    "docs/finalization/regression-verification-report.md",
+    "docs/finalization/remaining-findings.md",
+    "docs/finalization/security-audit.md",
+    "resources/views/cashier/dashboard.blade.php",
+    "tests/Feature/AcademicRecordManagementTest.php",
+    "tests/Feature/AdmissionSettingsTest.php",
+    "tests/Feature/ClaimingAppointmentConcurrencyTest.php",
+    "tests/Support/ConcurrencyTrace.php",
+    "tests/Support/claiming-appointment-worker.php"
+  ],
+  "missing_existing_files": [],
+  "unchanged_existing_files": 6937,
+  "status": "OBSERVATION - inspect changed-file allowlist before acceptance"
+}

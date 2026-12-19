@@ -9,7 +9,7 @@
             <h4 class="mb-0 font-weight-bold">{{ __('dashboard.registrar_title') }}</h4>
             <p class="mb-0 u-text-secondary-sm" >{{ __('dashboard.manage_enrollment_appointments') }}</p>
         </div>
-        <a href="{{ route('registrar.appointments.slots') }}" class="dtc-btn dtc-btn-primary dtc-header-btn">
+        <a href="{{ route('registrar.appointments.slots') }}" class="dtc-btn dtc-btn-primary dtc-header-btn" aria-label="{{ __('dashboard.manage_slots') }}">
             <i data-lucide="calendar-plus"></i>
             <span class="dtc-header-btn-label">{{ __('dashboard.manage_slots') }}</span>
         </a>
@@ -69,7 +69,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="font-weight-bold">{{ __('dashboard.recent_enrollments') }}</span>
                 <a href="{{ route('registrar.enrollments.index') }}"
-                   style="font-size:12px; color:var(--dtc-primary); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
+                   style="font-size:12px; color:var(--dtc-on-primary-soft); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -123,7 +123,7 @@
                 </div>
             </div>
             <div class="card-footer u-panel-footer">
-                <a href="{{ route('registrar.enrollments.index') }}" class="u-text-sm" style="color:var(--dtc-primary); text-decoration:none;">{{ __('dashboard.view_all_enrollments') }}</a>
+                <a href="{{ route('registrar.enrollments.index') }}" class="u-text-sm" style="color:var(--dtc-on-primary-soft); text-decoration:none;">{{ __('dashboard.view_all_enrollments') }}</a>
             </div>
         </div>
     </div>
@@ -135,7 +135,7 @@
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="font-weight-bold">{{ __('dashboard.notifications') }}</span>
-                <a href="{{ route('notifications.index') }}" style="font-size:12px; color:var(--dtc-primary); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
+                <a href="{{ route('notifications.index') }}" style="font-size:12px; color:var(--dtc-on-primary-soft); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
             </div>
             <div class="card-body p-3">
                 @forelse ($recentNotifications as $notif)
@@ -183,7 +183,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="font-weight-bold">{{ __('dashboard.recent_applications') }}</span>
                 <a href="{{ route('registrar.applications.index') }}"
-                   style="font-size:12px; color:var(--dtc-primary); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
+                   style="font-size:12px; color:var(--dtc-on-primary-soft); text-decoration:none;">{{ __('dashboard.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -236,7 +236,7 @@
                 </div>
             </div>
             <div class="card-footer u-panel-footer">
-                <a href="{{ route('registrar.applications.index') }}" class="u-text-sm" style="color:var(--dtc-primary); text-decoration:none;">{{ __('dashboard.view_all_applications') }}</a>
+                <a href="{{ route('registrar.applications.index') }}" class="u-text-sm" style="color:var(--dtc-on-primary-soft); text-decoration:none;">{{ __('dashboard.view_all_applications') }}</a>
             </div>
         </div>
     </div>

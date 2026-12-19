@@ -1,0 +1,34 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+................................................................. 65 / 74 ( 87%)
+..[31;1mE[0m[31;1mE[0m.....                                                         74 / 74 (100%)
+
+Time: 03:05.882, Memory: 92.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\NotificationFeedbackSessionTest::test_saved_examination_feedback_survives_multiple_authenticated_polls
+Symfony\Component\HttpKernel\Exception\HttpException: 
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1448
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:67
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:104
+C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Services\AdmissionSettings.php:32
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:27
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:44
+
+2) Tests\Feature\NotificationFeedbackSessionTest::test_rejected_input_and_errors_survive_polls_without_retaining_passwords
+Symfony\Component\HttpKernel\Exception\HttpException: 
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1448
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:67
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:104
+C:\Users\JEREMY\centralized_enrollment_for_DTC\app\Services\AdmissionSettings.php:32
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:27
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:58
+
+[37;41mERRORS![0m
+[37;41mTests: 74[0m[37;41m, Assertions: 780[0m[37;41m, Errors: 2[0m[37;41m.[0m

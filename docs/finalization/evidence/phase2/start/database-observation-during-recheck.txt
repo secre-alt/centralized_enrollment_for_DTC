@@ -1,0 +1,4 @@
+ID	COMMAND	TIME	STATE	QUERY_FRAGMENT
+18897	Sleep	1		NULL
+trx_mysql_thread_id	trx_state	trx_wait_started
+18897	RUNNING	NULL

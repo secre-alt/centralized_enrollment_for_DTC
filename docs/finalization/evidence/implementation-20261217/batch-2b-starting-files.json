@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-18T06:21:35.869474+00:00",
+  "scope": "Preservation only; archived owners may remain unchanged if current evidence does not require edits.",
+  "files": {
+    "resources/views/vendor/adminlte/partials/sidebar/left-sidebar.blade.php": {
+      "sha256": "b454b6e5d8023353d7cfb24fffbb28d3c36b374880bfc41cc53d91681694c391",
+      "bytes": 4965
+    },
+    "resources/views/admin/dashboard.blade.php": {
+      "sha256": "4db4aa604316ff46e33d202b3cd187042fb30bc0e7741df2303ad412d72c0845",
+      "bytes": 15055
+    },
+    "resources/views/registrar/dashboard.blade.php": {
+      "sha256": "bb3df4ae52a03214897ab270c737a7c7cdfc3d4106db6d012947f77d8d4c1918",
+      "bytes": 13626
+    },
+    "resources/views/cashier/dashboard.blade.php": {
+      "sha256": "0d3aa10ea7cd441e553addb0999475a6d8b721cb8a2c44051e97c0170b3830bb",
+      "bytes": 12366
+    },
+    "resources/views/admin/programs/index.blade.php": {
+      "sha256": "e6c476abbb20dd23f21d4cb7b1172014f25244a5ae068eac46fab5a3d5dd9530",
+      "bytes": 14683
+    },
+    "public/css/dtc-theme.css": {
+      "sha256": "10e1f80b9868b2373b5b5caea86d43b91497f546a4343542e7d9ff4f29841b28",
+      "bytes": 250736
+    },
+    "public/css/utilities.css": {
+      "sha256": "5c339e3445b1d1565cb826b4d12fe13dbee19d8a295b512d06dedbc162b17f9c",
+      "bytes": 2737
+    },
+    "public/css/profile.css": {
+      "sha256": "35c9346b66fa3ac6f6b56310cd5b8491ea004831fecd5acec9e3566cfff7c74e",
+      "bytes": 10880
+    },
+    "public/css/dashboard-profile.css": {
+      "sha256": "f5a150d7622a77059bbb39d6f8844e5cb14bb843bf6b45f11b4ee505d7312e16",
+      "bytes": 4854
+    },
+    "public/css/student-dashboard.css": {
+      "sha256": "f548c7688c45dd4b98b081a63ed61aff416731a4f35be9d1479d543d26b7f209",
+      "bytes": 14912
+    },
+    "public/css/registrar-workspace.css": {
+      "sha256": "20681fb0e0f01110942f4a0289dab67715182f27909a82b9c2493acb384fa01b",
+      "bytes": 44898
+    },
+    "resources/views/portal/partials/dashboard-avatar.blade.php": {
+      "sha256": "f2ae4224fe501dbc23da0e79254ef621e2973e3ea242269ff57f8611dc676f33",
+      "bytes": 1302
+    },
+    "tests/Feature/SidebarNavigationTest.php": {
+      "sha256": "ba61c7db9fd3fa09c66d57914e9801767764e4ff25a52f6a60e5e61806575991",
+      "bytes": 4163
+    }
+  }
+}

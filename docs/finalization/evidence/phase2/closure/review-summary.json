@@ -1,0 +1,72 @@
+{
+  "scope": "Batch 0 only",
+  "recommendation": "NO-GO",
+  "production_approval": "WITHHELD",
+  "full_php": {
+    "tests": 958,
+    "assertions": 14098,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 35171.306
+  },
+  "polling_reproduction": "PASS; REL-03 application remains FAIL in Batch 2",
+  "axe_exports": 12,
+  "javascript": 112,
+  "frontend_build": "PASS",
+  "dependency_identities": 125,
+  "dependency_files_matching": 12222,
+  "focused_repetitions": [
+    {
+      "tests": 13,
+      "assertions": 122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 78.715,
+      "race_assertions": 23
+    },
+    {
+      "tests": 13,
+      "assertions": 125,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 65.72,
+      "race_assertions": 26
+    },
+    {
+      "tests": 13,
+      "assertions": 122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 67.507,
+      "race_assertions": 23
+    }
+  ],
+  "browser_first": "FAIL",
+  "browser_traced": "PASS 140 checks / 11 PHP assertions",
+  "application_findings_open": {
+    "P1": 14,
+    "P2": 13,
+    "P3": 2
+  },
+  "application_files_modified": [],
+  "isolated_failure_investigation": {
+    "tests": 5,
+    "assertions": 119,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "preservation": "PASS: 2,529 files, unchanged branch/commit/Git status/lockfiles; no unexpected application changes",
+  "blockers": [
+    "Mandatory regression acceptance requires a passing full gate and exact failure disposition.",
+    "Ordinary journey reliability is mixed; specific first missing-panel cause unproven."
+  ],
+  "finalized_utc": "2026-12-16T08:46:07.139238+00:00",
+  "documentation": "PASS: 14 reports, 115 local links, 317 artifact hashes; finding IDs/priorities unchanged",
+  "final_test_database_connections": 0,
+  "environment": "Windows events confirm sleep/standby during full run; resource limits recorded, worker failure cause not conclusively established."
+}

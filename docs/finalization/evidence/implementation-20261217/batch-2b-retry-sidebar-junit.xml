@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\SidebarNavigationTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\SidebarNavigationTest.php" tests="5" assertions="212" errors="0" failures="0" skipped="0" time="19.147541">
+    <testsuite name="Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts" tests="4" assertions="196" errors="0" failures="0" skipped="0" time="18.777934">
+      <testcase name="test_sidebar_icon_structure_and_unread_counts with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\SidebarNavigationTest.php" line="15" class="Tests\Feature\SidebarNavigationTest" classname="Tests.Feature.SidebarNavigationTest" assertions="49" time="17.846120"/>
+      <testcase name="test_sidebar_icon_structure_and_unread_counts with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\SidebarNavigationTest.php" line="15" class="Tests\Feature\SidebarNavigationTest" classname="Tests.Feature.SidebarNavigationTest" assertions="49" time="0.279951"/>
+      <testcase name="test_sidebar_icon_structure_and_unread_counts with data set #2" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\SidebarNavigationTest.php" line="15" class="Tests\Feature\SidebarNavigationTest" classname="Tests.Feature.SidebarNavigationTest" assertions="49" time="0.258963"/>
+      <testcase name="test_sidebar_icon_structure_and_unread_counts with data set #3" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\SidebarNavigationTest.php" line="15" class="Tests\Feature\SidebarNavigationTest" classname="Tests.Feature.SidebarNavigationTest" assertions="49" time="0.392901"/>
+    </testsuite>
+    <testcase name="test_student_document_submenu_links_and_active_state" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\SidebarNavigationTest.php" line="55" class="Tests\Feature\SidebarNavigationTest" classname="Tests.Feature.SidebarNavigationTest" assertions="16" time="0.369607"/>
+  </testsuite>
+</testsuites>

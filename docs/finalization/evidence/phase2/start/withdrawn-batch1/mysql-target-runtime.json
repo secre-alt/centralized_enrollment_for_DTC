@@ -1,0 +1,8 @@
+{
+  "version": "8.4.13",
+  "port": 51771,
+  "datadir": "C:\\\\Users\\\\JEREMY\\\\centralized_enrollment_for_DTC\\\\storage\\\\framework\\\\testing\\\\finalization-batch1-runtime\\\\mysql-data\\\\",
+  "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+  "isolation": "REPEATABLE-READ",
+  "scope": "Separate loopback-only disposable MySQL; operational MariaDB unchanged."
+}

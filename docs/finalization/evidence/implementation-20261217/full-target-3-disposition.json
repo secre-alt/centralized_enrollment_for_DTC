@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-17T22:21:29.648691+00:00",
+  "run": "batch-1-full-target-3",
+  "classification": "FAILED, INTERRUPTED EXECUTION - not regression acceptance",
+  "tests_executed": 530,
+  "assertions": 8090,
+  "failures": 1,
+  "php_peak_mib": 158,
+  "native_elapsed_seconds": 33658.79,
+  "candidate_unchanged": true,
+  "failed_case": "EntranceExaminationConcurrencyTest::test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation",
+  "failed_case_elapsed_seconds": 27969.400206,
+  "failed_assertion": "Both independent workers must reach a database lock wait before release.",
+  "sampling_gaps": [
+    {
+      "from_utc": "2026-12-17T13:43:17.006746+00:00",
+      "to_utc": "2026-12-17T14:01:29.011624+00:00",
+      "seconds": 1092.03
+    },
+    {
+      "from_utc": "2026-12-17T14:21:04.230090+00:00",
+      "to_utc": "2026-12-17T15:11:21.556972+00:00",
+      "seconds": 3017.376
+    },
+    {
+      "from_utc": "2026-12-17T15:11:21.556972+00:00",
+      "to_utc": "2026-12-17T18:11:41.505313+00:00",
+      "seconds": 10819.91
+    },
+    {
+      "from_utc": "2026-12-17T18:11:41.505313+00:00",
+      "to_utc": "2026-12-17T22:05:59.829989+00:00",
+      "seconds": 14063.866
+    }
+  ],
+  "system_evidence": "full-target-3-kernel-power-events.json",
+  "disposition": "Kernel-Power reports Modern Standby and sleep/resume during the execution, including power-button and battery-budget reasons. Interruption is confirmed; the exact worker state at failure is unavailable because the original harness cleans its artifacts. No application booking/activation defect or exclusive timeout cause is established. Preserve deadlines/assertions; perform a bounded unchanged-source focused recheck before a new uninterrupted full gate.",
+  "production_approval": "WITHHELD"
+}

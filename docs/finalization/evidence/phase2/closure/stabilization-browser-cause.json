@@ -1,0 +1,62 @@
+{
+  "finding": "REL-03",
+  "classification": "Confirmed application defect; mandatory original browser gate blocked.",
+  "failure": "Original JS line 271: validation panel absent after invalid past-date session submission.",
+  "ordered_session_events": [
+    {
+      "time": 1797412200.036462,
+      "pid": 7868,
+      "phase": "before-session-save",
+      "method": "POST",
+      "path": "staff/entrance-examinations/sessions",
+      "status": 302,
+      "session_hash": "6a072de3d605143cc09af7bd106292f85bb966253bd99895db73a73d9ce23cac",
+      "flash_new": [
+        "_old_input",
+        "errors"
+      ],
+      "flash_old": [],
+      "success_present": false,
+      "errors_present": true,
+      "old_input_present": true
+    },
+    {
+      "time": 1797412201.072575,
+      "pid": 7868,
+      "phase": "before-session-save",
+      "method": "GET",
+      "path": "notifications/poll",
+      "status": 200,
+      "session_hash": "6a072de3d605143cc09af7bd106292f85bb966253bd99895db73a73d9ce23cac",
+      "flash_new": [],
+      "flash_old": [
+        "_old_input",
+        "errors"
+      ],
+      "success_present": false,
+      "errors_present": true,
+      "old_input_present": true
+    },
+    {
+      "time": 1797412201.90172,
+      "pid": 7868,
+      "phase": "after-session-read",
+      "method": "GET",
+      "path": "staff/entrance-examinations",
+      "status": null,
+      "session_hash": "6a072de3d605143cc09af7bd106292f85bb966253bd99895db73a73d9ce23cac",
+      "flash_new": [],
+      "flash_old": [],
+      "success_present": false,
+      "errors_present": false,
+      "old_input_present": false
+    }
+  ],
+  "timestamps_utc": [
+    "2026-12-16T09:10:00.036462+00:00",
+    "2026-12-16T09:10:01.072575+00:00",
+    "2026-12-16T09:10:01.901720+00:00"
+  ],
+  "historical_limit": "Same failure signature reproduced with causally complete current trace; exact earlier untraced interleaving remains unprovable.",
+  "disposition": "Stop gate sequence. No browser-3 or full/random reruns. Request narrow REL-03 roadmap exception; do not suppress polling."
+}

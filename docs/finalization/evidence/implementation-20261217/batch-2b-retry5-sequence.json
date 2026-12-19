@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "completed": [
+    "batch-2b-retry5-full",
+    "batch-2b-retry5-cashier-dashboard",
+    "batch-2b-retry5-roles",
+    "batch-2b-retry5-examination",
+    "batch-2b-retry5-public-feedback",
+    "batch-2b-retry5-portal-modals"
+  ],
+  "current": null,
+  "database": "Only guarded synthetic dtc_testing on loopback 3307; gates strictly sequential."
+}

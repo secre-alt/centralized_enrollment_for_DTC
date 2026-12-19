@@ -1,0 +1,51 @@
+{
+  "recorded_utc": "2026-12-17T23:43:12.687579+00:00",
+  "method": "Read-only rg inventory of app/Http, app/Services and resources/views followed by source inspection; config/app.php confirms Asia/Manila.",
+  "status": "No additional unsafe paid_at dereference found in the inventoried callers; not a universal authorization or data-quality certification.",
+  "callers": [
+    {
+      "file": "app/Http/Controllers/Student/EnrollmentController.php",
+      "line": 992,
+      "observation": "Pending GCash proof explicitly stores NULL; no collection is implied."
+    },
+    {
+      "file": "app/Http/Controllers/Cashier/PaymentController.php",
+      "line": 218,
+      "observation": "Cash collection records its actual collection time."
+    },
+    {
+      "file": "app/Http/Controllers/Cashier/PaymentController.php",
+      "line": 315,
+      "observation": "Cashier verification records its actual collection time."
+    },
+    {
+      "file": "app/Http/Controllers/Cashier/DashboardController.php",
+      "line": 14,
+      "observation": "Verified-only date aggregate excludes unknown dates; configured application timezone is Asia/Manila."
+    },
+    {
+      "file": "app/Http/Controllers/Cashier/DashboardController.php",
+      "line": 21,
+      "observation": "Verified-only bounded month range excludes pending/rejected and unknown collection times."
+    },
+    {
+      "file": "resources/views/cashier/payments/_receipt-content.blade.php",
+      "line": 34,
+      "observation": "Existing optional timestamp rendering already tolerates unknown dates."
+    },
+    {
+      "file": "resources/views/cashier/dashboard.blade.php",
+      "line": 100,
+      "observation": "Unverified rows show no confirmed collection date; verified unknown dates remain unknown."
+    }
+  ],
+  "source_sha256": {
+    "app/Http/Controllers/Cashier/DashboardController.php": "f04a50a0577fa1c4b5eea9c9d9c9c12f406d22c0c3bf3007d05ee925e43aa155",
+    "app/Http/Controllers/Cashier/PaymentController.php": "5fc946748cc43bd2e4da62fc72d5634c7cb767362af2147ece3915b01194721a",
+    "app/Http/Controllers/Student/EnrollmentController.php": "20658647d3ee73ee46b933f9785d5296bc9e6266fdee497994cd3275f78e8a9b",
+    "resources/views/cashier/dashboard.blade.php": "0d3aa10ea7cd441e553addb0999475a6d8b721cb8a2c44051e97c0170b3830bb",
+    "config/app.php": "1ff5616657a8923c2f1aaeefd0f15ca60b341ae563e06152ad47d5e49e9d862a",
+    "resources/views/cashier/payments/_receipt-content.blade.php": "b57ef6ea36fdd6d4b99cbf503cb6669cd60aa80eceb4696c5bdbe39d235cbd58"
+  },
+  "regression_evidence": "Existing payment/academic/refund targeted 48/300 and live Cashier 12 states passed; current full gate remains in progress."
+}

@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-17T00:25:33.460153+00:00",
+  "runtime": [
+    {
+      "command": [
+        "php",
+        "-r",
+        "require 'vendor/autoload.php'; echo PHP_VERSION.' / Laravel '.Illuminate\\Foundation\\Application::VERSION;"
+      ],
+      "output": "8.4.28 / Laravel 13.44.1"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "output": "v24.21.0"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--version"
+      ],
+      "output": "11.19.0"
+    }
+  ],
+  "database": "Native application connection explicitly guarded as dtc_testing in test/bootstrap and HTTP fixtures. No database query issued by this version check.",
+  "browser": "159.0.4402.55 from current qualified HTTP proof and native browser gate."
+}

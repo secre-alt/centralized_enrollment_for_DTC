@@ -58,7 +58,8 @@ class PdfDownloadsTest extends TestCase
         $this->seedRoles();
         $owner = $this->makeUserWithRole('student');
         $owner->assignRole('registrar');
-        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'status' => 'cancelled']);
+        $appointment = Appointment::factory()->create(['user_id' => $owner->id, 'status' => 'cancelled', 'visit_type' => 'consultation', 'document_type' => 'consultation',
+            'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id]);
         $url = route('portal.appointments.pdf', $appointment);
         $this->actingAs($this->makeUserWithRole('student'))->get($url)->assertNotFound();
         $this->actingAs($owner);

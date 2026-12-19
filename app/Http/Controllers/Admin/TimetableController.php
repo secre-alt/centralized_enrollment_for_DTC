@@ -95,8 +95,9 @@ class TimetableController extends Controller
             }
         }
 
-        $schoolYear = trim((string) Setting::get('current_school_year', ''));
-        $semester = ['1st' => 1, '2nd' => 2, 'Summer' => 3][Setting::get('current_semester', '')] ?? null;
+        $academic = Setting::academicSettings();
+        $schoolYear = trim((string) ($academic['current_school_year'] ?? ''));
+        $semester = ['1st' => 1, '2nd' => 2, 'Summer' => 3][$academic['current_semester'] ?? ''] ?? null;
         if ($schoolYear === '' || ! $semester) {
             throw ValidationException::withMessages(['csv_files' => 'Configure the current academic term before importing timetables.']);
         }
@@ -209,13 +210,13 @@ class TimetableController extends Controller
             throw ValidationException::withMessages(['csv_files' => 'The bulk preview expired or changed. Upload the CSV files and preview them again.']);
         }
 
-        $schoolYear = trim((string) Setting::get('current_school_year', ''));
-        $semester = ['1st' => 1, '2nd' => 2, 'Summer' => 3][Setting::get('current_semester', '')] ?? null;
-        if ($schoolYear !== ($preview['school_year'] ?? null) || $semester !== ($preview['semester'] ?? null)) {
-            throw ValidationException::withMessages(['csv_files' => 'The configured academic term changed. Preview the CSV files again.']);
-        }
-
-        $saved = $service->locked(function () use ($preview, $service, $request, $schoolYear, $semester) {
+        $saved = $service->locked(function () use ($preview, $service, $request) {
+            $academic = Setting::academicSettings(true);
+            $schoolYear = trim((string) ($academic['current_school_year'] ?? ''));
+            $semester = ['1st' => 1, '2nd' => 2, 'Summer' => 3][$academic['current_semester'] ?? ''] ?? null;
+            if ($schoolYear !== ($preview['school_year'] ?? null) || $semester !== ($preview['semester'] ?? null)) {
+                throw ValidationException::withMessages(['csv_files' => 'The configured academic term changed. Preview the CSV files again.']);
+            }
             $entries = $preview['entries'];
             $targets = [];
             foreach ($entries as $index => $entry) {
@@ -401,8 +402,9 @@ class TimetableController extends Controller
                     throw ValidationException::withMessages(['group_code' => 'The student group program and year must match the selected program and year level.']);
                 }
             }
-            $schoolYear = trim((string) Setting::get('current_school_year', ''));
-            $semester = ['1st' => 1, '2nd' => 2, 'Summer' => 3][Setting::get('current_semester', '')] ?? null;
+            $academic = Setting::academicSettings(true);
+            $schoolYear = trim((string) ($academic['current_school_year'] ?? ''));
+            $semester = ['1st' => 1, '2nd' => 2, 'Summer' => 3][$academic['current_semester'] ?? ''] ?? null;
             if ($schoolYear === '' || ! $semester) {
                 throw ValidationException::withMessages(['timetable' => 'Configure the current academic term before creating a draft.']);
             }

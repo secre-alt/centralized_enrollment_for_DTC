@@ -1,0 +1,3182 @@
+[
+  {
+    "file": "app/Console/Commands/CleanupAcademicImports.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Console/Commands/GenerateAppointmentSlots.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Console/Commands/ProcessAdmissionDeliveries.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Console/Commands/ProcessDocumentPaymentNotifications.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Console/Commands/RetryWorkflowEmail.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Console/Kernel.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Exceptions/Handler.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Exceptions/LifecycleOperationDeclined.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/BackupController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/DashboardController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/ProgramController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/ReportController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/SettingsController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/SubjectController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/TimetableController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Admin/UserController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Alumni/DocumentRequestController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Auth/EmailVerificationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Auth/ForgotPasswordController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Auth/RequiredPasswordController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Auth/ResetPasswordController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/AuthController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Cashier/DashboardController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Cashier/DocumentPaymentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Cashier/PaymentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/ClaimingAppointmentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Controller.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/HelpCenterController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/NotificationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/PasswordSetupController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/PaymentReportController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Portal/ApplicationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Portal/CorController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Portal/ProfileController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/PortalActivationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/PortalDashboardController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/PortalPaymentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Public/ApplicationCancellationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Public/ApplicationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Public/ApplicationLocationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Public/EntranceExaminationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/AcademicImportController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/AcademicRecordController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/ApplicationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/AppointmentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/AppointmentScheduleController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/AppointmentServiceController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/ClaimingAppointmentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/DashboardController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/DocumentRequestController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/EnrollmentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Registrar/PortalAccountProvisioningController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/SearchController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Staff/EntranceExaminationController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Student/AppointmentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/Student/EnrollmentController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Controllers/TransactionHistoryController.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Kernel.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/ApplicantExaminationAccess.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/AppointmentLifecycleCommand.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/Authenticate.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/DocumentSubmissionCommand.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/EncryptCookies.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/EnforceAccountSession.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/PrivateAdmissionResponse.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/RedirectIfAuthenticated.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/RoleMiddleware.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/SetApplicationLocale.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/TrimStrings.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/TrustHosts.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/TrustProxies.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/ValidateSignature.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Middleware/VerifyCsrfToken.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Requests/PaymentReportRequest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Http/Requests/Portal/UpdateProfileRequest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/ApplicationApproved.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/ApplicationCancellationRequested.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/ApplicationEmailChangeVerification.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/ApplicationRejected.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/ApplicationRevisionRequired.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/ApplicationSubmitted.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/DocumentRequestUpdate.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/PortalAccountInvitationMail.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Mail/WorkflowUpdate.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AcademicImportBatch.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AdmissionCase.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Application.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/ApplicationCancellationRequest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/ApplicationDocument.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/ApplicationEmailChange.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Appointment.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AppointmentDisruption.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AppointmentDocumentItem.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AppointmentLifecycleEvent.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AppointmentPayment.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AppointmentService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AppointmentSlot.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/AuditLog.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/BackupLog.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Certificate.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/ClassSchedule.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/CourseSubject.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/CourseSubjectEquivalency.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/CreditedSubject.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/DocumentPaymentNotificationOutbox.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/DocumentPaymentProof.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/DocumentRequest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/DocumentWorkflowEvent.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Enrollment.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/EnrollmentReplacementItem.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/EnrollmentReplacementRequest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/EnrollmentSubjectOffering.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/EntranceExaminationAttempt.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/EntranceExaminationBooking.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/EntranceExaminationSession.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Notification.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/OfficeClosure.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Payment.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/PortalAccountInvitation.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Program.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/Setting.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/StudentProfile.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/TimetableDraft.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/TimetableResource.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/User.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Models/UserNotification.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Notifications/DtcResetPasswordNotification.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Providers/AppServiceProvider.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Providers/AuthServiceProvider.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Providers/BroadcastServiceProvider.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Providers/EventServiceProvider.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Providers/RouteServiceProvider.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Providers/ViewServiceProvider.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AcademicRecordImportService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AdmissionConfirmationService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AdmissionDeliveryService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AdmissionEligibilityService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AdmissionSettings.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/ApplicantAccountProvisioningService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/ApplicantActivationService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/ApplicantExaminationAccessService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/ApplicationCancellationService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AppointmentCancellationService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AppointmentLifecycle.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/AppointmentScheduleService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/ClaimingAppointmentBookingService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/ClaimingAppointmentReleaseService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/DocumentAppointmentBookingService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/DocumentAssessmentService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/DocumentPaymentIdentity.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/DocumentPaymentNotificationOutboxService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/DocumentReadyService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/DocumentRequestPricing.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/DocumentSubmissionService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/EnrollmentSectionAssignmentService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/EnrollmentSubjectReplacementService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/EntranceExaminationBookingService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/EntranceExaminationCommand.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/EntranceExaminationResultService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/EntranceExaminationScheduleService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/NotificationService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/PersonalPaymentHistoryExport.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/PortalAccountProvisioningService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/PsgcLocationCatalog.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/Reports/PaymentReportFilters.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/Reports/PaymentReportService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/SidebarWorkCounts.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/StudentWelcome.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/TimetableService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/TransactionHistory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Services/WalkInDocumentReleaseService.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/AdmissionValidation.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/ApplicationEducation.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/ApplicationTextNormalizer.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/ListDateRange.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/NameNormalizer.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/PrivateFilePreview.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/PromotionReviewContext.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/SecuritySettings.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/TablePagination.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "app/Support/WorkflowCommandFingerprint.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/academic_imports.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/admission.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/app.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/auth.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/broadcasting.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/cache.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/cors.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/database.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/dompdf.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/filesystems.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/hashing.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/logging.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/mail.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/permission.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/portal_accounts.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/queue.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/sanctum.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/services.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/session.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/trustedproxy.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "config/view.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "routes/api.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "routes/channels.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "routes/console.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "routes/web.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/AppointmentFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/AppointmentPaymentFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/AppointmentSlotFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/CourseSubjectFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/EnrollmentFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/PaymentFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/ProgramFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/factories/UserFactory.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2014_10_12_000000_create_users_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2014_10_12_100000_create_password_resets_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2019_08_19_000000_create_failed_jobs_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_18_043815_create_permission_tables.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_18_043820_create_programs_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_18_043830_create_enrollments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_18_043838_create_payments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_18_043848_create_certificates_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_18_044711_add_status_to_users_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_19_013553_create_course_subjects_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_20_002948_create_notifications_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_20_003009_create_user_notifications_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_30_220654_create_appointment_slots_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_06_30_221949_create_appointments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_07_06_120153_create_document_requests_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_07_30_134301_create_settings_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_07_30_134348_create_audit_logs_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_02_133156_create_backup_logs_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_08_140000_create_applications_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_08_140010_create_application_documents_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_10_090000_add_student_information_to_applications_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_16_224500_update_payments_table_add_gcash_fields.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_19_070000_fix_payments_status_default.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_19_211805_make_receipt_no_nullable_on_payments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_29_000001_add_units_to_course_subjects_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_29_000002_create_class_schedules_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_29_000003_add_school_year_to_enrollments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_30_000001_create_student_profiles_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_30_000002_add_is_irregular_to_enrollments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_30_000003_create_credited_subjects_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_08_31_000001_create_appointment_payments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_09_01_000001_add_ay_fields_to_student_profiles_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_09_08_000001_add_avatar_to_users_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_13_000001_add_public_confirmation_token_to_applications.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_18_000001_add_payment_tracking_to_document_requests.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_18_000002_add_automatic_scheduling_and_office_closures.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_19_000001_add_rejection_reason_to_payments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_19_000002_add_education_background_to_applications.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_19_000003_add_admission_acknowledgment_and_name_address_fields.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_20_000001_add_psgc_codes_to_applications.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_20_000002_create_academic_record_management_tables.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_20_000003_create_jobs_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_20_000004_add_cancelled_status_to_document_requests.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_21_000001_create_document_payment_notification_outbox.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_21_000002_create_portal_account_invitations_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_21_000003_create_academic_import_batch_profiles_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_22_000001_add_cancelled_application_status.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_22_000002_create_application_cancellation_requests_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_22_160000_add_account_session_security_to_users.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_23_030000_add_workflow_email_state_to_user_notifications.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_24_000001_create_student_welcomes_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_25_140000_add_email_verification_required_to_users.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_10_26_000001_add_bundle_tracking_to_appointment_payments.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_06_000001_add_preferred_language_to_users.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_07_000001_add_refund_tracking_to_payments_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_11_000001_create_enrollment_subject_replacement_workflow.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_11_000002_add_baseline_load_classification_to_replacement_requests.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_17_000001_create_timetable_drafts.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_18_000001_add_section_assignment_hold_to_enrollments.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_19_000001_preserve_payment_collection_timestamp.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_21_000001_preserve_document_payment_origin.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_21_000002_create_document_payment_proofs_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_23_000001_add_appointment_lifecycle_relationships.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_24_000001_add_appointment_lifecycle_integrity.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_25_000001_add_document_workflow_integrity.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_25_000002_add_document_assessment.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_28_000001_create_application_email_changes_table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_28_000001_create_appointment_services_and_consultation_lifecycle.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_11_28_000002_add_duplicate_review_fields_to_applications.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_12_04_000001_add_enrollment_cohort_tracking.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_12_07_000001_create_admission_examination_workflow.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/migrations/2026_12_14_000001_add_admission_delivery_retry_schedule.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/seeders/DatabaseSeeder.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/seeders/DemoDataSeeder.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/seeders/EntranceExaminationPermissionSeeder.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/seeders/ProgramSeeder.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/seeders/RoleSeeder.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "database/seeders/SubjectSeeder.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "resources/views/vendor/adminlte/partials/sidebar/dtc-icon-map.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/AdmissionTestPayload.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/AdmissionEnrollmentBrowserTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/EntranceExaminationBrowserTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/render-appointment-table.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/render-auto-filters.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/render-payment-reports.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/render-record-lists.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/CreatesApplication.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AcademicIdentityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AcademicRecordManagementTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AccountSessionSecurityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AdminRecordsPagesTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AdmissionCaseTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AdmissionRequirementsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AdmissionSettingsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ApplicationCancellationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ApplicationEducationLevelsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ApplicationEmailCorrectionTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ApplicationLocationPickerTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ApplicationProgressTimelineTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentEditingSafetyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentFlowRecoveryTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentFlowTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentFreeSubmissionTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentLifecycleIntegrityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentLifecycleMigrationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentLifecycleSchemaTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentSchedulingTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentServiceWorkflowTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentSlotConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AppointmentSlotManagementTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/AuditFixesTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/CashierNotificationPollingTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/CashierPaymentFiltersTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/CashierPaymentFlowTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ClaimingAppointmentConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ClaimingAppointmentTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ClaimingReleaseTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/CleanEmailTemplatesTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ConsultationConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ConsultationIntegrityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/CreditedSubjectTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentAppointmentRetirementTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentAssessmentTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentIntegrityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentPaymentReceiptTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentReadyNotificationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentRequestPaymentTrackingTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentRequestRemediationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentRequestUiTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DocumentWorkflowSchemaTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/DoubleEnrollmentTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EmailVerificationMigrationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentApprovalLoadTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentAutomaticSectionsConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentAutomaticSectionsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentAvailabilityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentCashierFirstFlowTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentFormRecoveryTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentGapRegressionTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentNotificationRoutingTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentRefundReconciliationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentReplacementConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentSubjectReplacementWorkflowTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EnrollmentTransitionConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EntranceExaminationConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EntranceExaminationFiltersTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EntranceExaminationMigrationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EntranceExaminationSecurityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EntranceExaminationTrackingTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/EntranceExaminationWorkflowTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ExampleTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ExpandedListFiltersTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ExpiredLogoutTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/FormLabelAssociationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/HelpCenterTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/IrregularEnrollmentTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/LanguagePreferenceTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/LoginSecurityRemediationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ModernizationInputTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ModernizationSecurityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/NotificationExperienceTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/NotificationSessionInactivityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PaymentHistorySidebarTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PaymentReportsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PdfDownloadsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PdfPresentationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PersonalPaymentHistoryExportTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PortalAccountProvisioningTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PortalApplicationProgressTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PortalCorEnrollmentSelectionTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PortalPaymentHistoryEnhancementsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PortalPaymentPagesTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PrecommitFlowRegressionTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/ProgramSubjectLayoutTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PromoteToAlumniTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PromotionReviewFlowTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PublicApplicationBirthdateTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PublicApplicationEducationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PublicApplicationStatusPageTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PublicApplicationSubmissionRateLimitTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/PublicApplicationValidationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarApplicationDecisionNotificationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarApplicationDetailStatusTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarApplicationDocumentViewTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarApplicationDuplicateReviewTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarApplicationProgramFilterTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarAppointmentFiltersTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarDocumentFiltersTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/RegistrarWorkspaceLayoutTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/SecurityAuditRemediationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/SidebarNavigationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/SidebarWorkCountsTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/StaffProfileSettingsAccessTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/StudentDashboardEnrollmentStatusTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/StudentGcashPaymentTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/StudentWelcomeTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/SubmissionAppointmentTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/TablePaginationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/TestDatabaseGuardTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/TimetableDraftTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/TimetablePublishConcurrencyTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/TransactionHistoryTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/UpcomingAppointmentDashboardTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/UserAvatarTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/WalkInDocumentReleaseTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Feature/WorkflowEmailNotificationTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/SeedsHistoricalClaimingAppointments.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/SeedsHistoricalDocumentAppointments.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/SeedsRoles.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/browser-testing-router.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/browser-testing-state.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/claiming-appointment-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/consultation-workflow-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/document-appointment-booking-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/enrollment-auto-sections-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/enrollment-replacement-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/enrollment-transition-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/entrance-examination-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/framework-upgrade-snapshot.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Support/timetable-publish-worker.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/TestCase.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Unit/DockerPackagingTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Unit/ExampleTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Unit/NameNormalizerTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Unit/PdfResourceSecurityTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Unit/PrescribedEnrollmentLoadTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/Unit/TimetableSamplesTest.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/auth.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/dashboard.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/home.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/language.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/pagination.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/passwords.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/ui.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/en/validation.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/fil/dashboard.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/fil/home.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/fil/language.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/fil/ui.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/fil/validation.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/ar/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/bn/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/bn/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/bn/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/ca/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/de/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/de/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/de/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/en/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/en/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/en/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/es/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/es/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/es/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/fa/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/fa/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/fa/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/fr/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/fr/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/fr/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/hr/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/hu/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/id/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/id/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/it/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/it/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/it/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/ja/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/ja/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/la/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/la/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/nl/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/pl/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/pl/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/pt-br/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/pt-br/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/pt-pt/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/pt-pt/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/pt-pt/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/ru/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/ru/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/sk/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/sk/iframe.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/sk/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/sr/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/sr/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/tr/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/tr/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/uk/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/uk/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/vi/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/vi/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/zh-CN/adminlte.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "lang/vendor/adminlte/zh-CN/menu.php",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/academic-record-form.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/admin-user-modal.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/admission-combobox.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/admission-location.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/advising-appointments.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/application-wizard.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/appointments-index.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/auth-link-request.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/auth-theme.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/cashier-notification-polling.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/cashier-payment-actions.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/dashboard-avatar.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/document-assessment.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/document-release.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/document-request.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/document-submission.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/dtc-app.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/dtc-feedback.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/dtc-filters.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/dtc-name-normalizer.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/enrollment-revision.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/entrance-examination.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/notification-toasts.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/notifications.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/password-guidance.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/payment-reports.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/profile.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/promotion-review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/pwa.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/registrar-office-schedule.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/registrar-section-assignment.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/session-feedback.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/signin-modal.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/student-booking.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/student-welcome.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/table-rows.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/timetable-actions.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/timetable-picker.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/timetable-review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "public/js/welcome-interactive.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/academic-record-edit.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/academic-record-show.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/admission-enrollment.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/admission-layout.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/advising-slot-picker.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/appointment-slot-buttons.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/appointment-table-layout.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/auto-filters.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/confirmation-dialogs.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/confirmation-inventory.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/confirmation-role-pages.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/document-assessment.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/document-history.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/document-payment-review.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/document-picker.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/document-release-modal.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/document-request-ui.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/enrollment-journeys.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/enrollment-revision.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/entrance-examination.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/list-filters.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/local-icons.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/notification-bell-layout.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/page-container-layout.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/payment-report-ui.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/pdf-downloads.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/portal-modals.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/promotion-review.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/record-list-consistency.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/registrar-document-cards.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/registrar-office-schedule.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/registrar-record-filters.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/registrar-schedule-layout.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/registrar-slots.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/rejected-subject-layout.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/rejected-subject-selection.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/role-pages.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/standalone-review-layout.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/timetable-create-modal.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/timetable-dropdown.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/timetable-resource-modal.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/timetable-start-options.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/timetable-subject-modal.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/timetables.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/toast-countdown.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/toasts.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/ui-ux-baseline.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/browser/walk-in-release.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/JavaScript/application-text-normalizer.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/academic-record-form.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/admin-user-modal.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/admission-field-validation.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/application-education-levels.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/application-education.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/application-focus.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/application-submission.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/application-validation.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/auth-link-request.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/auth-theme.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/confirmation-contract.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/dashboard-avatar-confirmation.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/dashboard-chart-fallback.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/document-quantity-submission.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/document-submission.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/dynamic-icons.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/filter-loading.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/list-filters.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/modal-focus.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/name-affixes.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/name-normalizer.test.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/notification-polling.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/notification-toasts.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/notifications.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/password-guidance.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/password-page-toggle.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/promotion-review.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/pwa.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/regular-enrollment-auto-selection.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/search-rendering.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/session-feedback.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/student-welcome-theme.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/student-welcome.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/system-theme.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/table-rows.test.cjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "tests/js/timetable-review.test.cjs",
+    "exit": 0,
+    "output": ""
+  }
+]

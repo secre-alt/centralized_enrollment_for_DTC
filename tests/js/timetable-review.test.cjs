@@ -8,7 +8,7 @@ function fixture({ ready = '1', restored = false, programs = [], hasEditor = tru
     const checkbox = { disabled: false, checked: true };
     const button = { disabled: false };
     const notice = { hidden: true };
-    const editor = { value: 'original', querySelector: () => restored, addEventListener: (name, fn) => { events[name] = fn; } };
+    const editor = { dataset: {}, value: 'original', querySelector: () => restored, addEventListener: (name, fn) => { events[name] = fn; } };
     const publication = { dataset: { ready }, querySelector: () => checkbox,
         querySelectorAll: () => [checkbox, button], addEventListener: (name, fn) => { events['publish-' + name] = fn; } };
     const importButton = { disabled: false };
@@ -16,11 +16,12 @@ function fixture({ ready = '1', restored = false, programs = [], hasEditor = tru
     const importForm = { value: 'reviewed', addEventListener: (name, fn) => { events['import-' + name] = fn; } };
     const importSave = { querySelector: () => importButton, addEventListener: (name, fn) => { events['save-' + name] = fn; } };
     const document = { getElementById: id => ({'tt-edit-form': hasEditor ? editor : null, 'tt-import-form': hasImport ? importForm : null, 'tt-import-save': hasImport ? importSave : null, 'tt-import-stale': importNotice, 'tt-unsaved': notice})[id],
-        querySelectorAll: () => programs, querySelector: () => publication,
+        querySelectorAll: selector => selector === '[data-timetable-program]' ? programs : [],
+        querySelector: selector => selector === '.tt-publish[data-ready]' ? publication : null,
         addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') fn(); else events[name] = fn; } };
     vm.runInNewContext(fs.readFileSync('public/js/timetable-review.js', 'utf8'), {
         document, window: { addEventListener: (name, fn) => { events[name] = fn; } },
-        URLSearchParams, FormData: function (form) { return [['choice', form.value]]; },
+        location: { hash: '' }, URLSearchParams, FormData: function (form) { return [['choice', form.value]]; },
     });
     return { events, checkbox, button, notice, editor, importForm, importButton, importNotice };
 }

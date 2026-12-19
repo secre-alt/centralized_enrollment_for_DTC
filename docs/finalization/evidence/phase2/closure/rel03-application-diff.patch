@@ -1,0 +1,79 @@
+--- starting-checkpoint/app/Http/Kernel.php
++++ app/Http/Kernel.php
+@@ -32,7 +32,7 @@
+         'web' => [
+             \App\Http\Middleware\EncryptCookies::class,
+             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+-            \Illuminate\Session\Middleware\StartSession::class,
++            \App\Http\Middleware\StartSession::class,
+             \App\Http\Middleware\SetApplicationLocale::class,
+             \App\Http\Middleware\EnforceAccountSession::class,
+             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+--- starting-checkpoint/app/Exceptions/Handler.php
++++ app/Exceptions/Handler.php
+@@ -31,6 +31,8 @@
+      * @var array<int, string>
+      */
+     protected $dontFlash = [
++        '_token',
++        'token',
+         'current_password',
+         'password',
+         'password_confirmation',
+--- starting-checkpoint/app/Http/Middleware/EnforceAccountSession.php
++++ app/Http/Middleware/EnforceAccountSession.php
+@@ -32,7 +32,11 @@
+             if ($request->hasSession()) {
+                 $lastActivity = $request->session()->get('last_user_activity_at');
+                 $idleLimit = \App\Support\SecuritySettings::sessionMinutes() * 60;
+-                if (is_numeric($lastActivity) && now()->timestamp - (int) $lastActivity >= $idleLimit) {
++                // A stored legacy login cannot establish its idle deadline through a read-only poll.
++                $unmarkedPollingLogin = $lastActivity === null
++                    && $request->routeIs('notifications.poll', 'cashier.notifications.poll')
++                    && $request->session()->has(Auth::guard()->getName());
++                if ($unmarkedPollingLogin || (is_numeric($lastActivity) && now()->timestamp - (int) $lastActivity >= $idleLimit)) {
+                     Auth::logout();
+                     $request->session()->invalidate();
+                     $request->session()->regenerateToken();
+@@ -43,7 +47,7 @@
+                 }
+                 // Genuine authenticated HTTP requests renew inactivity. Background
+                 // polling never renews this deadline, even if Laravel saves its session.
+-                // Legacy sessions initialize the marker once on their first request.
++                // Legacy sessions initialize the marker on their first foreground request.
+                 if ($lastActivity === null || !$request->routeIs('notifications.poll', 'cashier.notifications.poll')) {
+                     $request->session()->put('last_user_activity_at', now()->timestamp);
+                 }
+--- starting-checkpoint/app/Http/Middleware/StartSession.php
++++ app/Http/Middleware/StartSession.php
+@@ -0,0 +1,30 @@
++<?php
++
++namespace App\Http\Middleware;
++
++use Closure;
++use Illuminate\Contracts\Cache\Factory;
++use Illuminate\Http\Request;
++use Illuminate\Session\SessionManager;
++
++class StartSession extends \Illuminate\Session\Middleware\StartSession
++{
++    public function __construct(SessionManager $manager, ?callable $cacheFactoryResolver = null)
++    {
++        parent::__construct($manager, $cacheFactoryResolver ?? fn () => app(Factory::class));
++    }
++
++    protected function handleStatefulRequest(Request $request, $session, Closure $next)
++    {
++        if (! $request->routeIs('notifications.poll', 'cashier.notifications.poll')) {
++            return parent::handleStatefulRequest($request, $session, $next);
++        }
++
++        $request->setLaravelSession($this->startSession($request, $session));
++        $this->collectGarbage($session);
++
++        // Polls must not age flash, overwrite a newer session, or renew its cookie.
++        // Security middleware still runs and invalidation destroys the stored session.
++        return $next($request);
++    }
++}

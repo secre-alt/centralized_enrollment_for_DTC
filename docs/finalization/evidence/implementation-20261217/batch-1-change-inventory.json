@@ -1,0 +1,45 @@
+{
+  "existing_source_changes": [
+    "app/Http/Controllers/Cashier/DashboardController.php",
+    "resources/views/cashier/dashboard.blade.php",
+    "tests/Support/ConcurrencyTrace.php",
+    "tests/Feature/AdmissionSettingsTest.php",
+    "tests/Feature/AcademicRecordManagementTest.php",
+    "tests/Feature/ClaimingAppointmentConcurrencyTest.php",
+    "tests/Support/claiming-appointment-worker.php",
+    "tests/browser/AdmissionEnrollmentBrowserTest.php"
+  ],
+  "dependency_lock": "composer.lock",
+  "new_source_and_tests": [
+    "database/migrations/2026_12_17_000001_allow_pending_payment_collection_timestamp.php",
+    "tests/Feature/AdmissionRetryMigrationTest.php",
+    "tests/Feature/PaymentTimestampMigrationTest.php",
+    "tests/Feature/CashierDashboardPaymentStateTest.php",
+    "tests/Unit/ConcurrencyTraceTest.php",
+    "tests/browser/CashierDashboardBrowserTest.php",
+    "tests/browser/cashier-dashboard.cjs"
+  ],
+  "deployment_prerequisite": "Review/apply pending additive retry and nullable-timestamp migrations only through separately authorized deployment; no operational migration executed.",
+  "existing_entrance_examination_ui_files_modified": false,
+  "snapshot_sha256": {
+    "app/Http/Controllers/Cashier/DashboardController.php": "f04a50a0577fa1c4b5eea9c9d9c9c12f406d22c0c3bf3007d05ee925e43aa155",
+    "resources/views/cashier/dashboard.blade.php": "0d3aa10ea7cd441e553addb0999475a6d8b721cb8a2c44051e97c0170b3830bb",
+    "tests/Support/ConcurrencyTrace.php": "f6363a7e578eec08ae04497933463c6f3c0379dfa1b55315489f7ddec425ebf7",
+    "tests/Feature/AdmissionSettingsTest.php": "541c54f5f59d8f0e68f183ced61607977d36f45c1af080ea34d46a2710ac0e23",
+    "tests/Feature/AcademicRecordManagementTest.php": "45dd9df275b4947e44dbda61640db1897a3714e8b3492bedaff9c8d4feb732a3",
+    "database/migrations/2026_12_17_000001_allow_pending_payment_collection_timestamp.php": "980c4f7d61e22946d7b4f4986440d4acce37fbe7352776cbcab71e3aefb14ea4",
+    "tests/Feature/AdmissionRetryMigrationTest.php": "fd6aa2f41f5354810b7506eac0e7a7d711cff2fcf61f0ab473e16095c4aec39f",
+    "tests/Feature/PaymentTimestampMigrationTest.php": "7b81c252cf9969b7022a81d78fd39f077507815105449708a56a1d6f5f897544",
+    "tests/Feature/CashierDashboardPaymentStateTest.php": "5e610fed063b5bbb2998a8d07066a75815db311871eea1e6f836283e62b802c7",
+    "tests/Unit/ConcurrencyTraceTest.php": "97f1fcd5424cf092211dbbb713697e2cc6c6252a8466b17aeaa5540d1ee527c9",
+    "tests/browser/CashierDashboardBrowserTest.php": "e7d30f120eeac6d25af195884e102ab063774d766a8e5113d9b94b8aaeed3bfc",
+    "tests/browser/cashier-dashboard.cjs": "c1c3650e642789854e857e699c63c185cd7894e8578f27bddfdee8044fba3930",
+    "composer.lock": "aac8968c209a2c9b32f94a2668a2fa6d1faa01b5e57b14b4abd69fa236b35657",
+    "tests/Feature/ClaimingAppointmentConcurrencyTest.php": "14447d37cb0fe6ffda7325f808ffcb3ecc6c2242d12bff375d377936f667ded7",
+    "tests/Support/claiming-appointment-worker.php": "32a08f8b5e68c9e982a06eacbfbc7b4906209088b33954f7d711883faed56cb2"
+  },
+  "review": "Focused diff retains strict business assertions, supported-engine JSON map semantics and original worker deadlines. Dashboard aggregate predicates now match verified/current-year/method semantics; no financial row write added. Nullable migration contains no row updates or automatic timestamp rewriting.",
+  "operational_migration_executed": false,
+  "deployment_requires_reviewed_additive_migrations": true,
+  "role_fixture_correction_evidence": "role-fixture-correction.json"
+}

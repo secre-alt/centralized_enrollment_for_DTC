@@ -12,7 +12,7 @@
             <p class="mb-0 u-text-secondary-sm" >{{ __('dashboard.system_overview') }}</p>
         </div>
         <div>
-            <a href="{{ route('admin.users.index') }}" class="dtc-btn dtc-btn-primary dtc-header-btn">
+            <a href="{{ route('admin.users.index') }}" class="dtc-btn dtc-btn-primary dtc-header-btn" aria-label="{{ __('dashboard.add_user') }}">
                 <i data-lucide="plus"></i>
                 <span class="dtc-header-btn-label">{{ __('dashboard.add_user') }}</span>
             </a>
@@ -119,7 +119,7 @@
         <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="font-weight-bold">{{ __('dashboard.recent_activities') }}</span>
-                <a href="{{ route('notifications.index') }}" style="font-size:12px; color:var(--dtc-primary);">{{ __('dashboard.view_all') }}</a>
+                <a href="{{ route('notifications.index') }}" style="font-size:12px; color:var(--dtc-on-primary-soft);">{{ __('dashboard.view_all') }}</a>
             </div>
             <div class="card-body p-3">
                 @forelse ($recentActivities as $activity)
@@ -161,7 +161,7 @@
         <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="font-weight-bold">{{ __('dashboard.upcoming_appointments') }}</span>
-                <a href="{{ route('registrar.appointments.index') }}" style="font-size:12px; color:var(--dtc-primary);">{{ __('dashboard.view_all') }}</a>
+                <a href="{{ route('registrar.appointments.index') }}" style="font-size:12px; color:var(--dtc-on-primary-soft);">{{ __('dashboard.view_all') }}</a>
             </div>
             <div class="card-body p-0">
                 @forelse ($upcomingAppointments as $appt)

@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\PublicSignInFeedbackTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\PublicSignInFeedbackTest.php" tests="1" assertions="6" errors="0" failures="1" skipped="0" time="16.556241">
+    <testcase name="test_expired_accountless_examination_access_keeps_feedback_on_the_recovery_form" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\PublicSignInFeedbackTest.php" line="13" class="Tests\Feature\PublicSignInFeedbackTest" classname="Tests.Feature.PublicSignInFeedbackTest" assertions="6" time="16.556241">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\PublicSignInFeedbackTest::test_expired_accountless_examination_access_keeps_feedback_on_the_recovery_form&#13;
+Failed asserting that '&lt;!DOCTYPE html&gt;\r\n
+&lt;html lang="en"&gt;\r\n
+\r\n
+&lt;head&gt;\r\n
+    &lt;link rel="manifest" href="http://localhost/manifest.webmanifest"&gt;\r\n
+&lt;meta name="theme-color" content="#0f172a"&gt;\r\n
+&lt;link rel="apple-touch-icon" sizes="180x180" href="http://localhost/pwa/icon-180.png"&gt;\r\n
+&lt;link rel="stylesheet" href="http://localhost/css/pwa-loading.css"&gt;\r\n
+&lt;script src="http://localhost/js/pwa.js" data-worker="http://localhost/sw.js" defer&gt;&lt;/script&gt;\r\n
+    &lt;meta charset="UTF-8"&gt;\r\n
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;\r\n
+\r\n
+    &lt;title&gt;\r\n
+        Check Application Status    &lt;/title&gt;\r\n
+\r\n
+    \r\n
+    &lt;meta property="og:type" content="website"&gt;\r\n
+    &lt;meta property="og:site_name" content="DTC EMS"&gt;\r\n
+    &lt;meta property="og:title" content="DTC EMS — Admissions &amp; Enrollment System"&gt;\r\n
+    &lt;meta property="og:description" content="Apply and enroll online at Danao Technological College."&gt;\r\n
+    &lt;meta property="og:url" content="http://localhost/apply/status"&gt;\r\n
+    &lt;meta property="og:image" content="http://localhost/images/og-image.jpg"&gt;\r\n
+    &lt;meta property="og:image:width" content="1200"&gt;\r\n
+    &lt;meta property="og:image:height" content="630"&gt;\r\n
+    &lt;meta name="twitter:card" content="summary_large_image"&gt;\r\n
+\r\n
+    \r\n
+    &lt;script src="http://localhost/vendor/lucide/lucide.min.js"&gt;&lt;/script&gt;\r\n
+\r\n
+    \r\n
+    &lt;link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;\r\n
+    \r\n
+    \r\n
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;\r\n
+\r\n
+    &lt;link rel="stylesheet" href="http://localhost/css/application.css"&gt;\r\n
+    &lt;link rel="stylesheet" href="http://localhost/css/public-navbar.css"&gt;\r\n
+    \r\n
+    &lt;link rel="stylesheet" href="http://localhost/css/welcome.css"&gt;\r\n
+    &lt;link rel="stylesheet" href="http://localhost/css/signin-modal.css"&gt;\r\n
+    \r\n
+    &lt;link rel="stylesheet" href="http://localhost/css/dtc-theme.css"&gt;\r\n
+    &lt;script src="http://localhost/js/signin-modal.js" defer&gt;&lt;/script&gt;\r\n
+    \r\n
+    &lt;link rel="stylesheet" href="http://localhost/css/application-wizard.css?v=1797255455"&gt;\r\n
+    &lt;link rel="stylesheet" href="http://localhost/css/confirmation-dialogs.css?v=1796000196"&gt;\r\n
+\r\n
+    \r\n
+    &lt;script&gt;\r\n
+        (function () {\r\n
+            try {\r\n
+                var saved;\r\n
+                try { saved = localStorage.getItem('dtc-ems-theme'); } catch (e) {}\r\n
+                if (saved === 'dark' || (saved !== 'light' &amp;&amp; window.matchMedia('(prefers-color-scheme: dark)').matches)) {\r\n
+                    document.documentElement.classList.add('dtc-dark-preload');\r\n
+                    document.documentElement.classList.add('dtc-dark');\r\n
+                }\r\n
+            } catch (e) {}\r\n
+        })();\r\n
+    &lt;/script&gt;\r\n
+&lt;/head&gt;\r\n
+\r\n
+&lt;body&gt;\r\n
+\r\n
+\r\n
+    &lt;nav class="public-navbar"&gt;\r\n
+        &lt;div class="public-navbar-container"&gt;\r\n
+            &lt;a href="http://localhost" class="public-brand"&gt;\r\n
+                &lt;img\r\n
+                    src="http://localhost/images/DTC-LOGO.webp"\r\n
+                    alt="DTC Logo"\r\n
+                    class="public-logo"\r\n
+                &gt;\r\n
+                &lt;div class="public-brand-text"&gt;\r\n
+                    &lt;h1&gt;DTC EMS&lt;/h1&gt;\r\n
+                    &lt;p&gt;Danao Technological College&lt;/p&gt;\r\n
+                &lt;/div&gt;\r\n
+            &lt;/a&gt;\r\n
+\r\n
+\r\n
+            &lt;div class="public-nav-links"&gt;\r\n
+\r\n
+                &lt;a href="http://localhost"\r\n
+                class=""&gt;\r\n
+                    Home\r\n
+                &lt;/a&gt;\r\n
+\r\n
+                &lt;a href="http://localhost/apply"\r\n
+                class=""&gt;\r\n
+                    Admissions\r\n
+                &lt;/a&gt;\r\n
+\r\n
+                &lt;a href="http://localhost/apply/status"\r\n
+                class="active"&gt;\r\n
+                    Check Status\r\n
+                &lt;/a&gt;\r\n
+\r\n
+            &lt;/div&gt;\r\n
+\r\n
+            \r\n
+            &lt;div class="public-navbar-theme"&gt;\r\n
+                &lt;button\r\n
+                    type="button"\r\n
+                    id="darkModeToggle"\r\n
+                    class="theme-toggle-btn"\r\n
+                    aria-label="Enable dark mode"\r\n
+                    aria-pressed="false"\r\n
+                    title="Enable dark mode"&gt;\r\n
+                    &lt;i data-lucide="moon" id="darkModeIcon" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                &lt;/button&gt;\r\n
+            &lt;/div&gt;\r\n
+\r\n
+            &lt;button type="button" class="public-signin" data-signin-modal="trigger"&gt;\r\n
+                &lt;i data-lucide="arrow-right"&gt;&lt;/i&gt; Sign in\r\n
+            &lt;/button&gt;\r\n
+            \r\n
+            &lt;button\r\n
+                type="button"\r\n
+                class="public-navbar-toggle"\r\n
+                id="applicationNavbarToggle"\r\n
+                aria-label="Toggle navigation"\r\n
+                aria-controls="applicationMobileNav"\r\n
+                aria-expanded="false"\r\n
+            &gt;\r\n
+                &lt;i data-lucide="menu"&gt;&lt;/i&gt;\r\n
+            &lt;/button&gt;\r\n
+\r\n
+        &lt;/div&gt;\r\n
+\r\n
+        &lt;div class="public-mobile-nav" id="applicationMobileNav"&gt;\r\n
+\r\n
+            &lt;a href="http://localhost"\r\n
+            class=""&gt;\r\n
+                Home\r\n
+            &lt;/a&gt;\r\n
+\r\n
+            &lt;a href="http://localhost/apply"\r\n
+            class=""&gt;\r\n
+                Admissions\r\n
+            &lt;/a&gt;\r\n
+\r\n
+            &lt;a href="http://localhost/apply/status"\r\n
+            class="active"&gt;\r\n
+                Check Status\r\n
+            &lt;/a&gt;\r\n
+\r\n
+            &lt;button type="button" class="public-signin" data-signin-modal="trigger"&gt;\r\n
+                &lt;i data-lucide="arrow-right"&gt;&lt;/i&gt; Sign in\r\n
+            &lt;/button&gt;\r\n
+\r\n
+        &lt;/div&gt;\r\n
+\r\n
+    &lt;/nav&gt;\r\n
+\r\n
+&lt;script&gt;\r\n
+    const applicationNavbarToggle =\r\n
+        document.getElementById('applicationNavbarToggle');\r\n
+\r\n
+    const applicationMobileNav =\r\n
+        document.getElementById('applicationMobileNav');\r\n
+\r\n
+    applicationNavbarToggle.addEventListener('click', function () {\r\n
+        applicationMobileNav.classList.toggle('open');\r\n
+\r\n
+        const isOpen = applicationMobileNav.classList.contains('open');\r\n
+\r\n
+        this.setAttribute('aria-expanded', isOpen);\r\n
+    });\r\n
+\r\n
+    function closeApplicationMobileNav() {\r\n
+        applicationMobileNav.classList.remove('open');\r\n
+        applicationNavbarToggle.setAttribute('aria-expanded', 'false');\r\n
+    }\r\n
+\r\n
+    applicationMobileNav.addEventListener('click', function (event) {\r\n
+        if (event.target.closest('a, button')) closeApplicationMobileNav();\r\n
+    });\r\n
+    function dismissApplicationNavOutside(event) {\r\n
+        if (!applicationNavbarToggle.contains(event.target) &amp;&amp; !applicationMobileNav.contains(event.target)) {\r\n
+            closeApplicationMobileNav();\r\n
+        }\r\n
+    }\r\n
+    document.addEventListener('pointerdown', dismissApplicationNavOutside, { passive: true });\r\n
+    document.addEventListener('touchstart', dismissApplicationNavOutside, { passive: true });\r\n
+    document.addEventListener('click', dismissApplicationNavOutside);\r\n
+    document.addEventListener('scroll', closeApplicationMobileNav, { passive: true, capture: true });\r\n
+    document.addEventListener('keydown', function (event) {\r\n
+        if (event.key === 'Escape') closeApplicationMobileNav();\r\n
+    });\r\n
+    window.addEventListener('resize', function () {\r\n
+        if (window.innerWidth &gt;= 992) closeApplicationMobileNav();\r\n
+    });\r\n
+&lt;/script&gt;\r\n
+    &lt;div\r\n
+    id="dtcSignInModal"\r\n
+    class="dtc-modal-overlay"\r\n
+    role="dialog"\r\n
+    aria-modal="true"\r\n
+    aria-labelledby="dtcModalTitle"\r\n
+    hidden\r\n
+&gt;\r\n
+    &lt;div class="dtc-modal-backdrop" data-signin-modal="close" aria-hidden="true"&gt;&lt;/div&gt;\r\n
+\r\n
+    &lt;div class="dtc-modal-box"&gt;\r\n
+\r\n
+        \r\n
+        &lt;div class="dtc-modal-header"&gt;\r\n
+\r\n
+            &lt;div class="dtc-modal-brand"&gt;\r\n
+                &lt;img\r\n
+                    src="http://localhost/images/DTC-LOGO.webp"\r\n
+                    alt="DTC Logo"\r\n
+                    class="dtc-modal-logo-img"\r\n
+                &gt;\r\n
+                &lt;div&gt;\r\n
+                    &lt;p class="dtc-modal-brand-name"&gt;DTC EMS&lt;/p&gt;\r\n
+                    &lt;p class="dtc-modal-brand-sub"&gt;Danao Technological College&lt;/p&gt;\r\n
+                &lt;/div&gt;\r\n
+\r\n
+                &lt;button\r\n
+                    class="dtc-modal-close"\r\n
+                    type="button"\r\n
+                    data-signin-modal="close"\r\n
+                    aria-label="Close sign-in dialog"\r\n
+                &gt;\r\n
+                    &lt;i data-lucide="x" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                &lt;/button&gt;\r\n
+            &lt;/div&gt;\r\n
+\r\n
+            &lt;h2 class="dtc-modal-tagline" id="dtcModalTitle"&gt;\r\n
+                Your DTC services, &lt;span&gt;connected.&lt;/span&gt;\r\n
+            &lt;/h2&gt;\r\n
+\r\n
+        &lt;/div&gt;\r\n
+\r\n
+        \r\n
+        &lt;div class="dtc-modal-body"&gt;\r\n
+\r\n
+                            &lt;div class="dtc-modal-error" role="alert"&gt;\r\n
+                    &lt;i data-lucide="alert-circle" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                    Your private examination session is unavailable or has expired. Check your application status to request a current email link.\r\n
+                &lt;/div&gt;\r\n
+            \r\n
+            &lt;p class="dtc-modal-form-sub"&gt;\r\n
+                Use your DTC EMS account to continue\r\n
+            &lt;/p&gt;\r\n
+\r\n
+            &lt;form\r\n
+                id="dtcSignInForm"\r\n
+                method="POST"\r\n
+                action="http://localhost/login"\r\n
+                novalidate\r\n
+            &gt;\r\n
+                &lt;input type="hidden" name="_token" value="0TtPAkDb1Az9OYfd916Q8wg1AjqHjEIZhfffgqr9" autocomplete="off"&gt;\r\n
+                \r\n
+                &lt;div class="dtc-modal-field"&gt;\r\n
+                    &lt;label for="modal_email" class="dtc-modal-label"&gt;\r\n
+                        Email address\r\n
+                    &lt;/label&gt;\r\n
+                    &lt;div class="dtc-modal-input-wrap"&gt;\r\n
+                        &lt;i data-lucide="mail" class="dtc-modal-input-icon" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                        &lt;input\r\n
+                            type="email"\r\n
+                            id="modal_email"\r\n
+                            name="email"\r\n
+                            class="dtc-modal-input "\r\n
+                            value=""\r\n
+                            placeholder="you@example.com"\r\n
+                            autocomplete="email"\r\n
+                            required\r\n
+                        &gt;\r\n
+                    &lt;/div&gt;\r\n
+                                    &lt;/div&gt;\r\n
+\r\n
+                \r\n
+                &lt;div class="dtc-modal-field"&gt;\r\n
+                    &lt;label for="modal_password" class="dtc-modal-label"&gt;\r\n
+                        Password\r\n
+                    &lt;/label&gt;\r\n
+                    &lt;div class="dtc-modal-input-wrap"&gt;\r\n
+                        &lt;i data-lucide="lock" class="dtc-modal-input-icon" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                        &lt;input\r\n
+                            type="password"\r\n
+                            id="modal_password"\r\n
+                            name="password"\r\n
+                            class="dtc-modal-input "\r\n
+                            placeholder="••••••••"\r\n
+                            autocomplete="current-password"\r\n
+                            required\r\n
+                        &gt;\r\n
+                        &lt;button\r\n
+                            type="button"\r\n
+                            class="dtc-modal-eye"\r\n
+                            aria-label="Toggle password visibility"\r\n
+                            data-signin-modal="toggle-pw"\r\n
+                        &gt;\r\n
+                            &lt;i data-lucide="eye" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                        &lt;/button&gt;\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/div&gt;\r\n
+\r\n
+                \r\n
+                &lt;div class="dtc-modal-remember"&gt;\r\n
+                    &lt;label class="dtc-modal-check-label"&gt;\r\n
+                        &lt;input\r\n
+                            type="checkbox"\r\n
+                            name="remember"\r\n
+                            id="modal_remember"\r\n
+                            \r\n
+                        &gt;\r\n
+                        Remember me\r\n
+                    &lt;/label&gt;\r\n
+                    &lt;a href="http://localhost/forgot-password" class="dtc-modal-forgot"&gt;\r\n
+                        Forgot password?\r\n
+                    &lt;/a&gt;\r\n
+                &lt;/div&gt;\r\n
+\r\n
+                &lt;div style="text-align:right; margin-top:-8px; margin-bottom:16px;"&gt;\r\n
+                    &lt;a href="http://localhost/request-activation" class="dtc-modal-forgot"&gt;\r\n
+                        Need an activation link?\r\n
+                    &lt;/a&gt;\r\n
+                &lt;/div&gt;\r\n
+\r\n
+                &lt;button type="submit" class="dtc-modal-submit" data-loading-text="Signing in…"&gt;\r\n
+                    Sign in\r\n
+                &lt;/button&gt;\r\n
+\r\n
+            &lt;/form&gt;\r\n
+\r\n
+        &lt;/div&gt;\r\n
+\r\n
+        &lt;p class="dtc-modal-footer"&gt;\r\n
+            &amp;copy; 2026 Danao Technological College\r\n
+        &lt;/p&gt;\r\n
+\r\n
+    &lt;/div&gt;\r\n
+&lt;/div&gt;\r\n
+\r\n
+    \r\n
+    &lt;main&gt;\r\n
+        &lt;div class="app-wizard-page status-lookup-page admission-wizard"&gt;\r\n
+    \r\n
+            &lt;section class="admission-card status-lookup-card" aria-labelledby="status-form-title"&gt;\r\n
+            &lt;div class="admission-progress-heading"&gt;\r\n
+                &lt;span&gt;Applicant services&lt;/span&gt;\r\n
+                &lt;span&gt;Check status&lt;/span&gt;\r\n
+            &lt;/div&gt;\r\n
+            &lt;header class="app-wizard-intro status-lookup-intro"&gt;\r\n
+                &lt;h1 id="status-form-title"&gt;Check your application status&lt;/h1&gt;\r\n
+                &lt;p&gt;Enter the reference number and email address from your application.&lt;/p&gt;\r\n
+            &lt;/header&gt;\r\n
+            &lt;div class="status-lookup-body"&gt;\r\n
+                                                    &lt;div class="alert alert-danger status-error" role="alert"&gt;Your private examination session is unavailable or has expired. Check your application status to request a current email link.&lt;/div&gt;\r\n
+                \r\n
+                \r\n
+                &lt;form method="POST" action="http://localhost/apply/status" class="status-lookup-form"&gt;\r\n
+                    &lt;input type="hidden" name="_token" value="0TtPAkDb1Az9OYfd916Q8wg1AjqHjEIZhfffgqr9" autocomplete="off"&gt;                    &lt;div class="wiz-row wiz-row--2 status-lookup-fields"&gt;\r\n
+                        &lt;div class="wiz-field"&gt;\r\n
+                            &lt;label for="reference_no"&gt;Application reference number &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;\r\n
+                            &lt;input type="text" name="reference_no" id="reference_no"\r\n
+                                class="wiz-input "\r\n
+                                value="" placeholder="e.g. APP-2026-ABC123"\r\n
+                                autocomplete="off" maxlength="50" required aria-describedby="reference-hint" autofocus&gt;\r\n
+                            &lt;span class="wiz-hint" id="reference-hint"&gt;Found on your confirmation page and email. It starts with APP-.&lt;/span&gt;\r\n
+                                                    &lt;/div&gt;\r\n
+\r\n
+                        &lt;div class="wiz-field"&gt;\r\n
+                            &lt;label for="email"&gt;Email address &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;\r\n
+                            &lt;input type="email" name="email" id="email"\r\n
+                                class="wiz-input "\r\n
+                                value="" placeholder="you@example.com"\r\n
+                                autocomplete="email" maxlength="255" required&gt;\r\n
+                                                    &lt;/div&gt;\r\n
+                    &lt;/div&gt;\r\n
+\r\n
+                    &lt;button type="submit" class="wiz-btn wiz-btn--primary status-submit-btn"&gt;\r\n
+                        Check application status &lt;i data-lucide="arrow-right" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                    &lt;/button&gt;\r\n
+                &lt;/form&gt;\r\n
+            &lt;/div&gt;\r\n
+        &lt;/section&gt;\r\n
+\r\n
+        &lt;p class="status-apply-prompt"&gt;Haven't submitted an application yet? &lt;a href="http://localhost/apply"&gt;Start an application&lt;/a&gt;&lt;/p&gt;\r\n
+    &lt;/div&gt;\r\n
+    &lt;/main&gt;\r\n
+\r\n
+\r\n
+    \r\n
+    &lt;footer class="site-footer"&gt;\r\n
+        © 2026 Danao Technological College — Enrollment Management System. All rights reserved.\r\n
+    &lt;/footer&gt;\r\n
+\r\n
+\r\n
+    &lt;script src="http://localhost/js/session-feedback.js" defer&gt;&lt;/script&gt;\r\n
+    &lt;script src="http://localhost/js/dtc-app.js" defer&gt;&lt;/script&gt;\r\n
+    &lt;script src="http://localhost/js/dtc-feedback.js?v=1796000197" defer&gt;&lt;/script&gt;\r\n
+\r\n
+    \r\n
+    &lt;div id="dtc-toast-container"\r\n
+     role="region"\r\n
+     aria-live="polite"\r\n
+     aria-label="Notifications"\r\n
+     aria-atomic="false"&gt;\r\n
+&lt;/div&gt;\r\n
+\r\n
+\r\n
+\r\n
+&lt;script&gt;\r\n
+document.addEventListener('DOMContentLoaded', function () {\r\n
+        window.dtcToast &amp;&amp; window.dtcToast.show({\r\n
+        type   : 'error',\r\n
+        message: "Your private examination session is unavailable or has expired. Check your application status to request a current email link.",\r\n
+    });\r\n
+    });\r\n
+&lt;/script&gt;\r\n
+    &lt;div class="modal dtc-confirm-modal is-neutral"\r\n
+     id="dtcConfirmModal"\r\n
+     tabindex="-1"\r\n
+     role="dialog"\r\n
+     aria-modal="true"\r\n
+     aria-labelledby="dtcConfirmTitle"\r\n
+     aria-describedby="dtcConfirmMessage"\r\n
+     aria-hidden="true"&gt;\r\n
+    &lt;div class="modal-dialog modal-dialog-centered" role="document"&gt;\r\n
+        &lt;div class="modal-content"&gt;\r\n
+            &lt;img class="dtc-confirm-preview" id="dtcConfirmPreview" alt="Cropped profile photo preview" hidden&gt;\r\n
+            &lt;div class="dtc-confirm-icon-wrap" aria-hidden="true"&gt;\r\n
+                &lt;svg id="dtcConfirmIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;\r\n
+                    &lt;g data-confirm-icon="help-circle"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3m.1 3h.01"/&gt;&lt;/g&gt;\r\n
+                    &lt;g data-confirm-icon="check-circle" style="display:none"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m8 12 3 3 5-6"/&gt;&lt;/g&gt;\r\n
+                    &lt;g data-confirm-icon="alert-triangle" style="display:none"&gt;&lt;path d="m10.3 3.9-8.1 14a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3l-8.1-14a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/&gt;&lt;/g&gt;\r\n
+                    &lt;g data-confirm-icon="x-circle" style="display:none"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m9 9 6 6m0-6-6 6"/&gt;&lt;/g&gt;\r\n
+                    &lt;g data-confirm-icon="info" style="display:none"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="M12 11v6m0-10h.01"/&gt;&lt;/g&gt;\r\n
+                &lt;/svg&gt;\r\n
+            &lt;/div&gt;\r\n
+            &lt;div class="modal-body"&gt;\r\n
+                &lt;h2 class="dtc-confirm-title" id="dtcConfirmTitle"&gt;Confirm action?&lt;/h2&gt;\r\n
+                &lt;p class="dtc-confirm-message" id="dtcConfirmMessage"&gt;Please confirm that you want to continue.&lt;/p&gt;\r\n
+                &lt;p class="dtc-confirm-error" id="dtcConfirmError" role="alert" hidden&gt;&lt;/p&gt;\r\n
+            &lt;/div&gt;\r\n
+            &lt;div class="modal-footer"&gt;\r\n
+                &lt;button type="button" class="dtc-confirm-cancel" id="dtcConfirmCancel"&gt;Cancel&lt;/button&gt;\r\n
+                &lt;button type="button" class="dtc-confirm-ok" id="dtcConfirmOk"&gt;Confirm&lt;/button&gt;\r\n
+            &lt;/div&gt;\r\n
+        &lt;/div&gt;\r\n
+    &lt;/div&gt;\r\n
+&lt;/div&gt;\r\n
+\r\n
+    \r\n
+        &lt;link rel="stylesheet" href="http://localhost/css/password-guidance.css"&gt;\r\n
+&lt;span id="dtc-password-policy" hidden data-minimum="8" data-symbols="0"&gt;&lt;/span&gt;\r\n
+&lt;script src="http://localhost/js/password-guidance.js" defer&gt;&lt;/script&gt;\r\n
+\r\n
+    \r\n
+    &lt;script&gt;\r\n
+        document.addEventListener('DOMContentLoaded', function () {\r\n
+            if (window.lucide) lucide.createIcons();\r\n
+        });\r\n
+    &lt;/script&gt;\r\n
+\r\n
+&lt;/body&gt;\r\n
+\r\n
+&lt;/html&gt;\r\n
+' [UTF-8](length: 18857) does not contain "class="dtc-modal-error"" [ASCII](length: 23).
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:50
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:818
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\PublicSignInFeedbackTest.php:20</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

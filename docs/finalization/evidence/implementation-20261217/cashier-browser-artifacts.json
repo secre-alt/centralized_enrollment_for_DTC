@@ -1,0 +1,178 @@
+{
+  "source": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework\\testing\\cashier-dashboard-414e6d46f833",
+  "archive": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\finalization\\evidence\\implementation-20261217\\browser-artifacts\\batch-1-cashier",
+  "files": [
+    {
+      "file": "browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "sha256": "7bf7d2b142c0b9da960be59b837649b09a8dd9062c26064963dfd8dae56114d2"
+    },
+    {
+      "file": "cashier-payments-dark-1366-axe.json",
+      "sha256": "7ff10711ca5099866d6806632e0252b4bee3378ff3bc0081f85349678403a818"
+    },
+    {
+      "file": "cashier-payments-dark-1366.png",
+      "sha256": "32e140be392e2ca8093fbeda377362294e58d37740dd60560dc8c5479a395039"
+    },
+    {
+      "file": "cashier-payments-dark-1920-axe.json",
+      "sha256": "27519840dd8c22e74aeb1324043be0a70174cb6e1533454f1955d4df7839a284"
+    },
+    {
+      "file": "cashier-payments-dark-1920.png",
+      "sha256": "36794dd668354cdc0996895206fc0c9c77bf857fbed0175fe3be994b2f4842f3"
+    },
+    {
+      "file": "cashier-payments-dark-320-axe.json",
+      "sha256": "e465d09c40aa35ab0138a78ecf73fabf18657aba970b3bb601a9e89c9ef93583"
+    },
+    {
+      "file": "cashier-payments-dark-320.png",
+      "sha256": "cc88ffa29449386467f299136646eb319cc2e92ffb29fa1cbc299563b8288c40"
+    },
+    {
+      "file": "cashier-payments-dark-375-axe.json",
+      "sha256": "317dacc8b2a76134370d18d6011dc5032bc65607c17763be2d98d56d885ed531"
+    },
+    {
+      "file": "cashier-payments-dark-375.png",
+      "sha256": "0b998c50acb6747771279bd579f58d394d9934fcd14d59fdac7a99e039ce93f8"
+    },
+    {
+      "file": "cashier-payments-dark-430-axe.json",
+      "sha256": "d6e7e9ae436a137cf8bed997537f912bd35a4b8e62d78e429c116fbd11ac47b7"
+    },
+    {
+      "file": "cashier-payments-dark-430.png",
+      "sha256": "4c73a2c08c053cf1b66bc34234c867322d5b15efe983e2170907575c701a9a4c"
+    },
+    {
+      "file": "cashier-payments-dark-768-axe.json",
+      "sha256": "51a50cb252292d02ab41ae6de459bf86aefa2cd6adfbbafc0786849ba0cd513a"
+    },
+    {
+      "file": "cashier-payments-dark-768.png",
+      "sha256": "32db22ae6b3cf7b7e16271af8704a89d9972c74d623e912dc9b5be79b3787e90"
+    },
+    {
+      "file": "cashier-payments-light-1366-axe.json",
+      "sha256": "cfaf8e0c019590bab806e84e1a68331ec0b173a313b3eb929af6c0b3d1330efd"
+    },
+    {
+      "file": "cashier-payments-light-1366.png",
+      "sha256": "16e3e00efa2e25c6a431171eab7cdcd2e0913d252accb6626aef8f6ccd18e8f4"
+    },
+    {
+      "file": "cashier-payments-light-1920-axe.json",
+      "sha256": "207bb660d2f978e4f509d267b009d419d2761d2cb8e4da41c3e4166a452bdb82"
+    },
+    {
+      "file": "cashier-payments-light-1920.png",
+      "sha256": "9424c580efbd4abcb8dc5d60b5f80321712fa0a56ea8b2620860b462b2cb9e35"
+    },
+    {
+      "file": "cashier-payments-light-320-axe.json",
+      "sha256": "bf9dd40da69199c9d96d0ede3bc7afcbaf1181ca61239152a90d7a20df7498b2"
+    },
+    {
+      "file": "cashier-payments-light-320.png",
+      "sha256": "d9e2421d1418189fa49da93fea83b2be8d06c2fec2c42ac6679de0d80850c731"
+    },
+    {
+      "file": "cashier-payments-light-375-axe.json",
+      "sha256": "a2324e2befb87d7c9a6d5de42e883b643b48edb39b4cf73c4af4feac41f621af"
+    },
+    {
+      "file": "cashier-payments-light-375.png",
+      "sha256": "b134633448036ab9dd15e29363b08bf8bad03fd86bdb8915d9e81ca465122127"
+    },
+    {
+      "file": "cashier-payments-light-430-axe.json",
+      "sha256": "5065e6133729c6a7735cd8b733dc7224efb42a03fc40c80b49d18e2381363722"
+    },
+    {
+      "file": "cashier-payments-light-430.png",
+      "sha256": "3eb3fd1774c41222b443cebd5e12a3ab369384b6ac6cc2c05ba66e8b060755fa"
+    },
+    {
+      "file": "cashier-payments-light-768-axe.json",
+      "sha256": "6df00104d71d093aa77a85a0c9e9d4420eab1e60310934a1795ad8f51ab5326f"
+    },
+    {
+      "file": "cashier-payments-light-768.png",
+      "sha256": "05f044ebe7c91371bc2ae9c3b34ce4fe86968cec4438a46eab9e34de51aa7e05"
+    },
+    {
+      "file": "results.json",
+      "sha256": "64c04efa6da9a8a7c7230a06f78b6df529c681194e4e4ccbc879fd0bd3831186"
+    }
+  ],
+  "checks": 12,
+  "raw_axe_exports": 12,
+  "baseline_accessibility_violations_remain": [
+    {
+      "theme": "light",
+      "width": 320,
+      "violations": 6
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "violations": 6
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "violations": 5
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "violations": 4
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "violations": 4
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "violations": 4
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "violations": 6
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "violations": 6
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "violations": 5
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "violations": 4
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "violations": 4
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "violations": 4
+    }
+  ]
+}

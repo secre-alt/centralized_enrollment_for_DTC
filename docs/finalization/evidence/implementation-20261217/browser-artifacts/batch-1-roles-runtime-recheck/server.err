@@ -1,0 +1,5 @@
+[Fri Dec 18 09:24:55 2026] PHP 8.4.28 Development Server (http://127.0.0.1:65079) started
+[Fri Dec 18 09:26:01 2026] 127.0.0.1:52215 Accepted
+[Fri Dec 18 09:27:02 2026] PHP Fatal error:  Maximum execution time of 60 seconds exceeded in C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Routing\Matching\SchemeValidator.php on line 8
+[Fri Dec 18 09:27:05 2026] PHP Fatal error:  Maximum execution time of 60 seconds exceeded in C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php on line 20
+[Fri Dec 18 09:27:07 2026] 127.0.0.1:52215 Closing

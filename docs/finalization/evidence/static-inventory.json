@@ -1,0 +1,7449 @@
+[
+  {
+    "path": "app/Console/Commands/CleanupAcademicImports.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "app/Console/Commands/GenerateAppointmentSlots.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "app/Console/Commands/ProcessAdmissionDeliveries.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "app/Console/Commands/ProcessDocumentPaymentNotifications.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "app/Console/Commands/RetryWorkflowEmail.php",
+    "lines": 33,
+    "matches": {}
+  },
+  {
+    "path": "app/Console/Kernel.php",
+    "lines": 35,
+    "matches": {}
+  },
+  {
+    "path": "app/Exceptions/Handler.php",
+    "lines": 68,
+    "matches": {}
+  },
+  {
+    "path": "app/Exceptions/LifecycleOperationDeclined.php",
+    "lines": 11,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Admin/BackupController.php",
+    "lines": 164,
+    "matches": {
+      "legacy_brand": [
+        81
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Admin/DashboardController.php",
+    "lines": 58,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Admin/ProgramController.php",
+    "lines": 441,
+    "matches": {
+      "transactions": [
+        116,
+        117,
+        188,
+        206,
+        208,
+        293,
+        298
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Admin/ReportController.php",
+    "lines": 25,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Admin/SettingsController.php",
+    "lines": 502,
+    "matches": {
+      "legacy_brand": [
+        481,
+        482
+      ],
+      "transactions": [
+        181,
+        182
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Admin/SubjectController.php",
+    "lines": 11,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Admin/TimetableController.php",
+    "lines": 824,
+    "matches": {
+      "raw_query": [
+        400,
+        596
+      ],
+      "transactions": [
+        39,
+        224,
+        251,
+        443,
+        491,
+        503,
+        508,
+        527,
+        530,
+        568,
+        575,
+        634
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Admin/UserController.php",
+    "lines": 215,
+    "matches": {
+      "raw_query": [
+        32
+      ],
+      "transactions": [
+        190,
+        191,
+        202
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Alumni/DocumentRequestController.php",
+    "lines": 356,
+    "matches": {
+      "transactions": [
+        145,
+        146,
+        262,
+        263
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Auth/EmailVerificationController.php",
+    "lines": 40,
+    "matches": {
+      "transactions": [
+        29,
+        30
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Auth/ForgotPasswordController.php",
+    "lines": 42,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Auth/RequiredPasswordController.php",
+    "lines": 34,
+    "matches": {
+      "transactions": [
+        22,
+        23
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Auth/ResetPasswordController.php",
+    "lines": 70,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/AuthController.php",
+    "lines": 112,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Cashier/DashboardController.php",
+    "lines": 40,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Cashier/DocumentPaymentController.php",
+    "lines": 549,
+    "matches": {
+      "raw_query": [
+        36,
+        62,
+        63,
+        94,
+        99
+      ],
+      "transactions": [
+        202,
+        203,
+        204,
+        214,
+        242,
+        294,
+        295,
+        296,
+        301,
+        307,
+        411,
+        412,
+        445,
+        472,
+        473,
+        485
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Cashier/PaymentController.php",
+    "lines": 551,
+    "matches": {
+      "transactions": [
+        159,
+        161,
+        162,
+        184,
+        280,
+        283,
+        284,
+        285,
+        380,
+        381,
+        382,
+        383,
+        423,
+        424,
+        425,
+        426
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/ClaimingAppointmentController.php",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Controller.php",
+    "lines": 13,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/HelpCenterController.php",
+    "lines": 55,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/NotificationController.php",
+    "lines": 269,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/PasswordSetupController.php",
+    "lines": 218,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/PaymentReportController.php",
+    "lines": 79,
+    "matches": {
+      "transactions": [
+        16,
+        27,
+        58
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Portal/ApplicationController.php",
+    "lines": 67,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Portal/CorController.php",
+    "lines": 115,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Portal/ProfileController.php",
+    "lines": 143,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/PortalActivationController.php",
+    "lines": 38,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/PortalDashboardController.php",
+    "lines": 580,
+    "matches": {
+      "raw_query": [
+        53,
+        306
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/PortalPaymentController.php",
+    "lines": 240,
+    "matches": {
+      "transactions": [
+        55,
+        56,
+        63,
+        76,
+        121,
+        122,
+        127,
+        140
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Public/ApplicationCancellationController.php",
+    "lines": 46,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Public/ApplicationController.php",
+    "lines": 1089,
+    "matches": {
+      "transactions": [
+        612,
+        860,
+        861,
+        910,
+        911,
+        916
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Public/ApplicationLocationController.php",
+    "lines": 40,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Public/EntranceExaminationController.php",
+    "lines": 90,
+    "matches": {
+      "transactions": [
+        80,
+        82,
+        83
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/AcademicImportController.php",
+    "lines": 156,
+    "matches": {
+      "raw_query": [
+        59
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/AcademicRecordController.php",
+    "lines": 201,
+    "matches": {
+      "transactions": [
+        60,
+        121,
+        124
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/ApplicationController.php",
+    "lines": 669,
+    "matches": {
+      "raw_query": [
+        54,
+        131,
+        132,
+        133
+      ],
+      "transactions": [
+        107,
+        108,
+        197,
+        198,
+        252,
+        254,
+        545,
+        546
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/AppointmentController.php",
+    "lines": 516,
+    "matches": {
+      "raw_query": [
+        253,
+        256,
+        267
+      ],
+      "transactions": [
+        100,
+        105,
+        123,
+        124,
+        125,
+        142,
+        143,
+        165,
+        167,
+        171,
+        197,
+        283,
+        284,
+        288,
+        290,
+        293,
+        384,
+        423,
+        424,
+        425,
+        471,
+        472,
+        473
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/AppointmentScheduleController.php",
+    "lines": 170,
+    "matches": {
+      "transactions": [
+        118,
+        119,
+        125,
+        127,
+        162,
+        163
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/AppointmentServiceController.php",
+    "lines": 78,
+    "matches": {
+      "transactions": [
+        37,
+        38
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/ClaimingAppointmentController.php",
+    "lines": 20,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/DashboardController.php",
+    "lines": 44,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/DocumentRequestController.php",
+    "lines": 176,
+    "matches": {
+      "raw_query": [
+        64
+      ],
+      "transactions": [
+        119,
+        164
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/EnrollmentController.php",
+    "lines": 839,
+    "matches": {
+      "transactions": [
+        211,
+        213,
+        284,
+        405,
+        406,
+        489,
+        491,
+        492,
+        494,
+        495,
+        503,
+        513,
+        585,
+        587,
+        588,
+        594,
+        597,
+        621,
+        632,
+        731,
+        732,
+        736,
+        737
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Registrar/PortalAccountProvisioningController.php",
+    "lines": 46,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/SearchController.php",
+    "lines": 150,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Staff/EntranceExaminationController.php",
+    "lines": 122,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Controllers/Student/AppointmentController.php",
+    "lines": 424,
+    "matches": {
+      "transactions": [
+        64,
+        65,
+        68,
+        69,
+        137,
+        142,
+        143,
+        146,
+        148,
+        222,
+        223,
+        229,
+        298,
+        299,
+        305
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/Student/EnrollmentController.php",
+    "lines": 1199,
+    "matches": {
+      "transactions": [
+        195,
+        204,
+        208,
+        216,
+        232,
+        252,
+        415,
+        417,
+        418,
+        430,
+        529,
+        531,
+        532,
+        533,
+        536,
+        542,
+        578,
+        714,
+        716,
+        717,
+        727,
+        744,
+        858,
+        860,
+        863,
+        877,
+        949,
+        951,
+        952,
+        971
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Controllers/TransactionHistoryController.php",
+    "lines": 134,
+    "matches": {
+      "raw_query": [
+        22
+      ],
+      "transactions": [
+        50,
+        84
+      ]
+    }
+  },
+  {
+    "path": "app/Http/Kernel.php",
+    "lines": 74,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/ApplicantExaminationAccess.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/AppointmentLifecycleCommand.php",
+    "lines": 50,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/Authenticate.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/DocumentSubmissionCommand.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/EncryptCookies.php",
+    "lines": 17,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/EnforceAccountSession.php",
+    "lines": 68,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
+    "lines": 17,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/PrivateAdmissionResponse.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/RedirectIfAuthenticated.php",
+    "lines": 38,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/RoleMiddleware.php",
+    "lines": 25,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/SetApplicationLocale.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/TrimStrings.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/TrustHosts.php",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/TrustProxies.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/ValidateSignature.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Middleware/VerifyCsrfToken.php",
+    "lines": 17,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Requests/PaymentReportRequest.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "app/Http/Requests/Portal/UpdateProfileRequest.php",
+    "lines": 43,
+    "matches": {}
+  },
+  {
+    "path": "app/Mail/ApplicationApproved.php",
+    "lines": 45,
+    "matches": {
+      "legacy_brand": [
+        42
+      ]
+    }
+  },
+  {
+    "path": "app/Mail/ApplicationCancellationRequested.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "app/Mail/ApplicationEmailChangeVerification.php",
+    "lines": 23,
+    "matches": {
+      "legacy_brand": [
+        20
+      ]
+    }
+  },
+  {
+    "path": "app/Mail/ApplicationRejected.php",
+    "lines": 31,
+    "matches": {
+      "legacy_brand": [
+        28
+      ]
+    }
+  },
+  {
+    "path": "app/Mail/ApplicationRevisionRequired.php",
+    "lines": 31,
+    "matches": {
+      "legacy_brand": [
+        28
+      ]
+    }
+  },
+  {
+    "path": "app/Mail/ApplicationSubmitted.php",
+    "lines": 29,
+    "matches": {
+      "legacy_brand": [
+        26
+      ]
+    }
+  },
+  {
+    "path": "app/Mail/DocumentRequestUpdate.php",
+    "lines": 27,
+    "matches": {
+      "legacy_brand": [
+        24
+      ]
+    }
+  },
+  {
+    "path": "app/Mail/PortalAccountInvitationMail.php",
+    "lines": 25,
+    "matches": {
+      "legacy_brand": [
+        22
+      ]
+    }
+  },
+  {
+    "path": "app/Mail/WorkflowUpdate.php",
+    "lines": 58,
+    "matches": {
+      "legacy_brand": [
+        21,
+        55
+      ],
+      "transactions": [
+        32,
+        33
+      ]
+    }
+  },
+  {
+    "path": "app/Models/AcademicImportBatch.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/AdmissionCase.php",
+    "lines": 65,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Application.php",
+    "lines": 596,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/ApplicationCancellationRequest.php",
+    "lines": 38,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/ApplicationDocument.php",
+    "lines": 25,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/ApplicationEmailChange.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Appointment.php",
+    "lines": 203,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/AppointmentDisruption.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/AppointmentDocumentItem.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/AppointmentLifecycleEvent.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/AppointmentPayment.php",
+    "lines": 50,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/AppointmentService.php",
+    "lines": 17,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/AppointmentSlot.php",
+    "lines": 70,
+    "matches": {
+      "raw_query": [
+        47
+      ],
+      "transactions": [
+        63
+      ]
+    }
+  },
+  {
+    "path": "app/Models/AuditLog.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/BackupLog.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Certificate.php",
+    "lines": 11,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/ClassSchedule.php",
+    "lines": 40,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/CourseSubject.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/CourseSubjectEquivalency.php",
+    "lines": 37,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/CreditedSubject.php",
+    "lines": 46,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/DocumentPaymentNotificationOutbox.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/DocumentPaymentProof.php",
+    "lines": 38,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/DocumentRequest.php",
+    "lines": 161,
+    "matches": {
+      "raw_query": [
+        55
+      ]
+    }
+  },
+  {
+    "path": "app/Models/DocumentWorkflowEvent.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Enrollment.php",
+    "lines": 143,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/EnrollmentReplacementItem.php",
+    "lines": 41,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/EnrollmentReplacementRequest.php",
+    "lines": 40,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/EnrollmentSubjectOffering.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/EntranceExaminationAttempt.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/EntranceExaminationBooking.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/EntranceExaminationSession.php",
+    "lines": 15,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Notification.php",
+    "lines": 11,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/OfficeClosure.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Payment.php",
+    "lines": 128,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/PortalAccountInvitation.php",
+    "lines": 37,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Program.php",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/Setting.php",
+    "lines": 45,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/StudentProfile.php",
+    "lines": 113,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/TimetableDraft.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/TimetableResource.php",
+    "lines": 12,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/User.php",
+    "lines": 99,
+    "matches": {}
+  },
+  {
+    "path": "app/Models/UserNotification.php",
+    "lines": 63,
+    "matches": {
+      "raw_query": [
+        39
+      ]
+    }
+  },
+  {
+    "path": "app/Notifications/DtcResetPasswordNotification.php",
+    "lines": 42,
+    "matches": {
+      "legacy_brand": [
+        35
+      ]
+    }
+  },
+  {
+    "path": "app/Providers/AppServiceProvider.php",
+    "lines": 33,
+    "matches": {}
+  },
+  {
+    "path": "app/Providers/AuthServiceProvider.php",
+    "lines": 30,
+    "matches": {}
+  },
+  {
+    "path": "app/Providers/BroadcastServiceProvider.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "app/Providers/EventServiceProvider.php",
+    "lines": 47,
+    "matches": {}
+  },
+  {
+    "path": "app/Providers/RouteServiceProvider.php",
+    "lines": 82,
+    "matches": {}
+  },
+  {
+    "path": "app/Providers/ViewServiceProvider.php",
+    "lines": 248,
+    "matches": {}
+  },
+  {
+    "path": "app/Services/AcademicRecordImportService.php",
+    "lines": 196,
+    "matches": {
+      "transactions": [
+        75,
+        76
+      ]
+    }
+  },
+  {
+    "path": "app/Services/AdmissionConfirmationService.php",
+    "lines": 82,
+    "matches": {
+      "transactions": [
+        44,
+        46,
+        50
+      ]
+    }
+  },
+  {
+    "path": "app/Services/AdmissionDeliveryService.php",
+    "lines": 179,
+    "matches": {
+      "transactions": [
+        26,
+        27,
+        28,
+        31,
+        47,
+        48,
+        49,
+        50,
+        64,
+        65,
+        66,
+        68,
+        86,
+        87,
+        88,
+        89,
+        110,
+        111,
+        112,
+        113,
+        119
+      ]
+    }
+  },
+  {
+    "path": "app/Services/AdmissionEligibilityService.php",
+    "lines": 93,
+    "matches": {
+      "transactions": [
+        29,
+        30,
+        59,
+        71,
+        85
+      ]
+    }
+  },
+  {
+    "path": "app/Services/AdmissionSettings.php",
+    "lines": 77,
+    "matches": {
+      "transactions": [
+        45,
+        46
+      ]
+    }
+  },
+  {
+    "path": "app/Services/ApplicantAccountProvisioningService.php",
+    "lines": 40,
+    "matches": {
+      "transactions": [
+        20
+      ]
+    }
+  },
+  {
+    "path": "app/Services/ApplicantActivationService.php",
+    "lines": 38,
+    "matches": {
+      "transactions": [
+        21,
+        22,
+        23,
+        25
+      ]
+    }
+  },
+  {
+    "path": "app/Services/ApplicantExaminationAccessService.php",
+    "lines": 80,
+    "matches": {
+      "transactions": [
+        43,
+        44,
+        45
+      ]
+    }
+  },
+  {
+    "path": "app/Services/ApplicationCancellationService.php",
+    "lines": 147,
+    "matches": {
+      "transactions": [
+        19,
+        22,
+        92,
+        93,
+        96
+      ]
+    }
+  },
+  {
+    "path": "app/Services/AppointmentCancellationService.php",
+    "lines": 239,
+    "matches": {
+      "transactions": [
+        29,
+        42,
+        60,
+        67
+      ]
+    }
+  },
+  {
+    "path": "app/Services/AppointmentLifecycle.php",
+    "lines": 190,
+    "matches": {
+      "transactions": [
+        59,
+        60,
+        66,
+        74,
+        95,
+        97,
+        100,
+        145,
+        147
+      ]
+    }
+  },
+  {
+    "path": "app/Services/AppointmentScheduleService.php",
+    "lines": 111,
+    "matches": {
+      "transactions": [
+        31,
+        44,
+        62
+      ]
+    }
+  },
+  {
+    "path": "app/Services/ClaimingAppointmentBookingService.php",
+    "lines": 68,
+    "matches": {
+      "transactions": [
+        25,
+        28,
+        41
+      ]
+    }
+  },
+  {
+    "path": "app/Services/ClaimingAppointmentReleaseService.php",
+    "lines": 17,
+    "matches": {}
+  },
+  {
+    "path": "app/Services/DocumentAppointmentBookingService.php",
+    "lines": 171,
+    "matches": {
+      "transactions": [
+        43,
+        45
+      ]
+    }
+  },
+  {
+    "path": "app/Services/DocumentAssessmentService.php",
+    "lines": 82,
+    "matches": {
+      "transactions": [
+        29,
+        30
+      ]
+    }
+  },
+  {
+    "path": "app/Services/DocumentPaymentIdentity.php",
+    "lines": 31,
+    "matches": {
+      "raw_query": [
+        16,
+        22
+      ]
+    }
+  },
+  {
+    "path": "app/Services/DocumentPaymentNotificationOutboxService.php",
+    "lines": 102,
+    "matches": {
+      "transactions": [
+        37,
+        38,
+        76,
+        77
+      ]
+    }
+  },
+  {
+    "path": "app/Services/DocumentReadyService.php",
+    "lines": 113,
+    "matches": {
+      "transactions": [
+        25,
+        26,
+        81
+      ]
+    }
+  },
+  {
+    "path": "app/Services/DocumentRequestPricing.php",
+    "lines": 56,
+    "matches": {}
+  },
+  {
+    "path": "app/Services/DocumentSubmissionService.php",
+    "lines": 151,
+    "matches": {
+      "transactions": [
+        87
+      ]
+    }
+  },
+  {
+    "path": "app/Services/EnrollmentSectionAssignmentService.php",
+    "lines": 89,
+    "matches": {
+      "transactions": [
+        33,
+        40,
+        44
+      ]
+    }
+  },
+  {
+    "path": "app/Services/EnrollmentSubjectReplacementService.php",
+    "lines": 441,
+    "matches": {
+      "transactions": [
+        26,
+        33,
+        53,
+        294
+      ]
+    }
+  },
+  {
+    "path": "app/Services/EntranceExaminationBookingService.php",
+    "lines": 90,
+    "matches": {
+      "transactions": [
+        23,
+        24,
+        31,
+        51,
+        52
+      ]
+    }
+  },
+  {
+    "path": "app/Services/EntranceExaminationCommand.php",
+    "lines": 54,
+    "matches": {
+      "transactions": [
+        24,
+        26,
+        27,
+        31
+      ]
+    }
+  },
+  {
+    "path": "app/Services/EntranceExaminationResultService.php",
+    "lines": 69,
+    "matches": {
+      "transactions": [
+        25
+      ]
+    }
+  },
+  {
+    "path": "app/Services/EntranceExaminationScheduleService.php",
+    "lines": 55,
+    "matches": {
+      "transactions": [
+        19,
+        34,
+        35
+      ]
+    }
+  },
+  {
+    "path": "app/Services/NotificationService.php",
+    "lines": 194,
+    "matches": {
+      "legacy_brand": [
+        98,
+        126
+      ],
+      "transactions": [
+        101,
+        128,
+        138,
+        139
+      ]
+    }
+  },
+  {
+    "path": "app/Services/PersonalPaymentHistoryExport.php",
+    "lines": 59,
+    "matches": {}
+  },
+  {
+    "path": "app/Services/PortalAccountProvisioningService.php",
+    "lines": 304,
+    "matches": {
+      "transactions": [
+        25,
+        26,
+        108,
+        110,
+        180,
+        181,
+        196,
+        197,
+        209,
+        210,
+        221,
+        222
+      ]
+    }
+  },
+  {
+    "path": "app/Services/PsgcLocationCatalog.php",
+    "lines": 113,
+    "matches": {}
+  },
+  {
+    "path": "app/Services/Reports/PaymentReportFilters.php",
+    "lines": 66,
+    "matches": {}
+  },
+  {
+    "path": "app/Services/Reports/PaymentReportService.php",
+    "lines": 121,
+    "matches": {
+      "raw_query": [
+        22,
+        28,
+        36,
+        47,
+        74,
+        87
+      ]
+    }
+  },
+  {
+    "path": "app/Services/SidebarWorkCounts.php",
+    "lines": 47,
+    "matches": {}
+  },
+  {
+    "path": "app/Services/StudentWelcome.php",
+    "lines": 55,
+    "matches": {
+      "transactions": [
+        38,
+        40
+      ]
+    }
+  },
+  {
+    "path": "app/Services/TimetableService.php",
+    "lines": 366,
+    "matches": {
+      "transactions": [
+        24,
+        25,
+        44,
+        56,
+        190,
+        216,
+        240,
+        360
+      ]
+    }
+  },
+  {
+    "path": "app/Services/TransactionHistory.php",
+    "lines": 132,
+    "matches": {
+      "raw_query": [
+        32,
+        46,
+        58,
+        112
+      ]
+    }
+  },
+  {
+    "path": "app/Services/WalkInDocumentReleaseService.php",
+    "lines": 228,
+    "matches": {
+      "transactions": [
+        48,
+        50,
+        51,
+        61,
+        64,
+        202
+      ]
+    }
+  },
+  {
+    "path": "app/Support/AdmissionValidation.php",
+    "lines": 161,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/ApplicationEducation.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/ApplicationTextNormalizer.php",
+    "lines": 53,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/ListDateRange.php",
+    "lines": 30,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/NameNormalizer.php",
+    "lines": 54,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/PrivateFilePreview.php",
+    "lines": 44,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/PromotionReviewContext.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/SecuritySettings.php",
+    "lines": 51,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/TablePagination.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "app/Support/WorkflowCommandFingerprint.php",
+    "lines": 44,
+    "matches": {}
+  },
+  {
+    "path": "config/academic_imports.php",
+    "lines": 7,
+    "matches": {}
+  },
+  {
+    "path": "config/adminlte.php",
+    "lines": 529,
+    "matches": {
+      "legacy_brand": [
+        17,
+        19,
+        466
+      ],
+      "external_assets": [
+        380
+      ]
+    }
+  },
+  {
+    "path": "config/admission.php",
+    "lines": 7,
+    "matches": {}
+  },
+  {
+    "path": "config/app.php",
+    "lines": 221,
+    "matches": {}
+  },
+  {
+    "path": "config/auth.php",
+    "lines": 111,
+    "matches": {}
+  },
+  {
+    "path": "config/broadcasting.php",
+    "lines": 70,
+    "matches": {}
+  },
+  {
+    "path": "config/cache.php",
+    "lines": 110,
+    "matches": {}
+  },
+  {
+    "path": "config/cors.php",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "config/database.php",
+    "lines": 151,
+    "matches": {}
+  },
+  {
+    "path": "config/dompdf.php",
+    "lines": 284,
+    "matches": {}
+  },
+  {
+    "path": "config/filesystems.php",
+    "lines": 77,
+    "matches": {}
+  },
+  {
+    "path": "config/hashing.php",
+    "lines": 52,
+    "matches": {}
+  },
+  {
+    "path": "config/logging.php",
+    "lines": 122,
+    "matches": {}
+  },
+  {
+    "path": "config/mail.php",
+    "lines": 118,
+    "matches": {}
+  },
+  {
+    "path": "config/permission.php",
+    "lines": 206,
+    "matches": {}
+  },
+  {
+    "path": "config/portal_accounts.php",
+    "lines": 6,
+    "matches": {}
+  },
+  {
+    "path": "config/queue.php",
+    "lines": 93,
+    "matches": {}
+  },
+  {
+    "path": "config/sanctum.php",
+    "lines": 71,
+    "matches": {}
+  },
+  {
+    "path": "config/services.php",
+    "lines": 50,
+    "matches": {}
+  },
+  {
+    "path": "config/session.php",
+    "lines": 204,
+    "matches": {}
+  },
+  {
+    "path": "config/trustedproxy.php",
+    "lines": 6,
+    "matches": {}
+  },
+  {
+    "path": "config/view.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "routes/api.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "routes/channels.php",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "routes/console.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "routes/web.php",
+    "lines": 436,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/AppointmentFactory.php",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/AppointmentPaymentFactory.php",
+    "lines": 43,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/AppointmentSlotFactory.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/CourseSubjectFactory.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/EnrollmentFactory.php",
+    "lines": 35,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/PaymentFactory.php",
+    "lines": 45,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/ProgramFactory.php",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "database/factories/UserFactory.php",
+    "lines": 40,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2014_10_12_000000_create_users_table.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2014_10_12_100000_create_password_resets_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2019_08_19_000000_create_failed_jobs_table.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+    "lines": 37,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_18_043815_create_permission_tables.php",
+    "lines": 134,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_18_043820_create_programs_table.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_18_043830_create_enrollments_table.php",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_18_043838_create_payments_table.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_18_043848_create_certificates_table.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_18_044711_add_status_to_users_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_19_013553_create_course_subjects_table.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_20_002948_create_notifications_table.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_20_003009_create_user_notifications_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_30_220654_create_appointment_slots_table.php",
+    "lines": 35,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_06_30_221949_create_appointments_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_07_06_120153_create_document_requests_table.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_07_30_134301_create_settings_table.php",
+    "lines": 56,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_07_30_134348_create_audit_logs_table.php",
+    "lines": 38,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_02_133156_create_backup_logs_table.php",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_08_140000_create_applications_table.php",
+    "lines": 69,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_08_140010_create_application_documents_table.php",
+    "lines": 49,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_10_090000_add_student_information_to_applications_table.php",
+    "lines": 88,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_16_224500_update_payments_table_add_gcash_fields.php",
+    "lines": 54,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_19_070000_fix_payments_status_default.php",
+    "lines": 38,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_19_211805_make_receipt_no_nullable_on_payments_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_29_000001_add_units_to_course_subjects_table.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_29_000002_create_class_schedules_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_29_000003_add_school_year_to_enrollments_table.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_30_000001_create_student_profiles_table.php",
+    "lines": 73,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_30_000002_add_is_irregular_to_enrollments_table.php",
+    "lines": 35,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_30_000003_create_credited_subjects_table.php",
+    "lines": 47,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_08_31_000001_create_appointment_payments_table.php",
+    "lines": 30,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_09_01_000001_add_ay_fields_to_student_profiles_table.php",
+    "lines": 39,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_09_08_000001_add_avatar_to_users_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_13_000001_add_public_confirmation_token_to_applications.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_18_000001_add_payment_tracking_to_document_requests.php",
+    "lines": 45,
+    "matches": {
+      "raw_query": [
+        29
+      ]
+    }
+  },
+  {
+    "path": "database/migrations/2026_10_18_000002_add_automatic_scheduling_and_office_closures.php",
+    "lines": 42,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_19_000001_add_rejection_reason_to_payments_table.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_19_000002_add_education_background_to_applications.php",
+    "lines": 45,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_19_000003_add_admission_acknowledgment_and_name_address_fields.php",
+    "lines": 26,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_20_000001_add_psgc_codes_to_applications.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_20_000002_create_academic_record_management_tables.php",
+    "lines": 90,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_20_000003_create_jobs_table.php",
+    "lines": 30,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_20_000004_add_cancelled_status_to_document_requests.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_21_000001_create_document_payment_notification_outbox.php",
+    "lines": 52,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_21_000002_create_portal_account_invitations_table.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_21_000003_create_academic_import_batch_profiles_table.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_22_000001_add_cancelled_application_status.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_22_000002_create_application_cancellation_requests_table.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_22_160000_add_account_session_security_to_users.php",
+    "lines": 20,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_23_030000_add_workflow_email_state_to_user_notifications.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_24_000001_create_student_welcomes_table.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_25_140000_add_email_verification_required_to_users.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_10_26_000001_add_bundle_tracking_to_appointment_payments.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_06_000001_add_preferred_language_to_users.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_07_000001_add_refund_tracking_to_payments_table.php",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_11_000001_create_enrollment_subject_replacement_workflow.php",
+    "lines": 132,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_11_000002_add_baseline_load_classification_to_replacement_requests.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_17_000001_create_timetable_drafts.php",
+    "lines": 55,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_18_000001_add_section_assignment_hold_to_enrollments.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_19_000001_preserve_payment_collection_timestamp.php",
+    "lines": 20,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_21_000001_preserve_document_payment_origin.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_21_000002_create_document_payment_proofs_table.php",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_23_000001_add_appointment_lifecycle_relationships.php",
+    "lines": 64,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_24_000001_add_appointment_lifecycle_integrity.php",
+    "lines": 61,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_25_000001_add_document_workflow_integrity.php",
+    "lines": 47,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_25_000002_add_document_assessment.php",
+    "lines": 30,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_28_000001_create_application_email_changes_table.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_28_000001_create_appointment_services_and_consultation_lifecycle.php",
+    "lines": 85,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_11_28_000002_add_duplicate_review_fields_to_applications.php",
+    "lines": 25,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_12_04_000001_add_enrollment_cohort_tracking.php",
+    "lines": 33,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_12_07_000001_create_admission_examination_workflow.php",
+    "lines": 121,
+    "matches": {}
+  },
+  {
+    "path": "database/migrations/2026_12_14_000001_add_admission_delivery_retry_schedule.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "database/seeders/DatabaseSeeder.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "database/seeders/DemoDataSeeder.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "database/seeders/EntranceExaminationPermissionSeeder.php",
+    "lines": 26,
+    "matches": {}
+  },
+  {
+    "path": "database/seeders/ProgramSeeder.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "database/seeders/RoleSeeder.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "database/seeders/SubjectSeeder.php",
+    "lines": 321,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/admin/dashboard.blade.php",
+    "lines": 312,
+    "matches": {
+      "inline_style": [
+        72,
+        86,
+        88,
+        89,
+        90,
+        96,
+        100,
+        104,
+        122,
+        151,
+        164,
+        168,
+        169,
+        171,
+        183
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/index.blade.php",
+    "lines": 318,
+    "matches": {
+      "inline_style": [
+        58,
+        147,
+        186,
+        224
+      ],
+      "accessibility": [
+        14,
+        32
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/partials/subjects-card.blade.php",
+    "lines": 528,
+    "matches": {
+      "inline_style": [
+        195,
+        211,
+        285,
+        354
+      ],
+      "accessibility": [
+        25,
+        35
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/partials/timetable-resource.blade.php",
+    "lines": 71,
+    "matches": {
+      "accessibility": [
+        60
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/partials/timetable-start.blade.php",
+    "lines": 136,
+    "matches": {
+      "accessibility": [
+        9,
+        11,
+        86,
+        105,
+        119
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/partials/timetable.blade.php",
+    "lines": 305,
+    "matches": {
+      "accessibility": [
+        7,
+        25,
+        39,
+        64,
+        68,
+        78,
+        81,
+        84,
+        95,
+        109,
+        114,
+        116,
+        123,
+        126,
+        130,
+        131,
+        139,
+        151,
+        159,
+        186,
+        192,
+        195,
+        229,
+        233,
+        237,
+        259,
+        276
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/subjects.blade.php",
+    "lines": 169,
+    "matches": {
+      "inline_style": [
+        101,
+        104,
+        122,
+        162
+      ],
+      "accessibility": [
+        109
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/timetable-pdf.blade.php",
+    "lines": 20,
+    "matches": {
+      "legacy_brand": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/programs/timetables.blade.php",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/admin/reports/_report-styles.blade.php",
+    "lines": 46,
+    "matches": {
+      "inline_style": [
+        1
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/reports/enrollment.blade.php",
+    "lines": 77,
+    "matches": {
+      "inline_style": [
+        46
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/reports/payment.blade.php",
+    "lines": 36,
+    "matches": {
+      "inline_style": [
+        26
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/academic.blade.php",
+    "lines": 195,
+    "matches": {
+      "inline_style": [
+        65,
+        95,
+        113,
+        114,
+        115,
+        118,
+        151,
+        164,
+        169,
+        172
+      ],
+      "accessibility": [
+        10,
+        61,
+        72,
+        84,
+        90,
+        125,
+        147
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/audit.blade.php",
+    "lines": 155,
+    "matches": {
+      "inline_style": [
+        112,
+        122,
+        134
+      ],
+      "accessibility": [
+        10,
+        39,
+        44
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/backup.blade.php",
+    "lines": 168,
+    "matches": {
+      "inline_style": [
+        61,
+        94
+      ],
+      "accessibility": [
+        12,
+        121,
+        131
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/examination.blade.php",
+    "lines": 96,
+    "matches": {
+      "accessibility": [
+        6,
+        34,
+        38,
+        58,
+        68,
+        74
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/general.blade.php",
+    "lines": 334,
+    "matches": {
+      "inline_style": [
+        99,
+        104,
+        107,
+        119,
+        120,
+        124,
+        127,
+        248,
+        249,
+        254,
+        255,
+        275,
+        279,
+        287
+      ],
+      "accessibility": [
+        10,
+        49,
+        56,
+        63,
+        70,
+        155,
+        165,
+        174,
+        185,
+        195,
+        263
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/notifications.blade.php",
+    "lines": 123,
+    "matches": {
+      "inline_style": [
+        43,
+        49,
+        50,
+        55,
+        56,
+        71,
+        72,
+        77,
+        78,
+        93,
+        94,
+        99,
+        100
+      ],
+      "accessibility": [
+        10,
+        64,
+        86,
+        108
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/payment.blade.php",
+    "lines": 181,
+    "matches": {
+      "inline_style": [
+        136,
+        139,
+        163
+      ],
+      "accessibility": [
+        10,
+        58,
+        77,
+        87,
+        97,
+        109
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/settings/security.blade.php",
+    "lines": 131,
+    "matches": {
+      "inline_style": [
+        64,
+        69,
+        70,
+        71,
+        74,
+        105,
+        115
+      ],
+      "accessibility": [
+        10,
+        61,
+        80,
+        102,
+        112
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/users/edit.blade.php",
+    "lines": 232,
+    "matches": {
+      "inline_style": [
+        24,
+        26,
+        27,
+        33,
+        36,
+        39,
+        51,
+        56,
+        63,
+        110,
+        119,
+        127
+      ],
+      "accessibility": [
+        119
+      ]
+    }
+  },
+  {
+    "path": "resources/views/admin/users/index.blade.php",
+    "lines": 759,
+    "matches": {
+      "inline_style": [
+        139,
+        165,
+        178,
+        350,
+        391,
+        398,
+        451,
+        453,
+        454,
+        456,
+        465,
+        470
+      ],
+      "accessibility": [
+        11,
+        34,
+        50,
+        55,
+        91,
+        119,
+        186,
+        201,
+        258,
+        271,
+        319,
+        369,
+        380,
+        465,
+        509,
+        521
+      ]
+    }
+  },
+  {
+    "path": "resources/views/alumni/requests/_pickup-picker.blade.php",
+    "lines": 62,
+    "matches": {
+      "accessibility": [
+        16,
+        21,
+        32,
+        61
+      ]
+    }
+  },
+  {
+    "path": "resources/views/alumni/requests/_timeline.blade.php",
+    "lines": 31,
+    "matches": {
+      "accessibility": [
+        17,
+        19
+      ]
+    }
+  },
+  {
+    "path": "resources/views/alumni/requests/create.blade.php",
+    "lines": 26,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/alumni/requests/index.blade.php",
+    "lines": 268,
+    "matches": {
+      "inline_style": [
+        233
+      ],
+      "accessibility": [
+        42,
+        67,
+        69,
+        88,
+        130,
+        163
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/_auth-layout.css",
+    "lines": 294,
+    "matches": {
+      "legacy_brand": [
+        2
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/confirm-logout.blade.php",
+    "lines": 21,
+    "matches": {
+      "inline_style": [
+        7
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/forgot-password.blade.php",
+    "lines": 98,
+    "matches": {
+      "legacy_brand": [
+        7,
+        20
+      ],
+      "inline_style": [
+        63,
+        75
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/portal-activation.blade.php",
+    "lines": 19,
+    "matches": {
+      "legacy_brand": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/request-activation.blade.php",
+    "lines": 75,
+    "matches": {
+      "legacy_brand": [
+        7,
+        17
+      ],
+      "inline_style": [
+        53,
+        61
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/required-password.blade.php",
+    "lines": 34,
+    "matches": {
+      "accessibility": [
+        8
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/reset-password.blade.php",
+    "lines": 137,
+    "matches": {
+      "legacy_brand": [
+        7,
+        20
+      ],
+      "inline_style": [
+        98
+      ],
+      "accessibility": [
+        66,
+        87,
+        126
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/set-password.blade.php",
+    "lines": 177,
+    "matches": {
+      "legacy_brand": [
+        7,
+        20,
+        28
+      ],
+      "accessibility": [
+        111,
+        131,
+        165
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/verify-changed-email.blade.php",
+    "lines": 43,
+    "matches": {
+      "legacy_brand": [
+        6,
+        15
+      ],
+      "accessibility": [
+        11
+      ]
+    }
+  },
+  {
+    "path": "resources/views/auth/welcome.blade.php",
+    "lines": 691,
+    "matches": {
+      "legacy_brand": [
+        7,
+        18,
+        50,
+        150,
+        188
+      ],
+      "external_assets": [
+        10
+      ],
+      "accessibility": [
+        89,
+        105,
+        236,
+        241,
+        285,
+        292,
+        398,
+        579,
+        636,
+        674
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/dashboard.blade.php",
+    "lines": 249,
+    "matches": {
+      "inline_style": [
+        67,
+        84,
+        89,
+        96,
+        114,
+        125,
+        138,
+        140,
+        142,
+        145,
+        150,
+        154,
+        185,
+        189,
+        193,
+        197
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/document-payments/index.blade.php",
+    "lines": 146,
+    "matches": {
+      "inline_style": [
+        60,
+        107,
+        121,
+        122,
+        123,
+        140
+      ],
+      "accessibility": [
+        25,
+        29
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/document-payments/show.blade.php",
+    "lines": 273,
+    "matches": {
+      "inline_style": [
+        37,
+        196
+      ],
+      "accessibility": [
+        115,
+        157,
+        159,
+        193,
+        258,
+        262,
+        266
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/payments/_payment-content.blade.php",
+    "lines": 242,
+    "matches": {
+      "inline_style": [
+        152
+      ],
+      "accessibility": [
+        28
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/payments/_payment-modal.blade.php",
+    "lines": 68,
+    "matches": {
+      "accessibility": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/payments/_receipt-content.blade.php",
+    "lines": 115,
+    "matches": {
+      "inline_style": [
+        23,
+        31,
+        80
+      ],
+      "accessibility": [
+        14
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/payments/_receipt-modal.blade.php",
+    "lines": 176,
+    "matches": {
+      "inline_style": [
+        149,
+        152
+      ],
+      "accessibility": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/payments/index.blade.php",
+    "lines": 312,
+    "matches": {
+      "inline_style": [
+        140,
+        145,
+        154
+      ],
+      "accessibility": [
+        41,
+        47,
+        48
+      ]
+    }
+  },
+  {
+    "path": "resources/views/cashier/payments/show.blade.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/components/dtc/confirm-modal.blade.php",
+    "lines": 33,
+    "matches": {
+      "inline_style": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "accessibility": [
+        7,
+        8
+      ]
+    }
+  },
+  {
+    "path": "resources/views/components/dtc/empty-state.blade.php",
+    "lines": 7,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/components/dtc/page-header.blade.php",
+    "lines": 8,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/components/dtc/password-guidance.blade.php",
+    "lines": 3,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/components/dtc/stat-card.blade.php",
+    "lines": 57,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/components/dtc/status-badge.blade.php",
+    "lines": 3,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/components/dtc/student-welcome.blade.php",
+    "lines": 13,
+    "matches": {
+      "accessibility": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/components/dtc/toast.blade.php",
+    "lines": 51,
+    "matches": {
+      "unescaped_blade": [
+        46
+      ],
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        22,
+        23
+      ]
+    }
+  },
+  {
+    "path": "resources/views/components/dtc/user-avatar.blade.php",
+    "lines": 13,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/emails/action.blade.php",
+    "lines": 10,
+    "matches": {
+      "inline_style": [
+        1,
+        2,
+        5,
+        8,
+        9
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/application-approved.blade.php",
+    "lines": 7,
+    "matches": {
+      "inline_style": [
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/application-cancellation-requested.blade.php",
+    "lines": 5,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/emails/application-email-change-verification.blade.php",
+    "lines": 7,
+    "matches": {
+      "inline_style": [
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/application-rejected.blade.php",
+    "lines": 10,
+    "matches": {
+      "unescaped_blade": [
+        6
+      ],
+      "inline_style": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/application-revision-required.blade.php",
+    "lines": 10,
+    "matches": {
+      "unescaped_blade": [
+        6
+      ],
+      "inline_style": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/application-submitted.blade.php",
+    "lines": 6,
+    "matches": {
+      "inline_style": [
+        2,
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/document-request-update.blade.php",
+    "lines": 7,
+    "matches": {
+      "inline_style": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/entrance-examination-access.blade.php",
+    "lines": 5,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/emails/entrance-examination-approved.blade.php",
+    "lines": 9,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/emails/entrance-examination-closure.blade.php",
+    "lines": 3,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/emails/layout.blade.php",
+    "lines": 30,
+    "matches": {
+      "legacy_brand": [
+        15
+      ],
+      "inline_style": [
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        15,
+        16,
+        20,
+        21,
+        25,
+        27
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/portal-account-invitation.blade.php",
+    "lines": 8,
+    "matches": {
+      "inline_style": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/reset-password.blade.php",
+    "lines": 6,
+    "matches": {
+      "inline_style": [
+        2,
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/emails/workflow-update.blade.php",
+    "lines": 7,
+    "matches": {
+      "inline_style": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "path": "resources/views/errors/layout.blade.php",
+    "lines": 51,
+    "matches": {
+      "legacy_brand": [
+        8,
+        47
+      ],
+      "inline_style": [
+        9
+      ],
+      "accessibility": [
+        26,
+        32,
+        37
+      ]
+    }
+  },
+  {
+    "path": "resources/views/help/index.blade.php",
+    "lines": 59,
+    "matches": {
+      "accessibility": [
+        18,
+        24,
+        40
+      ]
+    }
+  },
+  {
+    "path": "resources/views/layouts/public.blade.php",
+    "lines": 103,
+    "matches": {
+      "legacy_brand": [
+        10,
+        15,
+        16,
+        45
+      ],
+      "external_assets": [
+        28,
+        31
+      ]
+    }
+  },
+  {
+    "path": "resources/views/notifications/index.blade.php",
+    "lines": 79,
+    "matches": {
+      "accessibility": [
+        13,
+        22,
+        35,
+        58,
+        68
+      ]
+    }
+  },
+  {
+    "path": "resources/views/partials/advising-slot-picker.blade.php",
+    "lines": 64,
+    "matches": {
+      "accessibility": [
+        13,
+        14,
+        15,
+        18,
+        30,
+        40,
+        63
+      ]
+    }
+  },
+  {
+    "path": "resources/views/partials/appointment-command.blade.php",
+    "lines": 4,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/partials/auth-appearance.blade.php",
+    "lines": 3,
+    "matches": {
+      "external_assets": [
+        2
+      ]
+    }
+  },
+  {
+    "path": "resources/views/partials/examination-errors.blade.php",
+    "lines": 12,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/partials/list-date-filters.blade.php",
+    "lines": 6,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/partials/list-select-filters.blade.php",
+    "lines": 11,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/partials/navbar.blade.php",
+    "lines": 196,
+    "matches": {
+      "inline_style": [
+        51,
+        54
+      ],
+      "accessibility": [
+        22,
+        91,
+        101,
+        147,
+        158
+      ]
+    }
+  },
+  {
+    "path": "resources/views/partials/public-navbar.blade.php",
+    "lines": 128,
+    "matches": {
+      "legacy_brand": [
+        10
+      ],
+      "accessibility": [
+        41,
+        56
+      ]
+    }
+  },
+  {
+    "path": "resources/views/partials/pwa-head.blade.php",
+    "lines": 5,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/partials/signin-modal.blade.php",
+    "lines": 157,
+    "matches": {
+      "legacy_brand": [
+        2,
+        28
+      ],
+      "inline_style": [
+        138
+      ],
+      "accessibility": [
+        11,
+        36,
+        114
+      ]
+    }
+  },
+  {
+    "path": "resources/views/partials/staff-dashboard-welcome.blade.php",
+    "lines": 22,
+    "matches": {
+      "external_assets": [
+        16,
+        20
+      ],
+      "accessibility": [
+        1
+      ]
+    }
+  },
+  {
+    "path": "resources/views/partials/table-rows.blade.php",
+    "lines": 28,
+    "matches": {
+      "accessibility": [
+        11,
+        21,
+        24,
+        25
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/alumni/dashboard.blade.php",
+    "lines": 216,
+    "matches": {
+      "inline_style": [
+        139,
+        150,
+        154,
+        155,
+        157,
+        160,
+        168,
+        172,
+        194
+      ],
+      "external_assets": [
+        191,
+        214
+      ],
+      "accessibility": [
+        55,
+        203
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/application/show.blade.php",
+    "lines": 403,
+    "matches": {
+      "inline_style": [
+        354,
+        355,
+        356,
+        357,
+        359,
+        363,
+        364,
+        368,
+        380,
+        381,
+        382,
+        383,
+        385,
+        389,
+        392
+      ],
+      "accessibility": [
+        76,
+        98
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/guidance/announcements.blade.php",
+    "lines": 18,
+    "matches": {
+      "legacy_brand": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/guidance/enrollment-steps.blade.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/portal/guidance/help.blade.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/portal/guidance/payments.blade.php",
+    "lines": 20,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/portal/guidance/programs.blade.php",
+    "lines": 23,
+    "matches": {
+      "legacy_brand": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/guidance/requirements.blade.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/portal/new-applicant/dashboard.blade.php",
+    "lines": 307,
+    "matches": {
+      "inline_style": [
+        101,
+        113,
+        121,
+        167,
+        237,
+        243,
+        244,
+        245,
+        246,
+        252,
+        259,
+        282
+      ],
+      "external_assets": [
+        299,
+        305
+      ],
+      "accessibility": [
+        57,
+        196
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/partials/dashboard-avatar-modals.blade.php",
+    "lines": 29,
+    "matches": {
+      "inline_style": [
+        2,
+        6,
+        10,
+        14,
+        16,
+        20,
+        21
+      ],
+      "accessibility": [
+        9,
+        19,
+        20,
+        21
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/partials/dashboard-avatar.blade.php",
+    "lines": 32,
+    "matches": {
+      "inline_style": [
+        13
+      ],
+      "accessibility": [
+        4,
+        11
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/partials/dashboard-profile.blade.php",
+    "lines": 59,
+    "matches": {
+      "accessibility": [
+        20
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/partials/document-gcash-account.blade.php",
+    "lines": 10,
+    "matches": {
+      "accessibility": [
+        4,
+        8
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/partials/document-requirements.blade.php",
+    "lines": 7,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/portal/partials/document-submission.blade.php",
+    "lines": 151,
+    "matches": {
+      "inline_style": [
+        5
+      ],
+      "accessibility": [
+        8,
+        42,
+        43,
+        44,
+        48,
+        50,
+        60,
+        66,
+        76,
+        79,
+        83,
+        85,
+        115,
+        119,
+        128
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/partials/registrar-contact.blade.php",
+    "lines": 32,
+    "matches": {
+      "accessibility": [
+        5,
+        10
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/partials/standalone-documents.blade.php",
+    "lines": 21,
+    "matches": {
+      "accessibility": [
+        2
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/payments/details.blade.php",
+    "lines": 109,
+    "matches": {
+      "inline_style": [
+        76,
+        93
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/profile/show.blade.php",
+    "lines": 467,
+    "matches": {
+      "inline_style": [
+        23,
+        48,
+        57,
+        70,
+        89,
+        128,
+        133,
+        134,
+        139,
+        145,
+        161,
+        175,
+        187,
+        226,
+        236,
+        245,
+        255,
+        265,
+        274,
+        275,
+        293,
+        304,
+        330,
+        354,
+        376,
+        383,
+        397,
+        402,
+        407,
+        412,
+        416,
+        438,
+        441,
+        446,
+        449
+      ],
+      "external_assets": [
+        460,
+        465
+      ],
+      "accessibility": [
+        47,
+        329,
+        353,
+        375,
+        406,
+        436,
+        437,
+        440,
+        448
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/student/_dashboard-subjects.blade.php",
+    "lines": 48,
+    "matches": {
+      "accessibility": [
+        3
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/student/_subject-status.blade.php",
+    "lines": 19,
+    "matches": {
+      "inline_style": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        12,
+        14,
+        16,
+        18
+      ]
+    }
+  },
+  {
+    "path": "resources/views/portal/student/dashboard.blade.php",
+    "lines": 332,
+    "matches": {
+      "inline_style": [
+        94,
+        140,
+        221,
+        227,
+        228,
+        229,
+        230,
+        237,
+        244,
+        269,
+        280,
+        284,
+        285,
+        287,
+        290,
+        298,
+        302
+      ],
+      "external_assets": [
+        323,
+        330
+      ],
+      "accessibility": [
+        71,
+        94,
+        120,
+        135,
+        193
+      ]
+    }
+  },
+  {
+    "path": "resources/views/public/application/create.blade.php",
+    "lines": 975,
+    "matches": {
+      "inline_style": [
+        741,
+        744,
+        798,
+        809
+      ],
+      "accessibility": [
+        15,
+        17,
+        22,
+        23,
+        28,
+        33,
+        39,
+        44,
+        49,
+        54,
+        169,
+        225,
+        253,
+        384,
+        396,
+        402,
+        408,
+        416,
+        423,
+        426,
+        446,
+        471,
+        478,
+        484,
+        506,
+        616,
+        815,
+        827,
+        866
+      ]
+    }
+  },
+  {
+    "path": "resources/views/public/application/email-change-confirm.blade.php",
+    "lines": 30,
+    "matches": {
+      "accessibility": [
+        11
+      ]
+    }
+  },
+  {
+    "path": "resources/views/public/application/examination-access.blade.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/public/application/examination.blade.php",
+    "lines": 122,
+    "matches": {
+      "accessibility": [
+        26,
+        56,
+        73,
+        86
+      ]
+    }
+  },
+  {
+    "path": "resources/views/public/application/partials/document-input.blade.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/public/application/status.blade.php",
+    "lines": 225,
+    "matches": {
+      "accessibility": [
+        21,
+        75,
+        104,
+        111,
+        128,
+        164,
+        182,
+        200
+      ]
+    }
+  },
+  {
+    "path": "resources/views/public/application/success.blade.php",
+    "lines": 189,
+    "matches": {
+      "accessibility": [
+        32,
+        44,
+        53,
+        66,
+        78,
+        91,
+        108,
+        125,
+        138
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/applications/_applicant-information.blade.php",
+    "lines": 46,
+    "matches": {
+      "accessibility": [
+        1
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/applications/_resend-decision-email.blade.php",
+    "lines": 4,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/registrar/applications/index.blade.php",
+    "lines": 367,
+    "matches": {
+      "inline_style": [
+        176,
+        235
+      ],
+      "accessibility": [
+        37,
+        42
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/applications/show.blade.php",
+    "lines": 686,
+    "matches": {
+      "accessibility": [
+        352,
+        357
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/appointments/_service-form.blade.php",
+    "lines": 80,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/registrar/appointments/index.blade.php",
+    "lines": 338,
+    "matches": {
+      "inline_style": [
+        155,
+        291,
+        292,
+        330
+      ],
+      "accessibility": [
+        12,
+        33,
+        56,
+        62,
+        84,
+        91,
+        93,
+        100,
+        189,
+        220,
+        225
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/appointments/schedule.blade.php",
+    "lines": 48,
+    "matches": {
+      "accessibility": [
+        5,
+        24,
+        31,
+        35
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/appointments/services.blade.php",
+    "lines": 93,
+    "matches": {
+      "accessibility": [
+        39
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/appointments/slots.blade.php",
+    "lines": 312,
+    "matches": {
+      "inline_style": [
+        214
+      ],
+      "accessibility": [
+        22,
+        47,
+        55,
+        59,
+        196,
+        209,
+        237
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/dashboard.blade.php",
+    "lines": 247,
+    "matches": {
+      "inline_style": [
+        72,
+        91,
+        95,
+        110,
+        116,
+        126,
+        138,
+        186,
+        205,
+        209,
+        223,
+        229,
+        239
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/documents/_assessment.blade.php",
+    "lines": 50,
+    "matches": {
+      "accessibility": [
+        5,
+        14,
+        32,
+        39
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/documents/_status.blade.php",
+    "lines": 33,
+    "matches": {
+      "inline_style": [
+        13,
+        20
+      ],
+      "accessibility": [
+        1,
+        10
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/documents/_walk-in-collection.blade.php",
+    "lines": 42,
+    "matches": {
+      "accessibility": [
+        2,
+        10
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/documents/index.blade.php",
+    "lines": 339,
+    "matches": {
+      "inline_style": [
+        35,
+        202,
+        224,
+        225,
+        234,
+        240,
+        251,
+        283
+      ],
+      "accessibility": [
+        128,
+        129,
+        170
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/enrollments/_promotion-review.blade.php",
+    "lines": 55,
+    "matches": {
+      "accessibility": [
+        6,
+        12,
+        23
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/enrollments/_review-content.blade.php",
+    "lines": 701,
+    "matches": {
+      "inline_style": [
+        170,
+        192,
+        402,
+        408,
+        409,
+        412,
+        431,
+        439,
+        445,
+        449,
+        458,
+        462,
+        466,
+        470,
+        474,
+        491,
+        496,
+        504,
+        511,
+        521,
+        524,
+        531,
+        633
+      ],
+      "accessibility": [
+        49,
+        98,
+        110,
+        154,
+        155,
+        202,
+        559,
+        575,
+        578
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/enrollments/_review-modal.blade.php",
+    "lines": 89,
+    "matches": {
+      "accessibility": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/enrollments/index.blade.php",
+    "lines": 168,
+    "matches": {
+      "inline_style": [
+        85,
+        89,
+        93,
+        103,
+        106,
+        109
+      ],
+      "accessibility": [
+        25,
+        29
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/enrollments/show.blade.php",
+    "lines": 59,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/registrar/entrance-examinations/index.blade.php",
+    "lines": 138,
+    "matches": {
+      "accessibility": [
+        47,
+        56,
+        57,
+        70,
+        74,
+        76,
+        95
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/imports/index.blade.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/registrar/imports/show.blade.php",
+    "lines": 169,
+    "matches": {
+      "accessibility": [
+        21,
+        34,
+        74,
+        89,
+        151
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/students/form.blade.php",
+    "lines": 104,
+    "matches": {
+      "accessibility": [
+        51,
+        70,
+        80,
+        85
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/students/index.blade.php",
+    "lines": 92,
+    "matches": {
+      "accessibility": [
+        27,
+        33
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/students/pdf.blade.php",
+    "lines": 23,
+    "matches": {
+      "legacy_brand": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/students/provision.blade.php",
+    "lines": 55,
+    "matches": {
+      "accessibility": [
+        25,
+        33,
+        38
+      ]
+    }
+  },
+  {
+    "path": "resources/views/registrar/students/show.blade.php",
+    "lines": 156,
+    "matches": {
+      "accessibility": [
+        51,
+        62,
+        78
+      ]
+    }
+  },
+  {
+    "path": "resources/views/reports/payments/index.blade.php",
+    "lines": 94,
+    "matches": {
+      "accessibility": [
+        24,
+        43,
+        50,
+        53,
+        55,
+        61,
+        63
+      ]
+    }
+  },
+  {
+    "path": "resources/views/shared/private-file-preview.blade.php",
+    "lines": 30,
+    "matches": {
+      "accessibility": [
+        17
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/appointments/advising.blade.php",
+    "lines": 199,
+    "matches": {
+      "accessibility": [
+        40,
+        47,
+        58,
+        61,
+        83,
+        89,
+        94,
+        99,
+        107,
+        140
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/appointments/pdf.blade.php",
+    "lines": 23,
+    "matches": {
+      "legacy_brand": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/appointments/reschedule.blade.php",
+    "lines": 66,
+    "matches": {
+      "accessibility": [
+        19,
+        39,
+        48
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/cor/pdf.blade.php",
+    "lines": 122,
+    "matches": {
+      "inline_style": [
+        5,
+        99,
+        105
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/cor/show.blade.php",
+    "lines": 137,
+    "matches": {
+      "inline_style": [
+        41,
+        45,
+        68,
+        70,
+        128
+      ],
+      "accessibility": [
+        68
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/enrollment/_payment-content.blade.php",
+    "lines": 277,
+    "matches": {
+      "inline_style": [
+        161,
+        204,
+        207,
+        239,
+        246
+      ],
+      "accessibility": [
+        254
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/enrollment/_refund-next-steps.blade.php",
+    "lines": 11,
+    "matches": {
+      "accessibility": [
+        1
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/enrollment/_status-card.blade.php",
+    "lines": 332,
+    "matches": {
+      "accessibility": [
+        80,
+        94,
+        110
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/enrollment/choose-subjects.blade.php",
+    "lines": 56,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/student/enrollment/create.blade.php",
+    "lines": 348,
+    "matches": {
+      "inline_style": [
+        118,
+        120,
+        121,
+        129,
+        131,
+        134,
+        137,
+        210,
+        211,
+        212,
+        220,
+        221,
+        222,
+        230,
+        231,
+        237,
+        244,
+        278,
+        279,
+        280,
+        288,
+        289,
+        295,
+        296,
+        301,
+        308
+      ],
+      "accessibility": [
+        16,
+        65,
+        69,
+        73,
+        143
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/enrollment/index.blade.php",
+    "lines": 64,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/student/enrollment/payment.blade.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/student/enrollment/rejected-subjects.blade.php",
+    "lines": 167,
+    "matches": {
+      "inline_style": [
+        8
+      ],
+      "accessibility": [
+        56,
+        59,
+        79,
+        100
+      ]
+    }
+  },
+  {
+    "path": "resources/views/student/enrollment/revise.blade.php",
+    "lines": 125,
+    "matches": {
+      "accessibility": [
+        81
+      ]
+    }
+  },
+  {
+    "path": "resources/views/transactions/history-pdf.blade.php",
+    "lines": 42,
+    "matches": {
+      "legacy_brand": [
+        8
+      ],
+      "inline_style": [
+        26
+      ]
+    }
+  },
+  {
+    "path": "resources/views/transactions/index.blade.php",
+    "lines": 188,
+    "matches": {
+      "accessibility": [
+        10,
+        42,
+        53,
+        59,
+        61,
+        111,
+        165
+      ]
+    }
+  },
+  {
+    "path": "resources/views/transactions/receipt.blade.php",
+    "lines": 34,
+    "matches": {
+      "legacy_brand": [
+        7
+      ]
+    }
+  },
+  {
+    "path": "resources/views/transactions/show.blade.php",
+    "lines": 70,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/auth/auth-page.blade.php",
+    "lines": 90,
+    "matches": {
+      "unescaped_blade": [
+        53
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/auth/login.blade.php",
+    "lines": 105,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/auth/passwords/confirm.blade.php",
+    "lines": 89,
+    "matches": {
+      "unescaped_blade": [
+        29
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/auth/passwords/email.blade.php",
+    "lines": 51,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/auth/passwords/reset.blade.php",
+    "lines": 83,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/auth/register.blade.php",
+    "lines": 109,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/auth/verify.blade.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/dist/js/adminlte.min.js",
+    "lines": 0,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/master.blade.php",
+    "lines": 210,
+    "matches": {
+      "legacy_brand": [
+        101
+      ],
+      "inline_style": [
+        25
+      ],
+      "external_assets": [
+        58
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/page.blade.php",
+    "lines": 69,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/common/brand-logo-xl.blade.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/common/brand-logo-xs.blade.php",
+    "lines": 29,
+    "matches": {
+      "unescaped_blade": [
+        26
+      ],
+      "inline_style": [
+        22
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/common/preloader.blade.php",
+    "lines": 109,
+    "matches": {
+      "legacy_brand": [
+        6
+      ],
+      "inline_style": [
+        3,
+        36
+      ],
+      "accessibility": [
+        4
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/cwrapper/cwrapper-default.blade.php",
+    "lines": 35,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/cwrapper/cwrapper-iframe.blade.php",
+    "lines": 126,
+    "matches": {
+      "accessibility": [
+        112
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/footer/footer.blade.php",
+    "lines": 6,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/dropdown-item-link.blade.php",
+    "lines": 26,
+    "matches": {
+      "unescaped_blade": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/dropdown-item-submenu.blade.php",
+    "lines": 31,
+    "matches": {
+      "unescaped_blade": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/dropdown-item.blade.php",
+    "lines": 13,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-dropdown-menu.blade.php",
+    "lines": 31,
+    "matches": {
+      "unescaped_blade": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-dropdown-user-menu.blade.php",
+    "lines": 86,
+    "matches": {
+      "inline_style": [
+        67,
+        73,
+        76
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-fullscreen-widget.blade.php",
+    "lines": 5,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-left-sidebar-toggler.blade.php",
+    "lines": 15,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-link.blade.php",
+    "lines": 26,
+    "matches": {
+      "unescaped_blade": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-logout-link.blade.php",
+    "lines": 20,
+    "matches": {
+      "inline_style": [
+        11,
+        14
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-right-sidebar-toggler.blade.php",
+    "lines": 14,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item-search-form.blade.php",
+    "lines": 36,
+    "matches": {
+      "accessibility": [
+        20
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/menu-item.blade.php",
+    "lines": 48,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/navbar-layout-topnav.blade.php",
+    "lines": 59,
+    "matches": {
+      "accessibility": [
+        18
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/navbar/navbar.blade.php",
+    "lines": 42,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/dtc-icon-map.php",
+    "lines": 127,
+    "matches": {
+      "legacy_brand": [
+        4
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/left-sidebar.blade.php",
+    "lines": 95,
+    "matches": {
+      "accessibility": [
+        47
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/menu-item-header.blade.php",
+    "lines": 5,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/menu-item-icon.blade.php",
+    "lines": 18,
+    "matches": {
+      "accessibility": [
+        12,
+        14
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/menu-item-link.blade.php",
+    "lines": 15,
+    "matches": {
+      "unescaped_blade": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/menu-item-search-form.blade.php",
+    "lines": 25,
+    "matches": {
+      "inline_style": [
+        18
+      ],
+      "accessibility": [
+        13
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/menu-item-search-menu.blade.php",
+    "lines": 22,
+    "matches": {
+      "inline_style": [
+        15
+      ],
+      "accessibility": [
+        10
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/menu-item-treeview-menu.blade.php",
+    "lines": 20,
+    "matches": {
+      "unescaped_blade": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/menu-item.blade.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/partials/sidebar/right-sidebar.blade.php",
+    "lines": 3,
+    "matches": {}
+  },
+  {
+    "path": "resources/views/vendor/adminlte/plugins.blade.php",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "public/css/academic-record-form.css",
+    "lines": 41,
+    "matches": {
+      "accessibility": [
+        6,
+        34
+      ]
+    }
+  },
+  {
+    "path": "public/css/academic-record-show.css",
+    "lines": 88,
+    "matches": {
+      "accessibility": [
+        53
+      ]
+    }
+  },
+  {
+    "path": "public/css/admin-records.css",
+    "lines": 73,
+    "matches": {
+      "accessibility": [
+        42
+      ]
+    }
+  },
+  {
+    "path": "public/css/admin-settings.css",
+    "lines": 81,
+    "matches": {
+      "accessibility": [
+        24,
+        42
+      ]
+    }
+  },
+  {
+    "path": "public/css/admin-users.css",
+    "lines": 1042,
+    "matches": {
+      "accessibility": [
+        955
+      ]
+    }
+  },
+  {
+    "path": "public/css/advising-appointments.css",
+    "lines": 116,
+    "matches": {
+      "accessibility": [
+        88
+      ]
+    }
+  },
+  {
+    "path": "public/css/alumni-request-history.css",
+    "lines": 176,
+    "matches": {
+      "accessibility": [
+        25
+      ]
+    }
+  },
+  {
+    "path": "public/css/application-review.css",
+    "lines": 96,
+    "matches": {
+      "accessibility": [
+        14,
+        27,
+        48,
+        65,
+        91
+      ]
+    }
+  },
+  {
+    "path": "public/css/application-success.css",
+    "lines": 128,
+    "matches": {
+      "accessibility": [
+        81,
+        128
+      ]
+    }
+  },
+  {
+    "path": "public/css/application-wizard.css",
+    "lines": 2591,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        1819,
+        1826,
+        1973,
+        2084,
+        2127,
+        2282,
+        2387,
+        2391
+      ]
+    }
+  },
+  {
+    "path": "public/css/application.css",
+    "lines": 458,
+    "matches": {
+      "legacy_brand": [
+        2
+      ]
+    }
+  },
+  {
+    "path": "public/css/appointments-index.css",
+    "lines": 107,
+    "matches": {}
+  },
+  {
+    "path": "public/css/appointments-shared.css",
+    "lines": 70,
+    "matches": {}
+  },
+  {
+    "path": "public/css/auth-pages.css",
+    "lines": 481,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        295,
+        478
+      ]
+    }
+  },
+  {
+    "path": "public/css/booking-create.css",
+    "lines": 175,
+    "matches": {
+      "accessibility": [
+        5,
+        124,
+        155
+      ]
+    }
+  },
+  {
+    "path": "public/css/cashier-payment-pages.css",
+    "lines": 161,
+    "matches": {
+      "accessibility": [
+        115
+      ]
+    }
+  },
+  {
+    "path": "public/css/confirmation-dialogs.css",
+    "lines": 147,
+    "matches": {
+      "accessibility": [
+        120,
+        143
+      ]
+    }
+  },
+  {
+    "path": "public/css/cor-details.css",
+    "lines": 34,
+    "matches": {}
+  },
+  {
+    "path": "public/css/dashboard-cards.css",
+    "lines": 101,
+    "matches": {}
+  },
+  {
+    "path": "public/css/dashboard-profile.css",
+    "lines": 53,
+    "matches": {
+      "accessibility": [
+        40,
+        53
+      ]
+    }
+  },
+  {
+    "path": "public/css/dashboard-summaries.css",
+    "lines": 47,
+    "matches": {}
+  },
+  {
+    "path": "public/css/document-request-flow.css",
+    "lines": 735,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        57,
+        68,
+        73,
+        119,
+        253,
+        289,
+        314,
+        347,
+        359,
+        404,
+        468,
+        499,
+        519,
+        564,
+        570,
+        676,
+        708
+      ]
+    }
+  },
+  {
+    "path": "public/css/document-requests.css",
+    "lines": 93,
+    "matches": {
+      "accessibility": [
+        91
+      ]
+    }
+  },
+  {
+    "path": "public/css/dtc-dark-global.css",
+    "lines": 0,
+    "matches": {}
+  },
+  {
+    "path": "public/css/dtc-filters.css",
+    "lines": 90,
+    "matches": {
+      "accessibility": [
+        10,
+        28,
+        29,
+        88
+      ]
+    }
+  },
+  {
+    "path": "public/css/dtc-layout.css",
+    "lines": 225,
+    "matches": {
+      "accessibility": [
+        10
+      ]
+    }
+  },
+  {
+    "path": "public/css/dtc-search.css",
+    "lines": 547,
+    "matches": {
+      "legacy_brand": [
+        2
+      ]
+    }
+  },
+  {
+    "path": "public/css/dtc-theme.css",
+    "lines": 7490,
+    "matches": {
+      "legacy_brand": [
+        2,
+        2620,
+        3903
+      ],
+      "inline_style": [
+        5138
+      ],
+      "external_assets": [
+        21
+      ],
+      "accessibility": [
+        673,
+        683,
+        688,
+        1284,
+        1297,
+        2007,
+        3584,
+        3731,
+        3890,
+        3923,
+        4557,
+        4625,
+        5321,
+        5326,
+        5353,
+        6328,
+        7004,
+        7240,
+        7344,
+        7384,
+        7420,
+        7430,
+        7446
+      ]
+    }
+  },
+  {
+    "path": "public/css/enrollment-create.css",
+    "lines": 93,
+    "matches": {
+      "accessibility": [
+        75
+      ]
+    }
+  },
+  {
+    "path": "public/css/enrollment-status.css",
+    "lines": 117,
+    "matches": {
+      "accessibility": [
+        89,
+        90,
+        99
+      ]
+    }
+  },
+  {
+    "path": "public/css/entrance-examination.css",
+    "lines": 118,
+    "matches": {
+      "accessibility": [
+        32
+      ]
+    }
+  },
+  {
+    "path": "public/css/help-center.css",
+    "lines": 62,
+    "matches": {
+      "accessibility": [
+        50,
+        51
+      ]
+    }
+  },
+  {
+    "path": "public/css/notifications.css",
+    "lines": 110,
+    "matches": {
+      "accessibility": [
+        23,
+        66,
+        110
+      ]
+    }
+  },
+  {
+    "path": "public/css/password-guidance.css",
+    "lines": 26,
+    "matches": {
+      "accessibility": [
+        22
+      ]
+    }
+  },
+  {
+    "path": "public/css/payment-history.css",
+    "lines": 226,
+    "matches": {
+      "accessibility": [
+        18,
+        123,
+        135,
+        170,
+        207
+      ]
+    }
+  },
+  {
+    "path": "public/css/payment-reports.css",
+    "lines": 91,
+    "matches": {
+      "accessibility": [
+        58
+      ]
+    }
+  },
+  {
+    "path": "public/css/physical-requirements.css",
+    "lines": 21,
+    "matches": {
+      "accessibility": [
+        16
+      ]
+    }
+  },
+  {
+    "path": "public/css/pickup-picker.css",
+    "lines": 183,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        24,
+        46,
+        83,
+        148
+      ]
+    }
+  },
+  {
+    "path": "public/css/portal-application.css",
+    "lines": 33,
+    "matches": {
+      "accessibility": [
+        12
+      ]
+    }
+  },
+  {
+    "path": "public/css/portal-invitation.css",
+    "lines": 35,
+    "matches": {
+      "accessibility": [
+        27,
+        29
+      ]
+    }
+  },
+  {
+    "path": "public/css/portal-modals.css",
+    "lines": 322,
+    "matches": {
+      "accessibility": [
+        115,
+        320
+      ]
+    }
+  },
+  {
+    "path": "public/css/portal-payments.css",
+    "lines": 108,
+    "matches": {
+      "accessibility": [
+        84,
+        85
+      ]
+    }
+  },
+  {
+    "path": "public/css/private-file-preview.css",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "public/css/profile.css",
+    "lines": 246,
+    "matches": {}
+  },
+  {
+    "path": "public/css/public-navbar.css",
+    "lines": 441,
+    "matches": {
+      "legacy_brand": [
+        2
+      ]
+    }
+  },
+  {
+    "path": "public/css/pwa-loading.css",
+    "lines": 18,
+    "matches": {
+      "accessibility": [
+        18
+      ]
+    }
+  },
+  {
+    "path": "public/css/record-lists.css",
+    "lines": 52,
+    "matches": {
+      "accessibility": [
+        11
+      ]
+    }
+  },
+  {
+    "path": "public/css/registrar-appointments-polish.css",
+    "lines": 317,
+    "matches": {
+      "accessibility": [
+        24,
+        93,
+        94,
+        105,
+        262
+      ]
+    }
+  },
+  {
+    "path": "public/css/registrar-slots.css",
+    "lines": 46,
+    "matches": {}
+  },
+  {
+    "path": "public/css/registrar-workspace.css",
+    "lines": 441,
+    "matches": {
+      "accessibility": [
+        59,
+        187,
+        437
+      ]
+    }
+  },
+  {
+    "path": "public/css/required-password.css",
+    "lines": 24,
+    "matches": {
+      "accessibility": [
+        19
+      ]
+    }
+  },
+  {
+    "path": "public/css/responsive.css",
+    "lines": 29,
+    "matches": {
+      "legacy_brand": [
+        2
+      ]
+    }
+  },
+  {
+    "path": "public/css/signin-modal.css",
+    "lines": 521,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        124,
+        348,
+        514
+      ]
+    }
+  },
+  {
+    "path": "public/css/student-cor.css",
+    "lines": 26,
+    "matches": {
+      "accessibility": [
+        8
+      ]
+    }
+  },
+  {
+    "path": "public/css/student-dashboard.css",
+    "lines": 221,
+    "matches": {
+      "accessibility": [
+        56
+      ]
+    }
+  },
+  {
+    "path": "public/css/student-welcome.css",
+    "lines": 52,
+    "matches": {
+      "accessibility": [
+        35,
+        52
+      ]
+    }
+  },
+  {
+    "path": "public/css/timetables.css",
+    "lines": 264,
+    "matches": {
+      "accessibility": [
+        5,
+        38,
+        44,
+        108,
+        178
+      ]
+    }
+  },
+  {
+    "path": "public/css/utilities.css",
+    "lines": 45,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "inline_style": [
+        4
+      ]
+    }
+  },
+  {
+    "path": "public/css/welcome.css",
+    "lines": 2454,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        484,
+        540,
+        1934,
+        1944,
+        2284,
+        2298,
+        2422,
+        2448,
+        2452
+      ]
+    }
+  },
+  {
+    "path": "public/js/academic-record-form.js",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "public/js/admin-user-modal.js",
+    "lines": 23,
+    "matches": {
+      "accessibility": [
+        11
+      ]
+    }
+  },
+  {
+    "path": "public/js/admission-combobox.js",
+    "lines": 90,
+    "matches": {
+      "accessibility": [
+        16
+      ]
+    }
+  },
+  {
+    "path": "public/js/admission-location.js",
+    "lines": 205,
+    "matches": {}
+  },
+  {
+    "path": "public/js/advising-appointments.js",
+    "lines": 109,
+    "matches": {}
+  },
+  {
+    "path": "public/js/application-wizard.js",
+    "lines": 946,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        140,
+        250,
+        252,
+        262,
+        263,
+        264,
+        277,
+        279,
+        820
+      ]
+    }
+  },
+  {
+    "path": "public/js/appointments-index.js",
+    "lines": 136,
+    "matches": {
+      "accessibility": [
+        41,
+        54,
+        60,
+        89,
+        109
+      ]
+    }
+  },
+  {
+    "path": "public/js/auth-link-request.js",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "public/js/auth-theme.js",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "public/js/cashier-notification-polling.js",
+    "lines": 266,
+    "matches": {
+      "accessibility": [
+        75,
+        102,
+        133,
+        140,
+        202
+      ]
+    }
+  },
+  {
+    "path": "public/js/cashier-payment-actions.js",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "public/js/dashboard-avatar.js",
+    "lines": 96,
+    "matches": {}
+  },
+  {
+    "path": "public/js/document-assessment.js",
+    "lines": 17,
+    "matches": {}
+  },
+  {
+    "path": "public/js/document-release.js",
+    "lines": 37,
+    "matches": {}
+  },
+  {
+    "path": "public/js/document-request.js",
+    "lines": 248,
+    "matches": {
+      "legacy_brand": [
+        1
+      ]
+    }
+  },
+  {
+    "path": "public/js/document-submission.js",
+    "lines": 185,
+    "matches": {}
+  },
+  {
+    "path": "public/js/dtc-app.js",
+    "lines": 723,
+    "matches": {
+      "legacy_brand": [
+        1
+      ],
+      "accessibility": [
+        75,
+        618,
+        622,
+        665,
+        666,
+        667,
+        681,
+        707
+      ]
+    }
+  },
+  {
+    "path": "public/js/dtc-feedback.js",
+    "lines": 447,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "inline_style": [
+        122
+      ],
+      "accessibility": [
+        44,
+        45,
+        101,
+        118,
+        229
+      ]
+    }
+  },
+  {
+    "path": "public/js/dtc-filters.js",
+    "lines": 146,
+    "matches": {}
+  },
+  {
+    "path": "public/js/dtc-name-normalizer.js",
+    "lines": 41,
+    "matches": {}
+  },
+  {
+    "path": "public/js/enrollment-revision.js",
+    "lines": 36,
+    "matches": {}
+  },
+  {
+    "path": "public/js/entrance-examination.js",
+    "lines": 13,
+    "matches": {
+      "accessibility": [
+        9
+      ]
+    }
+  },
+  {
+    "path": "public/js/notification-toasts.js",
+    "lines": 86,
+    "matches": {
+      "accessibility": [
+        37,
+        40,
+        49
+      ]
+    }
+  },
+  {
+    "path": "public/js/notifications.js",
+    "lines": 125,
+    "matches": {
+      "accessibility": [
+        27,
+        75,
+        98
+      ]
+    }
+  },
+  {
+    "path": "public/js/password-guidance.js",
+    "lines": 148,
+    "matches": {
+      "accessibility": [
+        29,
+        35,
+        37,
+        67,
+        87
+      ]
+    }
+  },
+  {
+    "path": "public/js/payment-reports.js",
+    "lines": 109,
+    "matches": {
+      "accessibility": [
+        86
+      ]
+    }
+  },
+  {
+    "path": "public/js/profile.js",
+    "lines": 185,
+    "matches": {
+      "accessibility": [
+        177
+      ]
+    }
+  },
+  {
+    "path": "public/js/promotion-review.js",
+    "lines": 56,
+    "matches": {}
+  },
+  {
+    "path": "public/js/pwa.js",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "public/js/registrar-office-schedule.js",
+    "lines": 55,
+    "matches": {}
+  },
+  {
+    "path": "public/js/registrar-section-assignment.js",
+    "lines": 39,
+    "matches": {}
+  },
+  {
+    "path": "public/js/session-feedback.js",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "public/js/signin-modal.js",
+    "lines": 172,
+    "matches": {
+      "legacy_brand": [
+        2
+      ],
+      "accessibility": [
+        50
+      ]
+    }
+  },
+  {
+    "path": "public/js/student-booking.js",
+    "lines": 341,
+    "matches": {
+      "legacy_brand": [
+        1
+      ],
+      "accessibility": [
+        18
+      ]
+    }
+  },
+  {
+    "path": "public/js/student-welcome.js",
+    "lines": 162,
+    "matches": {
+      "accessibility": [
+        52
+      ]
+    }
+  },
+  {
+    "path": "public/js/table-rows.js",
+    "lines": 107,
+    "matches": {}
+  },
+  {
+    "path": "public/js/timetable-actions.js",
+    "lines": 78,
+    "matches": {
+      "accessibility": [
+        20,
+        50
+      ]
+    }
+  },
+  {
+    "path": "public/js/timetable-picker.js",
+    "lines": 122,
+    "matches": {
+      "accessibility": [
+        16,
+        25
+      ]
+    }
+  },
+  {
+    "path": "public/js/timetable-review.js",
+    "lines": 310,
+    "matches": {
+      "accessibility": [
+        37,
+        38
+      ]
+    }
+  },
+  {
+    "path": "public/js/welcome-interactive.js",
+    "lines": 471,
+    "matches": {
+      "legacy_brand": [
+        2,
+        26,
+        94,
+        103,
+        296,
+        333
+      ],
+      "accessibility": [
+        119,
+        125,
+        270,
+        283
+      ]
+    }
+  },
+  {
+    "path": "tests/AdmissionTestPayload.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/academic-record-edit.cjs",
+    "lines": 75,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/academic-record-show.cjs",
+    "lines": 46,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/admission-enrollment.cjs",
+    "lines": 152,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/admission-layout.cjs",
+    "lines": 363,
+    "matches": {
+      "accessibility": [
+        54,
+        272
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/AdmissionEnrollmentBrowserTest.php",
+    "lines": 208,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/advising-slot-picker.cjs",
+    "lines": 99,
+    "matches": {
+      "inline_style": [
+        41
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/appointment-slot-buttons.cjs",
+    "lines": 55,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/appointment-table-layout.cjs",
+    "lines": 189,
+    "matches": {
+      "inline_style": [
+        67
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/auto-filters.cjs",
+    "lines": 151,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/confirmation-dialogs.cjs",
+    "lines": 164,
+    "matches": {
+      "accessibility": [
+        21
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/confirmation-inventory.cjs",
+    "lines": 41,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/confirmation-role-pages.cjs",
+    "lines": 130,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/document-assessment.cjs",
+    "lines": 98,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/document-history.cjs",
+    "lines": 95,
+    "matches": {
+      "inline_style": [
+        22,
+        79
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/document-payment-review.cjs",
+    "lines": 74,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/document-picker.cjs",
+    "lines": 131,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/document-release-modal.cjs",
+    "lines": 65,
+    "matches": {
+      "inline_style": [
+        20
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/document-request-ui.cjs",
+    "lines": 50,
+    "matches": {
+      "inline_style": [
+        19
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/enrollment-journeys.cjs",
+    "lines": 312,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/enrollment-revision.cjs",
+    "lines": 56,
+    "matches": {
+      "accessibility": [
+        18
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/entrance-examination.cjs",
+    "lines": 331,
+    "matches": {
+      "accessibility": [
+        31
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/EntranceExaminationBrowserTest.php",
+    "lines": 130,
+    "matches": {
+      "transactions": [
+        75
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/list-filters.cjs",
+    "lines": 37,
+    "matches": {
+      "inline_style": [
+        17
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/local-icons.cjs",
+    "lines": 42,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/notification-bell-layout.cjs",
+    "lines": 103,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/page-container-layout.cjs",
+    "lines": 78,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/payment-report-ui.cjs",
+    "lines": 107,
+    "matches": {
+      "accessibility": [
+        85
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/pdf-downloads.cjs",
+    "lines": 68,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/portal-modals.cjs",
+    "lines": 117,
+    "matches": {
+      "inline_style": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        30
+      ],
+      "accessibility": [
+        17,
+        18,
+        19,
+        20,
+        67
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/promotion-review.cjs",
+    "lines": 112,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/record-list-consistency.cjs",
+    "lines": 74,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/registrar-document-cards.cjs",
+    "lines": 53,
+    "matches": {
+      "inline_style": [
+        14,
+        21
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/registrar-office-schedule.cjs",
+    "lines": 80,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/registrar-record-filters.cjs",
+    "lines": 61,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/registrar-schedule-layout.cjs",
+    "lines": 87,
+    "matches": {
+      "inline_style": [
+        27
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/registrar-slots.cjs",
+    "lines": 119,
+    "matches": {
+      "inline_style": [
+        31
+      ],
+      "accessibility": [
+        79
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/rejected-subject-layout.cjs",
+    "lines": 70,
+    "matches": {
+      "legacy_brand": [
+        23
+      ],
+      "inline_style": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/rejected-subject-selection.cjs",
+    "lines": 50,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/render-appointment-table.php",
+    "lines": 50,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/render-auto-filters.php",
+    "lines": 52,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/render-payment-reports.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/render-record-lists.php",
+    "lines": 45,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/role-pages.cjs",
+    "lines": 93,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/standalone-review-layout.cjs",
+    "lines": 54,
+    "matches": {
+      "inline_style": [
+        29
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/timetable-create-modal.cjs",
+    "lines": 49,
+    "matches": {
+      "accessibility": [
+        9
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/timetable-dropdown.cjs",
+    "lines": 52,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/timetable-resource-modal.cjs",
+    "lines": 23,
+    "matches": {
+      "accessibility": [
+        9
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/timetable-start-options.cjs",
+    "lines": 57,
+    "matches": {}
+  },
+  {
+    "path": "tests/browser/timetable-subject-modal.cjs",
+    "lines": 89,
+    "matches": {
+      "legacy_brand": [
+        10
+      ],
+      "accessibility": [
+        10
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/timetables.cjs",
+    "lines": 111,
+    "matches": {
+      "inline_style": [
+        37,
+        38
+      ],
+      "accessibility": [
+        29
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/toast-countdown.cjs",
+    "lines": 64,
+    "matches": {
+      "inline_style": [
+        17
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/toasts.cjs",
+    "lines": 54,
+    "matches": {
+      "inline_style": [
+        21,
+        27
+      ],
+      "accessibility": [
+        32
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/ui-ux-baseline.cjs",
+    "lines": 87,
+    "matches": {
+      "accessibility": [
+        71
+      ]
+    }
+  },
+  {
+    "path": "tests/browser/walk-in-release.cjs",
+    "lines": 49,
+    "matches": {}
+  },
+  {
+    "path": "tests/CreatesApplication.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AcademicIdentityTest.php",
+    "lines": 252,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AcademicRecordManagementTest.php",
+    "lines": 421,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AccountSessionSecurityTest.php",
+    "lines": 107,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AdminRecordsPagesTest.php",
+    "lines": 95,
+    "matches": {
+      "accessibility": [
+        32,
+        39,
+        89
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/AdmissionCaseTest.php",
+    "lines": 81,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AdmissionRequirementsTest.php",
+    "lines": 60,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AdmissionSettingsTest.php",
+    "lines": 91,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ApplicationCancellationTest.php",
+    "lines": 205,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ApplicationEducationLevelsTest.php",
+    "lines": 50,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ApplicationEmailCorrectionTest.php",
+    "lines": 146,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ApplicationLocationPickerTest.php",
+    "lines": 217,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ApplicationProgressTimelineTest.php",
+    "lines": 101,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentEditingSafetyTest.php",
+    "lines": 213,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentFlowRecoveryTest.php",
+    "lines": 70,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentFlowTest.php",
+    "lines": 1344,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentFreeSubmissionTest.php",
+    "lines": 313,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentLifecycleIntegrityTest.php",
+    "lines": 319,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentLifecycleMigrationTest.php",
+    "lines": 46,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentLifecycleSchemaTest.php",
+    "lines": 130,
+    "matches": {
+      "transactions": [
+        85
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/AppointmentSchedulingTest.php",
+    "lines": 188,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentServiceWorkflowTest.php",
+    "lines": 232,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/AppointmentSlotConcurrencyTest.php",
+    "lines": 198,
+    "matches": {
+      "transactions": [
+        74,
+        101,
+        144,
+        181
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/AppointmentSlotManagementTest.php",
+    "lines": 115,
+    "matches": {
+      "accessibility": [
+        45
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/AuditFixesTest.php",
+    "lines": 221,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/CashierNotificationPollingTest.php",
+    "lines": 108,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/CashierPaymentFiltersTest.php",
+    "lines": 40,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/CashierPaymentFlowTest.php",
+    "lines": 263,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ClaimingAppointmentConcurrencyTest.php",
+    "lines": 342,
+    "matches": {
+      "transactions": [
+        39,
+        56,
+        70,
+        95,
+        121,
+        148,
+        169,
+        184,
+        203,
+        218,
+        231,
+        244,
+        254,
+        266,
+        281,
+        331
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/ClaimingAppointmentTest.php",
+    "lines": 178,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ClaimingReleaseTest.php",
+    "lines": 221,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/CleanEmailTemplatesTest.php",
+    "lines": 62,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ConsultationConcurrencyTest.php",
+    "lines": 256,
+    "matches": {
+      "transactions": [
+        192,
+        194,
+        239
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/ConsultationIntegrityTest.php",
+    "lines": 307,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/CreditedSubjectTest.php",
+    "lines": 214,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentAppointmentRetirementTest.php",
+    "lines": 50,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentAssessmentTest.php",
+    "lines": 197,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentIntegrityTest.php",
+    "lines": 85,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentPaymentReceiptTest.php",
+    "lines": 66,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentReadyNotificationTest.php",
+    "lines": 225,
+    "matches": {
+      "transactions": [
+        27
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/DocumentRequestPaymentTrackingTest.php",
+    "lines": 872,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentRequestRemediationTest.php",
+    "lines": 264,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentRequestUiTest.php",
+    "lines": 196,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/DocumentWorkflowSchemaTest.php",
+    "lines": 196,
+    "matches": {
+      "transactions": [
+        145
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/DoubleEnrollmentTest.php",
+    "lines": 306,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EmailVerificationMigrationTest.php",
+    "lines": 33,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentApprovalLoadTest.php",
+    "lines": 132,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentAutomaticSectionsConcurrencyTest.php",
+    "lines": 127,
+    "matches": {
+      "transactions": [
+        70,
+        110
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/EnrollmentAutomaticSectionsTest.php",
+    "lines": 431,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentAvailabilityTest.php",
+    "lines": 154,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentCashierFirstFlowTest.php",
+    "lines": 108,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentFormRecoveryTest.php",
+    "lines": 82,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentGapRegressionTest.php",
+    "lines": 139,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentNotificationRoutingTest.php",
+    "lines": 121,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentRefundReconciliationTest.php",
+    "lines": 345,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentReplacementConcurrencyTest.php",
+    "lines": 124,
+    "matches": {
+      "transactions": [
+        71,
+        107
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/EnrollmentSubjectReplacementWorkflowTest.php",
+    "lines": 997,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EnrollmentTransitionConcurrencyTest.php",
+    "lines": 315,
+    "matches": {
+      "transactions": [
+        69,
+        87,
+        100,
+        119,
+        152,
+        172,
+        195,
+        218,
+        237,
+        298
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/EntranceExaminationConcurrencyTest.php",
+    "lines": 161,
+    "matches": {
+      "transactions": [
+        49,
+        61,
+        68,
+        73,
+        77,
+        88,
+        96,
+        144
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/EntranceExaminationFiltersTest.php",
+    "lines": 68,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EntranceExaminationMigrationTest.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/EntranceExaminationSecurityTest.php",
+    "lines": 280,
+    "matches": {
+      "transactions": [
+        90,
+        104,
+        119,
+        121,
+        225
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/EntranceExaminationTrackingTest.php",
+    "lines": 228,
+    "matches": {
+      "transactions": [
+        74,
+        78,
+        197
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/EntranceExaminationWorkflowTest.php",
+    "lines": 85,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ExampleTest.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ExpandedListFiltersTest.php",
+    "lines": 149,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ExpiredLogoutTest.php",
+    "lines": 66,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/FormLabelAssociationTest.php",
+    "lines": 94,
+    "matches": {
+      "accessibility": [
+        35
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/HelpCenterTest.php",
+    "lines": 67,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/IrregularEnrollmentTest.php",
+    "lines": 211,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/LanguagePreferenceTest.php",
+    "lines": 175,
+    "matches": {
+      "legacy_brand": [
+        128
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/LoginSecurityRemediationTest.php",
+    "lines": 121,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ModernizationInputTest.php",
+    "lines": 67,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/ModernizationSecurityTest.php",
+    "lines": 131,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/NotificationExperienceTest.php",
+    "lines": 234,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/NotificationSessionInactivityTest.php",
+    "lines": 80,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PaymentHistorySidebarTest.php",
+    "lines": 101,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PaymentReportsTest.php",
+    "lines": 331,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PdfDownloadsTest.php",
+    "lines": 70,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PdfPresentationTest.php",
+    "lines": 82,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PersonalPaymentHistoryExportTest.php",
+    "lines": 228,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PortalAccountProvisioningTest.php",
+    "lines": 348,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PortalApplicationProgressTest.php",
+    "lines": 45,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PortalCorEnrollmentSelectionTest.php",
+    "lines": 106,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PortalPaymentHistoryEnhancementsTest.php",
+    "lines": 213,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PortalPaymentPagesTest.php",
+    "lines": 276,
+    "matches": {
+      "accessibility": [
+        215
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/PrecommitFlowRegressionTest.php",
+    "lines": 130,
+    "matches": {
+      "accessibility": [
+        71
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/ProgramSubjectLayoutTest.php",
+    "lines": 26,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PromoteToAlumniTest.php",
+    "lines": 300,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PromotionReviewFlowTest.php",
+    "lines": 92,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PublicApplicationBirthdateTest.php",
+    "lines": 90,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PublicApplicationEducationTest.php",
+    "lines": 547,
+    "matches": {
+      "accessibility": [
+        191
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/PublicApplicationStatusPageTest.php",
+    "lines": 203,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PublicApplicationSubmissionRateLimitTest.php",
+    "lines": 74,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/PublicApplicationValidationTest.php",
+    "lines": 216,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/RegistrarApplicationDecisionNotificationTest.php",
+    "lines": 179,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/RegistrarApplicationDetailStatusTest.php",
+    "lines": 172,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/RegistrarApplicationDocumentViewTest.php",
+    "lines": 77,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/RegistrarApplicationDuplicateReviewTest.php",
+    "lines": 131,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/RegistrarApplicationProgramFilterTest.php",
+    "lines": 212,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/RegistrarAppointmentFiltersTest.php",
+    "lines": 151,
+    "matches": {
+      "accessibility": [
+        132
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/RegistrarDocumentFiltersTest.php",
+    "lines": 61,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/RegistrarWorkspaceLayoutTest.php",
+    "lines": 117,
+    "matches": {
+      "accessibility": [
+        28,
+        29,
+        31
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/SecurityAuditRemediationTest.php",
+    "lines": 368,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/SidebarNavigationTest.php",
+    "lines": 74,
+    "matches": {
+      "accessibility": [
+        44
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/SidebarWorkCountsTest.php",
+    "lines": 101,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/StaffProfileSettingsAccessTest.php",
+    "lines": 70,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/StudentDashboardEnrollmentStatusTest.php",
+    "lines": 484,
+    "matches": {
+      "accessibility": [
+        337,
+        338,
+        346,
+        380
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/StudentGcashPaymentTest.php",
+    "lines": 194,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/StudentWelcomeTest.php",
+    "lines": 138,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/SubmissionAppointmentTest.php",
+    "lines": 113,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/TablePaginationTest.php",
+    "lines": 71,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/TestDatabaseGuardTest.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/TimetableDraftTest.php",
+    "lines": 929,
+    "matches": {
+      "accessibility": [
+        793
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/TimetablePublishConcurrencyTest.php",
+    "lines": 105,
+    "matches": {
+      "transactions": [
+        52,
+        88
+      ]
+    }
+  },
+  {
+    "path": "tests/Feature/TransactionHistoryTest.php",
+    "lines": 131,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/UpcomingAppointmentDashboardTest.php",
+    "lines": 185,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/UserAvatarTest.php",
+    "lines": 46,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/WalkInDocumentReleaseTest.php",
+    "lines": 338,
+    "matches": {}
+  },
+  {
+    "path": "tests/Feature/WorkflowEmailNotificationTest.php",
+    "lines": 170,
+    "matches": {}
+  },
+  {
+    "path": "tests/JavaScript/application-text-normalizer.test.cjs",
+    "lines": 13,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/academic-record-form.test.cjs",
+    "lines": 48,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/admin-user-modal.test.cjs",
+    "lines": 35,
+    "matches": {
+      "accessibility": [
+        24,
+        34
+      ]
+    }
+  },
+  {
+    "path": "tests/js/admission-field-validation.test.cjs",
+    "lines": 81,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/application-education-levels.test.cjs",
+    "lines": 39,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/application-education.test.cjs",
+    "lines": 53,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/application-focus.test.cjs",
+    "lines": 35,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/application-submission.test.cjs",
+    "lines": 107,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/application-validation.test.cjs",
+    "lines": 48,
+    "matches": {
+      "accessibility": [
+        9,
+        40,
+        46
+      ]
+    }
+  },
+  {
+    "path": "tests/js/auth-link-request.test.cjs",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/auth-theme.test.cjs",
+    "lines": 45,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/confirmation-contract.test.cjs",
+    "lines": 47,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/dashboard-avatar-confirmation.test.cjs",
+    "lines": 61,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/dashboard-chart-fallback.test.cjs",
+    "lines": 20,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/document-quantity-submission.test.cjs",
+    "lines": 60,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/document-submission.test.cjs",
+    "lines": 113,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/dynamic-icons.test.cjs",
+    "lines": 69,
+    "matches": {
+      "accessibility": [
+        35
+      ]
+    }
+  },
+  {
+    "path": "tests/js/filter-loading.test.cjs",
+    "lines": 64,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/list-filters.test.cjs",
+    "lines": 52,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/modal-focus.test.cjs",
+    "lines": 57,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/name-affixes.test.cjs",
+    "lines": 14,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/name-normalizer.test.js",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/notification-polling.test.cjs",
+    "lines": 144,
+    "matches": {
+      "accessibility": [
+        140
+      ]
+    }
+  },
+  {
+    "path": "tests/js/notification-toasts.test.cjs",
+    "lines": 77,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/notifications.test.cjs",
+    "lines": 94,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/password-guidance.test.cjs",
+    "lines": 117,
+    "matches": {
+      "accessibility": [
+        76,
+        84
+      ]
+    }
+  },
+  {
+    "path": "tests/js/password-page-toggle.test.cjs",
+    "lines": 32,
+    "matches": {
+      "accessibility": [
+        25,
+        29
+      ]
+    }
+  },
+  {
+    "path": "tests/js/promotion-review.test.cjs",
+    "lines": 49,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/pwa.test.cjs",
+    "lines": 99,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/regular-enrollment-auto-selection.test.cjs",
+    "lines": 129,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/search-rendering.test.cjs",
+    "lines": 54,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/session-feedback.test.cjs",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/student-welcome-theme.test.cjs",
+    "lines": 64,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/student-welcome.test.cjs",
+    "lines": 139,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/system-theme.test.cjs",
+    "lines": 65,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/table-rows.test.cjs",
+    "lines": 119,
+    "matches": {}
+  },
+  {
+    "path": "tests/js/timetable-review.test.cjs",
+    "lines": 98,
+    "matches": {}
+  },
+  {
+    "path": "tests/SeedsHistoricalClaimingAppointments.php",
+    "lines": 30,
+    "matches": {}
+  },
+  {
+    "path": "tests/SeedsHistoricalDocumentAppointments.php",
+    "lines": 37,
+    "matches": {}
+  },
+  {
+    "path": "tests/SeedsRoles.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "tests/Support/browser-testing-router.php",
+    "lines": 32,
+    "matches": {}
+  },
+  {
+    "path": "tests/Support/browser-testing-state.php",
+    "lines": 42,
+    "matches": {
+      "transactions": [
+        19
+      ]
+    }
+  },
+  {
+    "path": "tests/Support/claiming-appointment-worker.php",
+    "lines": 63,
+    "matches": {
+      "transactions": [
+        61
+      ]
+    }
+  },
+  {
+    "path": "tests/Support/consultation-workflow-worker.php",
+    "lines": 59,
+    "matches": {
+      "transactions": [
+        55
+      ]
+    }
+  },
+  {
+    "path": "tests/Support/document-appointment-booking-worker.php",
+    "lines": 26,
+    "matches": {}
+  },
+  {
+    "path": "tests/Support/enrollment-auto-sections-worker.php",
+    "lines": 40,
+    "matches": {
+      "transactions": [
+        25
+      ]
+    }
+  },
+  {
+    "path": "tests/Support/enrollment-replacement-worker.php",
+    "lines": 30,
+    "matches": {}
+  },
+  {
+    "path": "tests/Support/enrollment-transition-worker.php",
+    "lines": 44,
+    "matches": {}
+  },
+  {
+    "path": "tests/Support/entrance-examination-worker.php",
+    "lines": 45,
+    "matches": {}
+  },
+  {
+    "path": "tests/Support/framework-upgrade-snapshot.php",
+    "lines": 108,
+    "matches": {
+      "transactions": [
+        55
+      ]
+    }
+  },
+  {
+    "path": "tests/Support/timetable-publish-worker.php",
+    "lines": 31,
+    "matches": {}
+  },
+  {
+    "path": "tests/TestCase.php",
+    "lines": 43,
+    "matches": {}
+  },
+  {
+    "path": "tests/Unit/DockerPackagingTest.php",
+    "lines": 128,
+    "matches": {}
+  },
+  {
+    "path": "tests/Unit/ExampleTest.php",
+    "lines": 18,
+    "matches": {}
+  },
+  {
+    "path": "tests/Unit/NameNormalizerTest.php",
+    "lines": 63,
+    "matches": {}
+  },
+  {
+    "path": "tests/Unit/PdfResourceSecurityTest.php",
+    "lines": 17,
+    "matches": {}
+  },
+  {
+    "path": "tests/Unit/PrescribedEnrollmentLoadTest.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "tests/Unit/TimetableSamplesTest.php",
+    "lines": 53,
+    "matches": {}
+  },
+  {
+    "path": "lang/en/auth.php",
+    "lines": 20,
+    "matches": {}
+  },
+  {
+    "path": "lang/en/dashboard.php",
+    "lines": 92,
+    "matches": {}
+  },
+  {
+    "path": "lang/en/home.php",
+    "lines": 53,
+    "matches": {
+      "legacy_brand": [
+        17,
+        42
+      ]
+    }
+  },
+  {
+    "path": "lang/en/language.php",
+    "lines": 13,
+    "matches": {}
+  },
+  {
+    "path": "lang/en/pagination.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/en/passwords.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "lang/en/ui.php",
+    "lines": 211,
+    "matches": {
+      "legacy_brand": [
+        89
+      ]
+    }
+  },
+  {
+    "path": "lang/en/validation.php",
+    "lines": 184,
+    "matches": {}
+  },
+  {
+    "path": "lang/fil/dashboard.php",
+    "lines": 92,
+    "matches": {}
+  },
+  {
+    "path": "lang/fil/home.php",
+    "lines": 53,
+    "matches": {
+      "legacy_brand": [
+        17,
+        42
+      ]
+    }
+  },
+  {
+    "path": "lang/fil/language.php",
+    "lines": 13,
+    "matches": {}
+  },
+  {
+    "path": "lang/fil/ui.php",
+    "lines": 211,
+    "matches": {
+      "legacy_brand": [
+        89
+      ]
+    }
+  },
+  {
+    "path": "lang/fil/validation.php",
+    "lines": 35,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/ar/adminlte.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/bn/adminlte.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/bn/iframe.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/bn/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/ca/adminlte.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/de/adminlte.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/de/iframe.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/de/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/en/adminlte.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/en/iframe.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/en/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/es/adminlte.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/es/iframe.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/es/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/fa/adminlte.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/fa/iframe.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/fa/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/fr/adminlte.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/fr/iframe.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/fr/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/hr/adminlte.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/hu/adminlte.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/id/adminlte.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/id/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/it/adminlte.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/it/iframe.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/it/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/ja/adminlte.php",
+    "lines": 27,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/ja/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/la/adminlte.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/la/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/nl/adminlte.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/pl/adminlte.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/pl/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/pt-br/adminlte.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/pt-br/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/pt-pt/adminlte.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/pt-pt/iframe.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/pt-pt/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/ru/adminlte.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/ru/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/sk/adminlte.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/sk/iframe.php",
+    "lines": 24,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/sk/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/sr/adminlte.php",
+    "lines": 28,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/sr/menu.php",
+    "lines": 21,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/tr/adminlte.php",
+    "lines": 29,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/tr/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/uk/adminlte.php",
+    "lines": 23,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/uk/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/vi/adminlte.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/vi/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/zh-CN/adminlte.php",
+    "lines": 22,
+    "matches": {}
+  },
+  {
+    "path": "lang/vendor/adminlte/zh-CN/menu.php",
+    "lines": 19,
+    "matches": {}
+  },
+  {
+    "path": "docker/entrypoint.sh",
+    "lines": 6,
+    "matches": {}
+  }
+]

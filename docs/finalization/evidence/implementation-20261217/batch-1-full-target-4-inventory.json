@@ -1,0 +1,49 @@
+{
+  "run": "batch-1-full-target-4",
+  "status": "PASS",
+  "original_cases_retained": 958,
+  "rel03_cases_retained": 976,
+  "current_cases": 984,
+  "current_assertions": 14363,
+  "new_case_ids": [
+    [
+      "Tests.Feature.AdmissionRetryMigrationTest",
+      "test_retry_schedule_upgrade_preserves_existing_delivery_and_verified_payment"
+    ],
+    [
+      "Tests.Feature.CashierDashboardPaymentStateTest",
+      "test_paid_counts_require_verification_current_year_and_the_recorded_method"
+    ],
+    [
+      "Tests.Feature.CashierDashboardPaymentStateTest",
+      "test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid with data set \"pending with legacy timestamp\""
+    ],
+    [
+      "Tests.Feature.CashierDashboardPaymentStateTest",
+      "test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid with data set \"pending without collection time\""
+    ],
+    [
+      "Tests.Feature.CashierDashboardPaymentStateTest",
+      "test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid with data set \"rejected with legacy timestamp\""
+    ],
+    [
+      "Tests.Feature.PaymentTimestampMigrationTest",
+      "test_nullable_upgrade_and_safe_rollback_preserve_verified_history"
+    ],
+    [
+      "Tests.Unit.ConcurrencyTraceTest",
+      "test_trace_accepts_a_new_directory_inside_audit_evidence"
+    ],
+    [
+      "Tests.Unit.ConcurrencyTraceTest",
+      "test_trace_rejects_an_existing_directory_outside_audit_evidence"
+    ]
+  ],
+  "new_cases_by_class": {
+    "Tests.Feature.PaymentTimestampMigrationTest": 1,
+    "Tests.Unit.ConcurrencyTraceTest": 2,
+    "Tests.Feature.CashierDashboardPaymentStateTest": 4,
+    "Tests.Feature.AdmissionRetryMigrationTest": 1
+  },
+  "limitation": "Case identity preservation does not replace review of assertion/source changes."
+}

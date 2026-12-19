@@ -75,9 +75,10 @@ class AppointmentScheduleController extends Controller
         $ids = Appointment::whereIn('status', ['pending', 'confirmed'])
             ->whereIn('appointment_slot_id', $this->closureSlots($data)->select('id'))
             ->orderBy('id')->pluck('id')->all();
-        $token = Crypt::encryptString(json_encode([$request->user()->id, $data, $ids]));
+        $exams = app(\App\Services\EntranceExaminationScheduleService::class)->affectedBookings($data);
+        $token = Crypt::encryptString(json_encode([$request->user()->id, $data, $ids, $exams->modelKeys()]));
 
-        return response()->json(['affected_appointments' => count($ids), 'impact_token' => $token])
+        return response()->json(['affected_appointments' => count($ids) + $exams->count(), 'affected_examinations' => $exams->count(), 'impact_token' => $token])
             ->header('Cache-Control', 'private, no-store');
     }
 
@@ -115,6 +116,11 @@ class AppointmentScheduleController extends Controller
             throw ValidationException::withMessages(['impact_token' => 'The closure dates or times changed. Check the affected bookings again.']);
         }
         [$closure, $affected] = DB::transaction(function () use ($data, $review) {
+            DB::table('entrance_examination_locks')->where('id', 1)->lockForUpdate()->first();
+            $exams = app(\App\Services\EntranceExaminationScheduleService::class)->affectedBookings($data, true);
+            if ($exams->modelKeys() !== ($review[3] ?? [])) {
+                throw ValidationException::withMessages(['confirm_impact' => 'Affected examination bookings changed. Review the updated count and confirm again.']);
+            }
             // Match booking lock order, then read committed bookings after waiting for the slots.
             $slots = $this->closureSlots($data)->orderBy('id')->lockForUpdate()->get();
             $affected = Appointment::with('user')->whereIn('status', ['pending', 'confirmed'])
@@ -123,6 +129,11 @@ class AppointmentScheduleController extends Controller
                 throw ValidationException::withMessages(['confirm_impact' => 'Affected bookings changed. Review the updated count and confirm again.']);
             }
             $closure = OfficeClosure::create(array_merge(collect($data)->except(['confirm_impact', 'confirmed', 'impact_token'])->all(), ['is_confirmed' => true, 'is_active' => true, 'created_by' => auth()->id(), 'updated_by' => auth()->id()]));
+            foreach ($exams as $exam) {
+                DB::table('admission_deliveries')->insertOrIgnore(['admission_case_id' => $exam->admission_case_id,
+                    'intent_key' => 'closure:'.$closure->id.':'.$exam->id, 'kind' => 'closure_notice',
+                    'status' => 'pending', 'created_at' => now(), 'updated_at' => now()]);
+            }
 
             return [$closure, $affected];
         }, 3);
@@ -148,7 +159,10 @@ class AppointmentScheduleController extends Controller
 
     public function deactivate(OfficeClosure $closure)
     {
-        $closure->update(['is_active' => false, 'updated_by' => auth()->id()]);
+        DB::transaction(function () use ($closure) {
+            DB::table('entrance_examination_locks')->where('id', 1)->lockForUpdate()->first();
+            $closure->update(['is_active' => false, 'updated_by' => auth()->id()]);
+        }, 3);
         AuditLog::create(['user_id' => auth()->id(), 'action' => 'appointment.closure.deactivated', 'description' => "Deactivated office closure {$closure->title}.", 'ip_address' => request()->ip(), 'user_agent' => request()->userAgent()]);
 
         return back()->with('status', 'Closure deactivated; existing slots were not reopened or changed.');

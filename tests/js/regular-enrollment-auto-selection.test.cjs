@@ -95,7 +95,7 @@ test('irregular enrollment leaves subjects individually selectable without a sel
 
 for (const irregular of [false, true]) {
     for (const selected of [[], ['22']]) {
-        test(`${irregular ? 'irregular' : 'regular'} enrollment restores ${JSON.stringify(selected)} after validation`, async () => {
+        test(`${irregular ? 'irregular restores choices' : 'regular requires the full load'} after validation with ${JSON.stringify(selected)}`, async () => {
             const view = fs.readFileSync(path.join(__dirname, '../../resources/views/student/enrollment/create.blade.php'), 'utf8');
             const script = view.match(/@section\('js'\)\s*<script>\s*([\s\S]*?)\s*<\/script>/)[1];
             const elements = {
@@ -117,7 +117,8 @@ for (const irregular of [false, true]) {
             assert.equal(inputs.length, 2);
             for (const input of inputs) {
                 const id = input.match(/value="(\d+)"/)[1];
-                assert.equal(/\bchecked\b/.test(input), selected.includes(id));
+                assert.equal(/\bchecked\b/.test(input), !irregular || selected.includes(id));
+                assert.equal(/\brequired\b/.test(input), !irregular);
             }
             context.loadSubjects({ type: 'change' });
             await new Promise(resolve => setImmediate(resolve));

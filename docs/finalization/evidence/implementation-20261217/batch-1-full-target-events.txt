@@ -1,0 +1,371 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Unit\NameNormalizerTest::nameExamples for test method Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names)
+Data Provider Method Finished for Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names:
+- Tests\Unit\NameNormalizerTest::nameExamples
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Data Provider Method Called (Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates for test method Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates)
+Data Provider Method Finished for Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates:
+- Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates
+Test Suite Loaded (979 tests)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (979 tests)
+Test Suite Started (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 979 tests)
+Test Suite Started (Unit, 34 tests)
+Test Suite Started (Tests\Unit\ConcurrencyTraceTest, 2 tests)
+Test Preparation Started (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Prepared (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Passed (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Finished (Tests\Unit\ConcurrencyTraceTest::test_trace_accepts_a_new_directory_inside_audit_evidence)
+Test Preparation Started (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Prepared (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Passed (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Finished (Tests\Unit\ConcurrencyTraceTest::test_trace_rejects_an_existing_directory_outside_audit_evidence)
+Test Suite Finished (Tests\Unit\ConcurrencyTraceTest, 2 tests)
+Test Suite Started (Tests\Unit\DockerPackagingTest, 5 tests)
+Test Preparation Started (Tests\Unit\DockerPackagingTest::test_build_context_excludes_credentials_and_operational_data)
+Before Test Method Called (Tests\Unit\DockerPackagingTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\DockerPackagingTest::setUp
+Test Prepared (Tests\Unit\DockerPackagingTest::test_build_context_excludes_credentials_and_operational_data)
+After Test Method Called (Tests\Unit\DockerPackagingTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\DockerPackagingTest::tearDown
+Test Passed (Tests\Unit\DockerPackagingTest::test_build_context_excludes_credentials_and_operational_data)
+Test Finished (Tests\Unit\DockerPackagingTest::test_build_context_excludes_credentials_and_operational_data)
+Test Preparation Started (Tests\Unit\DockerPackagingTest::test_compose_keeps_data_persistent_and_database_private)
+Before Test Method Called (Tests\Unit\DockerPackagingTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\DockerPackagingTest::setUp
+Test Prepared (Tests\Unit\DockerPackagingTest::test_compose_keeps_data_persistent_and_database_private)
+After Test Method Called (Tests\Unit\DockerPackagingTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\DockerPackagingTest::tearDown
+Test Passed (Tests\Unit\DockerPackagingTest::test_compose_keeps_data_persistent_and_database_private)
+Test Finished (Tests\Unit\DockerPackagingTest::test_compose_keeps_data_persistent_and_database_private)
+Test Preparation Started (Tests\Unit\DockerPackagingTest::test_production_exposes_only_tls_proxy_and_forces_safe_settings)
+Before Test Method Called (Tests\Unit\DockerPackagingTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\DockerPackagingTest::setUp
+Test Prepared (Tests\Unit\DockerPackagingTest::test_production_exposes_only_tls_proxy_and_forces_safe_settings)
+After Test Method Called (Tests\Unit\DockerPackagingTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\DockerPackagingTest::tearDown
+Test Passed (Tests\Unit\DockerPackagingTest::test_production_exposes_only_tls_proxy_and_forces_safe_settings)
+Test Finished (Tests\Unit\DockerPackagingTest::test_production_exposes_only_tls_proxy_and_forces_safe_settings)
+Test Preparation Started (Tests\Unit\DockerPackagingTest::test_startup_does_not_initialize_or_rewrite_business_data)
+Before Test Method Called (Tests\Unit\DockerPackagingTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\DockerPackagingTest::setUp
+Test Prepared (Tests\Unit\DockerPackagingTest::test_startup_does_not_initialize_or_rewrite_business_data)
+After Test Method Called (Tests\Unit\DockerPackagingTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\DockerPackagingTest::tearDown
+Test Passed (Tests\Unit\DockerPackagingTest::test_startup_does_not_initialize_or_rewrite_business_data)
+Test Finished (Tests\Unit\DockerPackagingTest::test_startup_does_not_initialize_or_rewrite_business_data)
+Test Preparation Started (Tests\Unit\DockerPackagingTest::test_forwarded_headers_are_trusted_only_from_the_configured_proxy)
+Before Test Method Called (Tests\Unit\DockerPackagingTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\DockerPackagingTest::setUp
+Test Prepared (Tests\Unit\DockerPackagingTest::test_forwarded_headers_are_trusted_only_from_the_configured_proxy)
+After Test Method Called (Tests\Unit\DockerPackagingTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\DockerPackagingTest::tearDown
+Test Passed (Tests\Unit\DockerPackagingTest::test_forwarded_headers_are_trusted_only_from_the_configured_proxy)
+Test Finished (Tests\Unit\DockerPackagingTest::test_forwarded_headers_are_trusted_only_from_the_configured_proxy)
+After Last Test Method Called (Tests\Unit\DockerPackagingTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Unit\DockerPackagingTest::tearDownAfterClass
+Test Suite Finished (Tests\Unit\DockerPackagingTest, 5 tests)
+Test Suite Started (Tests\Unit\ExampleTest, 1 test)
+Test Preparation Started (Tests\Unit\ExampleTest::test_that_true_is_true)
+Test Prepared (Tests\Unit\ExampleTest::test_that_true_is_true)
+Test Passed (Tests\Unit\ExampleTest::test_that_true_is_true)
+Test Finished (Tests\Unit\ExampleTest::test_that_true_is_true)
+Test Suite Finished (Tests\Unit\ExampleTest, 1 test)
+Test Suite Started (Tests\Unit\NameNormalizerTest, 10 tests)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_affixes_add_periods_only_for_known_abbreviations)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_affixes_add_periods_only_for_known_abbreviations)
+Test Passed (Tests\Unit\NameNormalizerTest::test_affixes_add_periods_only_for_known_abbreviations)
+Test Finished (Tests\Unit\NameNormalizerTest::test_affixes_add_periods_only_for_known_abbreviations)
+Test Suite Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names, 8 tests)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#0)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#0)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#0)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#0)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#1)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#1)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#1)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#1)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#2)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#2)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#2)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#2)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#3)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#3)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#3)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#3)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#4)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#4)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#4)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#4)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#5)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#5)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#5)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#5)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#6)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#6)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#6)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#6)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#7)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#7)
+Test Passed (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#7)
+Test Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names#7)
+Test Suite Finished (Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names, 8 tests)
+Test Preparation Started (Tests\Unit\NameNormalizerTest::test_application_name_accessors_format_historical_values_without_rewriting_raw_attributes)
+Test Prepared (Tests\Unit\NameNormalizerTest::test_application_name_accessors_format_historical_values_without_rewriting_raw_attributes)
+Test Passed (Tests\Unit\NameNormalizerTest::test_application_name_accessors_format_historical_values_without_rewriting_raw_attributes)
+Test Finished (Tests\Unit\NameNormalizerTest::test_application_name_accessors_format_historical_values_without_rewriting_raw_attributes)
+Test Suite Finished (Tests\Unit\NameNormalizerTest, 10 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest, 13 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration, 2 tests)
+Test Suite Started (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#0)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions#1)
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions, 2 tests)
+Test Preparation Started (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+Before Test Method Called (Tests\Unit\NotificationPollingSessionTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::setUp
+Test Prepared (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+After Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDown
+Test Passed (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+Test Finished (Tests\Unit\NotificationPollingSessionTest::test_existing_session_blocking_remains_available)
+After Last Test Method Called (Tests\Unit\NotificationPollingSessionTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Unit\NotificationPollingSessionTest::tearDownAfterClass
+Test Suite Finished (Tests\Unit\NotificationPollingSessionTest, 13 tests)
+Test Suite Started (Tests\Unit\PdfResourceSecurityTest, 1 test)
+Test Preparation Started (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+Before Test Method Called (Tests\Unit\PdfResourceSecurityTest::setUp)
+Before Test Method Finished:
+- Tests\Unit\PdfResourceSecurityTest::setUp
+Test Prepared (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+After Test Method Called (Tests\Unit\PdfResourceSecurityTest::tearDown)
+After Test Method Finished:
+- Tests\Unit\PdfResourceSecurityTest::tearDown
+Test Passed (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+Test Finished (Tests\Unit\PdfResourceSecurityTest::test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content)
+After Last Test Method Called (Tests\Unit\PdfResourceSecurityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Unit\PdfResourceSecurityTest::tearDownAfterClass
+Test Suite Finished (Tests\Unit\PdfResourceSecurityTest, 1 test)
+Test Suite Started (Tests\Unit\PrescribedEnrollmentLoadTest, 1 test)
+Test Preparation Started (Tests\Unit\PrescribedEnrollmentLoadTest::test_regular_load_matches_the_entire_snapshot_regardless_of_order)
+Test Prepared (Tests\Unit\PrescribedEnrollmentLoadTest::test_regular_load_matches_the_entire_snapshot_regardless_of_order)
+Test Passed (Tests\Unit\PrescribedEnrollmentLoadTest::test_regular_load_matches_the_entire_snapshot_regardless_of_order)
+Test Finished (Tests\Unit\PrescribedEnrollmentLoadTest::test_regular_load_matches_the_entire_snapshot_regardless_of_order)
+Test Suite Finished (Tests\Unit\PrescribedEnrollmentLoadTest, 1 test)
+Test Suite Started (Tests\Unit\TimetableSamplesTest, 1 test)
+Test Preparation Started (Tests\Unit\TimetableSamplesTest::test_a_and_b_samples_have_complete_subjects_and_no_overlaps)
+Test Prepared (Tests\Unit\TimetableSamplesTest::test_a_and_b_samples_have_complete_subjects_and_no_overlaps)
+Test Passed (Tests\Unit\TimetableSamplesTest::test_a_and_b_samples_have_complete_subjects_and_no_overlaps)
+Test Finished (Tests\Unit\TimetableSamplesTest::test_a_and_b_samples_have_complete_subjects_and_no_overlaps)
+Test Suite Finished (Tests\Unit\TimetableSamplesTest, 1 test)
+Test Suite Finished (Unit, 34 tests)
+Test Suite Started (Feature, 945 tests)
+Test Suite Started (Tests\Feature\AcademicIdentityTest, 11 tests)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+Test Finished (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+Test Finished (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+Test Errored (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'paid_at' cannot be null (Connection: mysql, Host: 127.0.0.1, Port: 3307, Database: dtc_testing, SQL: insert into `payments` (`enrollment_id`, `payment_method`, `status`, `amount`, `receipt_no`, `paid_at`, `reference_number`, `proof_of_payment`, `processed_by`, `verified_by`, `updated_at`, `created_at`) values (3, gcash, pending, 500, DTC-YWOR4MX9, ?, 6914451426, payment-proofs/fake-proof.jpg, ?, ?, 2026-12-17 19:56:18, 2026-12-17 19:56:18))
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Finished (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+Test Runner Execution Aborted
+After Last Test Method Called (Tests\Feature\AcademicIdentityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AcademicIdentityTest, 11 tests)
+Test Runner Execution Aborted
+Test Suite Finished (Feature, 945 tests)
+Test Suite Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 979 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 2)

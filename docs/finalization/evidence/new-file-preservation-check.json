@@ -1,0 +1,9 @@
+{
+  "new_non_audit_files_count": 0,
+  "new_non_audit_files_sample": [],
+  "continued_checkpoint_keys": [
+    "recorded_client_date",
+    "files",
+    "note"
+  ]
+}

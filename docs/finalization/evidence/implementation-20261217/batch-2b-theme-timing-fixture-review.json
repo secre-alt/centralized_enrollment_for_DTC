@@ -1,0 +1,6 @@
+{
+  "source_sha256": "bbf9129f5641d346fc227112b42e07dc16cdd9667c147206a071a7de26768397",
+  "fixture_sha256": "38230d6798de12600f805dc4906267e42458ed8e6594e65d085ab731abdd3040",
+  "javascript_sha256": "4c7608a38575a6a994e10f22a6399fea4688893ac375b7732817e150f7b93512",
+  "changes": "Only class and diagnostic Node entry point; existing synthetic database guards, assertions and deadlines unchanged. Read-only theme toggling and computed-style sampling; no enrollment or payment submissions."
+}

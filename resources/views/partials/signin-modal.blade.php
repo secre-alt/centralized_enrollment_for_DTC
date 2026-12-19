@@ -3,6 +3,14 @@
     Trigger: data-signin-modal="trigger" on any element
 --}}
 
+@php
+    $signInErrors = $errors->getBag('signin');
+    // Session-revocation redirects carry existing default-bag feedback to /login.
+    if (! $signInErrors->any() && request()->routeIs('login')) {
+        $signInErrors = $errors->getBag('default');
+    }
+@endphp
+
 <div
     id="dtcSignInModal"
     class="dtc-modal-overlay"
@@ -48,10 +56,10 @@
         {{-- ── Body ──────────────────────────────────────── --}}
         <div class="dtc-modal-body">
 
-            @if (session('error') || $errors->any())
+            @if ($signInErrors->any())
                 <div class="dtc-modal-error" role="alert">
                     <i data-lucide="alert-circle" aria-hidden="true"></i>
-                    {{ session('error') ?? $errors->first() }}
+                    {{ $signInErrors->first() }}
                 </div>
             @endif
 
@@ -78,18 +86,18 @@
                             type="email"
                             id="modal_email"
                             name="email"
-                            class="dtc-modal-input @error('email') dtc-modal-input--error @enderror"
+                            class="dtc-modal-input {{ $signInErrors->has('email') ? 'dtc-modal-input--error' : '' }}"
                             value="{{ old('email') }}"
                             placeholder="you@example.com"
                             autocomplete="email"
                             required
                         >
                     </div>
-                    @error('email')
-                        @if ($message !== $errors->first())
-                            <p class="dtc-modal-field-error">{{ $message }}</p>
+                    @if ($signInErrors->has('email'))
+                        @if ($signInErrors->first('email') !== $signInErrors->first())
+                            <p class="dtc-modal-field-error">{{ $signInErrors->first('email') }}</p>
                         @endif
-                    @enderror
+                    @endif
                 </div>
 
                 {{-- Password --}}
@@ -103,7 +111,7 @@
                             type="password"
                             id="modal_password"
                             name="password"
-                            class="dtc-modal-input @error('password') dtc-modal-input--error @enderror"
+                            class="dtc-modal-input {{ $signInErrors->has('password') ? 'dtc-modal-input--error' : '' }}"
                             placeholder="••••••••"
                             autocomplete="current-password"
                             required

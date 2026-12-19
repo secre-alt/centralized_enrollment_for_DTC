@@ -1,0 +1,274 @@
+{
+  "mode": "poll",
+  "scenarios": [
+    {
+      "label": "save-control",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": true,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "save-interleaved",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "poll-complete-0",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "save-three-polls",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "poll-complete-0",
+        "poll-complete-1",
+        "poll-complete-2",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "save-concurrent",
+      "ordering": [
+        "poll-session-read-barrier",
+        "post-start",
+        "post-complete-302",
+        "held-poll-complete",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "save-slow-network",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "poll-complete-0",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "validation-control",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": true,
+      "oldRoomRetained": true,
+      "languageFeedback": false,
+      "errorText": [
+        "\n        Please review your submission.\n        \n                                                The date must be a date after today.\n                                    \n    "
+      ]
+    },
+    {
+      "label": "validation-interleaved",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "poll-complete-0",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "result-passed-control",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": true,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "result-failed-interleaved",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "poll-complete-0",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "result-stale-interleaved",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "poll-complete-0",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    },
+    {
+      "label": "profile-language-interleaved",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "poll-complete-0",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": false,
+      "oldRoomRetained": false,
+      "languageFeedback": false,
+      "errorText": []
+    }
+  ],
+  "network": [
+    {
+      "event": "failed",
+      "path": "/notifications/poll",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797373994489
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374000388
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374006073
+    },
+    {
+      "event": "failed",
+      "path": "/notifications/poll",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374013855
+    },
+    {
+      "event": "failed",
+      "path": "/notifications/poll",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374021903
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374050249
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374055013
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374060019
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374062693
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374066518
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374069521
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374074139
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374078061
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797374084783
+    }
+  ],
+  "console": [],
+  "scans": [],
+  "browser": "159.0.4402.55",
+  "characterization": "Observed REL-03; assertions describe reproduction, not corrected behavior acceptance."
+}

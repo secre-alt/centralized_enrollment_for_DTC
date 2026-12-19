@@ -38,14 +38,14 @@ class LoginSecurityRemediationTest extends TestCase
             $this->from(route('login'))
                 ->post(route('login'), $this->loginData($email, 'wrong-password'))
                 ->assertRedirect(route('login'))
-                ->assertSessionHasErrors('email');
+                ->assertSessionHasErrors('email', null, 'signin');
         }
 
         $response = $this->from(route('login'))
             ->post(route('login'), $this->loginData(strtolower($email), 'wrong-password'));
 
         $response->assertRedirect(route('login'))
-            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.']);
+            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'], null, 'signin');
         $this->assertGuest();
     }
 
@@ -72,12 +72,12 @@ class LoginSecurityRemediationTest extends TestCase
         foreach (['one@example.test', 'two@example.test', 'three@example.test'] as $email) {
             $this->from(route('login'))
                 ->post(route('login'), $this->loginData($email, 'wrong-password'))
-                ->assertSessionHasErrors('email');
+                ->assertSessionHasErrors('email', null, 'signin');
         }
 
         $this->from(route('login'))
             ->post(route('login'), $this->loginData('four@example.test', 'wrong-password'))
-            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.']);
+            ->assertSessionHasErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'], null, 'signin');
     }
 
     public function test_modal_error_fallbacks_do_not_insert_server_messages_into_html(): void

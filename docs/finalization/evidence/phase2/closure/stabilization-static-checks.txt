@@ -1,0 +1,24 @@
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/Http/Controllers/Registrar/AcademicRecordController.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/Http/Controllers/Registrar/EnrollmentController.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/Http/Controllers/Student/EnrollmentController.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/Models/Setting.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/Services/ApplicationCancellationService.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/Services/PortalAccountProvisioningService.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ui-ux-remediation.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'public/css/admin-settings.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/CreatesApplication.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/Feature/EnrollmentNotificationRoutingTest.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/Feature/EnrollmentReplacementConcurrencyTest.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/Feature/EnrollmentTransitionConcurrencyTest.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/Support/browser-testing-state.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/Support/enrollment-replacement-worker.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/Support/enrollment-transition-worker.php', LF will be replaced by CRLF the next time Git touches it
+No syntax errors detected in tests/Support/ConcurrencyTrace.php
+No syntax errors detected in tests/Support/BrowserSessionTrace.php
+No syntax errors detected in tests/Support/browser-testing-router.php
+No syntax errors detected in tests/Feature/EnrollmentReplacementConcurrencyTest.php
+No syntax errors detected in tests/Feature/EnrollmentTransitionConcurrencyTest.php
+No syntax errors detected in tests/Support/enrollment-replacement-worker.php
+No syntax errors detected in tests/Support/enrollment-transition-worker.php
+No syntax errors detected in tests/browser/EntranceExaminationBrowserTest.php

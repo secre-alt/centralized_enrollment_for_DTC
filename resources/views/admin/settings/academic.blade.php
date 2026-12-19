@@ -185,6 +185,7 @@
 
             </div>
         </form>
+        @include('admin.settings.examination')
     </div>
 </div>
 @endsection

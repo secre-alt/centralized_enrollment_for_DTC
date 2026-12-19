@@ -1,0 +1,26 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor/autoload.php)
+Event Facade Sealed
+Test Suite Loaded (1 test)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Browser\EntranceExaminationBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+Before Test Method Called (Tests\Browser\EntranceExaminationBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\EntranceExaminationBrowserTest::setUp
+Test Prepared (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+After Test Method Called (Tests\Browser\EntranceExaminationBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\EntranceExaminationBrowserTest::tearDown
+Test Passed (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+Test Finished (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+After Last Test Method Called (Tests\Browser\EntranceExaminationBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\EntranceExaminationBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\EntranceExaminationBrowserTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

@@ -1,0 +1,167 @@
+{
+  "records": [
+    {
+      "theme": "light",
+      "width": 320,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "mobile": false,
+      "focusRestored": true,
+      "triggerVisible": true,
+      "activeTag": "BUTTON",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "mobile": false,
+      "focusRestored": true,
+      "triggerVisible": true,
+      "activeTag": "BUTTON",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "mobile": true,
+      "focusRestored": false,
+      "triggerVisible": false,
+      "activeTag": "BODY",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "mobile": false,
+      "focusRestored": true,
+      "triggerVisible": true,
+      "activeTag": "BUTTON",
+      "activeId": "",
+      "mobileExpanded": "false"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "mobile": false,
+      "focusRestored": true,
+      "triggerVisible": true,
+      "activeTag": "BUTTON",
+      "activeId": "",
+      "mobileExpanded": "false"
+    }
+  ],
+  "failures": [
+    {
+      "theme": "light",
+      "width": 320,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "issue": "Focus did not return to the sign-in opener after Escape."
+    }
+  ],
+  "blocked": []
+}

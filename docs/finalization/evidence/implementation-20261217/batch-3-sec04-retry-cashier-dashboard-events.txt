@@ -1,0 +1,26 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Test Suite Loaded (1 test)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Browser\CashierDashboardBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+Before Test Method Called (Tests\Browser\CashierDashboardBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\CashierDashboardBrowserTest::setUp
+Test Prepared (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+After Test Method Called (Tests\Browser\CashierDashboardBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\CashierDashboardBrowserTest::tearDown
+Test Passed (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+Test Finished (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+After Last Test Method Called (Tests\Browser\CashierDashboardBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\CashierDashboardBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\CashierDashboardBrowserTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

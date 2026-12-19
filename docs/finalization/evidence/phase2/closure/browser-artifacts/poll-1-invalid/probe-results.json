@@ -1,0 +1,146 @@
+{
+  "mode": "poll",
+  "scenarios": [
+    {
+      "label": "save-control",
+      "ordering": [
+        "post-start",
+        "post-complete-302",
+        "redirect-get-complete-200"
+      ],
+      "postStatus": 302,
+      "getStatus": 200,
+      "successInServerHtml": false,
+      "errorsInServerHtml": true,
+      "oldRoomRetained": false,
+      "languageFeedback": false
+    }
+  ],
+  "network": [
+    {
+      "event": "failed",
+      "path": "/css2",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "failed",
+      "path": "/css2",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "failed",
+      "path": "/css",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "failed",
+      "path": "/css2",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "failed",
+      "path": "/ajax/libs/cropperjs/1.6.2/cropper.min.css",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "failed",
+      "path": "/ajax/libs/cropperjs/1.6.2/cropper.min.js",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797373676125
+    },
+    {
+      "event": "failed",
+      "path": "/notifications/poll",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "event": "failed",
+      "path": "/css",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "failed",
+      "path": "/css2",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797373691215
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797373694803
+    },
+    {
+      "event": "failed",
+      "path": "/notifications/poll",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "event": "failed",
+      "path": "/css2",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "failed",
+      "path": "/css",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "event": "browser-poll",
+      "status": 200,
+      "time": 1797373715035
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    }
+  ],
+  "scans": [],
+  "browser": "159.0.4402.55",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\finalization\\evidence\\phase2\\closure\\probe.cjs:105:12"
+}

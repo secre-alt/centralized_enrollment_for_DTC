@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\ClaimingAppointmentConcurrencyTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php" tests="1" assertions="12" errors="0" failures="0" skipped="0" time="58.622910">
+    <testcase name="test_edit_competing_with_confirmation_rejects_the_stale_command" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php" line="223" class="Tests\Feature\ClaimingAppointmentConcurrencyTest" classname="Tests.Feature.ClaimingAppointmentConcurrencyTest" assertions="12" time="58.622910"/>
+  </testsuite>
+</testsuites>

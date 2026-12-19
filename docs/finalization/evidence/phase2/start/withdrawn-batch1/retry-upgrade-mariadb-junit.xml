@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\AdmissionDeliveryRetryMigrationTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AdmissionDeliveryRetryMigrationTest.php" tests="1" assertions="10" errors="0" failures="1" skipped="0" time="32.301014">
+    <testcase name="test_additive_upgrade_preserves_existing_intents_and_payments_and_selects_due_deliveries" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AdmissionDeliveryRetryMigrationTest.php" line="19" class="Tests\Feature\AdmissionDeliveryRetryMigrationTest" classname="Tests.Feature.AdmissionDeliveryRetryMigrationTest" assertions="10" time="32.301014">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\AdmissionDeliveryRetryMigrationTest::test_additive_upgrade_preserves_existing_intents_and_payments_and_selects_due_deliveries&#13;
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
++    'id' =&gt; 1,
+     'enrollment_id' =&gt; 1,
+     'payment_method' =&gt; 'walk_in',
++    'reference_number' =&gt; null,
++    'proof_of_payment' =&gt; null,
+     'status' =&gt; 'verified',
+-    'amount' =&gt; 500.0,
++    'refund_status' =&gt; 'not_required',
++    'refund_reference' =&gt; null,
++    'refund_amount' =&gt; null,
++    'rejection_reason' =&gt; null,
++    'amount' =&gt; '500.00',
+     'receipt_no' =&gt; 'UPGRADE-VERIFIED',
+     'paid_at' =&gt; '2026-12-15 17:16:25',
++    'created_at' =&gt; '2026-12-15 17:16:25',
++    'updated_at' =&gt; '2026-12-15 17:16:25',
++    'verified_by' =&gt; null,
+     'verified_at' =&gt; '2026-12-15 17:16:25',
+-    'updated_at' =&gt; '2026-12-15 17:16:25',
+-    'created_at' =&gt; '2026-12-15 17:16:25',
+-    'id' =&gt; 1,
++    'processed_by' =&gt; null,
++    'refunded_by' =&gt; null,
++    'refunded_at' =&gt; null,
+ ]
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AdmissionDeliveryRetryMigrationTest.php:69</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\FinalizationPdfTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\tools\FinalizationPdfTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="8.860390">
+    <testcase name="test_enrollment_report_is_an_authorized_private_pdf" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\tools\FinalizationPdfTest.php" line="16" class="Tests\Browser\FinalizationPdfTest" classname="Tests.Browser.FinalizationPdfTest" assertions="9" time="8.860390"/>
+  </testsuite>
+</testsuites>

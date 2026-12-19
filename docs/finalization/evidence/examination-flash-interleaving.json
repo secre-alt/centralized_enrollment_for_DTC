@@ -1,0 +1,15 @@
+{
+    "observations": [
+        {
+            "interleaved_poll": false,
+            "success_in_rendered_response": true
+        },
+        {
+            "interleaved_poll": true,
+            "success_in_rendered_response": false
+        }
+    ],
+    "saved_sessions": 2,
+    "creation_events": 2,
+    "scope": "Application HTTP kernel with PHPUnit array session. Explicit interleaving, not a trace of the earlier browser failure; file-driver browser reproduction remains separate."
+}

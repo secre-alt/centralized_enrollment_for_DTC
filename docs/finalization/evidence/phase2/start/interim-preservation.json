@@ -1,0 +1,8 @@
+{
+  "checked_files": 2529,
+  "changed_existing_files": [
+    "docs/finalization/implementation-plan.md"
+  ],
+  "application_source_changes": [],
+  "note": "Roadmap documentation is the only retained existing-file change; new tracking/reproduction evidence is inside docs/finalization."
+}

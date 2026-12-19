@@ -209,6 +209,7 @@ class EnrollmentController extends Controller
             'target_group_id' => ['nullable', 'integer', 'min:1'],
         ]);
         $enrollment = DB::transaction(function () use ($enrollment, $validated, $replacementService, $sectionAssignmentService, $request) {
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser($enrollment->user_id, $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
             $lockedEnrollment = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
             $payment = Payment::where('enrollment_id', $lockedEnrollment->id)
                 ->latest('id')
@@ -486,6 +487,7 @@ class EnrollmentController extends Controller
         $request->validate(['confirm_no_refund' => ['required', 'accepted']]);
 
         $reopened = DB::transaction(function () use ($enrollment, $replacementRequest, $replacementService) {
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser($enrollment->user_id, $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
             User::whereKey($enrollment->user_id)->lockForUpdate()->firstOrFail();
             $locked = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
             $case = EnrollmentReplacementRequest::whereKey($replacementRequest->id)
@@ -581,6 +583,7 @@ class EnrollmentController extends Controller
         ]);
 
         $replacementRequest = DB::transaction(function () use ($enrollment, $validated) {
+            app(\App\Services\AdmissionEligibilityService::class)->lockForUser($enrollment->user_id, $enrollment->school_year, (int) $enrollment->semester, (int) $enrollment->program_id);
             User::whereKey($enrollment->user_id)->lockForUpdate()->firstOrFail();
             $lockedEnrollment = Enrollment::whereKey($enrollment->id)->lockForUpdate()->firstOrFail();
             $recovering = ! empty($validated['recover_rejection']);

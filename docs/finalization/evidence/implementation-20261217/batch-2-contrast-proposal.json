@@ -1,0 +1,27 @@
+{
+  "status": "DESIGN CALCULATION ONLY - no application change or rendered acceptance",
+  "method": "sRGB relative luminance, opaque foreground/background pairs; actual cascade and opacity require browser verification",
+  "pairs": [
+    {
+      "purpose": "historical light error",
+      "foreground": "#DC2626",
+      "background": "#FEF2F2",
+      "ratio": 4.415,
+      "normal_text_4_5": false
+    },
+    {
+      "purpose": "proposed light error",
+      "foreground": "#B91C1C",
+      "background": "#FEF2F2",
+      "ratio": 5.915,
+      "normal_text_4_5": true
+    },
+    {
+      "purpose": "proposed dark error",
+      "foreground": "#FCA5A5",
+      "background": "#1C0A0A",
+      "ratio": 10.085,
+      "normal_text_4_5": true
+    }
+  ]
+}

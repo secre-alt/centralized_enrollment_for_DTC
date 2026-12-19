@@ -1,0 +1,19 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 20:12.581, Memory: 56.00 MB
+
+There was 1 failure:
+
+1) Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys@roles with data ('roles')
+Browser flow timed out: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/browser-flow-cd498e5b949b
+Failed asserting that true is false.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php:150
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 8[0m[37;41m, Failures: 1[0m[37;41m.[0m

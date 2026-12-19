@@ -1,0 +1,563 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Unit\NameNormalizerTest::nameExamples for test method Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names)
+Data Provider Method Finished for Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names:
+- Tests\Unit\NameNormalizerTest::nameExamples
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Feature\CashierDashboardPaymentStateTest::unverifiedPayments for test method Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid)
+Data Provider Method Finished for Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid:
+- Tests\Feature\CashierDashboardPaymentStateTest::unverifiedPayments
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Data Provider Method Called (Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates for test method Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates)
+Data Provider Method Finished for Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates:
+- Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates
+Test Suite Loaded (984 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (48 tests)
+Test Runner Execution Started (48 tests)
+Test Suite Started (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 48 tests)
+Test Suite Started (Feature, 48 tests)
+Test Suite Started (Tests\Feature\AcademicIdentityTest, 11 tests)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+Test Finished (Tests\Feature\AcademicIdentityTest::walk_in_payment_sets_enrolled_ay_from_enrollment_school_year)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+Test Finished (Tests\Feature\AcademicIdentityTest::walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+Test Finished (Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::enrolled_ay_is_not_overwritten_if_student_profile_already_exists)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::enrolled_ay_is_not_overwritten_if_student_profile_already_exists)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::enrolled_ay_is_not_overwritten_if_student_profile_already_exists)
+Test Finished (Tests\Feature\AcademicIdentityTest::enrolled_ay_is_not_overwritten_if_student_profile_already_exists)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_stored_and_retrieved_as_an_integer)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_stored_and_retrieved_as_an_integer)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_stored_and_retrieved_as_an_integer)
+Test Finished (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_stored_and_retrieved_as_an_integer)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::graduation_year_is_nullable_by_default)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::graduation_year_is_nullable_by_default)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::graduation_year_is_nullable_by_default)
+Test Finished (Tests\Feature\AcademicIdentityTest::graduation_year_is_nullable_by_default)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_set_after_creation)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_set_after_creation)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_set_after_creation)
+Test Finished (Tests\Feature\AcademicIdentityTest::graduation_year_can_be_set_after_creation)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_enrolled_ay_pill_when_profile_has_ay)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_enrolled_ay_pill_when_profile_has_ay)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_enrolled_ay_pill_when_profile_has_ay)
+Test Finished (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_enrolled_ay_pill_when_profile_has_ay)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_no_ay_pill_when_enrolled_ay_is_null)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_no_ay_pill_when_enrolled_ay_is_null)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_no_ay_pill_when_enrolled_ay_is_null)
+Test Finished (Tests\Feature\AcademicIdentityTest::student_dashboard_shows_no_ay_pill_when_enrolled_ay_is_null)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_batch_year_when_graduation_year_is_set)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_batch_year_when_graduation_year_is_set)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_batch_year_when_graduation_year_is_set)
+Test Finished (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_batch_year_when_graduation_year_is_set)
+Test Preparation Started (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_no_batch_pill_when_graduation_year_is_null)
+Before Test Method Called (Tests\Feature\AcademicIdentityTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::setUp
+Test Prepared (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_no_batch_pill_when_graduation_year_is_null)
+After Test Method Called (Tests\Feature\AcademicIdentityTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDown
+Test Passed (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_no_batch_pill_when_graduation_year_is_null)
+Test Finished (Tests\Feature\AcademicIdentityTest::alumni_dashboard_shows_no_batch_pill_when_graduation_year_is_null)
+After Last Test Method Called (Tests\Feature\AcademicIdentityTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AcademicIdentityTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AcademicIdentityTest, 11 tests)
+Test Suite Started (Tests\Feature\CashierDashboardPaymentStateTest, 4 tests)
+Test Suite Started (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid, 3 tests)
+Test Preparation Started (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending without collection time)
+Before Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::setUp
+Test Prepared (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending without collection time)
+After Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::tearDown
+Test Passed (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending without collection time)
+Test Finished (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending without collection time)
+Test Preparation Started (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending with legacy timestamp)
+Before Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::setUp
+Test Prepared (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending with legacy timestamp)
+After Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::tearDown
+Test Passed (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending with legacy timestamp)
+Test Finished (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#pending with legacy timestamp)
+Test Preparation Started (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#rejected with legacy timestamp)
+Before Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::setUp
+Test Prepared (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#rejected with legacy timestamp)
+After Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::tearDown
+Test Passed (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#rejected with legacy timestamp)
+Test Finished (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid#rejected with legacy timestamp)
+Test Suite Finished (Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid, 3 tests)
+Test Preparation Started (Tests\Feature\CashierDashboardPaymentStateTest::test_paid_counts_require_verification_current_year_and_the_recorded_method)
+Before Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::setUp
+Test Prepared (Tests\Feature\CashierDashboardPaymentStateTest::test_paid_counts_require_verification_current_year_and_the_recorded_method)
+After Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::tearDown
+Test Passed (Tests\Feature\CashierDashboardPaymentStateTest::test_paid_counts_require_verification_current_year_and_the_recorded_method)
+Test Finished (Tests\Feature\CashierDashboardPaymentStateTest::test_paid_counts_require_verification_current_year_and_the_recorded_method)
+After Last Test Method Called (Tests\Feature\CashierDashboardPaymentStateTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\CashierDashboardPaymentStateTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\CashierDashboardPaymentStateTest, 4 tests)
+Test Suite Started (Tests\Feature\CashierPaymentFlowTest, 14 tests)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::test_payment_search_and_row_limit_are_preserved_in_the_filter_form)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::test_payment_search_and_row_limit_are_preserved_in_the_filter_form)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::test_payment_search_and_row_limit_are_preserved_in_the_filter_form)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::test_payment_search_and_row_limit_are_preserved_in_the_filter_form)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::cashier_can_confirm_a_walk_in_payment_for_an_approved_unpaid_enrollment)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::cashier_can_confirm_a_walk_in_payment_for_an_approved_unpaid_enrollment)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::cashier_can_confirm_a_walk_in_payment_for_an_approved_unpaid_enrollment)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::cashier_can_confirm_a_walk_in_payment_for_an_approved_unpaid_enrollment)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_notifies_the_registrar_only_after_payment_is_recorded)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_notifies_the_registrar_only_after_payment_is_recorded)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_notifies_the_registrar_only_after_payment_is_recorded)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_notifies_the_registrar_only_after_payment_is_recorded)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_cannot_be_recorded_twice_for_the_same_enrollment)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_cannot_be_recorded_twice_for_the_same_enrollment)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_cannot_be_recorded_twice_for_the_same_enrollment)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::walk_in_payment_cannot_be_recorded_twice_for_the_same_enrollment)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::cashier_can_record_walk_in_payment_before_registrar_approval)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::cashier_can_record_walk_in_payment_before_registrar_approval)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::cashier_can_record_walk_in_payment_before_registrar_approval)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::cashier_can_record_walk_in_payment_before_registrar_approval)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::a_pending_gcash_attempt_blocks_walk_in_but_a_rejected_attempt_does_not)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::a_pending_gcash_attempt_blocks_walk_in_but_a_rejected_attempt_does_not)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::a_pending_gcash_attempt_blocks_walk_in_but_a_rejected_attempt_does_not)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::a_pending_gcash_attempt_blocks_walk_in_but_a_rejected_attempt_does_not)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::a_non_cashier_cannot_process_payments)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::a_non_cashier_cannot_process_payments)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::a_non_cashier_cannot_process_payments)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::a_non_cashier_cannot_process_payments)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::cashier_can_verify_a_pending_gcash_payment_and_it_marks_the_enrollment_paid)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::cashier_can_verify_a_pending_gcash_payment_and_it_marks_the_enrollment_paid)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::cashier_can_verify_a_pending_gcash_payment_and_it_marks_the_enrollment_paid)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::cashier_can_verify_a_pending_gcash_payment_and_it_marks_the_enrollment_paid)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::cashier_can_reject_a_pending_gcash_payment_with_a_reason)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::cashier_can_reject_a_pending_gcash_payment_with_a_reason)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::cashier_can_reject_a_pending_gcash_payment_with_a_reason)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::cashier_can_reject_a_pending_gcash_payment_with_a_reason)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::rejecting_a_gcash_payment_requires_a_reason)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::rejecting_a_gcash_payment_requires_a_reason)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::rejecting_a_gcash_payment_requires_a_reason)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::rejecting_a_gcash_payment_requires_a_reason)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::receipt_page_shows_the_verified_payment_even_when_an_older_rejected_one_exists)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::receipt_page_shows_the_verified_payment_even_when_an_older_rejected_one_exists)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::receipt_page_shows_the_verified_payment_even_when_an_older_rejected_one_exists)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::receipt_page_shows_the_verified_payment_even_when_an_older_rejected_one_exists)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::standalone_receipt_links_redirect_to_the_current_receipt_modal)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::standalone_receipt_links_redirect_to_the_current_receipt_modal)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::standalone_receipt_links_redirect_to_the_current_receipt_modal)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::standalone_receipt_links_redirect_to_the_current_receipt_modal)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::receipt_ajax_request_gets_a_real_404_json_error_when_no_verified_payment_exists)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::receipt_ajax_request_gets_a_real_404_json_error_when_no_verified_payment_exists)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::receipt_ajax_request_gets_a_real_404_json_error_when_no_verified_payment_exists)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::receipt_ajax_request_gets_a_real_404_json_error_when_no_verified_payment_exists)
+Test Preparation Started (Tests\Feature\CashierPaymentFlowTest::receipt_non_ajax_request_redirects_with_an_error_when_no_verified_payment_exists)
+Before Test Method Called (Tests\Feature\CashierPaymentFlowTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::setUp
+Test Prepared (Tests\Feature\CashierPaymentFlowTest::receipt_non_ajax_request_redirects_with_an_error_when_no_verified_payment_exists)
+After Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDown
+Test Passed (Tests\Feature\CashierPaymentFlowTest::receipt_non_ajax_request_redirects_with_an_error_when_no_verified_payment_exists)
+Test Finished (Tests\Feature\CashierPaymentFlowTest::receipt_non_ajax_request_redirects_with_an_error_when_no_verified_payment_exists)
+After Last Test Method Called (Tests\Feature\CashierPaymentFlowTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\CashierPaymentFlowTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\CashierPaymentFlowTest, 14 tests)
+Test Suite Started (Tests\Feature\EnrollmentRefundReconciliationTest, 9 tests)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_rejection_explains_the_next_step_until_cashier_confirmation)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_rejection_explains_the_next_step_until_cashier_confirmation)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_rejection_explains_the_next_step_until_cashier_confirmation)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_rejection_explains_the_next_step_until_cashier_confirmation)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_rejected_verified_payment_is_preserved_and_marked_for_refund_follow_up)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_rejected_verified_payment_is_preserved_and_marked_for_refund_follow_up)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_rejected_verified_payment_is_preserved_and_marked_for_refund_follow_up)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_rejected_verified_payment_is_preserved_and_marked_for_refund_follow_up)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_resubmission_resumes_original_record_and_blocks_duplicate_collection)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_resubmission_resumes_original_record_and_blocks_duplicate_collection)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_resubmission_resumes_original_record_and_blocks_duplicate_collection)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_paid_resubmission_resumes_original_record_and_blocks_duplicate_collection)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_only_cashier_confirmed_full_refund_unlocks_new_payment_and_is_audited)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_only_cashier_confirmed_full_refund_unlocks_new_payment_and_is_audited)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_only_cashier_confirmed_full_refund_unlocks_new_payment_and_is_audited)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_only_cashier_confirmed_full_refund_unlocks_new_payment_and_is_audited)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_admin_can_record_a_full_refund_with_the_actual_actor_preserved)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_admin_can_record_a_full_refund_with_the_actual_actor_preserved)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_admin_can_record_a_full_refund_with_the_actual_actor_preserved)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_admin_can_record_a_full_refund_with_the_actual_actor_preserved)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_competing_gcash_submissions_for_the_same_term_cannot_both_create_payment_attempts)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_competing_gcash_submissions_for_the_same_term_cannot_both_create_payment_attempts)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_competing_gcash_submissions_for_the_same_term_cannot_both_create_payment_attempts)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_competing_gcash_submissions_for_the_same_term_cannot_both_create_payment_attempts)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_cashier_can_find_rejected_paid_enrollment_and_refund_follow_up_in_filtered_queue)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_cashier_can_find_rejected_paid_enrollment_and_refund_follow_up_in_filtered_queue)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_cashier_can_find_rejected_paid_enrollment_and_refund_follow_up_in_filtered_queue)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_cashier_can_find_rejected_paid_enrollment_and_refund_follow_up_in_filtered_queue)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_direct_payment_links_open_the_existing_modal_for_staff)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_direct_payment_links_open_the_existing_modal_for_staff)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_direct_payment_links_open_the_existing_modal_for_staff)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_direct_payment_links_open_the_existing_modal_for_staff)
+Test Preparation Started (Tests\Feature\EnrollmentRefundReconciliationTest::test_students_cannot_access_cashier_payment_or_refund_confirmation_routes)
+Before Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::setUp
+Test Prepared (Tests\Feature\EnrollmentRefundReconciliationTest::test_students_cannot_access_cashier_payment_or_refund_confirmation_routes)
+After Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDown
+Test Passed (Tests\Feature\EnrollmentRefundReconciliationTest::test_students_cannot_access_cashier_payment_or_refund_confirmation_routes)
+Test Finished (Tests\Feature\EnrollmentRefundReconciliationTest::test_students_cannot_access_cashier_payment_or_refund_confirmation_routes)
+After Last Test Method Called (Tests\Feature\EnrollmentRefundReconciliationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentRefundReconciliationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentRefundReconciliationTest, 9 tests)
+Test Suite Started (Tests\Feature\EnrollmentTransitionConcurrencyTest, 2 tests)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_recovery_and_refund_confirmation_cannot_both_commit)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_recovery_and_refund_confirmation_cannot_both_commit)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_recovery_and_refund_confirmation_cannot_both_commit)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_recovery_and_refund_confirmation_cannot_both_commit)
+After Last Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest, 2 tests)
+Test Suite Started (Tests\Feature\PaymentTimestampMigrationTest, 1 test)
+Test Preparation Started (Tests\Feature\PaymentTimestampMigrationTest::test_nullable_upgrade_and_safe_rollback_preserve_verified_history)
+Before Test Method Called (Tests\Feature\PaymentTimestampMigrationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PaymentTimestampMigrationTest::setUp
+Test Prepared (Tests\Feature\PaymentTimestampMigrationTest::test_nullable_upgrade_and_safe_rollback_preserve_verified_history)
+After Test Method Called (Tests\Feature\PaymentTimestampMigrationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PaymentTimestampMigrationTest::tearDown
+Test Passed (Tests\Feature\PaymentTimestampMigrationTest::test_nullable_upgrade_and_safe_rollback_preserve_verified_history)
+Test Finished (Tests\Feature\PaymentTimestampMigrationTest::test_nullable_upgrade_and_safe_rollback_preserve_verified_history)
+After Last Test Method Called (Tests\Feature\PaymentTimestampMigrationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\PaymentTimestampMigrationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\PaymentTimestampMigrationTest, 1 test)
+Test Suite Started (Tests\Feature\StudentGcashPaymentTest, 7 tests)
+Test Preparation Started (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_a_gcash_proof_for_their_own_pending_enrollment)
+Before Test Method Called (Tests\Feature\StudentGcashPaymentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::setUp
+Test Prepared (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_a_gcash_proof_for_their_own_pending_enrollment)
+After Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDown
+Test Passed (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_a_gcash_proof_for_their_own_pending_enrollment)
+Test Finished (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_a_gcash_proof_for_their_own_pending_enrollment)
+Test Preparation Started (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_submit_gcash_payment_for_someone_elses_enrollment)
+Before Test Method Called (Tests\Feature\StudentGcashPaymentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::setUp
+Test Prepared (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_submit_gcash_payment_for_someone_elses_enrollment)
+After Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDown
+Test Passed (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_submit_gcash_payment_for_someone_elses_enrollment)
+Test Finished (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_submit_gcash_payment_for_someone_elses_enrollment)
+Test Preparation Started (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_view_someone_elses_payment_proof)
+Before Test Method Called (Tests\Feature\StudentGcashPaymentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::setUp
+Test Prepared (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_view_someone_elses_payment_proof)
+After Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDown
+Test Passed (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_view_someone_elses_payment_proof)
+Test Finished (Tests\Feature\StudentGcashPaymentTest::a_student_cannot_view_someone_elses_payment_proof)
+Test Preparation Started (Tests\Feature\StudentGcashPaymentTest::submitting_gcash_payment_twice_while_one_is_pending_is_blocked)
+Before Test Method Called (Tests\Feature\StudentGcashPaymentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::setUp
+Test Prepared (Tests\Feature\StudentGcashPaymentTest::submitting_gcash_payment_twice_while_one_is_pending_is_blocked)
+After Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDown
+Test Passed (Tests\Feature\StudentGcashPaymentTest::submitting_gcash_payment_twice_while_one_is_pending_is_blocked)
+Test Finished (Tests\Feature\StudentGcashPaymentTest::submitting_gcash_payment_twice_while_one_is_pending_is_blocked)
+Test Preparation Started (Tests\Feature\StudentGcashPaymentTest::a_rejected_gcash_attempt_can_be_resubmitted)
+Before Test Method Called (Tests\Feature\StudentGcashPaymentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::setUp
+Test Prepared (Tests\Feature\StudentGcashPaymentTest::a_rejected_gcash_attempt_can_be_resubmitted)
+After Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDown
+Test Passed (Tests\Feature\StudentGcashPaymentTest::a_rejected_gcash_attempt_can_be_resubmitted)
+Test Finished (Tests\Feature\StudentGcashPaymentTest::a_rejected_gcash_attempt_can_be_resubmitted)
+Test Preparation Started (Tests\Feature\StudentGcashPaymentTest::gcash_submission_requires_a_reference_number_and_a_valid_proof_file)
+Before Test Method Called (Tests\Feature\StudentGcashPaymentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::setUp
+Test Prepared (Tests\Feature\StudentGcashPaymentTest::gcash_submission_requires_a_reference_number_and_a_valid_proof_file)
+After Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDown
+Test Passed (Tests\Feature\StudentGcashPaymentTest::gcash_submission_requires_a_reference_number_and_a_valid_proof_file)
+Test Finished (Tests\Feature\StudentGcashPaymentTest::gcash_submission_requires_a_reference_number_and_a_valid_proof_file)
+Test Preparation Started (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_gcash_payment_before_registrar_approval)
+Before Test Method Called (Tests\Feature\StudentGcashPaymentTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::setUp
+Test Prepared (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_gcash_payment_before_registrar_approval)
+After Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDown
+Test Passed (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_gcash_payment_before_registrar_approval)
+Test Finished (Tests\Feature\StudentGcashPaymentTest::a_student_can_submit_gcash_payment_before_registrar_approval)
+After Last Test Method Called (Tests\Feature\StudentGcashPaymentTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\StudentGcashPaymentTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\StudentGcashPaymentTest, 7 tests)
+Test Suite Finished (Feature, 48 tests)
+Test Suite Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml, 48 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

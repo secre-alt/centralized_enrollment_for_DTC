@@ -1,0 +1,25 @@
+No security vulnerability advisories found.
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 0 installs, 5 updates, 0 removals
+  - Upgrading guzzlehttp/guzzle (7.17.0 => 7.18.0)
+  - Upgrading guzzlehttp/psr7 (2.13.6 => 2.13.7)
+  - Upgrading laravel/framework (v13.44.1 => v13.46.0)
+  - Upgrading masterminds/html5 (2.10.1 => 2.13.0)
+  - Upgrading nesbot/carbon (3.15.1 => 3.15.2)
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 0 installs, 5 updates, 0 removals
+  - Downloading nesbot/carbon (3.15.2)
+  - Downloading guzzlehttp/psr7 (2.13.7)
+  - Downloading guzzlehttp/guzzle (7.18.0)
+  - Downloading laravel/framework (v13.46.0)
+  - Downloading masterminds/html5 (2.13.0)
+  - Upgrading nesbot/carbon (3.15.1 => 3.15.2): Extracting archive
+  - Upgrading guzzlehttp/psr7 (2.13.6 => 2.13.7): Extracting archive
+  - Upgrading guzzlehttp/guzzle (7.17.0 => 7.18.0): Extracting archive
+  - Upgrading laravel/framework (v13.44.1 => v13.46.0): Extracting archive
+  - Upgrading masterminds/html5 (2.10.1 => 2.13.0): Extracting archive
+Generating optimized autoload files
+88 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\SharedAccessibilityBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" tests="1" assertions="9" errors="0" failures="1" skipped="0" time="98.176361">
+    <testcase name="test_shared_accessibility_in_six_authenticated_role_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" line="20" class="Tests\Browser\SharedAccessibilityBrowserTest" classname="Tests.Browser.SharedAccessibilityBrowserTest" assertions="9" time="98.176361">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells&#13;
+locator.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-widget="pushmenu"]').first()[22m
+[2m    - locator resolved to &lt;a href="#" class="nav-link" data-widget="pushmenu" data-enable-remember="true"&gt;…&lt;/a&gt;[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - &lt;img alt="Admin Logo" class="brand-image" src="http://127.0.0.1:50304/vendor/adminlte/dist/img/DTC-LOGO.webp"/&gt; from &lt;aside class="main-sidebar sidebar-no-expand sidebar-dark-primary elevation-4"&gt;…&lt;/aside&gt; subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - &lt;img alt="Admin Logo" class="brand-image" src="http://127.0.0.1:50304/vendor/adminlte/dist/img/DTC-LOGO.webp"/&gt; from &lt;aside class="main-sidebar sidebar-no-expand sidebar-dark-primary elevation-4"&gt;…&lt;/aside&gt; subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    28 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - &lt;img alt="Admin Logo" class="brand-image" src="http://127.0.0.1:50304/vendor/adminlte/dist/img/DTC-LOGO.webp"/&gt; from &lt;aside class="main-sidebar sidebar-no-expand sidebar-dark-primary elevation-4"&gt;…&lt;/aside&gt; subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\shared-accessibility.cjs:84:97
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/shared-accessibility-4bf092445d7f
+Failed asserting that 1 is identical to 0.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php:87</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

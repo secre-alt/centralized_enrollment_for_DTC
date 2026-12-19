@@ -26,7 +26,7 @@ class SubmissionAppointmentTest extends TestCase
             $this->actingAs($owner)->get(route('portal.documents.create'))->assertOk()
                 ->assertSee('Purpose (required)')
                 ->assertSee('name="purpose" maxlength="500" required', false);
-            foreach (['portal.documents.store', 'portal.appointments.store'] as $route) {
+            foreach (['portal.documents.store'] as $route) {
                 $body = ['document_type' => 'diploma', 'copies' => 1, 'payment_method' => 'walk_in'];
                 foreach ([[], ['purpose' => ''], ['purpose' => '   '], ['purpose' => str_repeat('a', 501)]] as $invalid) {
                     $this->post(route($route), $body + $invalid)->assertSessionHasErrors('purpose');
@@ -41,7 +41,7 @@ class SubmissionAppointmentTest extends TestCase
     {
         foreach (['student', 'alumni'] as $role) {
             $owner = $this->makeUserWithRole($role);
-            $this->actingAs($owner)->post(route($role === 'alumni' ? 'portal.documents.store' : 'portal.appointments.store'), [
+            $this->actingAs($owner)->post(route('portal.documents.store'), [
                 'purpose' => 'Employment requirements',
                 'documents' => [['document_type' => 'diploma', 'copies' => 2], ['document_type' => 'certification', 'copies' => 1]],
                 'payment_method' => 'walk_in', 'user_id' => 999999, 'pending_claim_appointment_id' => 999999,
@@ -60,7 +60,8 @@ class SubmissionAppointmentTest extends TestCase
                 'operation_key' => (string) \Illuminate\Support\Str::uuid(), 'assessment_version' => 0,
                 'assessment_status' => 'complete', 'fee_confirmed' => '1',
             ])->assertSessionHasNoErrors();
-            $this->post(route('registrar.documents.status', $documents->first()), ['status' => 'processing'])->assertSessionHasNoErrors();
+            $this->post(route('registrar.documents.status', $documents->first()), ['status' => 'processing'])->assertSessionHasErrors('payment');
+            $this->assertSame('submitted', $documents->first()->fresh()->status);
         }
         $this->assertDatabaseCount('appointments', 0);
         $this->assertDatabaseCount('appointment_document_items', 0);
@@ -100,7 +101,7 @@ class SubmissionAppointmentTest extends TestCase
             $slot = AppointmentSlot::factory()->create(['max_bookings' => 1]);
             Appointment::factory()->create(['appointment_slot_id' => $slot->id, 'status' => 'confirmed']);
             foreach ([null, 999999, $slot->id] as $slotId) {
-                $this->actingAs($owner)->post(route($role === 'alumni' ? 'portal.documents.store' : 'portal.appointments.store'), [
+                $this->actingAs($owner)->post(route('portal.documents.store'), [
                     'purpose' => 'Employment requirements',
                     'appointment_slot_id' => $slotId, 'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in',
                 ])->assertSessionHasNoErrors();

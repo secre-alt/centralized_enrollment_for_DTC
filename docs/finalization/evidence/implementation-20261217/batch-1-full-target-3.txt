@@ -1,0 +1,28 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+...............................................................  63 / 984 (  6%)
+............................................................... 126 / 984 ( 12%)
+............................................................... 189 / 984 ( 19%)
+............................................................... 252 / 984 ( 25%)
+............................................................... 315 / 984 ( 32%)
+............................................................... 378 / 984 ( 38%)
+............................................................... 441 / 984 ( 44%)
+............................................................... 504 / 984 ( 51%)
+.........................[41;37mF[0m
+
+Time: 09:20:58.790, Memory: 158.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\EntranceExaminationConcurrencyTest::test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation
+Both independent workers must reach a database lock wait before release.
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationConcurrencyTest.php:132
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationConcurrencyTest.php:49
+
+[37;41mFAILURES![0m
+[37;41mTests: 530[0m[37;41m, Assertions: 8090[0m[37;41m, Failures: 1[0m[37;41m.[0m

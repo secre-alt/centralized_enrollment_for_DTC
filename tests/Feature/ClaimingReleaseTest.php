@@ -38,8 +38,9 @@ class ClaimingReleaseTest extends TestCase
 
     private function release(Appointment $claim, array $ids, array $extra = [])
     {
-        return $this->post('/registrar/claiming-appointments/'.$claim->id.'/release',
-            array_merge(['document_ids' => $ids, 'handover_confirmed' => '1'], $extra));
+        return $this->post(route('registrar.documents.walk-in-release'),
+            array_merge(['claimant_id' => $claim->user_id, 'document_ids' => $ids, 'handover_confirmed' => '1',
+                'operation_key' => (string) \Illuminate\Support\Str::uuid()], $extra));
     }
 
     public function test_partial_release_and_completion_are_exact_for_both_portal_roles(): void
@@ -50,8 +51,8 @@ class ClaimingReleaseTest extends TestCase
             $activeStatus = $role === 'alumni' ? 'confirmed' : 'pending';
             $claim->update(['status' => $activeStatus]);
             $ids = $claim->documentItems->pluck('document_request_id')->all();
-            $this->actingAs($registrar)->get('/registrar/claiming-appointments')->assertOk()
-                ->assertSee($claim->user->name)->assertSee('0 of 3 released');
+            $this->actingAs($registrar)->get('/registrar/claiming-appointments')->assertRedirect(route('registrar.documents.index'));
+            $this->get(route('registrar.documents.index'))->assertOk()->assertSee($claim->user->name);
             $this->release($claim, [$ids[0]])->assertSessionHasNoErrors()->assertRedirect();
             $first = $claim->documentItems[0]->fresh();
             $this->assertNotNull($first->released_at);
@@ -70,8 +71,8 @@ class ClaimingReleaseTest extends TestCase
             $this->assertSame('completed', $claim->fresh()->status);
             $this->assertSame($registrar->id, $claim->fresh()->completed_by);
             $this->assertNotNull($claim->fresh()->completed_at);
-            $this->actingAs($claim->user)->get('/portal/claiming-appointments')->assertOk()
-                ->assertSee('3 of 3 released')->assertSee($registrar->name);
+            $this->actingAs($claim->user)->get('/portal/claiming-appointments')->assertRedirect(route('portal.documents.index'));
+            $this->get(route('portal.documents.index'))->assertOk()->assertSee('Released');
         }
         $this->assertSame(6, AuditLog::where('action', 'document_request.claim_released')->count());
     }
@@ -107,7 +108,7 @@ class ClaimingReleaseTest extends TestCase
         $this->release($claim, [$id], ['handover_confirmed' => '0'])->assertSessionHasErrors('handover_confirmed');
         foreach ([['visit_type' => 'submission'], ['visit_type' => 'legacy'], ['visit_type' => 'claiming', 'status' => 'cancelled']] as $changes) {
             $claim->update($changes);
-            $this->release($claim, [$id])->assertSessionHasErrors('appointment');
+            $this->release($claim, [$id])->assertSessionHasErrors('document_ids');
         }
         $this->assertDatabaseHas('document_requests', ['id' => $id, 'status' => 'ready']);
     }
@@ -120,7 +121,7 @@ class ClaimingReleaseTest extends TestCase
             $this->release($claim, [$claim->documentItems[0]->document_request_id])->assertForbidden();
         }
         $admin = $this->makeUserWithRole('admin');
-        $this->actingAs($admin)->get('/registrar/claiming-appointments')->assertOk();
+        $this->actingAs($admin)->get('/registrar/claiming-appointments')->assertRedirect(route('registrar.documents.index'));
         $id = $claim->documentItems[0]->document_request_id;
         $this->release($claim, [$id])->assertRedirect()->assertSessionHasNoErrors();
         $this->assertDatabaseHas('document_requests', ['id' => $id, 'status' => 'released', 'released_by' => $admin->id]);

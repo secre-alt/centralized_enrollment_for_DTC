@@ -1,0 +1,87 @@
+{
+  "baseline_case_ids_retained": 958,
+  "new_case_ids": [
+    [
+      "Tests.Feature.NotificationFeedbackSessionTest",
+      "test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely"
+    ],
+    [
+      "Tests.Feature.NotificationFeedbackSessionTest",
+      "test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can"
+    ],
+    [
+      "Tests.Feature.NotificationFeedbackSessionTest",
+      "test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback"
+    ],
+    [
+      "Tests.Feature.NotificationFeedbackSessionTest",
+      "test_rejected_input_and_errors_survive_polls_without_retaining_passwords"
+    ],
+    [
+      "Tests.Feature.NotificationFeedbackSessionTest",
+      "test_saved_examination_feedback_survives_multiple_authenticated_polls"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #0"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #1"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_an_older_poll_cannot_overwrite_a_form_save with data set #0"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_an_older_poll_cannot_overwrite_a_form_save with data set #1"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_existing_session_blocking_remains_available"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_invalidating_a_session_from_polling_still_destroys_it with data set #0"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_invalidating_a_session_from_polling_still_destroys_it with data set #1"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_polling_does_not_copy_feedback_between_sessions with data set #0"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_polling_does_not_copy_feedback_between_sessions with data set #1"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_polls_do_not_extend_storage_expiration with data set #0"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_polls_do_not_extend_storage_expiration with data set #1"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #0"
+    ],
+    [
+      "Tests.Unit.NotificationPollingSessionTest",
+      "test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #1"
+    ]
+  ],
+  "baseline_assertion_differences": [
+    {
+      "case": [
+        "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+        "test_recovery_and_refund_confirmation_cannot_both_commit"
+      ],
+      "assertion_delta": -3
+    }
+  ],
+  "disposition": "Documented valid recovery/refund winner branch; no source assertion removed."
+}

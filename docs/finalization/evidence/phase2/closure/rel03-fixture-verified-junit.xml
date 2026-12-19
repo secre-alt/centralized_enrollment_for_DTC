@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml" tests="16" assertions="95" errors="0" failures="0" skipped="0" time="11.544275">
+    <testsuite name="Unit" tests="13" assertions="60" errors="0" failures="0" skipped="0" time="1.553778">
+      <testsuite name="Tests\Unit\NotificationPollingSessionTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" tests="13" assertions="60" errors="0" failures="0" skipped="0" time="1.553778">
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save" tests="2" assertions="8" errors="0" failures="0" skipped="0" time="0.508098">
+          <testcase name="test_an_older_poll_cannot_overwrite_a_form_save with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="63" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="4" time="0.466913"/>
+          <testcase name="test_an_older_poll_cannot_overwrite_a_form_save with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="63" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="4" time="0.041185"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation" tests="2" assertions="36" errors="0" failures="0" skipped="0" time="0.218475">
+          <testcase name="test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="82" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="18" time="0.134943"/>
+          <testcase name="test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="82" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="18" time="0.083531"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.120023">
+          <testcase name="test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="112" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.064395"/>
+          <testcase name="test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="112" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.055627"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it" tests="2" assertions="2" errors="0" failures="0" skipped="0" time="0.101377">
+          <testcase name="test_invalidating_a_session_from_polling_still_destroys_it with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="124" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="1" time="0.059341"/>
+          <testcase name="test_invalidating_a_session_from_polling_still_destroys_it with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="124" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="1" time="0.042036"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.201565">
+          <testcase name="test_polls_do_not_extend_storage_expiration with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="133" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.102574"/>
+          <testcase name="test_polls_do_not_extend_storage_expiration with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="133" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.098991"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.241315">
+          <testcase name="test_polling_does_not_copy_feedback_between_sessions with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="148" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.133267"/>
+          <testcase name="test_polling_does_not_copy_feedback_between_sessions with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="148" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.108048"/>
+        </testsuite>
+        <testcase name="test_existing_session_blocking_remains_available" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="158" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.162926"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="3" assertions="35" errors="0" failures="0" skipped="0" time="9.990498">
+      <testsuite name="Tests\Feature\NotificationFeedbackSessionTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" tests="3" assertions="35" errors="0" failures="0" skipped="0" time="9.990498">
+        <testcase name="test_saved_examination_feedback_survives_multiple_authenticated_polls" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" line="43" class="Tests\Feature\NotificationFeedbackSessionTest" classname="Tests.Feature.NotificationFeedbackSessionTest" assertions="11" time="8.917413"/>
+        <testcase name="test_rejected_input_and_errors_survive_polls_without_retaining_passwords" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" line="58" class="Tests\Feature\NotificationFeedbackSessionTest" classname="Tests.Feature.NotificationFeedbackSessionTest" assertions="17" time="0.868316"/>
+        <testcase name="test_polling_keeps_recipient_scope_and_unread_counts_with_pending_feedback" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" line="80" class="Tests\Feature\NotificationFeedbackSessionTest" classname="Tests.Feature.NotificationFeedbackSessionTest" assertions="7" time="0.204768"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,104 @@
+# Regression and verification matrix
+
+Baseline begun 14 December; continued 15 December 2026, Asia/Manila. This file records **fresh baseline evidence**, not historical test counts. No tests or application source were modified to obtain a passing result. All DB suites run sequentially on verified `dtc_testing`; operational database queries are metadata/aggregate reads only.
+
+## Commands and outcomes
+
+| Check | Fresh outcome | Evidence / limit |
+| --- | --- | --- |
+| Dedicated database guard | Passed: 1 test, 4 assertions | `database-guard.txt`; verifies actual DB identity rather than configuration alone. |
+| Full configured PHP suite | Completed: 958 tests, 13,548 assertions, 46 errors, 32 failures, zero skipped; **contaminated by another session's fixture reset, invalid for regression acceptance** | `phpunit-full.txt`, `phpunit-junit.xml`, `phpunit-failures.csv`; Unit + Feature as defined by `phpunit.xml`, browser PHP tests are outside these directories. |
+| Clean exclusive full PHP rerun | **Passed: 958 tests / 14,190 assertions, zero errors/failures/skips** | `phpunit-clean-full.txt`, `phpunit-clean-full-junit.xml`, `clean-full-summary.json`; ~29m51s, 166MiB suite peak. Same 958 identifiers; all original failures pass. Local MariaDB, not target-engine/staging or browser acceptance. |
+| Concurrency classes within clean full run | Passed: 40 tests / 591 assertions across eight classes | `concurrency-results.json`; includes actual independent-worker lock-wait tests, not forty identically structured worker tests or exhaustive interleavings. Offering-lock proof is detailed in the data-integrity audit. |
+| JavaScript | Passed: 112 tests, zero failures/skips | `node --test tests/js/*.test.cjs tests/js/*.test.js tests/JavaScript/*.test.cjs`; `javascript-tests.txt`. |
+| Focused contaminated-group rerun, first set | Passed: 110 tests, 1,192 assertions | `phpunit-focused.txt`, `phpunit-focused-junit.xml`; public validation, Registrar decision mail, Student dashboard, timetable draft, transaction history and upcoming appointments. Known schema complete; no competing connection observed before run. |
+| Focused contaminated-group rerun, remaining set | Passed: 47 tests, 382 assertions | `phpunit-focused-remaining.txt`, `phpunit-focused-remaining-junit.xml`; remaining Registrar application/filter/layout, security remediation and timetable publication concurrency classes. |
+| PHP/JS parsing | Passed: 511 PHP, 125 JS | `syntax-checks.json`; no type/dataflow static analyzer installed/run. |
+| Composer manifest/platform | Passed | `composer-validate.txt`, `platform-requirements.txt`; no install/update/build modification. |
+| Composer online advisory audit | Failed advisory gate: 16 records across 4 production packages | `composer-audit.json`; application exploitability per advisory not proven. |
+| npm online advisory audit | Zero advisories returned | `npm-audit.json`; excludes separately served vendor/CDN assets. |
+| Confirmation source inventory | Completed, including continuation: 53 entry points | `confirmation-inventory.txt`, `confirmation-inventory-continued.txt`; source scan, not role-browser acceptance. |
+| Live public Edge | Completed: 96 geometry/screenshot cases, 32 axe scans | `browser-live-public-network/audit-results.json`; 8 paths × 6 widths × 2 themes. No horizontal overflow; contrast failure and accountless error overlay confirmed. Redirects recorded as redirects. |
+| Public keyboard dialog | 12 width/theme cases completed; eight failed focus return | `public-keyboard/results.json`, `public-keyboard.txt`; 20 forward/reverse Tabs each stayed within the dialog; Escape returns to body for four mobile widths in both themes. Desktop passes. No mutation attempted. A11Y-09. |
+| Lighthouse homepage | Completed, one local mobile lab run | 60 performance / 97 accessibility / 100 best practices / 92 SEO; calibration/load caveat in performance audit. |
+| Authenticated synthetic Edge | Completed 840 geometry/screenshots and 280 axe scans across 70 role/path combinations; wrapper ended with 1 harness failure | `browser-isolated-33d1118f3d68/audit-results.json`, `browser-isolated.txt`; wrapper wrongly treated expected enrollment-report PDF download as HTML. Not an application failure or an all-accessibility pass. |
+| Existing browser journeys | 10 tests / 150 assertions; 9 passed, examination browser failed | `browser-workflows.txt`, `browser-workflows-junit.xml`; independent isolated run. Final examination success selector failed, not a missing-schema error. Detailed scope below. |
+| Instrumented examination rerun | Passed: 1 test / 11 assertions | `examination-probe.txt`, JUnit and `examination-probe-artifacts.json`; original assertions retained, save 302 to 200 with visible success and persisted session/event/booking. Does not erase the original failure. |
+| Notification flash characterization | Passed characterization: 1 test / 13 assertions; **defect reproduced** | `examination-flash-interleaving.json`: interleaved poll removes success, both saves persist. Array-session HTTP kernel; forced file-session browser interleaving untested. REL-03. |
+| Enrollment report PDF diagnostic | Passed: 1 test / 9 assertions | `admin-enrollment-pdf-test.txt`, `admin-enrollment-pdf.json`, synthetic PDF; actual application HTTP kernel, student 403 and Admin PDF/private/no-store. Not a rendered browser or accessible/large-report acceptance test. |
+| Enrollment PDF scale characterization | **Failed: no completed response**, two process terminations with 2,001 synthetic records | `large-enrollment-pdf-test.txt`, `large-enrollment-pdf-diagnostic.txt`, `large-pdf-shutdown.json`: diagnostic proves 512MiB memory exhaustion in Dompdf. Empty JUnit files are not passes. PERF-02; actual test DB guarded, no operational records used. |
+| Firefox public / remaining engines and AT | Public Gecko completed: 96 cases, 32 axe scans; broader acceptance not established | `browser-live-firefox/audit-results.json`: zero overflow/page errors/request failures, same expired-session contrast failure. Authenticated Firefox, Safari/WebKit, real devices and AT/UAT remain untested. |
+| Staging/load/restore/monitoring | Not tested | No deployment, operational load generation, backup/restore or alert drill. |
+
+Online audits initially failed in the sandbox and were rerun with network access. Google Fonts was blocked in the first public browser pass; its separate evidence is retained, and the network-enabled rerun is primary. PowerShell blocks the npm `.ps1` shim; `npm.cmd` worked. These are environment observations, not application defects.
+
+## Workflow coverage and required gates
+
+| Scope / roles | Current automated evidence | Required next acceptance |
+| --- | --- | --- |
+| Public/application/recovery | Validation, submission/rate limits, uploads, status/secret links/correction/cancellation tests; live GET UI matrix | Resolve actual failing tests and UX-01/A11Y-01; full no-JS/invalid/duplicate/expired/recovery journey. |
+| Admin | Users, programs/subjects, settings, timetables, reports, backup access and role tests; synthetic page matrix | Real role/permission setup, all record/modal states, denied requests, staging configuration and signed Admin UAT. |
+| Registrar | Application decisions, academic records/imports, enrollment load/state, consultation/document/claiming and timetable tests | Actual approved academic policies, full reconciliation, every detail/action, institutional Registrar acceptance. |
+| Cashier | Cash/GCash verification/rejection, proof/receipt, refund, bundle identities, reports/history/export tests | Original collection preservation and institutional cash/refund reconciliation; no external GCash action simulated as accepted. |
+| Student | Current/historical COR, enrollment/hold/subject choices/revision/refund, owner-only financial/docs/profile/session tests | Multiple affected subjects, repeated transitions, complete keyboard/mobile/dark/empty/large states, signed requester UAT. |
+| Alumni | Document requests, assessment/payment/readiness/claiming, transactions/export/profile and role-denial tests | Historical identity/academic data, collection/release and payment owner isolation on staging. |
+| New Applicant | Portal availability/activation/application plus accountless examination tests | Distinguish accountless examination from provisioned portal applicant; expired/used links, staff/result/retry permissions and complete admission UAT. |
+| Real concurrency | Independent worker tests for replacement, automatic assignment, transitions, timetable, consultation/claiming/examination | Preserve real `LOCK WAIT` proof; rerun against target deployment engine/isolation; crash/deadlock/failover cases remain incomplete. |
+| Documents/comms | PDF signature/header/presentation/authorization tests; CSV protections; mail-array/template/outbox tests | Accessible PDF/print/email-client review, real provider/delivery/bounce, deployed cache/storage behavior. |
+| Failure/recovery | Invalid-state/rollback/duplicate tests, async JS recovery and isolated offline navigation probes | Full interrupted upload/payment request/reconnect/crash replay, session expiry and backend/integration outages across roles. |
+
+The [route inventory](evidence/route-inventory.csv) covers all 290 registered routes with source references and candidate test-file matches. It is not a coverage percentage. Dynamic endpoints need their correct state/ownership fixture; a route with no matching literal test name is not automatically untested, and a literal match is not automatically covered.
+
+Large PDF limit guards, pagination and small synthetic fixtures do not establish production-scale datasets. Initial Tab probes do not establish complete keyboard-only workflows. Geometry and axe are supplemented by selected screenshot inspection; not every screenshot was manually reviewed.
+
+`tests/TestCase.php:11` enriches selected appointment/document fixture POST/PUT requests with operation keys and current lifecycle versions unless supplied explicitly. This existing helper was preserved. A passing PHP fixture therefore does not by itself prove the rendered form sends the required command metadata; actual HTTP browser submissions and explicit missing/stale/repeated-command tests are separate evidence.
+
+## Baseline failure triage and final executions
+
+The original full run lasted about 1,793 seconds, December 14 approximately 22:31–23:01 Manila. Another session's `storage/framework/testing/exam-browser-e5148319a41f/` was created at 22:56 and has errors through 22:57. Its existing harness runs `migrate:fresh` on the same verified test schema. The independently updated `docs/ui-ux-remediation.md:124` records the overlap and table disappearance. Consequently the raw 46 errors/32 failures are retained as **contaminated run outcomes**, not 78 independently confirmed application defects.
+
+Grouped symptoms are in `phpunit-failures.csv` and detailed synthetic messages in JSON/JUnit: missing tables/columns, transaction/deadlock errors and workflow/text/side-effect mismatches. Controlled focused reruns and browser output locations are appended below. Corrective implementation remains deferred; focused passes must not erase the contaminated original or substitute for a clean exclusive full gate.
+
+### Authenticated browser execution details
+
+All six roles completed the page matrix: Admin 228 cases, Registrar 192, Cashier 84, Student 156, Alumni 108 and New Applicant 72. This is 70 rendered role/path combinations × 12 width/theme cases. A seventy-first path is the intentional Admin enrollment PDF download and was not an HTML viewport surface. No rendered case returned non-200 after redirects, and no document overflow or page JavaScript error was recorded. Retired appointment/claiming routes redirect to document workflows; those are recorded as redirects, not falsely counted as distinct successful legacy pages.
+
+Shared axe rule occurrences (not separate defect counts): required-menu children 280, list-item semantics 280, contrast 237, visible-label/name mismatch 152, link name 6, target size 30 and in-text link distinction 4. The deduplicated node inventory is `authenticated-axe-nodes.json`; master findings group actual shared causes, and decorative-avatar warnings remain candidates for manual review.
+
+The wrapper's one failure was `page.goto: Download is starting` for `/admin/reports/enrollment`; source confirms that endpoint returns a PDF. The audit helper was corrected for future runs to inspect PDF responses, without changing application/test source or erasing the original result. Five final-control timeouts targeted `.sr-only` search submits or intentionally disabled closure/no-times actions. These are **invalid probe targets**, not demonstrated footer/clickability defects; the helper now excludes them. No all-control footer acceptance is claimed. One aborted background notification poll was recorded during navigation; no other request failure appeared.
+
+### Controlled focused PHP reruns
+
+The controlled reruns passed **157 tests / 1,574 assertions** across fifteen affected classes. Matching exact JUnit class/test identifiers confirms that **all 78 originally failing cases passed** in these reruns; see `controlled-rerun-summary.json`. No failing case was silently omitted. This supports fixture interference as the original cause without establishing whole-suite acceptance. The user confirmed that no other database suite was running during the continuation and identified the intervening examination UI edits as their own. Existing browser workflow results are recorded separately. The audit did not change application logic or existing test expectations.
+
+The subsequent **clean full sequential run passed 958 tests / 14,190 assertions**, with zero errors/failures/skips and the same exact 958 test identifiers. It completed in 29m51s. The five-file continued source checkpoint remained unchanged. This closes QA-01's local configured-PHP-suite uncertainty. The separate examination browser failure and unperformed target-engine/staging gates remain separate. `clean-full-summary.json` retains the comparison; the contaminated original was not overwritten.
+
+Sampled four-route role-boundary requests returned the expected staff/portal permissions for the synthetic accounts. This is not all 290 endpoints × every role/method/ownership state. Offline navigation returned without throwing (consistent with the public PWA fallback), and reconnecting to Help returned 200 for every role; offline content and interrupted POST replay were not asserted by that probe.
+
+### Existing browser workflows
+
+The independent existing browser suite completed **10 tests / 150 PHP assertions**, with **nine passing journeys and one failure**, in about 989 seconds. Admission, unpaid hold/full-section rejection, full-subject replacement, GCash rejection/corrected proof/verification, paid subject revision, exact full refund, role pages, layout and confirmations passed. The real refund journey rejected a wrong amount and preserved original receipt fields; it did not issue an external refund.
+
+The role test adds 60 actual page/theme/viewport checks. The confirmation test adds 84 representative dialog/theme/viewport checks across six roles and public admission; it cancelled dialogs and did not submit destructive confirmations. The admission layout test passed 315 geometry cases (five applicant classifications × seven steps × nine viewport/height combinations), with additional expanded-personal-field and dark-review checks. Its 24 current screenshots and measurements are in `workflow-runs/admission-layout`; historical step-eight captures were excluded. These tests do not cover every inventoried confirmation entry point or every institutional workflow.
+
+The examination test reached `tests/browser/entrance-examination.cjs:328` after its booking, approval, keyboard/Escape/focus, validation, no-JS tracking, settings and session-form captures. It failed because `.alert-success` containing “Examination session saved.” was absent after Registrar Save session. Final PHP database assertions were not reached. **The missing selector alone does not establish whether persistence failed.** The 140 screenshots are partial execution evidence, not a passing final journey. This is separate from the original contaminated full PHP run. Instrumented audit copies retain the original assertions to investigate response/feedback/database state; their execution is recorded separately.
+
+Screenshots and browser stdout/stderr were copied into `evidence/workflow-runs/`; `browser-workflow-copies.json` records original and copied locations. Session/upload files and web-server logs were not copied from these existing workflow directories.
+
+## Examination feedback follow-up
+
+The instrumented copy completed **1 test / 11 assertions**, retaining the original browser/PHP assertions. Its POST returned 302, redirected GET returned 200 with visible success, and actual `dtc_testing` counts confirmed one saved session, one creation event and one confirmed booking. The next notification poll began after the destination GET. The original nine-pass/one-failure suite remains separately recorded; a diagnostic pass is not a replacement full browser gate.
+
+A controlled HTTP-kernel interleaving then reproduced REL-03: POST, poll, GET loses flash success while POST, GET preserves it; both commands persist. The 13-assertion characterization passes because it asserts the observed defect. It is not a desired-behavior regression gate or proof of the original failure's precise network ordering. A forced browser/file-session case and correction remain required.
+
+## Phase 2 — initial stopped attempt (historical)
+
+The user explicitly selected Batch 0 only. [Progress](implementation-progress.md), [change log](change-log.md), [current verification](regression-verification-report.md) and [remaining findings](remaining-findings.md) record the execution separately from the original passing baseline. No corrective application change is retained. The new full run has 958 tests / 14,175 assertions with two worker-timing failures; focused 12 / 92 still has one readiness failure. Batch 0 is not accepted; no subsequent batch starts. Fresh browser/axe checks were stopped before launch. All 29 current findings remain open; no production approval is granted.
+
+Current logs: `evidence/phase2/start/phpunit-batch0-full*`, `focused-worker-session-rerun*`, `full-suite-comparison.json`, `assertion-count-comparison.json`, `javascript-tests.txt` and `frontend-build-rerun.txt`. No original test or assertion was altered.
+
+## Phase 2 — latest Batch 0 review (16 December 2026)
+
+Current full PHP **958 / 14,187 pass**, JS **112 pass**, isolated build pass, unchanged examination browser **1 / 11 pass with 140 viewport/theme checks**. All 958 identifiers match; the three-assertion difference is the existing recovery/refund race's valid alternate branch. File-session kernel characterization **1 / 20** confirms feedback loss while both sessions/events persist; it is not a fix or live/concurrent HTTP proof. Two real-HTTP diagnostic attempts failed execution, so complete 12-state axe export and forced-browser ordering remain unverified. Earlier failed and withdrawn evidence remains separate. **Batch 0 not accepted; all 29 findings remain open; no later batch proceeds.**
+
+See [progress](implementation-progress.md), [verification](regression-verification-report.md), [change log](change-log.md) and [remaining findings](remaining-findings.md). Source/identity and document check results are under `evidence/phase2/start/`; the original examination control and incomplete diagnostic artifacts have individual manifests and source snapshots.

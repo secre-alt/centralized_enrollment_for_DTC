@@ -1,0 +1,16 @@
+{
+  "clean_suite": {
+    "name": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\phpunit.xml",
+    "tests": "958",
+    "assertions": "14190",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "1790.733337"
+  },
+  "same_case_identifiers": true,
+  "original_failed_cases_now_passing": 78,
+  "unresolved_original_cases": [],
+  "changed_since_continuation_checkpoint": [],
+  "scope": "Configured Unit/Feature suites on local MariaDB dtc_testing, not browser, target-MySQL, staging or institutional acceptance."
+}

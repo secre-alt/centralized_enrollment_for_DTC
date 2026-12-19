@@ -1,0 +1,7 @@
+{
+  "source_sha256": "bbf9129f5641d346fc227112b42e07dc16cdd9667c147206a071a7de26768397",
+  "fixture_sha256": "7e084ca6a3246aa10fd737d4fbdef355b6ae0a0e9d8c5b0e2f94e42e26fe15fc",
+  "changes": "Only class/Node entry point and additional strict password/no-payment/state-count assertions. Existing actual-database guards, synthetic seeding, HTTP/security behavior and deadlines retained.",
+  "inverse_diff_restores_source": true,
+  "limit": "Axe scope is the actual rejected password form and its error alert; full-page normal-state coverage is separate."
+}

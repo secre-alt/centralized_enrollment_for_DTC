@@ -36,12 +36,14 @@
     --dtc-surface-soft: #F8FAFC;
     --dtc-text: #1E293B;
     --dtc-text-secondary: #526174;
-    --dtc-text-muted: #66758A;
+    --dtc-text-muted: #5B6B80;
     --dtc-border: #E2E8F0;
     --dtc-border-soft: #F1F5F9;
-    --dtc-success: #16A34A;
+    --dtc-success: #166534;
     --dtc-warning: #D97706;
     --dtc-danger: #DC2626;
+    --dtc-error-text: #B91C1C;
+    --dtc-error-surface: #FEF2F2;
     --dtc-radius-sm: 8px;
     --dtc-radius-md: 10px;
     --dtc-radius-lg: 12px;
@@ -76,6 +78,14 @@ body {
     background-color: var(--dtc-bg) !important;
     color: var(--dtc-text) !important;
 }
+
+a { color: var(--dtc-on-primary-soft); }
+a:hover { color: var(--dtc-on-primary-soft); }
+.text-muted { color: var(--dtc-text-muted) !important; }
+.btn-outline-primary:not(:hover):not(:active):not(.active) { color: var(--dtc-on-primary-soft) !important; }
+.btn-outline-secondary:not(:hover):not(:active):not(.active) { color: var(--dtc-text-secondary) !important; }
+code { color: var(--dtc-error-text); }
+.alert a { color: inherit; text-decoration: underline; }
 
 /* AdminLTE root wrapper: guard against any child pushing the
    page wider than the viewport, which is what causes the whole
@@ -1553,8 +1563,8 @@ display: block;
 }
 
 .alert-danger {
-    background: #FEF2F2 !important;
-    color: #DC2626 !important;
+    background: var(--dtc-error-surface) !important;
+    color: var(--dtc-error-text) !important;
     border-left-color: #EF4444 !important;
 }
 
@@ -2024,7 +2034,7 @@ body.dtc-dark {
     --dtc-surface-soft: #1E293B;
     --dtc-text: #F8FAFC;
     --dtc-text-secondary: #CBD5E1;
-    --dtc-text-muted: #66758A;
+    --dtc-text-muted: #94A3B8;
     --dtc-border: #334155;
     --dtc-border-soft: #1E293B;
     --dtc-primary-soft: rgba(108, 155, 255, 0.16);
@@ -2033,6 +2043,8 @@ body.dtc-dark {
     --dtc-success: #4ADE80;
     --dtc-warning: #FCD34D;
     --dtc-danger:  #F87171;
+    --dtc-error-text: #FCA5A5;
+    --dtc-error-surface: #1C0A0A;
 }
 
 body.dtc-dark {
@@ -3758,8 +3770,8 @@ body.dtc-dark .dtc-portal-dashboard .card-header {
     .dtc-welcome-avatar-wrap { flex-basis: 48px; width: 48px; height: 48px; }
     .dtc-welcome-title { font-size: 15px; }
     .dtc-welcome-card > .card-body { padding: 14px; }
-    .dtc-welcome-card .dtc-welcome-layout { grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; }
-    .dtc-welcome-card .dtc-welcome-avatar-wrap { width: 42px; height: 42px; }
+    .dtc-welcome-card .dtc-welcome-layout { grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; }
+    .dtc-welcome-card .dtc-welcome-avatar-wrap { width: 48px; height: 48px; }
     .dtc-enrollment-step { gap: 7px; }
     .dtc-enrollment-step [data-step-state] { flex-basis: 30px; width: 30px !important; height: 30px !important; }
 }
@@ -3875,7 +3887,7 @@ body.dtc-dark .badge-secondary { background: var(--dtc-surface-soft) !important;
 
 /* ── Alerts (dark mode) ──────────────────────────────────── */
 body.dtc-dark .alert-success { background: #14532D !important; color: #86EFAC !important; border-left-color: #22C55E !important; }
-body.dtc-dark .alert-danger { background: #7F1D1D !important; color: #FCA5A5 !important; border-left-color: #EF4444 !important; }
+body.dtc-dark .alert-danger { background: var(--dtc-error-surface) !important; color: var(--dtc-error-text) !important; border-left-color: #EF4444 !important; }
 body.dtc-dark .alert-warning { background: #713F12 !important; color: #FDE68A !important; border-left-color: #FFC72C !important; }
 body.dtc-dark .alert-info { background: #1E3A8A !important; color: #BFDBFE !important; border-left-color: #3B82F6 !important; }
 
@@ -3892,7 +3904,8 @@ body.dtc-dark .alert-info { background: #1E3A8A !important; color: #BFDBFE !impo
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }

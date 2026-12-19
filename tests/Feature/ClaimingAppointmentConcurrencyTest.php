@@ -290,9 +290,11 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
         $directory = storage_path('framework/testing/claiming-concurrency-'.bin2hex(random_bytes(6)));
         mkdir($directory, 0777, true);
         $processes = [];
+        \Tests\Support\ConcurrencyTrace::record($directory, 'parent-start', ['workers' => count($jobs)]);
         try {
             DB::beginTransaction();
             $lock();
+            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-resource-locked');
             foreach ($jobs as $index => $job) {
                 file_put_contents($directory.'/'.$index.'.job', json_encode($job));
                 $processes[$index] = proc_open([PHP_BINARY, base_path('tests/Support/claiming-appointment-worker.php'),
@@ -300,6 +302,7 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
                     [0 => ['pipe', 'r'], 1 => ['file', $directory.'/'.$index.'.out', 'w'], 2 => ['file', $directory.'/'.$index.'.err', 'w']], $pipes, base_path());
                 $this->assertIsResource($processes[$index]);
                 fclose($pipes[0]);
+                \Tests\Support\ConcurrencyTrace::record($directory, 'worker-spawned', ['index' => $index, 'pid' => proc_get_status($processes[$index])['pid']]);
             }
             $deadline = microtime(true) + 20;
             $waiting = false;
@@ -314,11 +317,13 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
                 }
                 if (! $waiting) usleep(100000);
             } while (! $waiting && microtime(true) < $deadline);
+            \Tests\Support\ConcurrencyTrace::record($directory, $waiting ? 'both-workers-lock-wait' : 'worker-readiness-timeout', ['ids' => $ids]);
             $diagnostics = [];
             foreach (glob($directory.'/*') ?: [] as $file) $diagnostics[basename($file)] = file_get_contents($file);
             $this->assertTrue($waiting, 'All workers must be concurrently waiting on the locked slot or document. '.json_encode($diagnostics));
             if ($beforeCommit) $beforeCommit();
             DB::commit();
+            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-committed');
             $results = [];
             foreach ($processes as $index => $process) {
                 $deadline = microtime(true) + 20;
@@ -328,6 +333,7 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
             }
             return $results;
         } finally {
+            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-finally', ['waiting' => $waiting ?? false]);
             if (DB::transactionLevel()) DB::rollBack();
             foreach ($processes as $process) {
                 if (is_resource($process)) {
@@ -335,8 +341,10 @@ class ClaimingAppointmentConcurrencyTest extends TestCase
                     proc_close($process);
                 }
             }
-            foreach (glob($directory.'/*') ?: [] as $file) unlink($file);
-            rmdir($directory);
+            if (! getenv('DTC_CONCURRENCY_TRACE')) {
+                foreach (glob($directory.'/*') ?: [] as $file) unlink($file);
+                rmdir($directory);
+            }
         }
     }
 }

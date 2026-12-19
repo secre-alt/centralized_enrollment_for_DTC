@@ -1,0 +1,22 @@
+{
+  "status": "INTERRUPTED_WRAPPER_NATIVE_FAILURE",
+  "native": "706 tests / 11109 assertions, one receipt response failure: 302 inactivity redirect instead of 404",
+  "wrapper_record_status": "RUNNING",
+  "large_monitoring_gaps": [
+    {
+      "from": "2026-12-19T10:09:11.030861+00:00",
+      "to": "2026-12-19T13:09:33.364942+00:00",
+      "gap_seconds": 10822.334081
+    }
+  ],
+  "last_sample": {
+    "utc": "2026-12-19T13:09:33.364942+00:00",
+    "pid": 42792,
+    "elapsed_seconds": 16529.499,
+    "running": false,
+    "host_cpu_percent_since_previous_sample": 0.23,
+    "available_physical_mib": 401.08,
+    "memory_load_percent": 94
+  },
+  "cause": "Inactivity middleware explained the redirect. Cause of runner interruption is not established; focused rerun pending."
+}

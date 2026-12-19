@@ -1,0 +1,32 @@
+{
+  "original_failed_testcases": 78,
+  "original_failures_now_passing": 78,
+  "not_covered": [],
+  "reruns": [
+    {
+      "file": "phpunit-focused-junit.xml",
+      "testsuite": {
+        "name": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\phpunit.xml",
+        "tests": "110",
+        "assertions": "1192",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "89.762039"
+      }
+    },
+    {
+      "file": "phpunit-focused-remaining-junit.xml",
+      "testsuite": {
+        "name": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\phpunit.xml",
+        "tests": "47",
+        "assertions": "382",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "59.755338"
+      }
+    }
+  ],
+  "note": "Targeted reruns cannot establish whole-suite regression acceptance."
+}

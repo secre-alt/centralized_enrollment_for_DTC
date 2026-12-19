@@ -1,0 +1,7 @@
+{
+  "source": "storage/framework/testing/exam-browser-probe-798af64990a2",
+  "evidence": "docs/finalization/evidence/workflow-runs/exam-browser-probe-798af64990a2",
+  "copied_files": 146,
+  "screenshots": 141,
+  "excluded": "server logs, sessions and uploads"
+}

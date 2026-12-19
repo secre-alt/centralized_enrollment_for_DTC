@@ -1,0 +1,21 @@
+{
+  "run": "batch-2-public-browser",
+  "screenshots_inspected": [
+    "inline-light-320.png",
+    "inline-dark-1920.png",
+    "modal-light-375.png",
+    "modal-dark-1366.png",
+    "toast-light-430.png",
+    "toast-dark-768.png",
+    "keyboard-landing-light-320.png"
+  ],
+  "observations": [
+    "Inline lookup feedback remains beside its recovery form with no sign-in overlay; narrow inputs/actions stay inside the public container.",
+    "Failed sign-in reopens the existing dialog with empty password, visible error and retained email; the underlying lookup form has no false application-not-found error.",
+    "Dialog geometry, branding and full-shell layout are retained in light/dark samples; feedback text remains legible.",
+    "Mobile landing screenshot shows a visible navigation-toggle focus ring after dialog dismissal; automated checks separately establish focus return across all 24 shell/theme/width states.",
+    "The shared toast renders in both themes; global page snapshots and raw axe scans were taken with the actual stylesheet order, navbar and footer."
+  ],
+  "automated_evidence": "24 keyboard/resize/backdrop states; 36 inline/modal/toast states with minimum measured contrast 5.9146/5.9146/6.3237 respectively; zero violations in the 36 recorded axe scans.",
+  "limits": "Seven of 60 screenshots visually inspected, spanning all six requested widths and both themes. Axe scans cover actual status/feedback states, not every landing-page state or the whole application. No screen-reader, cross-engine, staging or institutional acceptance claimed."
+}

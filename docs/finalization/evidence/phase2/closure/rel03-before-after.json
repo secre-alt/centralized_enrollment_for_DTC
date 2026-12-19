@@ -1,0 +1,128 @@
+{
+  "same_scenarios": 15,
+  "changed_outcomes": [
+    {
+      "scenario": "save-interleaved",
+      "field": "successInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "save-three-polls",
+      "field": "successInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "save-concurrent",
+      "field": "successInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "save-slow-network",
+      "field": "successInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "validation-interleaved",
+      "field": "errorsInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "validation-interleaved",
+      "field": "oldRoomRetained",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "result-failed-interleaved",
+      "field": "successInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "result-stale-interleaved",
+      "field": "errorsInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "result-validation-interleaved",
+      "field": "errorsInServerHtml",
+      "before": false,
+      "after": true
+    },
+    {
+      "scenario": "profile-language-interleaved",
+      "field": "languageFeedback",
+      "before": false,
+      "after": true
+    }
+  ],
+  "database_proof": {
+    "database": "dtc_testing",
+    "sessions": [
+      {
+        "id": 1,
+        "venue": "Examination room A",
+        "capacity": 10,
+        "status": "published"
+      },
+      {
+        "id": 2,
+        "venue": "Examination room B with a longer venue description",
+        "capacity": 10,
+        "status": "published"
+      },
+      {
+        "id": 3,
+        "venue": "Examination room B with a longer venue description",
+        "capacity": 10,
+        "status": "published"
+      },
+      {
+        "id": 4,
+        "venue": "Closure control",
+        "capacity": 25,
+        "status": "published"
+      },
+      {
+        "id": 5,
+        "venue": "Closure interleaved",
+        "capacity": 25,
+        "status": "published"
+      },
+      {
+        "id": 6,
+        "venue": "Closure three polls",
+        "capacity": 25,
+        "status": "published"
+      },
+      {
+        "id": 7,
+        "venue": "Closure concurrent",
+        "capacity": 25,
+        "status": "published"
+      },
+      {
+        "id": 8,
+        "venue": "Closure slow",
+        "capacity": 25,
+        "status": "published"
+      }
+    ],
+    "attempt": {
+      "version": 3,
+      "outcome": "failed",
+      "recorded_by": 2,
+      "recorded_at": "2026-12-16T09:38:56.000000Z"
+    },
+    "student_profiles": 0,
+    "payments": 0,
+    "events": 7
+  },
+  "limit": "Audit-only probe expectations explicitly change from observed defect to desired corrected behavior; original evidence and browser assertions retained."
+}

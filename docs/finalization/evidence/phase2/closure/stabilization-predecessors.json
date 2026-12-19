@@ -1,0 +1,113 @@
+{
+  "label": "stabilization-predecessors",
+  "command": [
+    "php",
+    "vendor/phpunit/phpunit/phpunit",
+    "--no-coverage",
+    "--do-not-cache-result",
+    "--filter=\"EnrollmentRefundReconciliationTest|EnrollmentReplacementConcurrencyTest|EnrollmentSubjectReplacementWorkflowTest|EnrollmentTransitionConcurrencyTest|EntranceExaminationConcurrencyTest|EntranceExaminationFiltersTest\"",
+    "--log-junit",
+    "docs/finalization/evidence/phase2/closure/stabilization-predecessors-junit.xml"
+  ],
+  "start_utc": "2026-12-16T08:56:38.076924+00:00",
+  "environment": "phpunit.xml forces actual dtc_testing; database suites sequential; original app behavior and deadlines retained.",
+  "status": "PASS",
+  "samples": [
+    {
+      "utc": "2026-12-16T08:56:38.092691+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 0.015,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T08:57:08.112164+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 30.035,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T08:57:38.130359+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 60.053,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T08:58:08.146410+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 90.07,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T08:58:38.157199+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 120.08,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T08:59:08.184541+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 150.108,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T08:59:38.198667+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 180.121,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:00:08.209593+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 210.133,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:00:38.221554+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 240.144,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:01:08.243212+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 270.166,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:01:38.257539+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 300.181,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:02:08.281259+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 330.204,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:02:38.290944+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 360.214,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:03:08.298442+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 390.221,
+      "running": true
+    },
+    {
+      "utc": "2026-12-16T09:03:19.888229+00:00",
+      "pid": 20316,
+      "elapsed_seconds": 401.811,
+      "running": false
+    }
+  ],
+  "process_scoped_system_awake_request": true,
+  "power_settings_changed": false,
+  "exit_code": 0,
+  "end_utc": "2026-12-16T09:03:19.890438+00:00",
+  "duration_seconds": 401.813,
+  "awake_request_released": true
+}

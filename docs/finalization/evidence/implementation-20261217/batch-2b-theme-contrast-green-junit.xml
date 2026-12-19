@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\ThemeContrastBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\ThemeContrastBrowserTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="74.309023">
+    <testsuite name="Tests\Browser\ThemeContrastBrowserTest::test_real_browser_admission_and_enrollment_journeys" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="74.309023">
+      <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;roles&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\ThemeContrastBrowserTest.php" line="27" class="Tests\Browser\ThemeContrastBrowserTest" classname="Tests.Browser.ThemeContrastBrowserTest" assertions="9" time="74.309023"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

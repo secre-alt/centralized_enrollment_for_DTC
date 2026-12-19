@@ -1,0 +1,599 @@
+[
+  {
+    "directory": "browser-isolated-33d1118f3d68",
+    "engine": "edge",
+    "browser_version": "159.0.4402.55",
+    "synthetic": true,
+    "cases": 840,
+    "role_cases": {
+      "admin": 228,
+      "registrar": 192,
+      "cashier": 84,
+      "student": 156,
+      "alumni": 108,
+      "new_applicant": 72
+    },
+    "role_paths": 70,
+    "axe_scans": 280,
+    "axe_rule_occurrences": {
+      "aria-required-children": 280,
+      "color-contrast": 237,
+      "label-content-name-mismatch": 152,
+      "link-name": 6,
+      "listitem": 280,
+      "target-size": 30,
+      "link-in-text-block": 4
+    },
+    "overflow_cases": [],
+    "page_errors": [],
+    "request_failures": [
+      {
+        "url": "http://127.0.0.1:62593/notifications/poll",
+        "error": "net::ERR_ABORTED"
+      }
+    ],
+    "non_200": [],
+    "redirected_paths": [
+      [
+        "alumni",
+        "/portal/appointments/create",
+        "/portal/documents/create"
+      ],
+      [
+        "student",
+        "/portal/appointments/create",
+        "/portal/documents/create"
+      ],
+      [
+        "alumni",
+        "/portal/claiming-appointments",
+        "/portal/documents"
+      ],
+      [
+        "alumni",
+        "/portal/appointments",
+        "/portal/documents"
+      ],
+      [
+        "student",
+        "/portal/claiming-appointments",
+        "/portal/documents"
+      ],
+      [
+        "registrar",
+        "/registrar/claiming-appointments",
+        "/registrar/documents"
+      ],
+      [
+        "student",
+        "/portal/appointments",
+        "/portal/documents"
+      ]
+    ],
+    "harness_failures": [
+      {
+        "role": "admin",
+        "url": "/admin/reports/enrollment",
+        "message": "page.goto: Download is starting\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:62593/admin/reports/enrollment\", waiting until \"load\"\u001b[22m\n"
+      }
+    ],
+    "boundaries": [
+      {
+        "role": "admin",
+        "url": "/admin/users",
+        "status": 200
+      },
+      {
+        "role": "admin",
+        "url": "/registrar/enrollments",
+        "status": 200
+      },
+      {
+        "role": "admin",
+        "url": "/cashier/payments",
+        "status": 200
+      },
+      {
+        "role": "admin",
+        "url": "/portal/transactions",
+        "status": 403
+      },
+      {
+        "role": "registrar",
+        "url": "/admin/users",
+        "status": 403
+      },
+      {
+        "role": "registrar",
+        "url": "/registrar/enrollments",
+        "status": 200
+      },
+      {
+        "role": "registrar",
+        "url": "/cashier/payments",
+        "status": 403
+      },
+      {
+        "role": "registrar",
+        "url": "/portal/transactions",
+        "status": 403
+      },
+      {
+        "role": "cashier",
+        "url": "/admin/users",
+        "status": 403
+      },
+      {
+        "role": "cashier",
+        "url": "/registrar/enrollments",
+        "status": 403
+      },
+      {
+        "role": "cashier",
+        "url": "/cashier/payments",
+        "status": 200
+      },
+      {
+        "role": "cashier",
+        "url": "/portal/transactions",
+        "status": 403
+      },
+      {
+        "role": "student",
+        "url": "/admin/users",
+        "status": 403
+      },
+      {
+        "role": "student",
+        "url": "/registrar/enrollments",
+        "status": 403
+      },
+      {
+        "role": "student",
+        "url": "/cashier/payments",
+        "status": 403
+      },
+      {
+        "role": "student",
+        "url": "/portal/transactions",
+        "status": 200
+      },
+      {
+        "role": "alumni",
+        "url": "/admin/users",
+        "status": 403
+      },
+      {
+        "role": "alumni",
+        "url": "/registrar/enrollments",
+        "status": 403
+      },
+      {
+        "role": "alumni",
+        "url": "/cashier/payments",
+        "status": 403
+      },
+      {
+        "role": "alumni",
+        "url": "/portal/transactions",
+        "status": 200
+      },
+      {
+        "role": "new_applicant",
+        "url": "/admin/users",
+        "status": 403
+      },
+      {
+        "role": "new_applicant",
+        "url": "/registrar/enrollments",
+        "status": 403
+      },
+      {
+        "role": "new_applicant",
+        "url": "/cashier/payments",
+        "status": 403
+      },
+      {
+        "role": "new_applicant",
+        "url": "/portal/transactions",
+        "status": 200
+      }
+    ],
+    "interaction_failures": [
+      {
+        "role": "admin",
+        "url": "/staff/entrance-examinations",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" class=\"sr-o"
+      },
+      {
+        "role": "registrar",
+        "url": "/registrar/enrollments",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" class=\"sr-o"
+      },
+      {
+        "role": "registrar",
+        "url": "/registrar/appointments/schedule",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled id=\"closure-subm"
+      },
+      {
+        "role": "registrar",
+        "url": "/staff/entrance-examinations",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" class=\"sr-o"
+      },
+      {
+        "role": "student",
+        "url": "/portal/advising",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" cl"
+      }
+    ],
+    "network_probes": [
+      {
+        "role": "admin",
+        "type": "offline-navigation",
+        "networkBlocked": false
+      },
+      {
+        "role": "admin",
+        "type": "network-recovery",
+        "status": 200
+      },
+      {
+        "role": "registrar",
+        "type": "offline-navigation",
+        "networkBlocked": false
+      },
+      {
+        "role": "registrar",
+        "type": "network-recovery",
+        "status": 200
+      },
+      {
+        "role": "cashier",
+        "type": "offline-navigation",
+        "networkBlocked": false
+      },
+      {
+        "role": "cashier",
+        "type": "network-recovery",
+        "status": 200
+      },
+      {
+        "role": "student",
+        "type": "offline-navigation",
+        "networkBlocked": false
+      },
+      {
+        "role": "student",
+        "type": "network-recovery",
+        "status": 200
+      },
+      {
+        "role": "alumni",
+        "type": "offline-navigation",
+        "networkBlocked": false
+      },
+      {
+        "role": "alumni",
+        "type": "network-recovery",
+        "status": 200
+      },
+      {
+        "role": "new_applicant",
+        "type": "offline-navigation",
+        "networkBlocked": false
+      },
+      {
+        "role": "new_applicant",
+        "type": "network-recovery",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "directory": "browser-live-firefox",
+    "engine": "firefox",
+    "browser_version": "159.0",
+    "synthetic": false,
+    "cases": 96,
+    "role_cases": {
+      "public": 96
+    },
+    "role_paths": 8,
+    "axe_scans": 32,
+    "axe_rule_occurrences": {
+      "color-contrast": 2
+    },
+    "overflow_cases": [],
+    "page_errors": [],
+    "request_failures": [],
+    "non_200": [],
+    "redirected_paths": [
+      [
+        "public",
+        "/apply/examination",
+        "/apply/status"
+      ],
+      [
+        "public",
+        "/help",
+        "/login"
+      ]
+    ],
+    "harness_failures": [],
+    "boundaries": [
+      {
+        "role": "guest",
+        "url": "/admin/users",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/registrar/enrollments",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/cashier/payments",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/portal/transactions",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/.env",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/storage/app/backups/",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      }
+    ],
+    "interaction_failures": [
+      {
+        "role": "public",
+        "url": "/apply/examination",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"http://127.0.0.1:8000/ap"
+      }
+    ],
+    "network_probes": []
+  },
+  {
+    "directory": "browser-live-public",
+    "engine": "edge",
+    "browser_version": "159.0.4402.55",
+    "synthetic": false,
+    "cases": 96,
+    "role_cases": {
+      "public": 96
+    },
+    "role_paths": 8,
+    "axe_scans": 32,
+    "axe_rule_occurrences": {
+      "color-contrast": 2
+    },
+    "overflow_cases": [],
+    "page_errors": [],
+    "request_failures": [
+      {
+        "url": "https://fonts.googleapis.com/css2",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    ],
+    "non_200": [],
+    "redirected_paths": [
+      [
+        "public",
+        "/apply/examination",
+        "/apply/status"
+      ],
+      [
+        "public",
+        "/help",
+        "/login"
+      ]
+    ],
+    "harness_failures": [],
+    "boundaries": [
+      {
+        "role": "guest",
+        "url": "/admin/users",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/registrar/enrollments",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/cashier/payments",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/portal/transactions",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/.env",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/storage/app/backups/",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      }
+    ],
+    "interaction_failures": [
+      {
+        "role": "public",
+        "url": "/apply/examination",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"http://127.0.0.1:8000/ap"
+      }
+    ],
+    "network_probes": []
+  },
+  {
+    "directory": "browser-live-public-network",
+    "engine": "edge",
+    "browser_version": "159.0.4402.55",
+    "synthetic": false,
+    "cases": 96,
+    "role_cases": {
+      "public": 96
+    },
+    "role_paths": 8,
+    "axe_scans": 32,
+    "axe_rule_occurrences": {
+      "color-contrast": 2
+    },
+    "overflow_cases": [],
+    "page_errors": [],
+    "request_failures": [],
+    "non_200": [],
+    "redirected_paths": [
+      [
+        "public",
+        "/apply/examination",
+        "/apply/status"
+      ],
+      [
+        "public",
+        "/help",
+        "/login"
+      ]
+    ],
+    "harness_failures": [],
+    "boundaries": [
+      {
+        "role": "guest",
+        "url": "/admin/users",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/registrar/enrollments",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/cashier/payments",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/portal/transactions",
+        "status": 302,
+        "location": "http://127.0.0.1:8000/login",
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/.env",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      },
+      {
+        "role": "guest",
+        "url": "/storage/app/backups/",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-cache, private"
+        }
+      }
+    ],
+    "interaction_failures": [
+      {
+        "role": "public",
+        "url": "/apply/examination",
+        "type": "last-control-pointer-clearance",
+        "result": "fail",
+        "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"http://127.0.0.1:8000/ap"
+      }
+    ],
+    "network_probes": []
+  }
+]

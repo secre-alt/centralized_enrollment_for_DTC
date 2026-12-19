@@ -1,0 +1,6005 @@
+{
+  "synthetic": false,
+  "base": "http://127.0.0.1:8000",
+  "browserVersion": "159.0.4402.55",
+  "records": [
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 17
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 15
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 18
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 16
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/",
+      "resolvedPath": "/",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 7897,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 1178.2000000476837,
+          "domContentLoadedMs": 7751.100000023842,
+          "loadMs": 7794,
+          "transferSize": 34522
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 22
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 19
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 23
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 20
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 826,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 486.2000000476837,
+          "domContentLoadedMs": 741.7999999523163,
+          "loadMs": 772.5,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 320
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 375
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 430
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 768
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 1366
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 1920
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 320
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 375
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 430
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 768
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 1366
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "resolvedPath": "/apply",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 7716,
+      "title": "Online Admission Application",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 1920
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<button type=\"button\" class=\"wiz-btn wiz-btn--primary\" id=\"closeTermsModal\">\n                    I Understand\n                </button>",
+      "navigation": [
+        {
+          "ttfbMs": 1192.6000000238419,
+          "domContentLoadedMs": 7627,
+          "loadMs": 7648.399999976158,
+          "transferSize": 197659
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 320
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 375
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 430
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 768
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 1366
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 1920
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 320
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 375
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 430
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 768
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 1366
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 960,
+      "title": "Check Application Status",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 1920
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 640.3000000715256,
+          "domContentLoadedMs": 891.6999999284744,
+          "loadMs": 901.1000000238419,
+          "transferSize": 18459
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "resolvedPath": "/request-activation",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 555,
+      "title": "Activate your account — DTC EMS",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 357.7999999523163,
+          "domContentLoadedMs": 499.2000000476837,
+          "loadMs": 502.5,
+          "transferSize": 3557
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "resolvedPath": "/forgot-password",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 536,
+      "title": "Forgot password? — DTC EMS",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 353.89999997615814,
+          "domContentLoadedMs": 491.2000000476837,
+          "loadMs": 492.7000000476837,
+          "transferSize": 3750
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 320
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "nodes": [
+              {
+                "target": [
+                  ".dtc-modal-error"
+                ],
+                "html": "<div class=\"dtc-modal-error\" role=\"alert\">",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".alert"
+                ],
+                "html": "<div class=\"alert alert-danger status-error\" role=\"alert\">Your private examination session is unavailable or has expired. Check your application status to request a current email link.</div>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 6
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 375
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 430
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 768
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 1366
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "nodes": [
+              {
+                "target": [
+                  ".dtc-modal-error"
+                ],
+                "html": "<div class=\"dtc-modal-error\" role=\"alert\">",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".alert"
+                ],
+                "html": "<div class=\"alert alert-danger status-error\" role=\"alert\">Your private examination session is unavailable or has expired. Check your application status to request a current email link.</div>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 4
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": {
+        "left": 0,
+        "right": 1920
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 320
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 6
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 375
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 430
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 768
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 1366
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 4
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "resolvedPath": "/apply/status",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 1293,
+      "title": "Check Application Status",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": {
+        "left": 0,
+        "right": 1920
+      },
+      "missingImages": [
+        null
+      ],
+      "lastControl": "<a href=\"http://127.0.0.1:8000/apply\">Start an application</a>",
+      "navigation": [
+        {
+          "ttfbMs": 478.5,
+          "domContentLoadedMs": 1184.6000000238419,
+          "loadMs": 1225.1000000238419,
+          "transferSize": 19332
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 320,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 22
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 375,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 430,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 768,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 1366,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 19
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "light",
+      "width": 1920,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": false,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 320,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 320,
+      "documentWidth": 320,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 23
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 375,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 375,
+      "documentWidth": 375,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 430,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 430,
+      "documentWidth": 430,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 768,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 768,
+      "documentWidth": 768,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 1366,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 20
+          }
+        ]
+      }
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "resolvedPath": "/login",
+      "status": 200,
+      "theme": "dark",
+      "width": 1920,
+      "loadMs": 1158,
+      "title": "DTC EMS — Danao Technological College",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "themeApplied": true,
+      "main": null,
+      "missingImages": [],
+      "navigation": [
+        {
+          "ttfbMs": 457.7999999523163,
+          "domContentLoadedMs": 1088.8000000715256,
+          "loadMs": 1101.7000000476837,
+          "transferSize": 34670
+        }
+      ],
+      "errors": [],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2",
+          "error": "net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "role": "guest",
+      "url": "/admin/users",
+      "status": 302,
+      "location": "http://127.0.0.1:8000/login",
+      "headers": {
+        "cache-control": "no-cache, private"
+      }
+    },
+    {
+      "role": "guest",
+      "url": "/registrar/enrollments",
+      "status": 302,
+      "location": "http://127.0.0.1:8000/login",
+      "headers": {
+        "cache-control": "no-cache, private"
+      }
+    },
+    {
+      "role": "guest",
+      "url": "/cashier/payments",
+      "status": 302,
+      "location": "http://127.0.0.1:8000/login",
+      "headers": {
+        "cache-control": "no-cache, private"
+      }
+    },
+    {
+      "role": "guest",
+      "url": "/portal/transactions",
+      "status": 302,
+      "location": "http://127.0.0.1:8000/login",
+      "headers": {
+        "cache-control": "no-cache, private"
+      }
+    },
+    {
+      "role": "guest",
+      "url": "/.env",
+      "status": 404,
+      "headers": {
+        "cache-control": "no-cache, private"
+      }
+    },
+    {
+      "role": "guest",
+      "url": "/storage/app/backups/",
+      "status": 404,
+      "headers": {
+        "cache-control": "no-cache, private"
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "role": "public",
+      "url": "/",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "A",
+          "name": "DTC EMS\n                    Danao Technological College",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Enable light mode",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Toggle navigation",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Apply for Admission",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in to your account",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Explore our services",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Previous service",
+          "outline": "solid"
+        },
+        {
+          "tag": "DIV",
+          "name": "DTC EMS services",
+          "outline": "solid"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/login",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Toggle password visibility",
+          "outline": "solid"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Forgot password?",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Need an activation link?",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Close sign-in dialog",
+          "outline": "solid"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "type": "last-control-pointer-clearance",
+      "result": "pass"
+    },
+    {
+      "role": "public",
+      "url": "/apply",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "BODY",
+          "name": "DTC EMS\n                    Danao Technological College\n              ",
+          "outline": "none"
+        },
+        {
+          "tag": "A",
+          "name": "DTC EMS\n                    Danao Technological College",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Enable light mode",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Toggle navigation",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Admission",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Personal",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Contact",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Education",
+          "outline": "solid"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "type": "last-control-pointer-clearance",
+      "result": "pass"
+    },
+    {
+      "role": "public",
+      "url": "/apply/status",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "BODY",
+          "name": "DTC EMS\n                    Danao Technological College\n              ",
+          "outline": "none"
+        },
+        {
+          "tag": "A",
+          "name": "DTC EMS\n                    Danao Technological College",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Enable light mode",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Toggle navigation",
+          "outline": "solid"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "solid"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Check application status",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Start an application",
+          "outline": "solid"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/request-activation",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "BUTTON",
+          "name": "Send activation link",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Back to Sign In",
+          "outline": "solid"
+        },
+        {
+          "tag": "BODY",
+          "name": "DTC EMS\n                Danao Technological College\n            \n     ",
+          "outline": "none"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Send activation link",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Back to Sign In",
+          "outline": "solid"
+        },
+        {
+          "tag": "BODY",
+          "name": "DTC EMS\n                Danao Technological College\n            \n     ",
+          "outline": "none"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/forgot-password",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "BUTTON",
+          "name": "Send reset link",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Back to Sign In",
+          "outline": "solid"
+        },
+        {
+          "tag": "BODY",
+          "name": "DTC EMS\n                Danao Technological College\n            \n     ",
+          "outline": "none"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Send reset link",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Back to Sign In",
+          "outline": "solid"
+        },
+        {
+          "tag": "BODY",
+          "name": "DTC EMS\n                Danao Technological College\n            \n     ",
+          "outline": "none"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "type": "last-control-pointer-clearance",
+      "result": "fail",
+      "message": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible,main a:visible,.content-wrapper button:visible,.content-wrapper a:visible').last()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"http://127.0.0.1:8000/ap"
+    },
+    {
+      "role": "public",
+      "url": "/apply/examination",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "BODY",
+          "name": "DTC EMS\n                    Danao Technological College\n              ",
+          "outline": "none"
+        },
+        {
+          "tag": "A",
+          "name": "DTC EMS\n                    Danao Technological College",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Enable light mode",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Toggle navigation",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Close sign-in dialog",
+          "outline": "solid"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Toggle password visibility",
+          "outline": "solid"
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "url": "/help",
+      "type": "initial-keyboard-traversal",
+      "focus": [
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Toggle password visibility",
+          "outline": "solid"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Forgot password?",
+          "outline": "solid"
+        },
+        {
+          "tag": "A",
+          "name": "Need an activation link?",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Close sign-in dialog",
+          "outline": "solid"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

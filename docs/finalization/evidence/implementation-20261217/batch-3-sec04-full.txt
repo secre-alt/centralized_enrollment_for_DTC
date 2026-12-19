@@ -1,0 +1,37 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+...............................................................  63 / 992 (  6%)
+............................................................... 126 / 992 ( 12%)
+............................................................... 189 / 992 ( 19%)
+............................................................... 252 / 992 ( 25%)
+............................................................... 315 / 992 ( 31%)
+............................................................... 378 / 992 ( 38%)
+............................................................... 441 / 992 ( 44%)
+............................................................... 504 / 992 ( 50%)
+............................................................... 567 / 992 ( 57%)
+............................................................... 630 / 992 ( 63%)
+............................................................... 693 / 992 ( 69%)
+............[41;37mF[0m
+
+Time: 04:35:27.106, Memory: 170.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\PortalPaymentHistoryEnhancementsTest::test_receipt_download_rejects_ineligible_payments_and_does_not_invent_receipt_numbers
+Expected response status code [404] but received 302.
+Failed asserting that 302 is identical to 404.
+
+The following errors occurred during the last request:
+
+Your session expired due to inactivity. Please sign in again.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:50
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:189
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:151
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\PortalPaymentHistoryEnhancementsTest.php:154
+
+[37;41mFAILURES![0m
+[37;41mTests: 706[0m[37;41m, Assertions: 11109[0m[37;41m, Failures: 1[0m[37;41m.[0m

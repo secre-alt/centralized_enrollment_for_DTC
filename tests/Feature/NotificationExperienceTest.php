@@ -57,6 +57,26 @@ class NotificationExperienceTest extends TestCase
         $this->get(route('notifications.index', ['search' => "' OR 1=1 --"]))->assertViewHas('notifications', fn ($rows) => $rows->total() === 0);
     }
 
+    public function test_legacy_notification_read_get_and_head_do_not_change_read_state(): void
+    {
+        $user = $this->makeUserWithRole('student');
+        $notice = $this->notice($user, ['link' => route('portal.dashboard')]);
+        $this->actingAs($user)->get(route('notifications.read', $notice))->assertRedirect(route('portal.dashboard'));
+        $this->assertNull($notice->fresh()->read_at);
+        $this->call('HEAD', route('notifications.read', $notice))->assertRedirect(route('portal.dashboard'));
+        $this->assertNull($notice->fresh()->read_at);
+
+        $this->postJson(route('notifications.state', $notice), ['read' => true])->assertOk()->assertJsonPath('read', true);
+        $stamp = $notice->fresh()->read_at;
+        $this->get(route('notifications.read', $notice))->assertRedirect(route('portal.dashboard'));
+        $this->call('HEAD', route('notifications.read', $notice))->assertRedirect(route('portal.dashboard'));
+        $this->assertTrue($stamp->equalTo($notice->fresh()->read_at));
+
+        $this->actingAs($this->makeUserWithRole('student'))->get(route('notifications.read', $notice))->assertForbidden();
+        $this->call('HEAD', route('notifications.read', $notice))->assertForbidden();
+        $this->assertTrue($stamp->equalTo($notice->fresh()->read_at));
+    }
+
     public function test_open_is_nonmutating_and_state_changes_are_idempotent_and_owner_only(): void
     {
         $user = $this->makeUserWithRole('student');

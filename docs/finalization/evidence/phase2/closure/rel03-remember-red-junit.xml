@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\Rel03RememberTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\Rel03RememberTest.php" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="20.493356">
+    <testcase name="test_polling_cannot_restore_a_remember_cookie_but_foreground_navigation_can" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\Rel03RememberTest.php" line="7" class="Tests\Browser\Rel03RememberTest" classname="Tests.Browser.Rel03RememberTest" assertions="10" time="20.493356"/>
+  </testsuite>
+</testsuites>

@@ -258,7 +258,13 @@ class ConsultationIntegrityTest extends TestCase
             $expected = $appointment->appointment_service_id ? route('portal.advising.index', ['section' => 'appointments'])
                 : route($appointment->user->hasRole('new_applicant') ? 'portal.dashboard' : 'portal.appointments.index');
             $this->assertSame($expected, $notice->link);
-            $response = $this->actingAs($appointment->user)->get($notice->link)->assertOk();
+            $response = $this->actingAs($appointment->user)->get($notice->link);
+            if (! $appointment->appointment_service_id && ! $appointment->user->hasRole('new_applicant')) {
+                $response->assertRedirect(route('portal.documents.index'));
+                $this->get(route('portal.documents.index'))->assertOk();
+            } else {
+                $response->assertOk();
+            }
             if ($appointment->appointment_service_id) {
                 $response->assertSee($appointment->reference_number);
             }

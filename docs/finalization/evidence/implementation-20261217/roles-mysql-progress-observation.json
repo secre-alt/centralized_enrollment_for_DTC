@@ -1,0 +1,28 @@
+{
+    "utc": "2026-12-18T00:51:37+00:00",
+    "identity": {
+        "name": "dtc_testing",
+        "port": 3307,
+        "version": "8.4.11",
+        "data_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tmp\\finalization-mysql-20261217\\data\\"
+    },
+    "connections": [
+        {
+            "ID": 2454,
+            "DB": "dtc_testing",
+            "COMMAND": "Execute",
+            "TIME": 1,
+            "STATE": "waiting for handler commit"
+        },
+        {
+            "ID": 2455,
+            "DB": "dtc_testing",
+            "COMMAND": "Query",
+            "TIME": 0,
+            "STATE": "executing"
+        }
+    ],
+    "pending_metadata_locks": [],
+    "transactions": [],
+    "limitation": "Read-only point observation; SQL text and credentials excluded. Does not establish a universal cause for startup delays."
+}

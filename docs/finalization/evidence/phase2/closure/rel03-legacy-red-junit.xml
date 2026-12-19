@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml" tests="1" assertions="4" errors="0" failures="1" skipped="0" time="9.692055">
+    <testsuite name="Feature" tests="1" assertions="4" errors="0" failures="1" skipped="0" time="9.692055">
+      <testsuite name="Tests\Feature\NotificationFeedbackSessionTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" tests="1" assertions="4" errors="0" failures="1" skipped="0" time="9.692055">
+        <testcase name="test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php" line="97" class="Tests\Feature\NotificationFeedbackSessionTest" classname="Tests.Feature.NotificationFeedbackSessionTest" assertions="4" time="9.692055">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\NotificationFeedbackSessionTest::test_a_stored_legacy_login_without_an_idle_marker_requires_sign_in_instead_of_polling_indefinitely&#13;
+Expected response status code [401] but received 200.
+Failed asserting that 200 is identical to 401.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:121
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationFeedbackSessionTest.php:105</failure>
+        </testcase>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

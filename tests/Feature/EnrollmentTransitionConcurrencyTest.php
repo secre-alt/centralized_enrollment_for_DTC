@@ -149,7 +149,7 @@ class EnrollmentTransitionConcurrencyTest extends TestCase
                 'recover_rejection' => '1', 'confirm_no_refund' => '1']),
             $this->job('create', $enrollment->user, $enrollment, ['program_id' => $subject->program_id,
                 'year_level' => 1, 'semester' => 1, 'subject_ids' => [$subject->id]]),
-        ], fn () => User::whereKey($enrollment->user_id)->lockForUpdate()->firstOrFail());
+        ], fn () => User::whereKey($enrollment->user_id)->lockForUpdate()->firstOrFail(), 1, true);
         $this->assertSame(1, Enrollment::where('user_id', $enrollment->user_id)->where('school_year', '2026-2027')
             ->where('semester', 1)->whereIn('status', ['pending', 'approved'])->count());
         $this->assertSame(1, Payment::count());
@@ -203,12 +203,53 @@ class EnrollmentTransitionConcurrencyTest extends TestCase
         $this->assertSame(1, Payment::count());
     }
 
-    private function race(array $jobs, callable $lock): array
+    public function test_close_commits_before_waiting_new_submissions_and_both_are_rejected(): void
+    {
+        [$old, $subject] = $this->fixture(false);
+        Setting::set('current_school_year', '2026-2027');
+        Setting::set('current_semester', '1st');
+        $jobs = [];
+        foreach ([1, 2] as $number) {
+            $jobs[] = $this->job('create', $this->makeUserWithRole('student'), $old, [
+                'program_id' => $subject->program_id, 'year_level' => 1, 'semester' => 1, 'subject_ids' => [$subject->id],
+            ]);
+        }
+        $this->race($jobs, function () {
+            Setting::whereIn('key', Setting::ACADEMIC_KEYS)->orderBy('key')->lockForUpdate()->get();
+            Setting::set('enrollment_open', '0');
+        }, 0);
+        $this->assertSame(1, Enrollment::count());
+        $this->assertSame(0, Payment::count());
+    }
+
+    public function test_term_switch_rejects_both_waiting_stale_semester_submissions(): void
+    {
+        [$old, $subject] = $this->fixture(false);
+        Setting::set('current_school_year', '2026-2027');
+        Setting::set('current_semester', '1st');
+        $jobs = [];
+        foreach ([1, 2] as $number) {
+            $jobs[] = $this->job('create', $this->makeUserWithRole('student'), $old, [
+                'program_id' => $subject->program_id, 'year_level' => 1, 'semester' => 1, 'subject_ids' => [$subject->id],
+            ]);
+        }
+        $this->race($jobs, function () {
+            Setting::whereIn('key', Setting::ACADEMIC_KEYS)->orderBy('key')->lockForUpdate()->get();
+            Setting::set('current_school_year', '2027-2028');
+            Setting::set('current_semester', '2nd');
+        }, 0);
+        $this->assertSame(1, Enrollment::count());
+        $this->assertSame('2026-2027', $old->fresh()->school_year);
+        $this->assertSame(1, (int) $old->fresh()->semester);
+    }
+
+    private function race(array $jobs, callable $lock, int $committed = 1, bool $mayResumePaid = false): array
     {
         $directory = storage_path('framework/testing/transitions-'.bin2hex(random_bytes(6)));
         mkdir($directory, 0777, true);
         $processes = [];
         $pipes = [];
+        \Tests\Support\ConcurrencyTrace::record($directory, 'parent-start');
         try {
             DB::beginTransaction();
             $lock();
@@ -236,7 +277,9 @@ class EnrollmentTransitionConcurrencyTest extends TestCase
                 $diagnostics[basename($file)] = file_get_contents($file);
             }
             $this->assertTrue($waiting, 'Both enrollment workers must reach a controlled lock wait. '.json_encode($diagnostics));
+            \Tests\Support\ConcurrencyTrace::record($directory, 'both-workers-lock-wait', ['ids' => $ids]);
             DB::commit();
+            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-committed');
             foreach ($processes as $process) {
                 $deadline = microtime(true) + 20;
                 while (proc_get_status($process)['running'] && microtime(true) < $deadline) {
@@ -249,11 +292,13 @@ class EnrollmentTransitionConcurrencyTest extends TestCase
                 $this->assertFileExists($directory.'/'.$index.'.result');
                 $results[] = json_decode(file_get_contents($directory.'/'.$index.'.result'), true, 512, JSON_THROW_ON_ERROR);
             }
-            $this->assertSame(1, count(array_filter($results, fn ($r) => $r['outcome'] === 'committed')), json_encode($results));
-            $this->assertSame(1, count(array_filter($results, fn ($r) => $r['outcome'] === 'validation')), json_encode($results));
+            $this->assertSame($committed, count(array_filter($results, fn ($r) => $r['outcome'] === 'committed')), json_encode($results));
+            $this->assertSame(count($jobs) - $committed, count(array_filter($results, fn ($r) => $r['outcome'] === 'validation'
+                || ($mayResumePaid && $r['outcome'] === 'resumed' && $r['enrollment_id'] === $jobs[1]['enrollment']))), json_encode($results));
 
             return $results;
         } finally {
+            \Tests\Support\ConcurrencyTrace::record($directory, 'parent-finally', ['waiting' => $waiting ?? false]);
             if (DB::transactionLevel()) {
                 DB::rollBack();
             }

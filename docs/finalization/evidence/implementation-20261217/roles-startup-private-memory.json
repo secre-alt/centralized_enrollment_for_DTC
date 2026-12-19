@@ -1,0 +1,108 @@
+﻿{
+    "recorded_utc":  "2026-12-18T00:28:06.1287476Z",
+    "largest_private_memory":  [
+                                   {
+                                       "ProcessName":  "explorer",
+                                       "Id":  10124,
+                                       "PrivateMiB":  2460.4,
+                                       "WorkingSetMiB":  73.14
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  32684,
+                                       "PrivateMiB":  948.32,
+                                       "WorkingSetMiB":  44.59
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  6964,
+                                       "PrivateMiB":  839.27,
+                                       "WorkingSetMiB":  41.53
+                                   },
+                                   {
+                                       "ProcessName":  "chrome",
+                                       "Id":  21168,
+                                       "PrivateMiB":  792.98,
+                                       "WorkingSetMiB":  1.46
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  23224,
+                                       "PrivateMiB":  758.85,
+                                       "WorkingSetMiB":  115.09
+                                   },
+                                   {
+                                       "ProcessName":  "chrome",
+                                       "Id":  5936,
+                                       "PrivateMiB":  707.86,
+                                       "WorkingSetMiB":  1.1
+                                   },
+                                   {
+                                       "ProcessName":  "mysqld",
+                                       "Id":  18048,
+                                       "PrivateMiB":  682.27,
+                                       "WorkingSetMiB":  1.54
+                                   },
+                                   {
+                                       "ProcessName":  "chrome",
+                                       "Id":  14644,
+                                       "PrivateMiB":  652.41,
+                                       "WorkingSetMiB":  3.8
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  34172,
+                                       "PrivateMiB":  612.02,
+                                       "WorkingSetMiB":  123.88
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  24832,
+                                       "PrivateMiB":  610.09,
+                                       "WorkingSetMiB":  40.62
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  15096,
+                                       "PrivateMiB":  572.63,
+                                       "WorkingSetMiB":  116.47
+                                   },
+                                   {
+                                       "ProcessName":  "chrome",
+                                       "Id":  15640,
+                                       "PrivateMiB":  509.33,
+                                       "WorkingSetMiB":  2.89
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  26772,
+                                       "PrivateMiB":  492.44,
+                                       "WorkingSetMiB":  125.92
+                                   },
+                                   {
+                                       "ProcessName":  "MsMpEng",
+                                       "Id":  28776,
+                                       "PrivateMiB":  459.04,
+                                       "WorkingSetMiB":  106.6
+                                   },
+                                   {
+                                       "ProcessName":  "Code",
+                                       "Id":  23108,
+                                       "PrivateMiB":  444.27,
+                                       "WorkingSetMiB":  28.03
+                                   },
+                                   {
+                                       "ProcessName":  "chrome",
+                                       "Id":  34820,
+                                       "PrivateMiB":  373.29,
+                                       "WorkingSetMiB":  0.86
+                                   }
+                               ],
+    "task_mysql_pid_from_owned_pid_file":  {
+                                               "ProcessName":  "mysqld",
+                                               "Id":  18048,
+                                               "StartTime":  "\/Date(1797502510253)\/",
+                                               "PrivateMiB":  682.27,
+                                               "WorkingSetMiB":  1.46
+                                           }
+}

@@ -85,6 +85,7 @@ class AcademicRecordImportService
             foreach ($check['rows'] as $entry) {
                 if (! $entry['valid'] || $entry['existing']) { $skipped++; continue; }
                 try {
+                    app(AdmissionEligibilityService::class)->assertUnlinkedAcademicIdentity(null, $entry['data']['email'] ?? null);
                     $profile = StudentProfile::create($entry['data']);
                     $batch->studentProfiles()->attach($profile->id);
                     $created++;

@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-17T12:20:08.925451+00:00",
+  "images": [
+    "browser-artifacts/batch-1-cashier/cashier-payments-light-320.png",
+    "browser-artifacts/batch-1-cashier/cashier-payments-dark-1366.png"
+  ],
+  "observations": [
+    "Pending/rejected states and blank confirmed receipt/date reflect actual unverified records.",
+    "Heading and cards share outer container edges; no visual redesign.",
+    "Full-page fixed-footer stitching assessed separately from passed scroll/final-action interaction."
+  ],
+  "limits": [
+    "Representative visual inspection, not manual acceptance of all screenshots.",
+    "Existing muted/action/semantic accessibility issues remain open; raw axe is not zero.",
+    "Synthetic authenticated local HTTP, not institutional data, staging or screen-reader acceptance."
+  ]
+}

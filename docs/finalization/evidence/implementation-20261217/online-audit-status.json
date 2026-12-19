@@ -1,0 +1,10 @@
+[
+  {
+    "label": "composer-audit-after",
+    "exit_code": 0
+  },
+  {
+    "label": "npm-audit-current",
+    "exit_code": 0
+  }
+]

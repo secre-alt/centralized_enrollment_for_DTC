@@ -31,7 +31,7 @@ class AuthController extends Controller
         if (RateLimiter::tooManyAttempts($ipLimiterKey, $ipLimit)
             || RateLimiter::tooManyAttempts($identityLimiterKey, $identityLimit)) {
             return back()
-                ->withErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'])
+                ->withErrors(['email' => 'Too many login attempts. Please wait a few minutes and try again.'], 'signin')
                 ->onlyInput('email');
         }
 
@@ -39,7 +39,7 @@ class AuthController extends Controller
         RateLimiter::hit($ipLimiterKey, $decaySeconds);
         RateLimiter::hit($identityLimiterKey, $decaySeconds);
 
-        $credentials = $request->validate([
+        $credentials = $request->validateWithBag('signin', [
             'email'    => ['required', 'email'],
             'password' => ['required'],
         ]);
@@ -47,7 +47,7 @@ class AuthController extends Controller
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
-                ->withErrors(['email' => 'Invalid email or password.'])
+                ->withErrors(['email' => 'Invalid email or password.'], 'signin')
                 ->onlyInput('email');
         }
 
@@ -64,7 +64,7 @@ class AuthController extends Controller
 
             return back()->withErrors([
                 'email' => 'Your account is ' . $user->status . '. Please contact the Administrator.',
-            ]);
+            ], 'signin');
         }
 
         return redirect()->intended($this->redirectPath($user));

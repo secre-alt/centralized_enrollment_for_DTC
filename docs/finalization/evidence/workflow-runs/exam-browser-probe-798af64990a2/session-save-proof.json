@@ -1,0 +1,45 @@
+{
+  "finalStatus": 200,
+  "path": "/staff/entrance-examinations",
+  "successMessageInResponse": true,
+  "inlineSuccessCount": 1,
+  "successToasts": [
+    "  Examination session saved.  "
+  ],
+  "validationMessages": [],
+  "network": [
+    {
+      "event": "request",
+      "method": "POST",
+      "path": "/staff/entrance-examinations/sessions",
+      "time": 1797290071090
+    },
+    {
+      "event": "response",
+      "status": 302,
+      "method": "POST",
+      "path": "/staff/entrance-examinations/sessions",
+      "time": 1797290071373
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "path": "/staff/entrance-examinations",
+      "time": 1797290071373
+    },
+    {
+      "event": "response",
+      "status": 200,
+      "method": "GET",
+      "path": "/staff/entrance-examinations",
+      "time": 1797290071774
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "path": "/notifications/poll",
+      "time": 1797290072008
+    }
+  ],
+  "scope": "Audit instrumentation only; the original success assertion remains below and database proof is collected before teardown."
+}

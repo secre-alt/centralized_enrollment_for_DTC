@@ -81,11 +81,12 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         $registrar = $this->makeUserWithRole('registrar');
         $release = ['operation_key' => (string) Str::uuid(), 'lifecycle_version' => 1,
             'document_ids' => [$document->id], 'handover_confirmed' => 1];
-        $this->actingAs($registrar)->post('/registrar/claiming-appointments/'.$claim->id.'/release', $release)->assertRedirect()->assertSessionHasNoErrors();
+        $release['claimant_id'] = $owner->id;
+        $this->actingAs($registrar)->post(route('registrar.documents.walk-in-release'), $release)->assertRedirect()->assertSessionHasNoErrors();
         $this->assertSame(2, $claim->fresh()->lifecycle_version);
-        $this->post('/registrar/claiming-appointments/'.$claim->id.'/release', $release)->assertRedirect()->assertSessionHasNoErrors();
+        $this->post(route('registrar.documents.walk-in-release'), $release)->assertRedirect()->assertSessionHasNoErrors();
         $this->assertDatabaseCount('appointment_lifecycle_events', 2);
-        $event = AppointmentLifecycleEvent::where('action', 'claim.released')->sole();
+        $event = AppointmentLifecycleEvent::where('action', 'claim.walk_in_released')->sole();
         $this->assertSame(1, $event->previous_version);
         $this->assertSame(2, $event->resulting_version);
         $this->assertSame([$claim->documentItems()->sole()->id], $event->document_item_ids);
@@ -103,9 +104,10 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         $this->actingAs($this->makeUserWithRole('registrar'));
         $url = '/registrar/claiming-appointments/'.$claim->id.'/release';
         $payload = ['document_ids' => [$document->id], 'handover_confirmed' => 1];
-        $this->call('POST', $url, $payload)->assertSessionHasErrors('operation_key');
-        $this->call('POST', $url, $payload + ['operation_key' => (string) Str::uuid()])->assertSessionHasErrors('lifecycle_version');
-        $this->post($url, $payload + ['operation_key' => (string) Str::uuid(), 'lifecycle_version' => 9])->assertSessionHasErrors('lifecycle_version');
+        $this->call('POST', $url, $payload)->assertStatus(410);
+        $this->call('POST', $url, $payload + ['operation_key' => (string) Str::uuid()])->assertStatus(410);
+        $this->post($url, $payload + ['operation_key' => (string) Str::uuid(), 'lifecycle_version' => 9])->assertStatus(410);
+        $this->call('POST', route('registrar.documents.walk-in-release'), $payload + ['claimant_id' => $owner->id])->assertSessionHasErrors('operation_key');
         $this->assertDatabaseCount('appointment_lifecycle_events', 0);
         $this->assertDatabaseMissing('audit_logs', ['action' => 'document_request.claim_released']);
         $this->assertSame('ready', $document->fresh()->status);
@@ -142,8 +144,8 @@ class AppointmentLifecycleIntegrityTest extends TestCase
             'status' => 'ready', 'is_paid' => true, 'payment_status' => 'verified', 'amount_received' => 50, 'receipt_no' => 'LEGACY-INTEGRITY']);
         $payload = ['operation_key' => (string) Str::uuid(), 'appointment_slot_id' => AppointmentSlot::factory()->create()->id];
         $url = route('portal.documents.pickup-appointment', $document);
-        $this->actingAs($owner)->post($url, $payload)->assertSessionHasErrors('appointment_slot_id');
-        $this->post($url, $payload)->assertSessionHasErrors('appointment_slot_id');
+        $this->actingAs($owner)->post($url, $payload)->assertStatus(410);
+        $this->post($url, $payload)->assertStatus(410);
         $this->assertDatabaseCount('appointments', 0);
         $this->assertDatabaseCount('appointment_lifecycle_events', 0);
         $this->assertSame('LEGACY-INTEGRITY', $document->fresh()->receipt_no);
@@ -226,7 +228,8 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         });
         try {
             try {
-                $this->post('/registrar/claiming-appointments/'.$claim->id.'/release', ['document_ids' => [$document->id], 'handover_confirmed' => 1]);
+                $this->post(route('registrar.documents.walk-in-release'), ['claimant_id' => $owner->id,
+                    'operation_key' => (string) Str::uuid(), 'document_ids' => [$document->id], 'handover_confirmed' => 1]);
                 $this->fail('A version write failure must abort handover.');
             } catch (\RuntimeException $exception) {
                 $this->assertSame('Injected version write failure', $exception->getMessage());
@@ -265,7 +268,7 @@ class AppointmentLifecycleIntegrityTest extends TestCase
 
     public function test_malformed_upload_cannot_crash_command_fingerprinting(): void
     {
-        $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.appointments.store'), [
+        $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.documents.store'), [
             'purpose' => 'Employment requirements',
             'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in',
@@ -280,9 +283,9 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         $this->actingAs($this->makeUserWithRole('student'));
         $payload = ['purpose' => 'Employment requirements', 'operation_key' => (string) Str::uuid(), 'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in', 'extra_note' => null];
-        $this->post(route('portal.appointments.store'), $payload)->assertSessionHasNoErrors();
+        $this->post(route('portal.documents.store'), $payload)->assertSessionHasNoErrors();
         $payload['extra_note'] = false;
-        $this->post(route('portal.appointments.store'), $payload)->assertSessionHasErrors('operation_key');
+        $this->post(route('portal.documents.store'), $payload)->assertSessionHasErrors('operation_key');
         $this->assertDatabaseCount('document_workflow_events', 1);
         $this->assertDatabaseCount('appointments', 0);
     }
@@ -296,7 +299,7 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         $submission->documentItems()->create(['document_request_id' => $document->id]);
         $this->actingAs($owner)->post(route('portal.documents.pickup-appointment', $document), [
             'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
-        ])->assertSessionHasErrors('appointment_slot_id');
+        ])->assertStatus(410);
         $this->assertSame($submission->id, $document->fresh()->appointment_id);
         $this->assertSame($submission->id, $document->fresh()->payment_appointment_id);
         $this->assertDatabaseCount('appointments', 1);
@@ -308,9 +311,9 @@ class AppointmentLifecycleIntegrityTest extends TestCase
         $file = \Illuminate\Http\UploadedFile::fake()->image('proof.png');
         $payload = ['purpose' => 'Employment requirements', 'operation_key' => (string) Str::uuid(), 'appointment_slot_id' => AppointmentSlot::factory()->create()->id,
             'documents' => [['document_type' => 'diploma', 'copies' => 1]], 'payment_method' => 'walk_in', 'proof_of_payment' => $file];
-        $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.appointments.store'), $payload)->assertSessionHasNoErrors();
+        $this->actingAs($this->makeUserWithRole('student'))->post(route('portal.documents.store'), $payload)->assertSessionHasNoErrors();
         $payload['proof_of_payment'] = ['sha256' => hash_file('sha256', $file->getRealPath())];
-        $this->post(route('portal.appointments.store'), $payload)->assertSessionHasErrors('operation_key');
+        $this->post(route('portal.documents.store'), $payload)->assertSessionHasErrors('operation_key');
         $this->assertDatabaseCount('document_workflow_events', 1);
     }
 }

@@ -1,0 +1,34 @@
+{
+  "existing_source_files": [
+    "app/Http/Controllers/AuthController.php",
+    "resources/views/partials/signin-modal.blade.php",
+    "public/js/signin-modal.js",
+    "public/css/dtc-theme.css",
+    "public/css/signin-modal.css",
+    "public/css/application-wizard.css",
+    "tests/Feature/LoginSecurityRemediationTest.php",
+    "tests/Feature/AuditFixesTest.php"
+  ],
+  "new_tests": [
+    "tests/Feature/PublicSignInFeedbackTest.php",
+    "tests/browser/PublicFeedbackBrowserTest.php",
+    "tests/browser/public-feedback.cjs"
+  ],
+  "sha256": {
+    "app/Http/Controllers/AuthController.php": "565ff5850697e506e5d4d2c84379fda869e2d15cb541dace1ef9b37338491cc0",
+    "resources/views/partials/signin-modal.blade.php": "3e58e4682dde60978bc1eccd05943957ba17110aa5d01d4212064505b98906e1",
+    "public/js/signin-modal.js": "81e44678eea685a2a7148212b68dfbc7051ed516d64e16d2c8325a5b1fb4be83",
+    "public/css/dtc-theme.css": "10e1f80b9868b2373b5b5caea86d43b91497f546a4343542e7d9ff4f29841b28",
+    "public/css/signin-modal.css": "9d2a4c74cd9e214138d28eb6d18b0bc583c096c5f8e857c370d8fc6ade31dd75",
+    "public/css/application-wizard.css": "6e4ad71a36a0eff8eb6529508e954e0905826eecf5ae525de858af5bb8734355",
+    "tests/Feature/LoginSecurityRemediationTest.php": "a0caba5d041b5b5f097d9df131d0dd5253fa955ba995bc654a6bc29e94225912",
+    "tests/Feature/AuditFixesTest.php": "143accddfbf5b9bc8c43054af76bcbd74aa2cd4b06f60bbacbf0bf69cd12a63f",
+    "tests/Feature/PublicSignInFeedbackTest.php": "6c510ffffb2c1ff5fd60afe2a52f6aaa991d63c6c2ce061fa73c6d0e3da946c1",
+    "tests/browser/PublicFeedbackBrowserTest.php": "29cc1627386266b95d9752173d802bb095e322a4901db88c80c99283b560046d",
+    "tests/browser/public-feedback.cjs": "d048121804803a9f3ec927d2695ccc79f878d47d6e973107945daf40b07a97b1"
+  },
+  "baseline_preservation": "Exact pre-change files archived in batch-2-originals; preexisting application-wizard.css edits retained around the single error-color declaration.",
+  "assertion_contract": "Six existing login assertions specify signin bag only; field/message/limit assertions retained.",
+  "operational_migration_or_setting_changed": false,
+  "status": "Implementation frozen for full regression; not yet locally accepted."
+}

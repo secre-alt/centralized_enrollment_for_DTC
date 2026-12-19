@@ -12,8 +12,8 @@
 .dtc-profile-heading { display:flex; align-items:center; gap:16px; }
 .dtc-dashboard-profile .dtc-welcome-avatar-wrap { width:56px; height:56px; flex:0 0 56px; }
 .dtc-dashboard-profile .dtc-welcome-avatar-link { border:1px solid color-mix(in srgb,var(--dtc-primary) 30%,var(--dtc-border)); padding:2px; }
-.dtc-dashboard-profile .dtc-welcome-avatar-initials { background:var(--dtc-primary-soft); color:var(--dtc-primary); font-size:20px; }
-.dtc-dashboard-profile .dtc-avatar-camera-badge { width:26px; height:26px; right:-4px; bottom:-4px; background:var(--dtc-surface); border:1px solid var(--dtc-border); color:var(--dtc-primary); }
+.dtc-dashboard-profile .dtc-welcome-avatar-initials { background:var(--dtc-primary-soft); color:var(--dtc-on-primary-soft); font-size:20px; }
+.dtc-dashboard-profile .dtc-avatar-camera-badge { width:26px; height:26px; right:-4px; bottom:-4px; background:var(--dtc-surface); border:1px solid var(--dtc-border); color:var(--dtc-on-primary-soft); }
 .dtc-profile-name { min-width:0; flex:1; }
 .dtc-profile-name > span { display:block; color:var(--dtc-text-secondary); font-size:12px; font-weight:400; letter-spacing: 0; text-transform: none; line-height:1.5; }
 .dtc-profile-name h2 { margin:4px 0 0; color:var(--dtc-text); font-size:21px; font-weight:600; letter-spacing:-.02em; line-height:1.3; overflow-wrap:anywhere; }
@@ -21,7 +21,7 @@
 .dtc-profile-badge > span { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:currentColor; }
 .dtc-profile-badge.is-success { color:var(--dtc-success); background:color-mix(in srgb,var(--dtc-success) 8%,var(--dtc-surface)); border-color:color-mix(in srgb,var(--dtc-success) 30%,var(--dtc-border)); }
 .dtc-profile-badge.is-danger { color:var(--dtc-danger); background:color-mix(in srgb,var(--dtc-danger) 8%,var(--dtc-surface)); border-color:color-mix(in srgb,var(--dtc-danger) 30%,var(--dtc-border)); }
-.dtc-profile-badge.is-info { color:var(--dtc-primary); background:var(--dtc-primary-soft); border-color:color-mix(in srgb,var(--dtc-primary) 30%,var(--dtc-border)); }
+.dtc-profile-badge.is-info { color:var(--dtc-on-primary-soft); background:var(--dtc-primary-soft); border-color:color-mix(in srgb,var(--dtc-primary) 30%,var(--dtc-border)); }
 .dtc-profile-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 0; }
 .dtc-profile-facts > div {
  min-width:0;  border:1px solid var(--dtc-border);  background:var(--dtc-surface-soft);

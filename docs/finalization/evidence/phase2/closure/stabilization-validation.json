@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "reports": 14,
+  "broken_links": [],
+  "finding_ids_priorities_unchanged": true,
+  "new_browser_artifacts_hash_verified": 201,
+  "prior_evidence_files_byte_verified": 430,
+  "original_assertions_preserved": {
+    "tests/Feature/EnrollmentReplacementConcurrencyTest.php": 8,
+    "tests/Feature/EnrollmentTransitionConcurrencyTest.php": 54,
+    "tests/Support/enrollment-replacement-worker.php": 0,
+    "tests/Support/enrollment-transition-worker.php": 0,
+    "tests/browser/EntranceExaminationBrowserTest.php": 9,
+    "tests/browser/entrance-examination.cjs": 85
+  },
+  "original_browser_viewport_ids_preserved": 140,
+  "screenshots_inspected": [
+    "browser-artifacts/stabilization-browser-1/staff-session-empty-light-320.png",
+    "browser-artifacts/stabilization-browser-1/staff-session-empty-dark-1440.png"
+  ],
+  "visual_scope": "Real authenticated isolated HTTP fixture using production middleware and full shell; no cross-role or manual accessibility acceptance."
+}

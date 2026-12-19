@@ -1,0 +1,110 @@
+{
+  "status": "PROPOSAL ONLY - no Batch 2b source edits or rendered acceptance",
+  "ratios": [
+    {
+      "foreground": "#64748B",
+      "background": "#FFFFFF",
+      "ratio": 4.7588
+    },
+    {
+      "foreground": "#64748B",
+      "background": "#F8FAFC",
+      "ratio": 4.5484
+    },
+    {
+      "foreground": "#64748B",
+      "background": "#F5F7FA",
+      "ratio": 4.4342
+    },
+    {
+      "foreground": "#5B6B80",
+      "background": "#FFFFFF",
+      "ratio": 5.441
+    },
+    {
+      "foreground": "#5B6B80",
+      "background": "#F8FAFC",
+      "ratio": 5.2003
+    },
+    {
+      "foreground": "#5B6B80",
+      "background": "#F5F7FA",
+      "ratio": 5.0697
+    },
+    {
+      "foreground": "#526174",
+      "background": "#FFFFFF",
+      "ratio": 6.3237
+    },
+    {
+      "foreground": "#526174",
+      "background": "#F8FAFC",
+      "ratio": 6.044
+    },
+    {
+      "foreground": "#526174",
+      "background": "#F5F7FA",
+      "ratio": 5.8923
+    },
+    {
+      "foreground": "#94A3B8",
+      "background": "#0F172A",
+      "ratio": 6.9627
+    },
+    {
+      "foreground": "#94A3B8",
+      "background": "#111827",
+      "ratio": 6.9187
+    },
+    {
+      "foreground": "#94A3B8",
+      "background": "#1E293B",
+      "ratio": 5.7053
+    },
+    {
+      "foreground": "#CBD5E1",
+      "background": "#0F172A",
+      "ratio": 12.0243
+    },
+    {
+      "foreground": "#CBD5E1",
+      "background": "#111827",
+      "ratio": 11.9483
+    },
+    {
+      "foreground": "#CBD5E1",
+      "background": "#1E293B",
+      "ratio": 9.853
+    },
+    {
+      "foreground": "#86EFAC",
+      "background": "#0F172A",
+      "ratio": 12.7144
+    },
+    {
+      "foreground": "#86EFAC",
+      "background": "#111827",
+      "ratio": 12.634
+    },
+    {
+      "foreground": "#86EFAC",
+      "background": "#1E293B",
+      "ratio": 10.4184
+    },
+    {
+      "foreground": "#15803D",
+      "background": "#FFFFFF",
+      "ratio": 5.0156
+    },
+    {
+      "foreground": "#15803D",
+      "background": "#ECFDF3",
+      "ratio": 4.7555
+    },
+    {
+      "foreground": "#93C5FD",
+      "background": "#111827",
+      "ratio": 9.8375
+    }
+  ]
+}

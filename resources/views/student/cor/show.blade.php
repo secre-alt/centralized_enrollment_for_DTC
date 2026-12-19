@@ -13,9 +13,9 @@
             <h4 class="mb-0 font-weight-bold u-text">Certificate of Registration</h4>
             <p class="mb-0 u-text-secondary-sm">
                 @if(isset($backUrl))
-                    {{ $enrollment->user->name }}'s official Study Load for the current semester
+                    {{ $enrollment->user->name }}'s official Study Load for this enrollment
                 @else
-                    Your official Study Load for the current semester
+                    Your official Study Load for this enrollment
                 @endif
             </p>
         </div>
@@ -52,7 +52,7 @@
             <h5 class="mb-0 font-weight-bold u-text text-uppercase">{{ $enrollment->program->name }}</h5>
             <p class="mb-0 u-text-secondary-sm">
                 {{ $enrollment->semester == 1 ? 'First' : ($enrollment->semester == 2 ? 'Second' : 'Summer') }} Semester
-                A.Y. {{ $enrollment->school_year ?? \App\Models\Setting::get('current_school_year', now()->year . '-' . (now()->year + 1)) }}
+                A.Y. {{ $enrollment->school_year ?: 'Not recorded' }}
             </p>
             @php $sections = $offeringAssignments->filter(fn ($assignment) => $assignment->classSchedule?->is_active)->map(fn ($assignment) => $assignment->classSchedule->section_code)->filter()->unique()->sort()->values(); @endphp
             @if($sections->isNotEmpty())<p class="mb-0 u-text-secondary-sm">Year {{ $enrollment->year_level }} · {{ $sections->count() === 1 ? 'Section' : 'Sections' }} {{ $sections->join(', ') }}</p>@endif

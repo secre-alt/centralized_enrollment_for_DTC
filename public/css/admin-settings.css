@@ -10,6 +10,7 @@
 .admin-settings-page .form-group { margin-bottom: 24px; }
 .admin-settings-page .form-group:last-child { margin-bottom: 0; }
 .admin-settings-page .form-control { min-height: 44px; }
+body .admin-settings-page .custom-control-input:checked ~ .custom-control-label::before { background-color: var(--dtc-primary); border-color: var(--dtc-primary); }
 .admin-settings-page :is(.form-text, .u-text-xs-hint) { margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--dtc-text-secondary); }
 .admin-settings-page p[style*="font-size:12px"],
 .admin-settings-page div[style*="font-size:12px"] { font-size: 13px !important; line-height: 20px; }
@@ -39,3 +40,42 @@ body.dtc-dark .admin-settings-page .settings-qr-warning { background: var(--dtc-
     .admin-settings-page .settings-toggle-row > .d-flex { align-items: flex-start !important; }
 }
 @media (prefers-reduced-motion: reduce) { .admin-settings-page .dtc-toggle .slider, .admin-settings-page .dtc-toggle .slider::before { transition: none; } }
+
+/* Keep examination fields out of the outer settings card grid. */
+.admin-settings-page .exam-settings-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.admin-settings-page .exam-settings-header .settings-section-title { align-items: flex-start; margin: 0; }
+.admin-settings-page .exam-settings p { margin: 0; color: var(--dtc-text-secondary); font-size: 13px; line-height: 20px; }
+.admin-settings-page .exam-settings-header p { margin-top: 4px; }
+.admin-settings-page .exam-settings-context { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 24px 0; padding: 16px; background: var(--dtc-surface-soft); border: 1px solid var(--dtc-border); border-radius: 8px; color: var(--dtc-text-secondary); font-size: 13px; line-height: 20px; }
+.admin-settings-page .exam-settings-context strong { color: var(--dtc-text); font-weight: 600; }
+.admin-settings-page .exam-settings-intake h4 { margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.admin-settings-page .exam-settings-intake .dtc-toggle { position: relative; }
+.admin-settings-page .exam-settings-section { min-width: 0; margin: 24px 0 0; padding: 0; border: 0; }
+.admin-settings-page .exam-settings-section legend { float: none; width: auto; margin: 0 0 8px; padding: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--dtc-text); }
+.admin-settings-page .exam-settings-programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.admin-settings-page .exam-settings-program { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 52px; margin: 0; padding: 12px 16px; border: 1px solid var(--dtc-border); border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 400; line-height: 20px; }
+.admin-settings-page .exam-settings-program span { overflow-wrap: anywhere; }
+.admin-settings-page .exam-settings-program input { flex: 0 0 18px; width: 18px; height: 18px; margin: 0; accent-color: var(--dtc-primary); }
+.admin-settings-page .exam-settings-program:has(input:checked) { border-color: var(--dtc-primary); background: var(--dtc-primary-soft); color: var(--dtc-on-primary-soft); }
+.admin-settings-page .exam-settings-program:focus-within { outline: 2px solid var(--dtc-primary); outline-offset: 2px; }
+.admin-settings-page .exam-settings-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
+.admin-settings-page .exam-settings-fields .form-group { min-width: 0; margin: 0; display: grid; grid-template-rows: auto 44px auto; align-content: start; }
+.admin-settings-page .exam-settings-fields label { font-size: 13px; line-height: 20px; margin-bottom: 8px; }
+.admin-settings-page .exam-settings-fields label span { font-weight: 400; }
+.admin-settings-page .exam-settings-footer { display: grid; gap: 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--dtc-border); }
+.admin-settings-page .exam-settings-footer > .d-flex { justify-content: flex-end; }
+.admin-settings-page .exam-settings-footer .btn { white-space: normal; }
+@media (min-width: 992px) {
+    .admin-settings-page .exam-settings-fields label { min-height: 40px; display: flex; flex-wrap: wrap; align-content: flex-end; gap: 0 4px; }
+}
+@media (max-width: 991.98px) {
+    .admin-settings-page .exam-settings-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-settings-page .exam-settings-fields > :first-child { grid-column: 1 / -1; }
+    .admin-settings-page .exam-settings-fields label { min-height: 40px; }
+    .admin-settings-page .exam-settings-fields > :first-child label { min-height: 0; }
+}
+@media (max-width: 575.98px) {
+    .admin-settings-page .exam-settings-programs, .admin-settings-page .exam-settings-fields { grid-template-columns: minmax(0, 1fr); }
+    .admin-settings-page .exam-settings-fields label { min-height: 0; }
+    .admin-settings-page .exam-settings-footer > .d-flex { flex-direction: column; }
+}

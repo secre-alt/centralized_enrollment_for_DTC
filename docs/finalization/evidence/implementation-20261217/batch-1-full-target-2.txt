@@ -1,0 +1,24 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml
+
+...............................................................  63 / 984 (  6%)
+............................................................... 126 / 984 ( 12%)
+............................................................... 189 / 984 ( 19%)
+............................................................... 252 / 984 ( 25%)
+...........................[41;37mF[0m
+
+Time: 12:48.759, Memory: 158.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\ClaimingAppointmentConcurrencyTest::test_two_registrars_cannot_release_the_same_document_twice
+All workers must be concurrently waiting on the locked slot or document. {"0.err":"","0.job":"{\"action\":\"release\",\"user\":2,\"appointment\":1,\"documents\":[1],\"snapshot\":true}","0.out":"","1.err":"","1.job":"{\"action\":\"release\",\"user\":3,\"appointment\":1,\"documents\":[1],\"snapshot\":true}","1.out":""}
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php:319
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php:95
+
+[37;41mFAILURES![0m
+[37;41mTests: 280[0m[37;41m, Assertions: 5115[0m[37;41m, Failures: 1[0m[37;41m.[0m

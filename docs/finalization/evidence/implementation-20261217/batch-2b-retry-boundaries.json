@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "allowed": 8,
+  "denied": 16,
+  "pointer_clearance": 70,
+  "page_responses": 840,
+  "offline": "Partial: response content not captured; recovery HTTP 200 in six roles."
+}

@@ -92,7 +92,8 @@ class EnrollmentApprovalLoadTest extends TestCase
         $enrollment->update(['subject_ids' => [$subject->id, $second->id]]);
         $this->post(route('registrar.enrollments.approve', $enrollment), ['section_choices' => [$subject->id => $section->id, $second->id => $secondSection->id]])->assertSessionHasErrors('replacements');
         $this->assertSame(0, $enrollment->subjectOfferings()->count());
-        $enrollment->update(['subject_ids' => [$subject->id]]);
+        // A reduced load must be Irregular before checking assignment rewrites.
+        $enrollment->update(['subject_ids' => [$subject->id], 'is_irregular' => true]);
         $enrollment->subjectOfferings()->create(['curriculum_subject_id' => $subject->id, 'class_schedule_id' => $section->id]);
         $this->post(route('registrar.enrollments.approve', $enrollment), ['section_choices' => [$subject->id => $secondSection->id]])->assertSessionHasErrors('enrollment');
         $this->assertSame($section->id, $enrollment->subjectOfferings()->first()->class_schedule_id);

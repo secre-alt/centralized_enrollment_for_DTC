@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\Rel03HttpTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\Rel03HttpTest.php" tests="1" assertions="15" errors="0" failures="0" skipped="0" time="125.355051">
+    <testcase name="test_public_booking_staff_approval_and_responsive_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\Rel03HttpTest.php" line="25" class="Tests\Browser\Rel03HttpTest" classname="Tests.Browser.Rel03HttpTest" assertions="15" time="125.355051"/>
+  </testsuite>
+</testsuites>

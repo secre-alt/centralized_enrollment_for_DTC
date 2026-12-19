@@ -172,7 +172,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         $student = $this->makeUserWithRole('student');
         $alumni = $this->makeUserWithRole('alumni');
 
-        $this->actingAs($student)->get(route('portal.appointments.create'))
+        $this->actingAs($student)->get(route('portal.documents.create'))
             ->assertOk()
             ->assertSee('data-document-submission', false)
             ->assertSee('data-document-option', false)
@@ -735,8 +735,9 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         $this->assertEquals($paymentBefore, $request->fresh()->only(array_keys($paymentBefore)));
 
         $this->actingAs($alumni)->get(route('portal.appointments.index'))
-            ->assertOk()
-            ->assertSee('datetime="'.$slot->date.'"', false);
+            ->assertRedirect(route('portal.documents.index'));
+        $this->assertSame($slot->date, $appointment->fresh()->slot->date);
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Transcript of Records');
         $this->actingAs($alumni)->post(route('registrar.appointments.confirm', $appointment))->assertForbidden();
     }
 
@@ -776,7 +777,7 @@ class DocumentRequestPaymentTrackingTest extends TestCase
         Mail::shouldReceive('to')->once()->andThrow(new \RuntimeException('mail offline'));
         $registrar = $this->makeUserWithRole('registrar');
         $alumni = $this->makeUserWithRole('alumni');
-        $request = $this->makeDocumentRequest($alumni);
+        $request = $this->makeDocumentRequest($alumni, ['is_paid' => true, 'payment_status' => 'verified']);
 
         $this->actingAs($registrar)->from(route('registrar.documents.index'))
             ->post(route('registrar.documents.status', $request), ['status' => 'processing'])

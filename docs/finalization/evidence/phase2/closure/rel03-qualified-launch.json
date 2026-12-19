@@ -1,0 +1,11 @@
+{
+    "pid":  11236,
+    "utc":  "2026-12-16T23:47:59.7422208Z",
+    "command":  [
+                    "C:\\Python315\\python.exe",
+                    "docs/finalization/evidence/phase2/closure/rel03-qualified-gates.py"
+                ],
+    "working_directory":  "C:/Users/JEREMY/centralized_enrollment_for_DTC",
+    "window":  "Hidden",
+    "scope":  "Authorized sequential disposable-database qualification; process-scoped awake requests only; no power settings changed"
+}

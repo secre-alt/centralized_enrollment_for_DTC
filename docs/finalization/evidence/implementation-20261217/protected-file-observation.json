@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-12-17T11:57:42.535782+00:00",
+  "sha256": {
+    ".env": "357ad5da82ad8b6db18aeab8c2d6e4d90232d91fd8ce9ffa522af02659f1359c",
+    ".env.testing": "a54ac2c11b7c3fdfbe0e6681db98d8bb757e5f753bdf68713fba9ccdaf26166e",
+    ".env.ui-testing": "78225109294e2a5619aff4feafb668e7fa9908b07026f5bd5f04811f9cc66e21"
+  },
+  "limit": "Observed after the Batch 1 dependency/harness changes. No claim of an earlier env hash checkpoint. Execution has issued no writes to these files; contents are never archived."
+}

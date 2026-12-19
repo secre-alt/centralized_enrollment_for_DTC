@@ -26,6 +26,8 @@ class TimetableService
                 throw new \LogicException('The scheduling lock is missing. Restore the migration-created mutex before editing timetables.');
             }
 
+            \App\Models\Setting::academicSettings(true);
+
             return $work();
         }, 3);
     }

@@ -1,0 +1,55 @@
+{
+  "utc": "2026-12-17T00:05:11.799040+00:00",
+  "classification": "Historical causes INDETERMINATE; current controlled lock and completion assertions PASS.",
+  "current_gate": "rel03-qualified-gate-a",
+  "current_controlled_scenarios": [
+    {
+      "scenario_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework/testing/replacement-concurrency-63cab958dd2c",
+      "thread_ids": [
+        25671,
+        25670
+      ],
+      "both_workers_lock_wait_seconds_after_parent_start": 1.699553,
+      "last_worker_seconds_after_parent_commit": 1.716593,
+      "worker_finished_events": 2
+    },
+    {
+      "scenario_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework/testing/transitions-1d678a772116",
+      "thread_ids": [
+        25676,
+        25675
+      ],
+      "both_workers_lock_wait_seconds_after_parent_start": 1.615316,
+      "last_worker_seconds_after_parent_commit": 0.643678,
+      "worker_finished_events": 2
+    },
+    {
+      "scenario_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework/testing/transitions-9bc0b1ec4252",
+      "thread_ids": [
+        25681,
+        25680
+      ],
+      "both_workers_lock_wait_seconds_after_parent_start": 1.800677,
+      "last_worker_seconds_after_parent_commit": 0.526968,
+      "worker_finished_events": 2
+    },
+    {
+      "scenario_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework/testing/transitions-1b174be9f322",
+      "thread_ids": [
+        25686,
+        25685
+      ],
+      "both_workers_lock_wait_seconds_after_parent_start": 1.467257,
+      "last_worker_seconds_after_parent_commit": 0.568045,
+      "worker_finished_events": 2
+    }
+  ],
+  "evidence_limits": [
+    "The original lock-wait failures do not establish an overbooking defect.",
+    "Ready thread IDs and empty worker logs do not prove test isolation or infrastructure as the cause.",
+    "These workers invoke academic services directly, without notification HTTP polling.",
+    "Memory/CPU pressure and standby observations do not prove the earlier worker failure causes.",
+    "No assertion, deadline or application academic service changed for these reruns."
+  ],
+  "batch_0_blocker": "Historical worker failure investigation remains unresolved independently of REL-03; do not automatically accept Batch 0 from later passing suites."
+}

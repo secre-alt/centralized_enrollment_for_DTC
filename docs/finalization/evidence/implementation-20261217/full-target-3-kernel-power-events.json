@@ -1,0 +1,207 @@
+﻿[
+    {
+        "utc":  "2026-12-17T22:05:35.9812362Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 451 to 453.\r\n\r\nReason Unknown \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T22:05:35.9800719Z",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: Power Button."
+    },
+    {
+        "utc":  "2026-12-17T22:05:35.9175749Z",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: Sleep, Hibernate, or Shutdown."
+    },
+    {
+        "utc":  "2026-12-17T22:05:35.9049851Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 450 to 451.\r\n\r\nReason SxTransition \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T18:11:46.7000951Z",
+        "Id":  107,
+        "Message":  "The system has resumed from sleep."
+    },
+    {
+        "utc":  "2026-12-17T18:11:39.6909495Z",
+        "Id":  42,
+        "Message":  "The system is entering sleep.\r\n\r\nSleep Reason: Hibernate from Sleep - Fixed Timeout"
+    },
+    {
+        "utc":  "2026-12-17T18:11:26.9300984Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 449 to 450.\r\n\r\nReason SxTransition \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T18:11:26.9294971Z",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: Sleep, Hibernate, or Shutdown."
+    },
+    {
+        "utc":  "2026-12-17T18:11:26.9014718Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Connected, Reason: None"
+    },
+    {
+        "utc":  "2026-12-17T15:12:27.6159472Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Disconnected, Reason: Policy Setting"
+    },
+    {
+        "utc":  "2026-12-17T15:12:21.2273543Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 448 to 449.\r\n\r\nReason 55 \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T15:12:11.1610020Z",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "utc":  "2026-12-17T15:12:11.1580062Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 447 to 448.\r\n\r\nReason 55 \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T15:12:11.1572360Z",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "utc":  "2026-12-17T15:12:11.1565450Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Connected, Reason: None"
+    },
+    {
+        "utc":  "2026-12-17T15:11:38.3169932Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Disconnected, Reason: Adaptive Connected Standby"
+    },
+    {
+        "utc":  "2026-12-17T15:11:32.9211347Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 446 to 447.\r\n\r\nReason Unknown \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T15:11:26.2424745Z",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: Power Button."
+    },
+    {
+        "utc":  "2026-12-17T15:11:26.2412598Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 445 to 446.\r\n\r\nReason Unknown \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T15:11:16.1581929Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 444 to 445.\r\n\r\nReason Unknown \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T15:11:16.1553746Z",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: Power Button."
+    },
+    {
+        "utc":  "2026-12-17T15:11:15.6525761Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Connected, Reason: None"
+    },
+    {
+        "utc":  "2026-12-17T14:26:08.8763927Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Disconnected, Reason: Policy Setting"
+    },
+    {
+        "utc":  "2026-12-17T14:26:02.4989312Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 443 to 444.\r\n\r\nReason 55 \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T14:25:52.4365795Z",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "utc":  "2026-12-17T14:25:52.4313127Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 442 to 443.\r\n\r\nReason 55 \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T14:25:52.4305673Z",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "utc":  "2026-12-17T14:25:52.4297590Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Connected, Reason: None"
+    },
+    {
+        "utc":  "2026-12-17T14:21:29.5377452Z",
+        "Id":  172,
+        "Message":  "Connectivity state in standby: Disconnected, Reason: Adaptive Connected Standby"
+    },
+    {
+        "utc":  "2026-12-17T14:21:23.1294336Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 441 to 442.\r\n\r\nReason InputMouse \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T14:21:17.4563720Z",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+    },
+    {
+        "utc":  "2026-12-17T14:21:17.4525804Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 439 to 441.\r\n\r\nReason InputMouse \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T14:21:17.4470312Z",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+    },
+    {
+        "utc":  "2026-12-17T14:21:17.4038853Z",
+        "Id":  105,
+        "Message":  "Power source change."
+    },
+    {
+        "utc":  "2026-12-17T14:21:15.0891978Z",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: Power Button."
+    },
+    {
+        "utc":  "2026-12-17T14:21:15.0846153Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 438 to 439.\r\n\r\nReason Unknown \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T14:01:17.5040470Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 437 to 438.\r\n\r\nReason InputPoUserPresent \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T14:01:17.5033917Z",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Touchpad."
+    },
+    {
+        "utc":  "2026-12-17T13:43:35.5524663Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 436 to 437.\r\n\r\nReason Unknown \r\n\r\nBootId: 134"
+    },
+    {
+        "utc":  "2026-12-17T13:43:19.9606704Z",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: Power Button."
+    },
+    {
+        "utc":  "2026-12-17T13:43:19.9549899Z",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 435 to 436.\r\n\r\nReason Unknown \r\n\r\nBootId: 134"
+    }
+]

@@ -1,0 +1,11 @@
+{
+  "purpose": "Strict regression for the measured reduced-motion term-text failure, not merely a wait before scanning.",
+  "changes": "Existing timing sampling/login/guards/deadlines preserved; new per-frame composited contrast assertion, output names and class name.",
+  "sha256": {
+    "docs\\finalization\\evidence\\implementation-20261217\\theme-timing.cjs": "4c7608a38575a6a994e10f22a6399fea4688893ac375b7732817e150f7b93512",
+    "docs\\finalization\\evidence\\implementation-20261217\\ThemeTimingBrowserTest.php": "38230d6798de12600f805dc4906267e42458ed8e6594e65d085ab731abdd3040",
+    "docs\\finalization\\evidence\\implementation-20261217\\theme-contrast.cjs": "d738a7ab97cdcdb4dde077b72c540340021f624a7a3314c6e6607d443d31eb7f",
+    "docs\\finalization\\evidence\\implementation-20261217\\ThemeContrastBrowserTest.php": "b7e2c2e6aa29879de0a5b9e0a5a82033338ba0f1c4554fa1a544bcaa3ec9737b"
+  },
+  "limits": "One actual term-label target at 320px, 16 cycles across normal/reduced motion and real/legacy theme methods; broader page and role gates remain separate."
+}

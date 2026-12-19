@@ -63,8 +63,9 @@ class AppointmentServiceWorkflowTest extends TestCase
         $this->get(route('portal.advising.index', ['section' => 'appointments']))->assertOk()
             ->assertSee('id="appointments-history"', false)->assertSee('Review your Registrar consultation requests', false)
             ->assertDontSee('id="advising-intro"', false);
+        $this->slot(['date' => now()->addDays(4)->toDateString()]);
         $this->get(route('portal.advising.index', ['section' => 'booking']))->assertOk()
-            ->assertSee('id="advising-services-title"', false)->assertSee('Choose a date and time')
+            ->assertSee('id="advising-services-title"', false)->assertSee('Choose time and date')
             ->assertSee('data-advising-slot-picker', false)->assertSee('name="appointment_date"', false)
             ->assertSee('Appointment request steps')->assertSee('Choose time and date')->assertSee('Purpose (optional)')
             ->assertSee('data-appointment-next', false)

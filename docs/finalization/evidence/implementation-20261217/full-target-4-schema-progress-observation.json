@@ -1,0 +1,41 @@
+{
+    "utc": "2026-12-17T23:20:08+00:00",
+    "identity": {
+        "name": "dtc_testing",
+        "port": 3307,
+        "version": "8.4.11",
+        "data_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tmp\\finalization-mysql-20261217\\data\\"
+    },
+    "processes": [
+        {
+            "Id": 5,
+            "User": "event_scheduler",
+            "Host": "localhost",
+            "db": null,
+            "Command": "Daemon",
+            "Time": 47095,
+            "State": "Waiting on empty queue",
+            "Info": null
+        },
+        {
+            "Id": 1771,
+            "User": "root",
+            "Host": "localhost:53330",
+            "db": "dtc_testing",
+            "Command": "Execute",
+            "Time": 2,
+            "State": "altering table",
+            "Info": "alter table `appointments` add `lifecycle_version` bigint unsigned not null default '0'"
+        },
+        {
+            "Id": 1772,
+            "User": "root",
+            "Host": "localhost:65114",
+            "db": "dtc_testing",
+            "Command": "Query",
+            "Time": 0,
+            "State": "init",
+            "Info": "SHOW FULL PROCESSLIST"
+        }
+    ]
+}

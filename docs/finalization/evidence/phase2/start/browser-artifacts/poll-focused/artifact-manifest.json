@@ -1,0 +1,52 @@
+{
+  "date_utc": "2026-12-15T15:59:25.911295+00:00",
+  "source": "storage\\framework\\testing\\batch0-exam-poll-56fc3f4f648f",
+  "archive": "docs\\finalization\\evidence\\phase2\\start\\browser-artifacts\\poll-focused",
+  "files": [
+    {
+      "file": "browser-environment.json",
+      "bytes": 243,
+      "sha256": "9dcd8f5a8d9b8bc283c22bde5024eb3ff1eb5efe4d5bc08127b0ac11b6c70087"
+    },
+    {
+      "file": "browser.err",
+      "bytes": 428,
+      "sha256": "76e447650e6a5eac622b05b8c294d4259f2793d2650dd76d5dce056603e28550"
+    },
+    {
+      "file": "browser.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "database-proof.json",
+      "bytes": 120,
+      "sha256": "6ed6a2ff960e1741bc45ba8a679ea5998b4c69d888583d265ab9b2fc6cc49ab4"
+    },
+    {
+      "file": "examination-poll-probe.cjs",
+      "bytes": 31318,
+      "sha256": "f5419621e6dadefde38b1f70e28148e89e3b100de61f6a2f0209b5b528314264"
+    },
+    {
+      "file": "Batch0ExaminationPollProbeTest.php",
+      "bytes": 8904,
+      "sha256": "dd98c6257860b69fd9f116d79625f3c90a84cd17106708d8a0dff6cca362501a"
+    }
+  ],
+  "png_count": 0,
+  "viewport_results": 0,
+  "exported_axe_scans": 0,
+  "axe_rule_occurrences": {},
+  "copied_assertion_lines": {
+    "entrance-examination.cjs": {
+      "source_lines_retained": true,
+      "limit": "Source-line presence is not runtime branch coverage; focused transport mode omits the duplicate viewport loop."
+    },
+    "EntranceExaminationBrowserTest.php": {
+      "source_lines_retained": true,
+      "limit": "Source-line presence is not runtime branch coverage; focused transport mode omits the duplicate viewport loop."
+    }
+  },
+  "excluded": "Session files, credentials, uploads, and server request logs."
+}

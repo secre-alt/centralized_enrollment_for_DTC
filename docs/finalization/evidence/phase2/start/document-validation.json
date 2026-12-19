@@ -1,0 +1,28 @@
+{
+  "date_utc": "2026-12-15T22:03:47.622812+00:00",
+  "documents_checked": 14,
+  "missing_documents": [],
+  "broken_local_markdown_links": [],
+  "open_priorities": {
+    "P1": 14,
+    "P2": 13,
+    "P3": 2
+  },
+  "inventory_counts": {
+    "route-inventory.csv": 290,
+    "asvs-level-2-matrix.csv": 253,
+    "wcag-2.2-aa-matrix.csv": 55
+  },
+  "python_ast_checked": [
+    "archive-examination-run.py",
+    "check-batch0-documents.py",
+    "finalize-batch0.py",
+    "finish-recheck-documents.py",
+    "recheck-preservation.py",
+    "sample-host-resources.py",
+    "summarize-recheck.py",
+    "write-batch0-documents.py"
+  ],
+  "pass": true,
+  "limits": "Local link existence/inventory/Python syntax checks only; no external-link or Markdown-rendering acceptance."
+}

@@ -68,7 +68,7 @@
 
         if (action === 'trigger') {
             e.preventDefault();
-            openModal();
+            openModal(el);
         } else if (action === 'close') {
             closeModal();
         }
@@ -106,7 +106,7 @@
     }
 
     /* ── Open ────────────────────────────────────────────────── */
-    function openModal() {
+    function openModal(opener) {
         if (!modal) return;
         if (closeTimer) {
             clearTimeout(closeTimer);
@@ -114,7 +114,8 @@
             box.classList.remove('is-closing');
         }
 
-        previouslyFocused = document.activeElement;
+        if (!modal.hidden) return;
+        previouslyFocused = opener && typeof opener.focus === 'function' ? opener : document.activeElement;
 
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
@@ -140,9 +141,13 @@
             closeTimer = null;
 
             /* Restore focus to the element that opened the modal */
-            if (previouslyFocused && previouslyFocused.focus) {
-                previouslyFocused.focus();
-            }
+            const visible = el => el && el.isConnected && !el.disabled
+                && !el.closest('[hidden], [inert]') && el.getClientRects().length
+                && getComputedStyle(el).visibility !== 'hidden';
+            const candidates = [previouslyFocused,
+                ...document.querySelectorAll('[data-signin-modal="trigger"], .public-navbar-toggle')];
+            const destination = candidates.find(el => el !== document.body && !modal.contains(el) && visible(el));
+            if (destination) destination.focus({ preventScroll: true });
         }, CLOSE_MS);
     }
 

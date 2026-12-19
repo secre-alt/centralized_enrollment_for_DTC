@@ -78,4 +78,29 @@ class PortalCorEnrollmentSelectionTest extends TestCase
             ->assertRedirect(route('portal.dashboard'))
             ->assertSessionHas('error');
     }
+
+    public function test_missing_historical_year_is_never_inferred_from_current_settings(): void
+    {
+        Setting::set('current_school_year', '2030-2031');
+        Setting::set('current_semester', '2nd');
+        $student = $this->makeUserWithRole('student');
+        $registrar = $this->makeUserWithRole('registrar');
+        foreach ([null, '', '2025-2026'] as $year) {
+            $enrollment = Enrollment::factory()->paid()->create(['user_id' => $student->id,
+                'school_year' => $year, 'semester' => 1]);
+            $before = $enrollment->fresh()->getAttributes();
+            $expected = 'A.Y. '.($year ?: 'Not recorded');
+            $this->actingAs($student)->get(route('portal.cor.show', ['enrollment' => $enrollment->id]))
+                ->assertOk()->assertSee($expected)->assertDontSee('A.Y. 2030-2031');
+            $this->actingAs($registrar)->get(route('registrar.enrollments.cor.show', $enrollment))
+                ->assertOk()->assertSee($expected)->assertDontSee('A.Y. 2030-2031');
+            $pdfHtml = view('student.cor.pdf', ['enrollment' => $enrollment->load('user', 'program'),
+                'subjects' => collect(), 'offeringAssignments' => collect(), 'totalUnits' => 0])->render();
+            $this->assertStringContainsString($expected, $pdfHtml);
+            $this->assertStringNotContainsString('A.Y. 2030-2031', $pdfHtml);
+            $this->get(route('registrar.enrollments.cor.download', $enrollment))
+                ->assertOk()->assertHeader('Content-Type', 'application/pdf');
+            $this->assertSame($before, $enrollment->fresh()->getAttributes());
+        }
+    }
 }

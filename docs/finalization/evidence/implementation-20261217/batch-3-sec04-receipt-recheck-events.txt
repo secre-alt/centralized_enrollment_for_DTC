@@ -1,0 +1,27 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Test Suite Loaded (10 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (1 test)
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Feature\PortalPaymentHistoryEnhancementsTest, 1 test)
+Test Preparation Started (Tests\Feature\PortalPaymentHistoryEnhancementsTest::test_receipt_download_rejects_ineligible_payments_and_does_not_invent_receipt_numbers)
+Before Test Method Called (Tests\Feature\PortalPaymentHistoryEnhancementsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PortalPaymentHistoryEnhancementsTest::setUp
+Test Prepared (Tests\Feature\PortalPaymentHistoryEnhancementsTest::test_receipt_download_rejects_ineligible_payments_and_does_not_invent_receipt_numbers)
+After Test Method Called (Tests\Feature\PortalPaymentHistoryEnhancementsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PortalPaymentHistoryEnhancementsTest::tearDown
+Test Passed (Tests\Feature\PortalPaymentHistoryEnhancementsTest::test_receipt_download_rejects_ineligible_payments_and_does_not_invent_receipt_numbers)
+Test Finished (Tests\Feature\PortalPaymentHistoryEnhancementsTest::test_receipt_download_rejects_ineligible_payments_and_does_not_invent_receipt_numbers)
+After Last Test Method Called (Tests\Feature\PortalPaymentHistoryEnhancementsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\PortalPaymentHistoryEnhancementsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\PortalPaymentHistoryEnhancementsTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

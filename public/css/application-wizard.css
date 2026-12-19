@@ -342,7 +342,7 @@ body.dtc-dark main:has(.app-wizard-page) {
     gap: 5px;
     font-size: 12.5px;
     font-weight: 500;
-    color: #dc2626;
+    color: var(--dtc-error-text);
     margin-top: 2px;
 }
 .wiz-err-msg i { width: 13px; height: 13px; flex-shrink: 0; }
@@ -2137,6 +2137,23 @@ body.dtc-dark .status-lookup-page .status-lookup-secure { background: #172554; c
 }
 .status-result-badge.is-cancelled { color: #475569; background: #f1f5f9; border: 1px solid #cbd5e1; }
 body.dtc-dark .status-result-badge.is-cancelled { color: #cbd5e1; background: #1e293b; border-color: #475569; }
+.status-result-badge.is-pending { color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; }
+.status-result-badge.is-confirmed,
+.status-result-badge.is-checked_in,
+.status-result-badge.is-completed { color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; }
+body.dtc-dark .status-result-badge.is-pending { color: #bfdbfe; background: #172554; border-color: #1e40af; }
+body.dtc-dark .status-result-badge.is-confirmed,
+body.dtc-dark .status-result-badge.is-checked_in,
+body.dtc-dark .status-result-badge.is-completed { color: #bbf7d0; background: #052e16; border-color: #166534; }
+.status-appointment-facts > div:nth-child(3) { grid-column: 1 / -1; border-right: 0; }
+.status-exam-access-form { margin-top: 4px; }
+.status-lookup-page .status-result-badge.is-warning { color: var(--dtc-text, #1e293b); background: var(--dtc-surface-soft, #f8fafc); border: 1px solid var(--dtc-border, #e2e8f0); }
+.status-lookup-page .status-result-badge.is-info { color: var(--dtc-on-primary-soft, var(--dtc-primary, #0f4cdb)); background: var(--dtc-surface-soft, #f8fafc); border: 1px solid var(--dtc-border, #e2e8f0); }
+.status-appointment-facts { margin-bottom: 0; }
+.status-exam-instructions { white-space: pre-line; overflow-wrap: anywhere; }
+.status-exam-access-form .wiz-btn { white-space: normal; }
+.status-lookup-page .status-action-link { max-width: 100%; white-space: normal; }
+.status-update > .status-result-badge { justify-self: start; margin-left: 0; white-space: normal; }
 
 /* ================================================================
    NAVBAR ALIGNMENT

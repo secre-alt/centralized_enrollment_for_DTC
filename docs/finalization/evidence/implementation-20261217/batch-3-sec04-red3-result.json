@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "synthetic_canary_count": 3,
+  "leaked_canary_count": 3,
+  "http_status": 404,
+  "log_nonempty": true,
+  "fixture": "separate loopback Apache 2.4 process and disposable workspace files; no production proxy or server tested"
+}

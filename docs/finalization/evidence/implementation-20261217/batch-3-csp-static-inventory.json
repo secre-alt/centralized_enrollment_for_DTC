@@ -1,0 +1,68 @@
+{
+  "scope": "Read-only static candidates, not verified live resource requirements; includes documentation/data URLs and unused views",
+  "hosts": {
+    "cdn.jsdelivr.net": [
+      "resources/views/layouts/public.blade.php"
+    ],
+    "cdnjs.cloudflare.com": [
+      "resources/views/partials/staff-dashboard-welcome.blade.php",
+      "resources/views/portal/alumni/dashboard.blade.php",
+      "resources/views/portal/new-applicant/dashboard.blade.php",
+      "resources/views/portal/profile/show.blade.php",
+      "resources/views/portal/student/dashboard.blade.php"
+    ],
+    "fonts.googleapis.com": [
+      "public/css/dtc-theme.css",
+      "resources/views/auth/welcome.blade.php",
+      "resources/views/layouts/public.blade.php",
+      "resources/views/partials/auth-appearance.blade.php",
+      "resources/views/vendor/adminlte/master.blade.php"
+    ],
+    "heydamir.design": [
+      "public/css/dtc-layout.css",
+      "public/css/portal-modals.css"
+    ],
+    "www.w3.org": [
+      "public/css/admin-users.css",
+      "public/css/application-wizard.css",
+      "public/css/document-request-flow.css",
+      "public/css/dtc-layout.css",
+      "public/css/pickup-picker.css"
+    ]
+  },
+  "inline_script_view_count": 32,
+  "inline_script_views": [
+    "resources/views/admin/dashboard.blade.php",
+    "resources/views/auth/forgot-password.blade.php",
+    "resources/views/auth/request-activation.blade.php",
+    "resources/views/auth/reset-password.blade.php",
+    "resources/views/auth/set-password.blade.php",
+    "resources/views/auth/welcome.blade.php",
+    "resources/views/cashier/dashboard.blade.php",
+    "resources/views/layouts/public.blade.php",
+    "resources/views/partials/public-navbar.blade.php",
+    "resources/views/vendor/adminlte/master.blade.php",
+    "resources/views/student/enrollment/create.blade.php",
+    "resources/views/student/enrollment/rejected-subjects.blade.php",
+    "resources/views/reports/payments/index.blade.php",
+    "resources/views/registrar/applications/index.blade.php",
+    "resources/views/registrar/appointments/services.blade.php",
+    "resources/views/registrar/appointments/slots.blade.php",
+    "resources/views/registrar/enrollments/show.blade.php",
+    "resources/views/registrar/enrollments/_review-content.blade.php",
+    "resources/views/registrar/enrollments/_review-modal.blade.php",
+    "resources/views/public/application/create.blade.php",
+    "resources/views/public/application/success.blade.php",
+    "resources/views/components/dtc/toast.blade.php",
+    "resources/views/cashier/document-payments/show.blade.php",
+    "resources/views/cashier/payments/index.blade.php",
+    "resources/views/cashier/payments/_payment-modal.blade.php",
+    "resources/views/cashier/payments/_receipt-modal.blade.php",
+    "resources/views/alumni/requests/index.blade.php",
+    "resources/views/admin/programs/index.blade.php",
+    "resources/views/admin/settings/general.blade.php",
+    "resources/views/admin/users/edit.blade.php",
+    "resources/views/admin/users/index.blade.php",
+    "resources/views/admin/programs/partials/subjects-card.blade.php"
+  ]
+}

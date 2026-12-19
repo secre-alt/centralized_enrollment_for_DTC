@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-15T16:56:52.584041+08:00",
+  "continued_files": [
+    {
+      "path": "docs/ui-ux-remediation.md",
+      "unchanged": true
+    },
+    {
+      "path": "public/css/entrance-examination.css",
+      "unchanged": true
+    },
+    {
+      "path": "resources/views/registrar/entrance-examinations/index.blade.php",
+      "unchanged": true
+    },
+    {
+      "path": "tests/browser/EntranceExaminationBrowserTest.php",
+      "unchanged": true
+    },
+    {
+      "path": "tests/browser/entrance-examination.cjs",
+      "unchanged": true
+    }
+  ],
+  "new_non_audit_files": [],
+  "branch": "main",
+  "commit": "337ba62adac40cb09dfa55f6f63f6ae6d506669b",
+  "scope": "Original-file comparison is in preservation-check.json; no environment secrets copied."
+}

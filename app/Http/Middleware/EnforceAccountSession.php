@@ -10,6 +10,9 @@ class EnforceAccountSession
 {
     public function handle(Request $request, Closure $next)
     {
+        if ($request->routeIs('public.examination.*')) {
+            return $next($request);
+        }
         if ($request->user()) {
             $user = $request->user()->fresh();
             $blocked = ! $user || $user->status !== 'active';
@@ -29,7 +32,11 @@ class EnforceAccountSession
             if ($request->hasSession()) {
                 $lastActivity = $request->session()->get('last_user_activity_at');
                 $idleLimit = \App\Support\SecuritySettings::sessionMinutes() * 60;
-                if (is_numeric($lastActivity) && now()->timestamp - (int) $lastActivity >= $idleLimit) {
+                // A stored legacy login cannot establish its idle deadline through a read-only poll.
+                $unmarkedPollingLogin = $lastActivity === null
+                    && $request->routeIs('notifications.poll', 'cashier.notifications.poll')
+                    && $request->session()->has(Auth::guard()->getName());
+                if ($unmarkedPollingLogin || (is_numeric($lastActivity) && now()->timestamp - (int) $lastActivity >= $idleLimit)) {
                     Auth::logout();
                     $request->session()->invalidate();
                     $request->session()->regenerateToken();
@@ -40,7 +47,7 @@ class EnforceAccountSession
                 }
                 // Genuine authenticated HTTP requests renew inactivity. Background
                 // polling never renews this deadline, even if Laravel saves its session.
-                // Legacy sessions initialize the marker once on their first request.
+                // Legacy sessions initialize the marker on their first foreground request.
                 if ($lastActivity === null || !$request->routeIs('notifications.poll', 'cashier.notifications.poll')) {
                     $request->session()->put('last_user_activity_at', now()->timestamp);
                 }

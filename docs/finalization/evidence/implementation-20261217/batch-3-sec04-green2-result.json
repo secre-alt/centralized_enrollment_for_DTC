@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "synthetic_canary_count": 3,
+  "leaked_canary_count": 0,
+  "http_statuses": [
+    404,
+    404,
+    404,
+    200
+  ],
+  "diagnostic_fields_verified": true,
+  "log_nonempty": true,
+  "fixture": "separate loopback Apache 2.4 process and disposable workspace files; no production proxy or server tested"
+}

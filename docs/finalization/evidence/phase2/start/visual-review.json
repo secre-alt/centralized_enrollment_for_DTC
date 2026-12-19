@@ -1,0 +1,13 @@
+{
+  "scope": "Representative synthetic real-HTTP screenshots; no application UI change. Visual review supplements the original 140 automated geometry checks; not full AA, cross-role, cross-browser or manual keyboard acceptance.",
+  "inspected": [
+    "browser-artifacts/control/public-available-light-320.png",
+    "browser-artifacts/control/public-available-dark-320.png",
+    "browser-artifacts/control/staff-session-registrar-dark-320.png",
+    "browser-artifacts/control/staff-session-registrar-light-1440.png",
+    "browser-artifacts/control/staff-session-registrar-dark-1440.png",
+    "browser-artifacts/poll-v1/registrar-axe-light-768.png",
+    "browser-artifacts/poll-v1/registrar-axe-dark-430.png"
+  ],
+  "notes": "Reviewed full-shell heading/card/control/table alignment and responsive/theme presentation. Fixed-position footer/button bars appear at viewport coordinates within full-page captures; that alone is not a confirmed occlusion defect. Original journey includes control clickability assertions. No new visual defect is confirmed from this representative review. Full 12-state axe export remains incomplete."
+}

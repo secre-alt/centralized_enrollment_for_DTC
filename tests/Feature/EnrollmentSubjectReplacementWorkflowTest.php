@@ -120,7 +120,7 @@ class EnrollmentSubjectReplacementWorkflowTest extends TestCase
         [$enrollment, $payment] = $this->paidEnrollment($student, $subject->program, $subject);
         $enrollment->update(['status' => 'rejected', 'remarks' => 'The previous section is full.']);
         $payment->update(['refund_status' => 'pending']);
-        $paymentBefore = $payment->getAttributes();
+        $paymentBefore = $payment->fresh()->getAttributes();
         $offering = $this->section($equivalent, 'AVAILABLE', 1);
         CourseSubjectEquivalency::create([
             'source_subject_id' => $subject->id, 'equivalent_subject_id' => $equivalent->id,
@@ -228,12 +228,12 @@ class EnrollmentSubjectReplacementWorkflowTest extends TestCase
             CourseSubjectEquivalency::create([
                 'source_subject_id' => $source->id, 'equivalent_subject_id' => $target->id,
                 'approved_by' => $registrar->id, 'approved_at' => now(),
-                'approval_reason' => 'Recorded equivalent for replacement review.',
+                'approval_reason' => 'Recorded equivalent for replacement review.', 'requires_irregular' => true,
             ]);
         }
         $first = $this->section($target, 'TARGET-A', 10);
         $second = $this->section($target, 'TARGET-B', 10, ['day_pattern' => 'TTH']);
-        $paymentBefore = $payment->getAttributes();
+        $paymentBefore = $payment->fresh()->getAttributes();
         $this->actingAs($student)->post(route('portal.enrollment.rejected-subjects.save', $enrollment), [
             'affected_subject_ids' => [$subject->id, $other->id],
             'replacements' => [$subject->id => $first->id, $other->id => $second->id],

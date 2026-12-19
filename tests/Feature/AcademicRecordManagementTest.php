@@ -56,7 +56,10 @@ class AcademicRecordManagementTest extends TestCase
         $this->assertNull($record->fresh()->first_name);
         $this->assertSame($owner->name, $owner->fresh()->name);
         $audit = AuditLog::where('action', 'academic_record.updated')->latest('id')->firstOrFail();
-        $this->assertSame(['before' => null, 'after' => 2], $audit->metadata['changes']['year_level']);
+        // Native JSON object key order differs between MySQL and MariaDB.
+        $yearChange = $audit->metadata['changes']['year_level'];
+        ksort($yearChange);
+        $this->assertSame(['after' => 2, 'before' => null], $yearChange);
         foreach ([['enrolled_ay', '2026-2027'], ['academic_status', 'inactive'], ['email', 'changed@example.test']] as [$field, $value]) {
             $this->put(route('registrar.students.update', $record), array_replace($payload, [$field => $value]))->assertSessionHasErrors($field);
         }

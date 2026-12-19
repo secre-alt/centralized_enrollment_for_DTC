@@ -1,0 +1,20 @@
+{
+  "authorized_batch": 0,
+  "acceptance": "halted; full and focused PHP gates fail",
+  "documentation": "Four required tracking reports finalized; audit cross-links updated",
+  "last_completed_preservation": "interim-preservation.json: 2529 files; only roadmap changed",
+  "final_preservation": "incomplete; helper stalled and was stopped",
+  "retained_application_changes_known": [],
+  "browser_execution": "not started after failed PHP gate",
+  "full_tests": 958,
+  "full_assertions": 14175,
+  "full_failures": 2,
+  "focused_tests": 12,
+  "focused_assertions": 92,
+  "focused_failures": 1,
+  "findings_open": {
+    "P1": 14,
+    "P2": 13,
+    "P3": 2
+  }
+}

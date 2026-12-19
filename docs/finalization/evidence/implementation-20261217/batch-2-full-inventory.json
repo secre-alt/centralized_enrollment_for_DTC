@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "retained_batch1_cases": 984,
+  "current_cases": 991,
+  "current_assertions": 14421,
+  "added_case_ids": [
+    [
+      "Tests.Feature.PublicSignInFeedbackTest",
+      "test_expired_accountless_examination_access_keeps_feedback_on_the_recovery_form"
+    ],
+    [
+      "Tests.Feature.PublicSignInFeedbackTest",
+      "test_expired_authenticated_session_default_feedback_still_renders_on_login"
+    ],
+    [
+      "Tests.Feature.PublicSignInFeedbackTest",
+      "test_locked_account_feedback_stays_with_sign_in_and_does_not_authenticate"
+    ],
+    [
+      "Tests.Feature.PublicSignInFeedbackTest",
+      "test_lookup_validation_remains_inline_and_does_not_become_sign_in_feedback"
+    ],
+    [
+      "Tests.Feature.PublicSignInFeedbackTest",
+      "test_sign_in_validation_uses_its_own_error_bag_without_losing_fields"
+    ],
+    [
+      "Tests.Feature.PublicSignInFeedbackTest",
+      "test_success_after_failed_sign_in_does_not_leave_stale_authentication_feedback"
+    ],
+    [
+      "Tests.Feature.PublicSignInFeedbackTest",
+      "test_wrong_credentials_return_to_recovery_with_only_sign_in_feedback"
+    ]
+  ],
+  "original_958_and_rel03_976": "Retained through the qualified Batch 1 identity proof.",
+  "assertion_change_review": "Six existing login assertions specify the intended named bag; field/message/limit assertions and case identities retained. No test skipped or removed."
+}

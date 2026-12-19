@@ -1,0 +1,452 @@
+[
+  {
+    "surface": "public-available",
+    "theme": "light",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "public-available",
+    "theme": "light",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "public-available",
+    "theme": "light",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "public-available",
+    "theme": "light",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "public-available",
+    "theme": "dark",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "public-available",
+    "theme": "dark",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "public-available",
+    "theme": "dark",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "public-available",
+    "theme": "dark",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "light",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "light",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "light",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "light",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "dark",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "dark",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "dark",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "public-selected",
+    "theme": "dark",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "light",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "light",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "light",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "light",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "dark",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "dark",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "dark",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-pending",
+    "theme": "dark",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "light",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "light",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "light",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "light",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "dark",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "dark",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "dark",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-filters",
+    "theme": "dark",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "light",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "light",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "light",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "light",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "dark",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "dark",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "dark",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-filtered",
+    "theme": "dark",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "light",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "light",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "light",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "light",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "light",
+    "width": 1545,
+    "geometry": {
+      "width": 1545,
+      "scroll": 1545
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "dark",
+    "width": 320,
+    "geometry": {
+      "width": 320,
+      "scroll": 320
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "dark",
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "dark",
+    "width": 768,
+    "geometry": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "dark",
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "surface": "staff-session-empty",
+    "theme": "dark",
+    "width": 1545,
+    "geometry": {
+      "width": 1545,
+      "scroll": 1545
+    }
+  }
+]

@@ -1,0 +1,55 @@
+﻿{
+    "date_utc":  "2026-12-15T14:35:25.6251263Z",
+    "processors":  8,
+    "cpu_counter_limit":  "Process CPU counters can exceed 100 across cores; one sample cannot establish worker failure causation.",
+    "top_cpu":  [
+                    {
+                        "Name":  "Code#21",
+                        "IDProcess":  6516,
+                        "PercentProcessorTime":  112,
+                        "WorkingSetPrivate":  380227584
+                    },
+                    {
+                        "Name":  "chrome#14",
+                        "IDProcess":  14644,
+                        "PercentProcessorTime":  95,
+                        "WorkingSetPrivate":  86519808
+                    },
+                    {
+                        "Name":  "Memory Compression",
+                        "IDProcess":  2948,
+                        "PercentProcessorTime":  86,
+                        "WorkingSetPrivate":  251449344
+                    },
+                    {
+                        "Name":  "codex",
+                        "IDProcess":  24176,
+                        "PercentProcessorTime":  77,
+                        "WorkingSetPrivate":  19574784
+                    },
+                    {
+                        "Name":  "chrome#27",
+                        "IDProcess":  10768,
+                        "PercentProcessorTime":  64,
+                        "WorkingSetPrivate":  68370432
+                    },
+                    {
+                        "Name":  "Code#2",
+                        "IDProcess":  24832,
+                        "PercentProcessorTime":  56,
+                        "WorkingSetPrivate":  90648576
+                    },
+                    {
+                        "Name":  "Code#37",
+                        "IDProcess":  26524,
+                        "PercentProcessorTime":  38,
+                        "WorkingSetPrivate":  15753216
+                    },
+                    {
+                        "Name":  "dwm",
+                        "IDProcess":  1500,
+                        "PercentProcessorTime":  38,
+                        "WorkingSetPrivate":  15675392
+                    }
+                ]
+}

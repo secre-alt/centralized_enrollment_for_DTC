@@ -1,0 +1,26 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Test Suite Loaded (1 test)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Browser\PublicFeedbackBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+Before Test Method Called (Tests\Browser\PublicFeedbackBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\PublicFeedbackBrowserTest::setUp
+Test Prepared (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+After Test Method Called (Tests\Browser\PublicFeedbackBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\PublicFeedbackBrowserTest::tearDown
+Test Passed (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+Test Finished (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+After Last Test Method Called (Tests\Browser\PublicFeedbackBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\PublicFeedbackBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\PublicFeedbackBrowserTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

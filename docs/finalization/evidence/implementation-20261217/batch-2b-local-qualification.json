@@ -1,0 +1,31 @@
+{
+  "status": "PASS - local Batch 2b scoped regression; production approval withheld",
+  "gates": [
+    "batch-2b-retry5-full",
+    "batch-2b-retry5-cashier-dashboard",
+    "batch-2b-retry5-roles",
+    "batch-2b-retry5-examination",
+    "batch-2b-retry5-public-feedback",
+    "batch-2b-retry5-portal-modals",
+    "batch-2b-raw-browser",
+    "batch-2b-retry-accessibility",
+    "batch-2b-retry-broad-browser",
+    "batch-2b-retry-sidebar",
+    "batch-2b-retry-javascript",
+    "batch-2b-retry-build",
+    "batch-2b-theme-contrast-green",
+    "batch-2b-profile-validation-green"
+  ],
+  "php": "991 tests / 14475 assertions; 991 previously qualified case identities retained",
+  "javascript": "112 passed",
+  "browser": "shared 240 states; broader 840 states; supplemental 280 full raw axe scans; role 60, examination 140, public feedback 60, cashier 12, modal 64",
+  "limits": [
+    "164 raw symbolic-initial node observations are manually dispositioned, not zero warnings",
+    "130 color-contrast, 44 aria-prohibited-attr, 8 form-field-multiple-labels incomplete observations require manual review",
+    "No whole-site WCAG, manual assistive technology, cross-engine, staging or institutional acceptance",
+    "Offline fallback partial; 2001-record PDF performance remains open",
+    "SEC-02 institutional MFA/recovery decision is a release blocker",
+    "Previous gate failures and interruptions retained"
+  ],
+  "report": "batch-2b-report.md"
+}

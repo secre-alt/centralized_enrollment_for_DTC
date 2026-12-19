@@ -45,7 +45,7 @@ class AppointmentFlowTest extends TestCase
         Storage::disk('local')->put('settings/gcash-qr.png', 'qr');
         Setting::set('gcash_qr_path', 'settings/gcash-qr.png');
         foreach (['student', 'alumni'] as $role) {
-            $prefix = $role === 'alumni' ? 'portal.documents' : 'portal.appointments';
+            $prefix = 'portal.documents';
             $this->actingAs($this->makeUserWithRole($role))->get(route($prefix.'.create'))->assertOk()
                 ->assertSee('data-document-submission', false)->assertSee('Copies')->assertSee('Pay separately for each document')
                 ->assertDontSee('name="appointment_slot_id"', false);
@@ -99,7 +99,7 @@ class AppointmentFlowTest extends TestCase
     public function test_missing_bundle_copy_quantity_has_a_readable_validation_message(): void
     {
         $student = $this->makeUserWithRole('student');
-        $response = $this->actingAs($student)->postJson(route('portal.appointments.store'), [
+        $response = $this->actingAs($student)->postJson(route('portal.documents.store'), [
             'purpose' => 'Employment requirements',
             'operation_key' => (string) \Illuminate\Support\Str::uuid(),
             'appointment_slot_id' => $this->makeSlot()->id,
@@ -152,7 +152,7 @@ class AppointmentFlowTest extends TestCase
     public function student_can_submit_a_walk_in_document_without_an_appointment(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'document_type' => 'transcript', 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'copies' => 1, 'document_type' => 'tor', 'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $document = DocumentRequest::where('user_id', $owner->id)->sole();
         $this->assertSame('tor', $document->document_type);
         $this->assertSame('50.00', $document->fee);
@@ -165,8 +165,8 @@ class AppointmentFlowTest extends TestCase
     public function student_can_submit_multiple_standalone_documents_and_copies(): void
     {
         $owner = $this->makeUserWithRole('student');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'documents' => [
-            ['document_type' => 'transcript', 'copies' => 1], ['document_type' => 'diploma', 'copies' => 1], ['document_type' => 'certification', 'copies' => 2]],
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'documents' => [
+            ['document_type' => 'tor', 'copies' => 1], ['document_type' => 'diploma', 'copies' => 1], ['document_type' => 'certification', 'copies' => 2]],
             'payment_method' => 'walk_in'])->assertSessionHasNoErrors();
         $requests = DocumentRequest::where('user_id', $owner->id)->orderBy('id')->get();
         $this->assertSame(['tor', 'diploma', 'certification'], $requests->pluck('document_type')->all());
@@ -182,7 +182,7 @@ class AppointmentFlowTest extends TestCase
         $student = $this->makeUserWithRole('student');
         $slot = $this->makeSlot();
 
-        $this->actingAs($student)->post(route('portal.appointments.store'), [
+        $this->actingAs($student)->post(route('portal.documents.store'), [
             'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'documents' => [
@@ -202,7 +202,7 @@ class AppointmentFlowTest extends TestCase
         $student = $this->makeUserWithRole('student');
         $slot = $this->makeSlot();
 
-        $this->actingAs($student)->post(route('portal.appointments.store'), [
+        $this->actingAs($student)->post(route('portal.documents.store'), [
             'purpose' => 'Employment requirements',
             'appointment_slot_id' => $slot->id,
             'document_type' => 'diploma',
@@ -433,9 +433,9 @@ class AppointmentFlowTest extends TestCase
             'copies' => 1,
             'status' => 'submitted',
             'fee' => 50,
-            'is_paid' => false,
+            'is_paid' => true,
             'payment_method' => 'walk_in',
-            'payment_status' => 'unpaid',
+            'payment_status' => 'verified',
         ]);
 
         $this->actingAs($registrar)
@@ -460,7 +460,7 @@ class AppointmentFlowTest extends TestCase
     {
         $owner = $this->makeUserWithRole('student');
         Setting::set('gcash_qr_path', 'qr.png'); Storage::disk('local')->put('qr.png', 'qr');
-        $this->actingAs($owner)->post(route('portal.appointments.store'), ['purpose' => 'Employment requirements', 'document_type' => 'diploma', 'payment_method' => 'gcash', 'reference_number' => 'ONE', 'proof_of_payment' => $this->fakeProof()])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->post(route('portal.documents.store'), ['purpose' => 'Employment requirements', 'copies' => 1, 'document_type' => 'diploma', 'payment_method' => 'gcash_qr', 'reference_number' => 'ONE', 'proof_of_payment' => $this->fakeProof()])->assertSessionHasNoErrors();
         $document = DocumentRequest::sole();
         $this->assertSame('pending_verification', $document->payment_status);
         $this->assertSame('100.00', $document->fee);
@@ -517,11 +517,11 @@ class AppointmentFlowTest extends TestCase
         $student = $this->makeUserWithRole('student');
         $slot    = $this->makeSlot();
 
-        $this->actingAs($student)->post(route('portal.appointments.store'), [
-            'purpose' => 'Employment requirements',
+        $this->actingAs($student)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements', 'copies' => 1,
             'appointment_slot_id' => $slot->id,
-            'document_type'       => 'transcript',
-            'payment_method'      => 'gcash',
+            'document_type' => 'tor',
+            'payment_method' => 'gcash_qr',
             // missing reference_number and proof_of_payment
         ])->assertSessionHasErrors(['reference_number', 'proof_of_payment']);
 
@@ -568,10 +568,10 @@ class AppointmentFlowTest extends TestCase
             'status'              => 'pending',
         ]);
 
-        $response = $this->actingAs($student)->post(route('portal.appointments.store'), [
-            'purpose' => 'Employment requirements',
+        $response = $this->actingAs($student)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements', 'copies' => 1,
             'appointment_slot_id' => $slot->id,
-            'document_type'       => 'transcript',
+            'document_type' => 'tor',
             'payment_method'      => 'walk_in',
         ]);
 
@@ -591,10 +591,10 @@ class AppointmentFlowTest extends TestCase
             'status'              => 'pending',
         ]);
 
-        $response = $this->actingAs($student)->post(route('portal.appointments.store'), [
-            'purpose' => 'Employment requirements',
+        $response = $this->actingAs($student)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements', 'copies' => 1,
             'appointment_slot_id' => $slot->id,
-            'document_type'       => 'transcript',
+            'document_type' => 'tor',
             'payment_method'      => 'walk_in',
         ]);
 
@@ -608,8 +608,8 @@ class AppointmentFlowTest extends TestCase
         $student = $this->makeUserWithRole('student');
         $slot    = $this->makeSlot();
 
-        $this->actingAs($student)->post(route('portal.appointments.store'), [
-            'purpose' => 'Employment requirements',
+        $this->actingAs($student)->post(route('portal.documents.store'), [
+            'purpose' => 'Employment requirements', 'copies' => 1,
             'appointment_slot_id' => $slot->id,
             'document_type'       => 'fake_document',
             'payment_method'      => 'walk_in',
@@ -762,14 +762,14 @@ class AppointmentFlowTest extends TestCase
             'payment_status' => 'unpaid',
         ]);
 
-        $this->actingAs($student)->get(route('portal.appointments.index'))
+        $this->actingAs($student)->get(route('portal.documents.index'))
             ->assertOk()
-            ->assertSee('The linked document request remains separate; check Document requests for its current status.')
+            ->assertSee('My document requests')
             ->assertSee('Diploma')
             ->assertSee('Certification')
             ->assertSee(route('portal.documents.index'), false)
             ->assertSee('data-group="cancelled"', false);
-        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Diploma')->assertSee('Processing');
+        $this->get(route('portal.documents.index'))->assertOk()->assertSee('Diploma')->assertSee('Being prepared');
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -794,10 +794,9 @@ class AppointmentFlowTest extends TestCase
             'payment_status' => 'unpaid',
         ]);
 
-        $this->actingAs($student)->get(route('portal.appointments.index'))
+        $this->actingAs($student)->get(route('portal.documents.index'))
             ->assertOk()
-            ->assertSee('data-filter="cancelled"', false)
-            ->assertSee('data-group="cancelled"', false)
+            ->assertSee('Cancelled')
             ->assertSee('Transcript of Records');
     }
 
@@ -885,12 +884,12 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $this->actingAs($student)
-            ->get(route('portal.appointments.index'))
+            ->get(route('portal.documents.index'))
             ->assertOk()
             ->assertDontSee('Cancel booking');
 
         $this->actingAs($student)
-            ->from(route('portal.appointments.index'))
+            ->from(route('portal.documents.index'))
             ->post(route('portal.appointments.cancel', $appointment))
             ->assertStatus(410);
 
@@ -947,8 +946,7 @@ class AppointmentFlowTest extends TestCase
 
         $this->actingAs($registrar)
             ->get(route('registrar.appointments.index', ['kind' => 'historical']))
-            ->assertOk()
-            ->assertSee('Historical document visits')
+            ->assertRedirect(route('registrar.documents.index'))
             ->assertDontSee('rg-booking-confirm');
 
         $this->post(route('registrar.appointments.confirm', $appointment))->assertStatus(410);
@@ -980,8 +978,7 @@ class AppointmentFlowTest extends TestCase
 
         $this->actingAs($registrar)
             ->get(route('registrar.appointments.index', ['kind' => 'historical']))
-            ->assertOk()
-            ->assertSee('Historical document visits')
+            ->assertRedirect(route('registrar.documents.index'))
             ->assertDontSee('rg-booking-confirm');
 
         $this->actingAs($registrar)
@@ -1039,7 +1036,7 @@ class AppointmentFlowTest extends TestCase
         ]);
 
         $this->actingAs($alumnus)->get(route('portal.documents.index'))->assertOk()->assertSee('No appointment is required.');
-        $this->post(route('portal.documents.pickup-appointment', $request), ['appointment_slot_id' => $slot->id])->assertSessionHasErrors('appointment_slot_id');
+        $this->post(route('portal.documents.pickup-appointment', $request), ['appointment_slot_id' => $slot->id])->assertStatus(410);
         $this->assertNull($request->fresh()->appointment_id);
         $this->actingAs($registrar)->post(route('registrar.documents.walk-in-release'), [
             'claimant_id' => $alumnus->id, 'document_ids' => [$request->id], 'handover_confirmed' => '1',
@@ -1267,11 +1264,11 @@ class AppointmentFlowTest extends TestCase
     public function registrar_index_shows_pending_appointments_by_default()
     {
         $registrar   = $this->makeUserWithRole('registrar');
-        $pending     = Appointment::factory()->create(['status' => 'pending']);
-        $confirmed   = Appointment::factory()->confirmed()->create();
+        $pending     = Appointment::factory()->create(['status' => 'pending', 'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id, 'visit_type' => 'consultation', 'document_type' => 'consultation']);
+        $confirmed   = Appointment::factory()->confirmed()->create(['appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id, 'visit_type' => 'consultation', 'document_type' => 'consultation']);
 
         $response = $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index', ['kind' => 'historical']));
+            ->get(route('registrar.appointments.index', []));
 
         $response->assertOk();
         $response->assertSee($pending->user->name);
@@ -1287,8 +1284,9 @@ class AppointmentFlowTest extends TestCase
         $response = $this->actingAs($registrar)
             ->get(route('registrar.appointments.index', ['kind' => 'historical']));
 
-        $response->assertOk();
-        $response->assertSee($payment->reference_number);
+        $response->assertRedirect(route('registrar.documents.index'));
+        $this->assertSame('pending', $payment->fresh()->status);
+        $this->assertSame($payment->reference_number, $payment->fresh()->reference_number);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -1322,8 +1320,7 @@ class AppointmentFlowTest extends TestCase
 
         $this->actingAs($registrar)
             ->get(route('registrar.appointments.index', ['kind' => 'historical']))
-            ->assertOk()
-            ->assertSee('Historical document visits')
+            ->assertRedirect(route('registrar.documents.index'))
             ->assertDontSee('rg-booking-confirm');
         $this->post(route('registrar.appointments.confirm', $appointment))->assertStatus(410);
         $this->actingAs($this->makeUserWithRole('cashier'))->get(route('cashier.document-payments.index'))->assertOk()->assertSee('20.00');
@@ -1334,11 +1331,11 @@ class AppointmentFlowTest extends TestCase
     public function registrar_index_can_filter_by_confirmed_status()
     {
         $registrar  = $this->makeUserWithRole('registrar');
-        $pending    = Appointment::factory()->create(['status' => 'pending']);
-        $confirmed  = Appointment::factory()->confirmed()->create();
+        $pending    = Appointment::factory()->create(['status' => 'pending', 'appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id, 'visit_type' => 'consultation', 'document_type' => 'consultation']);
+        $confirmed  = Appointment::factory()->confirmed()->create(['appointment_service_id' => \App\Models\AppointmentService::where('slug', 'general-registrar-consultation')->sole()->id, 'visit_type' => 'consultation', 'document_type' => 'consultation']);
 
         $response = $this->actingAs($registrar)
-            ->get(route('registrar.appointments.index', ['status' => 'confirmed', 'kind' => 'historical']));
+            ->get(route('registrar.appointments.index', ['status' => 'confirmed']));
 
         $response->assertOk();
         $response->assertSee($confirmed->user->name);

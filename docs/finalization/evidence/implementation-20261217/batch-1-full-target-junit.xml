@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml" tests="37" assertions="2905" errors="1" failures="0" skipped="0" time="46.854419">
+    <testsuite name="Unit" tests="34" assertions="2901" errors="0" failures="0" skipped="0" time="8.776480">
+      <testsuite name="Tests\Unit\ConcurrencyTraceTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\ConcurrencyTraceTest.php" tests="2" assertions="9" errors="0" failures="0" skipped="0" time="0.058792">
+        <testcase name="test_trace_accepts_a_new_directory_inside_audit_evidence" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\ConcurrencyTraceTest.php" line="10" class="Tests\Unit\ConcurrencyTraceTest" classname="Tests.Unit.ConcurrencyTraceTest" assertions="6" time="0.050179"/>
+        <testcase name="test_trace_rejects_an_existing_directory_outside_audit_evidence" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\ConcurrencyTraceTest.php" line="37" class="Tests\Unit\ConcurrencyTraceTest" classname="Tests.Unit.ConcurrencyTraceTest" assertions="3" time="0.008613"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\DockerPackagingTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\DockerPackagingTest.php" tests="5" assertions="75" errors="0" failures="0" skipped="0" time="2.631413">
+        <testcase name="test_build_context_excludes_credentials_and_operational_data" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\DockerPackagingTest.php" line="13" class="Tests\Unit\DockerPackagingTest" classname="Tests.Unit.DockerPackagingTest" assertions="32" time="1.553300"/>
+        <testcase name="test_compose_keeps_data_persistent_and_database_private" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\DockerPackagingTest.php" line="58" class="Tests\Unit\DockerPackagingTest" classname="Tests.Unit.DockerPackagingTest" assertions="16" time="0.530092"/>
+        <testcase name="test_production_exposes_only_tls_proxy_and_forces_safe_settings" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\DockerPackagingTest.php" line="76" class="Tests\Unit\DockerPackagingTest" classname="Tests.Unit.DockerPackagingTest" assertions="18" time="0.167389"/>
+        <testcase name="test_startup_does_not_initialize_or_rewrite_business_data" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\DockerPackagingTest.php" line="96" class="Tests\Unit\DockerPackagingTest" classname="Tests.Unit.DockerPackagingTest" assertions="4" time="0.124549"/>
+        <testcase name="test_forwarded_headers_are_trusted_only_from_the_configured_proxy" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\DockerPackagingTest.php" line="105" class="Tests\Unit\DockerPackagingTest" classname="Tests.Unit.DockerPackagingTest" assertions="5" time="0.256084"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\ExampleTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\ExampleTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.013043">
+        <testcase name="test_that_true_is_true" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\ExampleTest.php" line="14" class="Tests\Unit\ExampleTest" classname="Tests.Unit.ExampleTest" assertions="1" time="0.013043"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\NameNormalizerTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" tests="10" assertions="37" errors="0" failures="0" skipped="0" time="0.129650">
+        <testcase name="test_affixes_add_periods_only_for_known_abbreviations" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="11" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="25" time="0.027377"/>
+        <testsuite name="Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names" tests="8" assertions="8" errors="0" failures="0" skipped="0" time="0.096520">
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.016613"/>
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.007674"/>
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #2" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.010382"/>
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #3" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.013318"/>
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #4" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.009860"/>
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #5" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.011715"/>
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #6" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.009204"/>
+          <testcase name="test_it_normalizes_case_spacing_and_compound_names with data set #7" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="30" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="1" time="0.017754"/>
+        </testsuite>
+        <testcase name="test_application_name_accessors_format_historical_values_without_rewriting_raw_attributes" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NameNormalizerTest.php" line="49" class="Tests\Unit\NameNormalizerTest" classname="Tests.Unit.NameNormalizerTest" assertions="4" time="0.005753"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\NotificationPollingSessionTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" tests="13" assertions="60" errors="0" failures="0" skipped="0" time="3.448873">
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save" tests="2" assertions="8" errors="0" failures="0" skipped="0" time="0.641101">
+          <testcase name="test_an_older_poll_cannot_overwrite_a_form_save with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="63" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="4" time="0.382892"/>
+          <testcase name="test_an_older_poll_cannot_overwrite_a_form_save with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="63" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="4" time="0.258209"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation" tests="2" assertions="36" errors="0" failures="0" skipped="0" time="0.449758">
+          <testcase name="test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="82" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="18" time="0.255888"/>
+          <testcase name="test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="82" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="18" time="0.193870"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.457312">
+          <testcase name="test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="112" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.239395"/>
+          <testcase name="test_an_inflight_poll_cannot_resurrect_a_destroyed_session with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="112" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.217918"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it" tests="2" assertions="2" errors="0" failures="0" skipped="0" time="0.448194">
+          <testcase name="test_invalidating_a_session_from_polling_still_destroys_it with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="124" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="1" time="0.245431"/>
+          <testcase name="test_invalidating_a_session_from_polling_still_destroys_it with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="124" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="1" time="0.202763"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.604620">
+          <testcase name="test_polls_do_not_extend_storage_expiration with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="133" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.359242"/>
+          <testcase name="test_polls_do_not_extend_storage_expiration with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="133" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.245378"/>
+        </testsuite>
+        <testsuite name="Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.428897">
+          <testcase name="test_polling_does_not_copy_feedback_between_sessions with data set #0" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="148" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.234038"/>
+          <testcase name="test_polling_does_not_copy_feedback_between_sessions with data set #1" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="148" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.194859"/>
+        </testsuite>
+        <testcase name="test_existing_session_blocking_remains_available" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\NotificationPollingSessionTest.php" line="158" class="Tests\Unit\NotificationPollingSessionTest" classname="Tests.Unit.NotificationPollingSessionTest" assertions="2" time="0.418991"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\PdfResourceSecurityTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\PdfResourceSecurityTest.php" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="2.353299">
+        <testcase name="test_pdf_renderer_disables_remote_resources_and_php_while_rendering_local_content" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\PdfResourceSecurityTest.php" line="10" class="Tests\Unit\PdfResourceSecurityTest" classname="Tests.Unit.PdfResourceSecurityTest" assertions="3" time="2.353299"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\PrescribedEnrollmentLoadTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\PrescribedEnrollmentLoadTest.php" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.023034">
+        <testcase name="test_regular_load_matches_the_entire_snapshot_regardless_of_order" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\PrescribedEnrollmentLoadTest.php" line="10" class="Tests\Unit\PrescribedEnrollmentLoadTest" classname="Tests.Unit.PrescribedEnrollmentLoadTest" assertions="7" time="0.023034"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\TimetableSamplesTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\TimetableSamplesTest.php" tests="1" assertions="2709" errors="0" failures="0" skipped="0" time="0.118376">
+        <testcase name="test_a_and_b_samples_have_complete_subjects_and_no_overlaps" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Unit\TimetableSamplesTest.php" line="9" class="Tests\Unit\TimetableSamplesTest" classname="Tests.Unit.TimetableSamplesTest" assertions="2709" time="0.118376"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="3" assertions="4" errors="1" failures="0" skipped="0" time="38.077940">
+      <testsuite name="Tests\Feature\AcademicIdentityTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicIdentityTest.php" tests="3" assertions="4" errors="1" failures="0" skipped="0" time="38.077940">
+        <testcase name="walk_in_payment_sets_enrolled_ay_from_enrollment_school_year" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicIdentityTest.php" line="43" class="Tests\Feature\AcademicIdentityTest" classname="Tests.Feature.AcademicIdentityTest" assertions="2" time="37.314989"/>
+        <testcase name="walk_in_payment_enrolled_ay_is_null_when_enrollment_has_no_school_year" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicIdentityTest.php" line="62" class="Tests\Feature\AcademicIdentityTest" classname="Tests.Feature.AcademicIdentityTest" assertions="2" time="0.498213"/>
+        <testcase name="gcash_verification_sets_enrolled_ay_from_enrollment_school_year" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicIdentityTest.php" line="84" class="Tests\Feature\AcademicIdentityTest" classname="Tests.Feature.AcademicIdentityTest" assertions="0" time="0.264738">
+          <error type="Illuminate\Database\QueryException">Tests\Feature\AcademicIdentityTest::gcash_verification_sets_enrolled_ay_from_enrollment_school_year&#13;
+Illuminate\Database\QueryException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'paid_at' cannot be null (Connection: mysql, Host: 127.0.0.1, Port: 3307, Database: dtc_testing, SQL: insert into `payments` (`enrollment_id`, `payment_method`, `status`, `amount`, `receipt_no`, `paid_at`, `reference_number`, `proof_of_payment`, `processed_by`, `verified_by`, `updated_at`, `created_at`) values (3, gcash, pending, 500, DTC-YWOR4MX9, ?, 6914451426, payment-proofs/fake-proof.jpg, ?, ?, 2026-12-17 19:56:18, 2026-12-17 19:56:18))
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Connection.php:866
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Connection.php:823
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:47
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:34
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:4369
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2349
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1734
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1647
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1453
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:377
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Collections\Traits\EnumeratesValues.php:287
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:372
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:330
+C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:324
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AcademicIdentityTest.php:92</error>
+        </testcase>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

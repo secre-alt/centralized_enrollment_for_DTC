@@ -1,0 +1,19 @@
+{
+  "results": [],
+  "boundaries": [],
+  "errors": [],
+  "consoleErrors": [],
+  "requests": [
+    {
+      "role": "admin",
+      "url": "http://127.0.0.1:51172/login",
+      "status": 500
+    },
+    {
+      "role": "admin",
+      "url": "http://127.0.0.1:51172/login",
+      "error": "net::ERR_HTTP_RESPONSE_CODE_FAILURE",
+      "cancelled": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+﻿{
+    "stopped":  [
+                    {
+                        "scope":  "Own Batch 0 finalizer only",
+                        "working_set_bytes":  2834432,
+                        "pid":  27680
+                    }
+                ],
+    "reason":  "Retry own slow preservation helper using bounded-memory hashing; no application or database process targeted"
+}

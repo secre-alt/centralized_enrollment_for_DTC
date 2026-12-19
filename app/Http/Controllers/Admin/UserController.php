@@ -113,6 +113,8 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        app(\App\Services\AdmissionEligibilityService::class)->assertUnlinkedAcademicIdentity($user->id, $user->email);
+        app(\App\Services\AdmissionEligibilityService::class)->assertUnlinkedAcademicIdentity(null, $request->input('email'));
         $currentRole    = $user->roles->first()?->name;
         $isStaffAccount = in_array($currentRole, self::STAFF_ROLES);
 
@@ -158,6 +160,9 @@ class UserController extends Controller
      */
     public function resetPassword(Request $request, User $user)
     {
+        if ($user->status !== 'active' || ! $user->email_verified_at) {
+            app(\App\Services\AdmissionEligibilityService::class)->assertUnlinkedAcademicIdentity($user->id, $user->email);
+        }
         $request->validate([
             'password' => \App\Support\SecuritySettings::passwordRules(),
         ]);

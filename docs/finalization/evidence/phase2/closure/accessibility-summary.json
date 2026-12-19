@@ -1,0 +1,2498 @@
+{
+  "export_gate": "PASS",
+  "scan_count": 12,
+  "scans": [
+    {
+      "file": "axe-light-320.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "light",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 15,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 31,
+      "inapplicable": 32
+    },
+    {
+      "file": "axe-light-375.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "light",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 15,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 31,
+      "inapplicable": 32
+    },
+    {
+      "file": "axe-light-430.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "light",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 15,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 31,
+      "inapplicable": 32
+    },
+    {
+      "file": "axe-light-768.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "light",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 15,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 33,
+      "inapplicable": 30
+    },
+    {
+      "file": "axe-light-1366.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "light",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 4,
+      "affected_nodes": 17,
+      "severity": {
+        "critical": 1,
+        "serious": 3
+      },
+      "incomplete_rules": 1,
+      "passes": 33,
+      "inapplicable": 30
+    },
+    {
+      "file": "axe-light-1920.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "light",
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 4,
+      "affected_nodes": 17,
+      "severity": {
+        "critical": 1,
+        "serious": 3
+      },
+      "incomplete_rules": 1,
+      "passes": 33,
+      "inapplicable": 30
+    },
+    {
+      "file": "axe-dark-320.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 17,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 31,
+      "inapplicable": 32
+    },
+    {
+      "file": "axe-dark-375.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "dark",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 17,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 31,
+      "inapplicable": 32
+    },
+    {
+      "file": "axe-dark-430.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "dark",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 17,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 31,
+      "inapplicable": 32
+    },
+    {
+      "file": "axe-dark-768.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "dark",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 3,
+      "affected_nodes": 18,
+      "severity": {
+        "critical": 1,
+        "serious": 2
+      },
+      "incomplete_rules": 1,
+      "passes": 33,
+      "inapplicable": 30
+    },
+    {
+      "file": "axe-dark-1366.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "dark",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 4,
+      "affected_nodes": 22,
+      "severity": {
+        "critical": 1,
+        "serious": 3
+      },
+      "incomplete_rules": 1,
+      "passes": 33,
+      "inapplicable": 30
+    },
+    {
+      "file": "axe-dark-1920.json",
+      "route": "/staff/entrance-examinations",
+      "role": "Registrar",
+      "theme": "dark",
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": 4,
+      "affected_nodes": 22,
+      "severity": {
+        "critical": 1,
+        "serious": 3
+      },
+      "incomplete_rules": 1,
+      "passes": 33,
+      "inapplicable": 30
+    }
+  ],
+  "violations_by_rule": {
+    "aria-required-children": {
+      "impact": "critical",
+      "description": "Ensure elements with an ARIA role that require child roles contain them",
+      "help": "Certain ARIA roles must contain particular children",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+      "occurrences": [
+        {
+          "file": "axe-light-320.json",
+          "theme": "light",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-375.json",
+          "theme": "light",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-430.json",
+          "theme": "light",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-768.json",
+          "theme": "light",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1366.json",
+          "theme": "light",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1920.json",
+          "theme": "light",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-320.json",
+          "theme": "dark",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-375.json",
+          "theme": "dark",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-430.json",
+          "theme": "dark",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-768.json",
+          "theme": "dark",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1366.json",
+          "theme": "dark",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1920.json",
+          "theme": "dark",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".nav-pills"
+              ],
+              "html": "<ul class=\"nav nav-pills nav-sidebar flex-column \" data-widget=\"treeview\" role=\"menu\">",
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: li"
+            }
+          ]
+        }
+      ]
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "occurrences": [
+        {
+          "file": "axe-light-320.json",
+          "theme": "light",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6c757d, background color: #f5f7fa, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-375.json",
+          "theme": "light",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6c757d, background color: #f5f7fa, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-430.json",
+          "theme": "light",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6c757d, background color: #f5f7fa, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-768.json",
+          "theme": "light",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6c757d, background color: #f5f7fa, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1366.json",
+          "theme": "light",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".dtc-sidebar-user-role"
+              ],
+              "html": "<div class=\"dtc-sidebar-user-role\">Registrar</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #66758a, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6c757d, background color: #f5f7fa, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1920.json",
+          "theme": "light",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".dtc-sidebar-user-role"
+              ],
+              "html": "<div class=\"dtc-sidebar-user-role\">Registrar</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #66758a, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.36 (foreground color: #6c757d, background color: #f5f7fa, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-320.json",
+          "theme": "dark",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #6c757d, background color: #0f172a, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-muted"
+              ],
+              "html": "<small class=\"text-muted\">EXAM-BROWSER-RESULT</small>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-footer-system"
+              ],
+              "html": "<span class=\"dtc-footer-system\">Centralized Enrollment System</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-375.json",
+          "theme": "dark",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #6c757d, background color: #0f172a, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-muted"
+              ],
+              "html": "<small class=\"text-muted\">EXAM-BROWSER-RESULT</small>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-footer-system"
+              ],
+              "html": "<span class=\"dtc-footer-system\">Centralized Enrollment System</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-430.json",
+          "theme": "dark",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #6c757d, background color: #0f172a, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-muted"
+              ],
+              "html": "<small class=\"text-muted\">EXAM-BROWSER-RESULT</small>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-footer-system"
+              ],
+              "html": "<span class=\"dtc-footer-system\">Centralized Enrollment System</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-768.json",
+          "theme": "dark",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".search-kbd-key:nth-child(1)"
+              ],
+              "html": "<span class=\"search-kbd-key\">Ctrl</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #6c757d, background color: #0f172a, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-muted"
+              ],
+              "html": "<small class=\"text-muted\">EXAM-BROWSER-RESULT</small>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-footer-system"
+              ],
+              "html": "<span class=\"dtc-footer-system\">Centralized Enrollment System</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1366.json",
+          "theme": "dark",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".search-kbd-key:nth-child(1)"
+              ],
+              "html": "<span class=\"search-kbd-key\">Ctrl</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-sidebar-user-role"
+              ],
+              "html": "<div class=\"dtc-sidebar-user-role\">Registrar</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #66758a, background color: #0f172a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #6c757d, background color: #0f172a, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-muted"
+              ],
+              "html": "<small class=\"text-muted\">EXAM-BROWSER-RESULT</small>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-footer-system"
+              ],
+              "html": "<span class=\"dtc-footer-system\">Centralized Enrollment System</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1920.json",
+          "theme": "dark",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".search-kbd-key:nth-child(1)"
+              ],
+              "html": "<span class=\"search-kbd-key\">Ctrl</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-sidebar-user-role"
+              ],
+              "html": "<div class=\"dtc-sidebar-user-role\">Registrar</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #66758a, background color: #0f172a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary"
+              ],
+              "html": "<a href=\"http://127.0.0.1:61627/registrar/applications\" class=\"btn btn-outline-secondary\"><span aria-hidden=\"true\">\u2190</span> Back to applications</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.8 (foreground color: #6c757d, background color: #0f172a, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-muted"
+              ],
+              "html": "<small class=\"text-muted\">EXAM-BROWSER-RESULT</small>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".dtc-footer-system"
+              ],
+              "html": "<span class=\"dtc-footer-system\">Centralized Enrollment System</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.78 (foreground color: #66758a, background color: #111827, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    },
+    "listitem": {
+      "impact": "serious",
+      "description": "Ensure <li> elements are used semantically",
+      "help": "<li> elements must be contained in a <ul> or <ol>",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/listitem?application=playwright",
+      "occurrences": [
+        {
+          "file": "axe-light-320.json",
+          "theme": "light",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-light-375.json",
+          "theme": "light",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-light-430.json",
+          "theme": "light",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-light-768.json",
+          "theme": "light",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1366.json",
+          "theme": "light",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1920.json",
+          "theme": "light",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-320.json",
+          "theme": "dark",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-375.json",
+          "theme": "dark",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-430.json",
+          "theme": "dark",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-768.json",
+          "theme": "dark",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1366.json",
+          "theme": "dark",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1920.json",
+          "theme": "dark",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".nav-header:nth-child(1)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    Registrar panel\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(2)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-pills > .nav-item:nth-child(3)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(4)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(5)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(6)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(7)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".has-treeview"
+              ],
+              "html": "<li class=\"nav-item has-treeview \">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(9)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(10)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-header:nth-child(11)"
+              ],
+              "html": "<li class=\"nav-header \">\n\n    System\n\n</li>",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(12)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            },
+            {
+              "target": [
+                ".nav-item:nth-child(13)"
+              ],
+              "html": "<li class=\"nav-item\">",
+              "failureSummary": "Fix any of the following:\n  List item parent element has a role that is not role=\"list\". Ensure the parent element has role=\"list\", or move the <li> inside a <ul> or <ol>."
+            }
+          ]
+        }
+      ]
+    },
+    "label-content-name-mismatch": {
+      "impact": "serious",
+      "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+      "occurrences": [
+        {
+          "file": "axe-light-1366.json",
+          "theme": "light",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                "#dtcSidebarProfileToggle"
+              ],
+              "html": "<button class=\"dtc-sidebar-user-main\" type=\"button\" id=\"dtcSidebarProfileToggle\" aria-expanded=\"false\" aria-controls=\"dtcSidebarProfileMenu\" aria-label=\"Open account menu\">",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1920.json",
+          "theme": "light",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                "#dtcSidebarProfileToggle"
+              ],
+              "html": "<button class=\"dtc-sidebar-user-main\" type=\"button\" id=\"dtcSidebarProfileToggle\" aria-expanded=\"false\" aria-controls=\"dtcSidebarProfileMenu\" aria-label=\"Open account menu\">",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1366.json",
+          "theme": "dark",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                "#dtcSidebarProfileToggle"
+              ],
+              "html": "<button class=\"dtc-sidebar-user-main\" type=\"button\" id=\"dtcSidebarProfileToggle\" aria-expanded=\"false\" aria-controls=\"dtcSidebarProfileMenu\" aria-label=\"Open account menu\">",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1920.json",
+          "theme": "dark",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                "#dtcSidebarProfileToggle"
+              ],
+              "html": "<button class=\"dtc-sidebar-user-main\" type=\"button\" id=\"dtcSidebarProfileToggle\" aria-expanded=\"false\" aria-controls=\"dtcSidebarProfileMenu\" aria-label=\"Open account menu\">",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incomplete_by_rule": {
+    "color-contrast": {
+      "impact": "serious",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "occurrences": [
+        {
+          "file": "axe-light-320.json",
+          "theme": "light",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-375.json",
+          "theme": "light",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-430.json",
+          "theme": "light",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-768.json",
+          "theme": "light",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1366.json",
+          "theme": "light",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-light-1920.json",
+          "theme": "light",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-320.json",
+          "theme": "dark",
+          "width": 320,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-375.json",
+          "theme": "dark",
+          "width": 375,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-430.json",
+          "theme": "dark",
+          "width": 430,
+          "elements": [
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-768.json",
+          "theme": "dark",
+          "width": 768,
+          "elements": [
+            {
+              "target": [
+                ".search-kbd-key:nth-child(2)"
+              ],
+              "html": "<span class=\"search-kbd-key\">K</span>",
+              "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1366.json",
+          "theme": "dark",
+          "width": 1366,
+          "elements": [
+            {
+              "target": [
+                ".search-kbd-key:nth-child(2)"
+              ],
+              "html": "<span class=\"search-kbd-key\">K</span>",
+              "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        },
+        {
+          "file": "axe-dark-1920.json",
+          "theme": "dark",
+          "width": 1920,
+          "elements": [
+            {
+              "target": [
+                ".search-kbd-key:nth-child(2)"
+              ],
+              "html": "<span class=\"search-kbd-key\">K</span>",
+              "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": [
+                ".btn-outline-secondary > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">\u2190</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#exam-semester"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-semester\" name=\"semester\" required=\"\"><option value=\"\">Select semester</option><option value=\"1\">First semester</option><option value=\"2\" selected=\"\">Second semester</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#exam-program"
+              ],
+              "html": "<select class=\"form-control\" id=\"exam-program\" name=\"program_id\" required=\"\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "wcag_22_aa_conformance": "NOT ESTABLISHED",
+  "scope": "Live synthetic Registrar examination page with session editor open; six widths, both themes, Edge only. Original 140-check journey is separate. Not every application page or role."
+}

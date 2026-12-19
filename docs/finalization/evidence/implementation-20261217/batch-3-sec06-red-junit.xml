@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\NotificationExperienceTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationExperienceTest.php" tests="1" assertions="3" errors="0" failures="1" skipped="0" time="13.924822">
+    <testcase name="test_legacy_notification_read_get_and_head_do_not_change_read_state" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationExperienceTest.php" line="60" class="Tests\Feature\NotificationExperienceTest" classname="Tests.Feature.NotificationExperienceTest" assertions="3" time="13.924822">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\NotificationExperienceTest::test_legacy_notification_read_get_and_head_do_not_change_read_state&#13;
+Failed asserting that Illuminate\Support\Carbon Object #4157 (
+    'endOfTime' =&gt; false,
+    'startOfTime' =&gt; false,
+    'constructedObjectId' =&gt; 4157,
+    'clock' =&gt; null,
+    'localMonthsOverflow' =&gt; null,
+    'localYearsOverflow' =&gt; null,
+    'localStrictModeEnabled' =&gt; null,
+    'localHumanDiffOptions' =&gt; null,
+    'localToStringFormat' =&gt; null,
+    'localSerializer' =&gt; null,
+    'localMacros' =&gt; null,
+    'localGenericMacros' =&gt; null,
+    'localFormatFunction' =&gt; null,
+    'localTranslator' =&gt; null,
+    'dumpProperties' =&gt; Array &amp;0 [
+        0 =&gt; 'date',
+        1 =&gt; 'timezone_type',
+        2 =&gt; 'timezone',
+    ],
+    'dumpLocale' =&gt; null,
+    'dumpDateProperties' =&gt; null,
+    'date' =&gt; '2026-12-19 15:28:30.000000',
+    'timezone_type' =&gt; 3,
+    'timezone' =&gt; 'Asia/Manila',
+) is null.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\NotificationExperienceTest.php:65</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

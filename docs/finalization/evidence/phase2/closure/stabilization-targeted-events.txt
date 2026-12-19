@@ -1,0 +1,90 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor/autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Unit\NameNormalizerTest::nameExamples for test method Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names)
+Data Provider Method Finished for Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names:
+- Tests\Unit\NameNormalizerTest::nameExamples
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Data Provider Method Called (Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates for test method Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates)
+Data Provider Method Finished for Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates:
+- Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates
+Test Suite Loaded (958 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (5 tests)
+Test Runner Execution Started (5 tests)
+Test Suite Started (C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml, 5 tests)
+Test Suite Started (Feature, 5 tests)
+Test Suite Started (Tests\Feature\EnrollmentReplacementConcurrencyTest, 1 test)
+Test Preparation Started (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+Before Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+After Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+Test Finished (Tests\Feature\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat)
+After Last Test Method Called (Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentReplacementConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentReplacementConcurrencyTest, 1 test)
+Test Suite Started (Tests\Feature\EnrollmentTransitionConcurrencyTest, 3 tests)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat)
+Test Preparation Started (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Before Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::setUp
+Test Prepared (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+After Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDown
+Test Passed (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+Test Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment)
+After Last Test Method Called (Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EnrollmentTransitionConcurrencyTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EnrollmentTransitionConcurrencyTest, 3 tests)
+Test Suite Started (Tests\Feature\EntranceExaminationFiltersTest, 1 test)
+Test Preparation Started (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+Before Test Method Called (Tests\Feature\EntranceExaminationFiltersTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\EntranceExaminationFiltersTest::setUp
+Test Prepared (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+After Test Method Called (Tests\Feature\EntranceExaminationFiltersTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\EntranceExaminationFiltersTest::tearDown
+Test Passed (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+Test Finished (Tests\Feature\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive)
+After Last Test Method Called (Tests\Feature\EntranceExaminationFiltersTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\EntranceExaminationFiltersTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\EntranceExaminationFiltersTest, 1 test)
+Test Suite Finished (Feature, 5 tests)
+Test Suite Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml, 5 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

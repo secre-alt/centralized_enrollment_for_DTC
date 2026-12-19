@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml" tests="3" assertions="18" errors="0" failures="1" skipped="0" time="188.639427">
+    <testsuite name="Feature" tests="3" assertions="18" errors="0" failures="1" skipped="0" time="188.639427">
+      <testsuite name="Tests\Feature\AdmissionRetryMigrationTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AdmissionRetryMigrationTest.php" tests="1" assertions="8" errors="0" failures="1" skipped="0" time="96.486462">
+        <testcase name="test_retry_schedule_upgrade_preserves_existing_delivery_and_verified_payment" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AdmissionRetryMigrationTest.php" line="17" class="Tests\Feature\AdmissionRetryMigrationTest" classname="Tests.Feature.AdmissionRetryMigrationTest" assertions="8" time="96.486462">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\AdmissionRetryMigrationTest::test_retry_schedule_upgrade_preserves_existing_delivery_and_verified_payment&#13;
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
++    'id' =&gt; 1,
+     'enrollment_id' =&gt; 1,
+     'payment_method' =&gt; 'walk_in',
++    'reference_number' =&gt; null,
++    'proof_of_payment' =&gt; null,
+     'status' =&gt; 'verified',
+-    'amount' =&gt; 500.0,
++    'refund_status' =&gt; 'not_required',
++    'refund_reference' =&gt; null,
++    'refund_amount' =&gt; null,
++    'rejection_reason' =&gt; null,
++    'amount' =&gt; '500.00',
+     'receipt_no' =&gt; 'DTC-TJXTANOI',
+     'paid_at' =&gt; '2026-12-17 18:16:57',
++    'created_at' =&gt; '2026-12-17 18:16:57',
++    'updated_at' =&gt; '2026-12-17 18:16:57',
++    'verified_by' =&gt; null,
+     'verified_at' =&gt; '2026-12-17 18:16:57',
+-    'updated_at' =&gt; '2026-12-17 18:16:57',
+-    'created_at' =&gt; '2026-12-17 18:16:57',
+-    'id' =&gt; 1,
++    'processed_by' =&gt; null,
++    'refunded_by' =&gt; null,
++    'refunded_at' =&gt; null,
+ ]
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\AdmissionRetryMigrationTest.php:60</failure>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Feature\EntranceExaminationMigrationTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationMigrationTest.php" tests="1" assertions="6" errors="0" failures="0" skipped="0" time="91.773764">
+        <testcase name="test_existing_appointment_and_payment_rows_survive_additive_upgrade" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationMigrationTest.php" line="12" class="Tests\Feature\EntranceExaminationMigrationTest" classname="Tests.Feature.EntranceExaminationMigrationTest" assertions="6" time="91.773764"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\TestDatabaseGuardTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\TestDatabaseGuardTest.php" tests="1" assertions="4" errors="0" failures="0" skipped="0" time="0.379201">
+        <testcase name="test_destructive_statement_checks_actual_database_instead_of_configuration" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\TestDatabaseGuardTest.php" line="10" class="Tests\Feature\TestDatabaseGuardTest" classname="Tests.Feature.TestDatabaseGuardTest" assertions="4" time="0.379201"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

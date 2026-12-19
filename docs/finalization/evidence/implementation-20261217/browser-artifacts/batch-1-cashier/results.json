@@ -1,0 +1,125 @@
+{
+  "results": [
+    {
+      "theme": "light",
+      "width": 320,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-light-320.png",
+      "axe": "cashier-payments-light-320-axe.json",
+      "axeViolationCount": 6
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-light-375.png",
+      "axe": "cashier-payments-light-375-axe.json",
+      "axeViolationCount": 6
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-light-430.png",
+      "axe": "cashier-payments-light-430-axe.json",
+      "axeViolationCount": 5
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-light-768.png",
+      "axe": "cashier-payments-light-768-axe.json",
+      "axeViolationCount": 4
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-light-1366.png",
+      "axe": "cashier-payments-light-1366-axe.json",
+      "axeViolationCount": 4
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-light-1920.png",
+      "axe": "cashier-payments-light-1920-axe.json",
+      "axeViolationCount": 4
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-dark-320.png",
+      "axe": "cashier-payments-dark-320-axe.json",
+      "axeViolationCount": 6
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-dark-375.png",
+      "axe": "cashier-payments-dark-375-axe.json",
+      "axeViolationCount": 6
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-dark-430.png",
+      "axe": "cashier-payments-dark-430-axe.json",
+      "axeViolationCount": 5
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-dark-768.png",
+      "axe": "cashier-payments-dark-768-axe.json",
+      "axeViolationCount": 4
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-dark-1366.png",
+      "axe": "cashier-payments-dark-1366-axe.json",
+      "axeViolationCount": 4
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "rows": 3,
+      "overflow": false,
+      "lastActionClickable": true,
+      "screenshot": "cashier-payments-dark-1920.png",
+      "axe": "cashier-payments-dark-1920-axe.json",
+      "axeViolationCount": 4
+    }
+  ],
+  "errors": []
+}

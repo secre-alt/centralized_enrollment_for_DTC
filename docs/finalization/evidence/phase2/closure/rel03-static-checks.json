@@ -1,0 +1,95 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/Exceptions/Handler.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/Http/Controllers/Registrar/AcademicRecordController.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/Http/Controllers/Registrar/EnrollmentController.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/Http/Controllers/Student/EnrollmentController.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/Models/Setting.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/Services/ApplicationCancellationService.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/Services/PortalAccountProvisioningService.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/ui-ux-remediation.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'public/css/admin-settings.css', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/CreatesApplication.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/Feature/EnrollmentNotificationRoutingTest.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/Feature/EnrollmentReplacementConcurrencyTest.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/Feature/EnrollmentTransitionConcurrencyTest.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/Support/browser-testing-state.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/Support/enrollment-replacement-worker.php', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/Support/enrollment-transition-worker.php', LF will be replaced by CRLF the next time Git touches it\n"
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "app/Http/Kernel.php"
+      ],
+      "exit_code": 0,
+      "stdout": "No syntax errors detected in app/Http/Kernel.php\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "app/Http/Middleware/StartSession.php"
+      ],
+      "exit_code": 0,
+      "stdout": "No syntax errors detected in app/Http/Middleware/StartSession.php\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "app/Http/Middleware/EnforceAccountSession.php"
+      ],
+      "exit_code": 0,
+      "stdout": "No syntax errors detected in app/Http/Middleware/EnforceAccountSession.php\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "app/Exceptions/Handler.php"
+      ],
+      "exit_code": 0,
+      "stdout": "No syntax errors detected in app/Exceptions/Handler.php\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "tests/Feature/NotificationFeedbackSessionTest.php"
+      ],
+      "exit_code": 0,
+      "stdout": "No syntax errors detected in tests/Feature/NotificationFeedbackSessionTest.php\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "tests/Unit/NotificationPollingSessionTest.php"
+      ],
+      "exit_code": 0,
+      "stdout": "No syntax errors detected in tests/Unit/NotificationPollingSessionTest.php\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/browser/entrance-examination.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs\\finalization\\evidence\\phase2\\closure\\rel03-probe.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

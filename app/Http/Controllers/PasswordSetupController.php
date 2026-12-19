@@ -54,7 +54,9 @@ class PasswordSetupController extends Controller
             'password' => \App\Support\SecuritySettings::passwordRules(),
         ]);
 
-        $status = Password::broker('users')->reset(
+        $admission = app(\App\Services\ApplicantActivationService::class);
+        $case = $admission->caseForEmail($validated['email']);
+        $status = $case ? $admission->activate($case, $validated) : Password::broker('users')->reset(
             $validated,
             function ($user, $password) {
                 $user->forceFill([
@@ -124,6 +126,11 @@ class PasswordSetupController extends Controller
      */
     private function attemptResend(string $email): void
     {
+        $case = app(\App\Services\ApplicantActivationService::class)->caseForEmail($email);
+        if ($case) {
+            app(\App\Services\AdmissionDeliveryService::class)->requestActivation($case);
+            return;
+        }
         $application = Application::where('email', $email)
             ->where('status', 'approved')
             ->whereNotNull('user_id')
@@ -179,6 +186,18 @@ class PasswordSetupController extends Controller
 
         if (! $user) {
             return false;
+        }
+
+        $case = app(\App\Services\ApplicantActivationService::class)->caseForEmail($email);
+        if ($case) {
+            try {
+                app(\App\Services\AdmissionEligibilityService::class)->assertCaseOperation($case, 'activate');
+                if ($user->status !== 'pending' || $user->email_verified_at || (int) $case->application->user_id !== (int) $user->id) {
+                    return false;
+                }
+            } catch (\Illuminate\Validation\ValidationException $exception) {
+                return false;
+            }
         }
 
         return $broker->tokenExists($user, $token);

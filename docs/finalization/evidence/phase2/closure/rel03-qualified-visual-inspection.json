@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-17T00:03:29.940534+00:00",
+  "scope": "Real authenticated disposable-database HTTP journey in Edge; synthetic staff data, not institutional acceptance.",
+  "inspected": [
+    {
+      "path": "browser-artifacts/rel03-qualified-browser-1/staff-result-error-light-320.png",
+      "observation": "Rejected-result summary is visible above the form in the full mobile shell, with the reason-required message and visible focus outline."
+    },
+    {
+      "path": "browser-artifacts/rel03-qualified-browser-1/staff-result-error-dark-1440.png",
+      "observation": "Same rejected-result summary and focus outline remain visible in the full dark desktop shell."
+    },
+    {
+      "path": "browser-artifacts/rel03-qualified-roles/student-_portal_profile-dark-390.png",
+      "observation": "Real authenticated Student profile in the complete dark mobile shell: profile, language and password sections render. Full-page fixed-footer capture is not proof of every interaction or contrast acceptance."
+    },
+    {
+      "path": "browser-artifacts/rel03-qualified-roles/registrar-_registrar_enrollments-light-1366.png",
+      "observation": "Real authenticated Registrar enrollment list in the complete light desktop shell renders its empty state, search and filters, sidebar and footer. No visual redesign or institutional role acceptance is claimed."
+    }
+  ],
+  "limits": "Existing contrast and layout findings remain open. These screenshots do not establish WCAG conformance, assistive-technology acceptance or footer interaction by themselves.",
+  "role_review_utc": "2026-12-17T01:56:58.223187+00:00"
+}

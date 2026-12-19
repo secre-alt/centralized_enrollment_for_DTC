@@ -1,0 +1,20 @@
+{
+  "run": "batch-1-roles-headroom-recheck",
+  "inspected_screenshots": [
+    "admin-_admin_dashboard-light-1366.png",
+    "admin-_admin_dashboard-dark-390.png",
+    "student-_portal_dashboard-light-1366.png",
+    "new_applicant-_portal_dashboard-dark-390.png",
+    "alumni-_portal_dashboard-light-1366.png",
+    "registrar-_registrar_dashboard-dark-390.png",
+    "cashier-_cashier_dashboard-light-1366.png"
+  ],
+  "source": "Actual authenticated local HTTP pages using synthetic records; full portal shell, system Edge, isolated MySQL 8.4.",
+  "observations": [
+    "Page headings, shared container, cards, navigation, empty states and next-action content render in the inspected role shells.",
+    "Narrow dashboard grids stack without horizontal overflow in the automated role gate; light/dark screenshot appearance was inspected in the listed samples.",
+    "Existing muted dark text, compact icon-only actions and account/avatar labeling remain for the accessibility batches; this is not WCAG acceptance.",
+    "Full-page screenshots capture the fixed footer at its current viewport position across longer content; screenshots alone do not prove a control is inaccessible. The dedicated Cashier gate separately verified final-control reachability."
+  ],
+  "limits": "Seven screenshots visually inspected, not all 60. Automated coverage is 60 page/theme states and four security boundaries, not every workflow, all requested widths, other browser engines or institutional acceptance."
+}

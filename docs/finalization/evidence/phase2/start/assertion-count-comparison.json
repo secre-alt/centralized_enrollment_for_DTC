@@ -1,0 +1,20 @@
+[
+  {
+    "class": "Tests.Feature.ConsultationConcurrencyTest",
+    "test": "test_waiting_bookings_and_reschedules_see_committed_closures",
+    "before": 17,
+    "after": 11
+  },
+  {
+    "class": "Tests.Feature.EnrollmentAutomaticSectionsConcurrencyTest",
+    "test": "test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold",
+    "before": 13,
+    "after": 7
+  },
+  {
+    "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+    "test": "test_recovery_and_refund_confirmation_cannot_both_commit",
+    "before": 26,
+    "after": 23
+  }
+]

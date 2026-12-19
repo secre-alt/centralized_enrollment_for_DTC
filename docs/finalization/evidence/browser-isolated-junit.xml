@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\FinalizationBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\tools\FinalizationBrowserTest.php" tests="1" assertions="9" errors="0" failures="1" skipped="0" time="1181.072339">
+    <testsuite name="Tests\Browser\FinalizationBrowserTest::test_real_browser_admission_and_enrollment_journeys" tests="1" assertions="9" errors="0" failures="1" skipped="0" time="1181.072339">
+      <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;roles&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\tools\FinalizationBrowserTest.php" line="27" class="Tests\Browser\FinalizationBrowserTest" classname="Tests.Browser.FinalizationBrowserTest" assertions="9" time="1181.072339">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\FinalizationBrowserTest::test_real_browser_admission_and_enrollment_journeys with data set "roles"&#13;
+{"role":"admin","url":"/admin/dashboard","status":200,"resolvedPath":"/admin/dashboard","cases":12,"loadMs":4541}
+{"role":"admin","url":"/admin/users","status":200,"resolvedPath":"/admin/users","cases":12,"loadMs":4449}
+{"role":"admin","url":"/admin/programs","status":200,"resolvedPath":"/admin/programs","cases":12,"loadMs":6935}
+{"role":"admin","url":"/admin/timetables","status":200,"resolvedPath":"/admin/timetables","cases":12,"loadMs":5211}
+{"role":"admin","url":"/admin/timetables/create","status":200,"resolvedPath":"/admin/timetables/create","cases":12,"loadMs":5386}
+{"role":"admin","url":"/admin/timetables/manage-resources","status":200,"resolvedPath":"/admin/timetables/manage-resources","cases":12,"loadMs":7682}
+{"role":"admin","url":"/admin/reports/enrollment","error":"page.goto: Download is starting\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:62593/admin/reports/enrollment\", waiting until \"load\"\u001b[22m\n"}
+{"role":"admin","url":"/reports/payments","status":200,"resolvedPath":"/reports/payments","cases":12,"loadMs":5586}
+{"role":"admin","url":"/admin/transactions","status":200,"resolvedPath":"/admin/transactions","cases":12,"loadMs":2494}
+{"role":"admin","url":"/admin/settings","status":200,"resolvedPath":"/admin/settings","cases":12,"loadMs":2093}
+{"role":"admin","url":"/admin/settings/general","status":200,"resolvedPath":"/admin/settings/general","cases":12,"loadMs":1642}
+{"role":"admin","url":"/admin/settings/academic","status":200,"resolvedPath":"/admin/settings/academic","cases":12,"loadMs":1797}
+{"role":"admin","url":"/admin/settings/payment","status":200,"resolvedPath":"/admin/settings/payment","cases":12,"loadMs":2524}
+{"role":"admin","url":"/admin/settings/notifications","status":200,"resolvedPath":"/admin/settings/notifications","cases":12,"loadMs":11796}
+{"role":"admin","url":"/admin/settings/security","status":200,"resolvedPath":"/admin/settings/security","cases":12,"loadMs":4420}
+{"role":"admin","url":"/admin/settings/backup","status":200,"resolvedPath":"/admin/settings/backup","cases":12,"loadMs":3690}
+{"role":"admin","url":"/admin/settings/audit-logs","status":200,"resolvedPath":"/admin/settings/audit-logs","cases":12,"loadMs":4074}
+{"role":"admin","url":"/staff/entrance-examinations","status":200,"resolvedPath":"/staff/entrance-examinations","cases":12,"loadMs":6943}
+{"role":"admin","url":"/profile","status":200,"resolvedPath":"/profile","cases":12,"loadMs":2877}
+{"role":"admin","url":"/help","status":200,"resolvedPath":"/help","cases":12,"loadMs":3042}
+{"role":"registrar","url":"/registrar/dashboard","status":200,"resolvedPath":"/registrar/dashboard","cases":12,"loadMs":2391}
+{"role":"registrar","url":"/registrar/applications","status":200,"resolvedPath":"/registrar/applications","cases":12,"loadMs":2455}
+{"role":"registrar","url":"/registrar/enrollments","status":200,"resolvedPath":"/registrar/enrollments","cases":12,"loadMs":5899}
+{"role":"registrar","url":"/registrar/documents","status":200,"resolvedPath":"/registrar/documents","cases":12,"loadMs":2639}
+{"role":"registrar","url":"/registrar/appointments","status":200,"resolvedPath":"/registrar/appointments","cases":12,"loadMs":3429}
+{"role":"registrar","url":"/registrar/appointments/slots","status":200,"resolvedPath":"/registrar/appointments/slots","cases":12,"loadMs":2603}
+{"role":"registrar","url":"/registrar/appointments/schedule","status":200,"resolvedPath":"/registrar/appointments/schedule","cases":12,"loadMs":3663}
+{"role":"registrar","url":"/registrar/appointments/services","status":200,"resolvedPath":"/registrar/appointments/services","cases":12,"loadMs":3309}
+{"role":"registrar","url":"/registrar/claiming-appointments","status":200,"resolvedPath":"/registrar/documents","cases":12,"loadMs":3049}
+{"role":"registrar","url":"/registrar/students","status":200,"resolvedPath":"/registrar/students","cases":12,"loadMs":4588}
+{"role":"registrar","url":"/registrar/students/create","status":200,"resolvedPath":"/registrar/students/create","cases":12,"loadMs":2700}
+{"role":"registrar","url":"/registrar/imports","status":200,"resolvedPath":"/registrar/imports","cases":12,"loadMs":2767}
+{"role":"registrar","url":"/registrar/transactions","status":200,"resolvedPath":"/registrar/transactions","cases":12,"loadMs":1394}
+{"role":"registrar","url":"/staff/entrance-examinations","status":200,"resolvedPath":"/staff/entrance-examinations","cases":12,"loadMs":1859}
+{"role":"registrar","url":"/profile","status":200,"resolvedPath":"/profile","cases":12,"loadMs":1879}
+{"role":"registrar","url":"/help","status":200,"resolvedPath":"/help","cases":12,"loadMs":1833}
+{"role":"cashier","url":"/cashier/dashboard","status":200,"resolvedPath":"/cashier/dashboard","cases":12,"loadMs":2476}
+{"role":"cashier","url":"/cashier/payments","status":200,"resolvedPath":"/cashier/payments","cases":12,"loadMs":1262}
+{"role":"cashier","url":"/cashier/document-payments","status":200,"resolvedPath":"/cashier/document-payments","cases":12,"loadMs":1268}
+{"role":"cashier","url":"/cashier/transactions","status":200,"resolvedPath":"/cashier/transactions","cases":12,"loadMs":1362}
+{"role":"cashier","url":"/reports/payments","status":200,"resolvedPath":"/reports/payments","cases":12,"loadMs":1601}
+{"role":"cashier","url":"/profile","status":200,"resolvedPath":"/profile","cases":12,"loadMs":1574}
+{"role":"cashier","url":"/help","status":200,"resolvedPath":"/help","cases":12,"loadMs":1676}
+{"role":"student","url":"/portal/dashboard","status":200,"resolvedPath":"/portal/dashboard","cases":12,"loadMs":3109}
+{"role":"student","url":"/portal/enrollment","status":200,"resolvedPath":"/portal/enrollment","cases":12,"loadMs":5314}
+{"role":"student","url":"/portal/enrollment/create","status":200,"resolvedPath":"/portal/enrollment/create","cases":12,"loadMs":2160}
+{"role":"student","url":"/portal/advising","status":200,"resolvedPath":"/portal/advising","cases":12,"loadMs":1747}
+{"role":"student","url":"/portal/appointments","status":200,"resolvedPath":"/portal/documents","cases":12,"loadMs":1764}
+{"role":"student","url":"/portal/appointments/create","status":200,"resolvedPath":"/portal/documents/create","cases":12,"loadMs":2739}
+{"role":"student","url":"/portal/claiming-appointments","status":200,"resolvedPath":"/portal/documents","cases":12,"loadMs":2341}
+{"role":"student","url":"/portal/documents","status":200,"resolvedPath":"/portal/documents","cases":12,"loadMs":1881}
+{"role":"student","url":"/portal/documents/create","status":200,"resolvedPath":"/portal/documents/create","cases":12,"loadMs":1829}
+{"role":"student","url":"/portal/transactions","status":200,"resolvedPath":"/portal/transactions","cases":12,"loadMs":2222}
+{"role":"student","url":"/portal/profile","status":200,"resolvedPath":"/portal/profile","cases":12,"loadMs":1591}
+{"role":"student","url":"/notifications","status":200,"resolvedPath":"/notifications","cases":12,"loadMs":1657}
+{"role":"student","url":"/help","status":200,"resolvedPath":"/help","cases":12,"loadMs":1356}
+{"role":"alumni","url":"/portal/dashboard","status":200,"resolvedPath":"/portal/dashboard","cases":12,"loadMs":1797}
+{"role":"alumni","url":"/portal/appointments","status":200,"resolvedPath":"/portal/documents","cases":12,"loadMs":2560}
+{"role":"alumni","url":"/portal/appointments/create","status":200,"resolvedPath":"/portal/documents/create","cases":12,"loadMs":3027}
+{"role":"alumni","url":"/portal/claiming-appointments","status":200,"resolvedPath":"/portal/documents","cases":12,"loadMs":1626}
+{"role":"alumni","url":"/portal/documents","status":200,"resolvedPath":"/portal/documents","cases":12,"loadMs":1499}
+{"role":"alumni","url":"/portal/documents/create","status":200,"resolvedPath":"/portal/documents/create","cases":12,"loadMs":1688}
+{"role":"alumni","url":"/portal/transactions","status":200,"resolvedPath":"/portal/transactions","cases":12,"loadMs":1268}
+{"role":"alumni","url":"/portal/profile","status":200,"resolvedPath":"/portal/profile","cases":12,"loadMs":1609}
+{"role":"alumni","url":"/help","status":200,"resolvedPath":"/help","cases":12,"loadMs":1171}
+{"role":"new_applicant","url":"/portal/dashboard","status":200,"resolvedPath":"/portal/dashboard","cases":12,"loadMs":2023}
+{"role":"new_applicant","url":"/portal/application","status":200,"resolvedPath":"/portal/application","cases":12,"loadMs":1538}
+{"role":"new_applicant","url":"/portal/enrollment","status":200,"resolvedPath":"/portal/enrollment","cases":12,"loadMs":2025}
+{"role":"new_applicant","url":"/portal/enrollment/create","status":200,"resolvedPath":"/portal/enrollment/create","cases":12,"loadMs":1437}
+{"role":"new_applicant","url":"/portal/profile","status":200,"resolvedPath":"/portal/profile","cases":12,"loadMs":1418}
+{"role":"new_applicant","url":"/help","status":200,"resolvedPath":"/help","cases":12,"loadMs":1299}
+{"out":"C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs/finalization/evidence/browser-isolated-33d1118f3d68","records":840,"failures":1}
+
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\docs/finalization/evidence/browser-isolated-33d1118f3d68
+Failed asserting that 1 is identical to 0.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\tools\FinalizationBrowserTest.php:150</failure>
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>

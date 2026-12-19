@@ -39,7 +39,7 @@ class DocumentIntegrityTest extends TestCase
             ['amount_received' => 50, 'receipt_no' => 'OR-ORIGIN'])->assertSessionHasNoErrors();
         $slot = AppointmentSlot::factory()->create(['date' => now()->addDays(2)->toDateString(), 'status' => 'open']);
         $this->actingAs($owner)->post(route('portal.documents.pickup-appointment', $document),
-            ['appointment_slot_id' => $slot->id])->assertSessionHasErrors('appointment_slot_id');
+            ['appointment_slot_id' => $slot->id])->assertStatus(410);
         // Explicit fixture for a pre-retirement rebooking: financial identity must still reconcile.
         $historicalRebooking = Appointment::factory()->create(['user_id' => $owner->id, 'appointment_slot_id' => $slot->id]);
         $document->refresh()->update(['appointment_id' => $historicalRebooking->id]);
@@ -75,7 +75,7 @@ class DocumentIntegrityTest extends TestCase
         $document = DocumentRequest::create(['user_id' => $owner->id, 'appointment_id' => $appointment->id,
             'document_type' => 'tor', 'status' => 'ready', 'fee' => 0]);
         $slot = AppointmentSlot::factory()->create(['date' => now()->addDays(2)->toDateString(), 'status' => 'closed']);
-        $this->actingAs($owner)->post(route('portal.documents.pickup-appointment', $document), ['appointment_slot_id' => $slot->id])->assertSessionHasErrors();
+        $this->actingAs($owner)->post(route('portal.documents.pickup-appointment', $document), ['appointment_slot_id' => $slot->id])->assertStatus(410);
         $this->assertEquals($appointment->id, $document->fresh()->appointment_id);
         $this->expectException(\LogicException::class);
         $document->payment_appointment_id = null;

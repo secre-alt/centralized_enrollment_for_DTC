@@ -1,0 +1,26 @@
+{
+  "binary": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tmp\\finalization-mysql-20261217\\mysql-8.4.11-winx64\\bin\\mysqld.exe",
+  "task_created_instance": true,
+  "windows_service_installed": false,
+  "bind_address": "127.0.0.1",
+  "port": 3307,
+  "schema": "dtc_testing",
+  "data_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tmp\\finalization-mysql-20261217\\data",
+  "command_options": [
+    "--no-defaults",
+    "--basedir=<workspace>/tmp/finalization-mysql-20261217/mysql-8.4.11-winx64",
+    "--datadir=<workspace>/tmp/finalization-mysql-20261217/data",
+    "--bind-address=127.0.0.1",
+    "--port=3307",
+    "--mysqlx=OFF",
+    "--skip-log-bin",
+    "--innodb-buffer-pool-size=64M",
+    "--innodb-redo-log-capacity=64M",
+    "--max-connections=30",
+    "--log-error=<workspace>/tmp/finalization-mysql-20261217/server.err",
+    "--pid-file=<workspace>/tmp/finalization-mysql-20261217/server.pid"
+  ],
+  "initialization": "New, previously nonexistent task directory, --initialize-insecure; synthetic-only loopback instance. No real credentials/data copied.",
+  "durability_and_sql_modes": "Not relaxed from target defaults; no changes to foreign-key restrictions, commit flush policy or test deadlines.",
+  "operational_server": "Existing port 3306 server was not stopped/replaced/reconfigured."
+}

@@ -1,0 +1,136 @@
+{
+  "same_958_php_identifiers": true,
+  "full_php": {
+    "tests": 958,
+    "assertions": 14098,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 35171.306
+  },
+  "failed_cases": [
+    {
+      "class": "Tests.Feature.EnrollmentReplacementConcurrencyTest",
+      "test": "test_simultaneous_submissions_cannot_overbook_the_last_seat",
+      "failure": "Tests\\Feature\\EnrollmentReplacementConcurrencyTest::test_simultaneous_submissions_cannot_overbook_the_last_seat\r\nBoth workers must be waiting concurrently on the offering row lock.\nFailed asserting that false is true.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentReplacementConcurrencyTest.php:92"
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "test": "test_manual_section_assignments_compete_for_one_seat",
+      "failure": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest::test_manual_section_assignments_compete_for_one_seat\r\nBoth enrollment workers must reach a controlled lock wait. {\"0.err\":\"\",\"0.job\":\"{\\\"action\\\":\\\"approve\\\",\\\"actor\\\":4,\\\"enrollment\\\":1,\\\"payload\\\":{\\\"record_sections\\\":\\\"1\\\",\\\"section_choices\\\":{\\\"1\\\":1},\\\"section_exception_reason\\\":\\\"Reviewed standalone offering for this selected load.\\\"}}\",\"0.out\":\"\",\"0.ready\":\"21160\",\"1.err\":\"\",\"1.job\":\"{\\\"action\\\":\\\"approve\\\",\\\"actor\\\":4,\\\"enrollment\\\":2,\\\"payload\\\":{\\\"record_sections\\\":\\\"1\\\",\\\"section_choices\\\":{\\\"1\\\":1},\\\"section_exception_reason\\\":\\\"Reviewed standalone offering for this selected load.\\\"}}\",\"1.out\":\"\",\"1.ready\":\"21161\"}\nFailed asserting that false is true.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php:278\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php:67"
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "test": "test_complete_block_assignments_compete_for_one_seat",
+      "failure": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest::test_complete_block_assignments_compete_for_one_seat\r\nBoth enrollment workers must reach a controlled lock wait. {\"0.err\":\"\",\"0.job\":\"{\\\"action\\\":\\\"approve\\\",\\\"actor\\\":4,\\\"enrollment\\\":1,\\\"payload\\\":{\\\"record_sections\\\":\\\"1\\\",\\\"target_group_id\\\":1,\\\"section_exception_reason\\\":\\\"Registrar reviewed complete block placement.\\\"}}\",\"0.out\":\"\",\"0.ready\":\"21166\",\"1.err\":\"\",\"1.job\":\"{\\\"action\\\":\\\"approve\\\",\\\"actor\\\":4,\\\"enrollment\\\":2,\\\"payload\\\":{\\\"record_sections\\\":\\\"1\\\",\\\"target_group_id\\\":1,\\\"section_exception_reason\\\":\\\"Registrar reviewed complete block placement.\\\"}}\",\"1.out\":\"\",\"1.ready\":\"21165\"}\nFailed asserting that false is true.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php:278\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php:85"
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "test": "test_duplicate_approval_commits_once_and_preserves_payment",
+      "failure": "Tests\\Feature\\EnrollmentTransitionConcurrencyTest::test_duplicate_approval_commits_once_and_preserves_payment\r\nEnrollment worker timed out.\nFailed asserting that true is false.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php:285\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EnrollmentTransitionConcurrencyTest.php:100"
+    },
+    {
+      "class": "Tests.Feature.EntranceExaminationFiltersTest",
+      "test": "test_filters_combine_and_result_stages_are_exclusive",
+      "failure": "Tests\\Feature\\EntranceExaminationFiltersTest::test_filters_combine_and_result_stages_are_exclusive\r\nExpected response status code [200] but received 302.\nFailed asserting that 302 is identical to 200.\r\n\r\nThe following errors occurred during the last request:\n\nYour session expired due to inactivity. Please sign in again.\n\r\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\TestResponseAssert.php:46\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\TestResponse.php:183\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\Concerns\\AssertsStatusCodes.php:16\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EntranceExaminationFiltersTest.php:42\nC:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tests\\Feature\\EntranceExaminationFiltersTest.php:49"
+    }
+  ],
+  "assertion_differences": [
+    {
+      "class": "Tests.Feature.EnrollmentReplacementConcurrencyTest",
+      "test": "test_simultaneous_submissions_cannot_overbook_the_last_seat",
+      "before": 12,
+      "after": 7,
+      "valid_race_branch_difference": false
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "test": "test_manual_section_assignments_compete_for_one_seat",
+      "before": 16,
+      "after": 6,
+      "valid_race_branch_difference": false
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "test": "test_complete_block_assignments_compete_for_one_seat",
+      "before": 16,
+      "after": 6,
+      "valid_race_branch_difference": false
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "test": "test_duplicate_approval_commits_once_and_preserves_payment",
+      "before": 16,
+      "after": 8,
+      "valid_race_branch_difference": false
+    },
+    {
+      "class": "Tests.Feature.EnrollmentTransitionConcurrencyTest",
+      "test": "test_recovery_and_refund_confirmation_cannot_both_commit",
+      "before": 26,
+      "after": 23,
+      "valid_race_branch_difference": true
+    },
+    {
+      "class": "Tests.Feature.EntranceExaminationFiltersTest",
+      "test": "test_filters_combine_and_result_stages_are_exclusive",
+      "before": 59,
+      "after": 3,
+      "valid_race_branch_difference": false
+    }
+  ],
+  "same_112_js_identifiers": true,
+  "same_140_viewport_identifiers": true,
+  "browser_assertion_lines_preserved": true,
+  "focused_repetitions": [
+    {
+      "tests": 13,
+      "assertions": 122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 78.715,
+      "race_assertions": 23
+    },
+    {
+      "tests": 13,
+      "assertions": 125,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 65.72,
+      "race_assertions": 26
+    },
+    {
+      "tests": 13,
+      "assertions": 122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 67.507,
+      "race_assertions": 23
+    }
+  ],
+  "original_journey_attempt": {
+    "tests": 1,
+    "assertions": 7,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 147.145
+  },
+  "traced_journey": {
+    "tests": 1,
+    "assertions": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 198.977
+  },
+  "limits": "A later successful journey does not erase the earlier missing-error-panel failure or establish reliability. Race assertions follow existing branches; no expectations changed."
+}
+Traceback (most recent call last):
+  File "C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\phase2\closure\compare-regression.py", line 58, in <module>
+    assert not any(result['full_php'][key] for key in ['failures','errors','skipped'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

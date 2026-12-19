@@ -1,0 +1,27 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Test Suite Loaded (1 test)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Browser\SharedAccessibilityBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+Before Test Method Called (Tests\Browser\SharedAccessibilityBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\SharedAccessibilityBrowserTest::setUp
+Test Prepared (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+Test Failed (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+Failed asserting that two arrays are identical.
+After Test Method Called (Tests\Browser\SharedAccessibilityBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\SharedAccessibilityBrowserTest::tearDown
+Test Finished (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+After Last Test Method Called (Tests\Browser\SharedAccessibilityBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\SharedAccessibilityBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\SharedAccessibilityBrowserTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 1)

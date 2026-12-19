@@ -1,0 +1,47 @@
+[
+  {
+    "label": "concurrency-1",
+    "start_utc": "2026-12-15T22:51:15.033932+00:00",
+    "arguments": [
+      "--filter",
+      "test_waiting_bookings_and_reschedules_see_committed_closures|test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold|test_recovery_and_refund_confirmation_cannot_both_commit|AccountSessionSecurityTest|NotificationSessionInactivityTest|TestDatabaseGuardTest"
+    ],
+    "mode": null,
+    "status": "PASS",
+    "exit_code": 0,
+    "end_utc": "2026-12-15T22:52:39.142140+00:00"
+  },
+  {
+    "label": "concurrency-2",
+    "start_utc": "2026-12-15T22:52:39.147901+00:00",
+    "arguments": [
+      "--filter",
+      "test_waiting_bookings_and_reschedules_see_committed_closures|test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold|test_recovery_and_refund_confirmation_cannot_both_commit|AccountSessionSecurityTest|NotificationSessionInactivityTest|TestDatabaseGuardTest"
+    ],
+    "mode": null,
+    "status": "PASS",
+    "exit_code": 0,
+    "end_utc": "2026-12-15T22:53:46.291070+00:00"
+  },
+  {
+    "label": "concurrency-3",
+    "start_utc": "2026-12-15T22:53:46.293200+00:00",
+    "arguments": [
+      "--filter",
+      "test_waiting_bookings_and_reschedules_see_committed_closures|test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold|test_recovery_and_refund_confirmation_cannot_both_commit|AccountSessionSecurityTest|NotificationSessionInactivityTest|TestDatabaseGuardTest"
+    ],
+    "mode": null,
+    "status": "PASS",
+    "exit_code": 0,
+    "end_utc": "2026-12-15T22:54:55.278291+00:00"
+  },
+  {
+    "label": "phpunit-full",
+    "start_utc": "2026-12-15T22:54:55.282986+00:00",
+    "arguments": [],
+    "mode": null,
+    "status": "FAIL",
+    "exit_code": 1,
+    "end_utc": "2026-12-16T08:41:03.902945+00:00"
+  }
+]

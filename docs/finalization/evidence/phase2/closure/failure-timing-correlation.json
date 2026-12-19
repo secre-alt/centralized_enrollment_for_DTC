@@ -1,0 +1,37 @@
+[
+  {
+    "test": "test_simultaneous_submissions_cannot_overbook_the_last_seat",
+    "seconds": "143.085944",
+    "approximate_start_utc": "2026-12-15T23:24:19.851005+00:00",
+    "approximate_end_utc": "2026-12-15T23:26:42.936949+00:00",
+    "limit": "Cumulative test durations omit runner/setup overhead; approximate correlation, not exact request trace."
+  },
+  {
+    "test": "test_manual_section_assignments_compete_for_one_seat",
+    "seconds": "154.510501",
+    "approximate_start_utc": "2026-12-15T23:29:06.195975+00:00",
+    "approximate_end_utc": "2026-12-15T23:31:40.706476+00:00",
+    "limit": "Cumulative test durations omit runner/setup overhead; approximate correlation, not exact request trace."
+  },
+  {
+    "test": "test_complete_block_assignments_compete_for_one_seat",
+    "seconds": "123.729159",
+    "approximate_start_utc": "2026-12-15T23:31:40.706476+00:00",
+    "approximate_end_utc": "2026-12-15T23:33:44.435635+00:00",
+    "limit": "Cumulative test durations omit runner/setup overhead; approximate correlation, not exact request trace."
+  },
+  {
+    "test": "test_duplicate_approval_commits_once_and_preserves_payment",
+    "seconds": "146.254764",
+    "approximate_start_utc": "2026-12-15T23:33:44.435635+00:00",
+    "approximate_end_utc": "2026-12-15T23:36:10.690399+00:00",
+    "limit": "Cumulative test durations omit runner/setup overhead; approximate correlation, not exact request trace."
+  },
+  {
+    "test": "test_filters_combine_and_result_stages_are_exclusive",
+    "seconds": "30938.070828",
+    "approximate_start_utc": "2026-12-15T23:49:19.339356+00:00",
+    "approximate_end_utc": "2026-12-16T08:24:57.410184+00:00",
+    "limit": "Cumulative test durations omit runner/setup overhead; approximate correlation, not exact request trace."
+  }
+]

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\SharedAccessibilityBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" tests="1" assertions="12" errors="0" failures="1" skipped="0" time="494.400153">
+    <testcase name="test_shared_accessibility_in_six_authenticated_role_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" line="20" class="Tests\Browser\SharedAccessibilityBrowserTest" classname="Tests.Browser.SharedAccessibilityBrowserTest" assertions="12" time="494.400153">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells&#13;
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
+-    'requires_section_assignment' =&gt; false,
++    'id' =&gt; 1,
+     'user_id' =&gt; 4,
+     'program_id' =&gt; 1,
+     'year_level' =&gt; 1,
+     'semester' =&gt; 1,
++    'school_year' =&gt; '2026-2027',
++    'is_irregular' =&gt; 0,
+     'subject_ids' =&gt; '[1]',
+     'status' =&gt; 'pending',
+-    'is_paid' =&gt; false,
+-    'school_year' =&gt; '2026-2027',
++    'remarks' =&gt; null,
++    'is_paid' =&gt; 0,
++    'created_at' =&gt; '2026-12-18 15:08:01',
+     'updated_at' =&gt; '2026-12-18 15:08:01',
+-    'created_at' =&gt; '2026-12-18 15:08:01',
+-    'id' =&gt; 1,
++    'requires_section_assignment' =&gt; 0,
++    'original_cohort_id' =&gt; null,
++    'prescribed_subject_ids' =&gt; null,
+ ]
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php:91</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

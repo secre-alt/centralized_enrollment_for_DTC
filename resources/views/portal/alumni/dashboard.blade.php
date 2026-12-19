@@ -194,7 +194,7 @@
 <style>
     .dtc-recent-head { display: flex !important; align-items: center; justify-content: space-between !important; gap: 14px; padding-left: 20px !important; padding-right: 20px !important; }
     .dtc-recent-all { margin-left: auto; text-align: right; }
-    .dtc-recent-all { font-size: 13px; font-weight: 600; color: var(--dtc-primary); text-decoration: none; }
+    .dtc-recent-all { font-size: 13px; font-weight: 600; color: var(--dtc-on-primary-soft); text-decoration: none; }
     .dtc-recent-all:hover { text-decoration: underline; }
     body.dtc-dark .dtc-recent-all { color: #93C5FD; }
     .dtc-recent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 20px; border-bottom: 1px solid var(--dtc-border-soft); color: inherit; text-decoration: none; }

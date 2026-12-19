@@ -1,0 +1,121 @@
+[
+  {
+    "url": "http://127.0.0.1:8000/",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-cache, private",
+      "Content-Security-Policy": null,
+      "X-Content-Type-Options": null,
+      "X-Frame-Options": null,
+      "Referrer-Policy": null,
+      "Strict-Transport-Security": null,
+      "Permissions-Policy": null,
+      "Server": null,
+      "X-Powered-By": "PHP/8.4.28"
+    },
+    "cookies": [
+      {
+        "name": "XSRF-TOKEN",
+        "path": "/",
+        "domain": "",
+        "secure": true,
+        "httponly": false,
+        "samesite": "lax"
+      },
+      {
+        "name": "dtc_enrollment_session",
+        "path": "/",
+        "domain": "",
+        "secure": true,
+        "httponly": true,
+        "samesite": "lax"
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:8000/apply/status",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store, private",
+      "Content-Security-Policy": null,
+      "X-Content-Type-Options": null,
+      "X-Frame-Options": null,
+      "Referrer-Policy": "no-referrer",
+      "Strict-Transport-Security": null,
+      "Permissions-Policy": null,
+      "Server": null,
+      "X-Powered-By": "PHP/8.4.28"
+    },
+    "cookies": [
+      {
+        "name": "XSRF-TOKEN",
+        "path": "/",
+        "domain": "",
+        "secure": true,
+        "httponly": false,
+        "samesite": "lax"
+      },
+      {
+        "name": "dtc_enrollment_session",
+        "path": "/",
+        "domain": "",
+        "secure": true,
+        "httponly": true,
+        "samesite": "lax"
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:8000/forgot-password",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-cache, private",
+      "Content-Security-Policy": null,
+      "X-Content-Type-Options": null,
+      "X-Frame-Options": null,
+      "Referrer-Policy": null,
+      "Strict-Transport-Security": null,
+      "Permissions-Policy": null,
+      "Server": null,
+      "X-Powered-By": "PHP/8.4.28"
+    },
+    "cookies": [
+      {
+        "name": "XSRF-TOKEN",
+        "path": "/",
+        "domain": "",
+        "secure": true,
+        "httponly": false,
+        "samesite": "lax"
+      },
+      {
+        "name": "dtc_enrollment_session",
+        "path": "/",
+        "domain": "",
+        "secure": true,
+        "httponly": true,
+        "samesite": "lax"
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:8000/nonexistent-audit-page",
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-cache, private",
+      "Content-Security-Policy": null,
+      "X-Content-Type-Options": null,
+      "X-Frame-Options": null,
+      "Referrer-Policy": null,
+      "Strict-Transport-Security": null,
+      "Permissions-Policy": null,
+      "Server": null,
+      "X-Powered-By": "PHP/8.4.28"
+    },
+    "cookies": []
+  }
+]

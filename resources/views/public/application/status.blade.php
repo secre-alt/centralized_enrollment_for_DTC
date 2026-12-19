@@ -12,11 +12,63 @@
         <header class="app-wizard-intro">
             <div class="status-page-heading">
                 <h1>Application status</h1>
-                <span class="status-result-badge is-{{ $application->status }}" role="status">
-                    {{ ucwords(str_replace('_', ' ', $application->status)) }}
+                <span class="status-result-badge is-{{ $examTracking['status'] ?? $application->status }}" role="status">
+                    {{ $examTracking['label'] ?? ucwords(str_replace('_', ' ', $application->status)) }}
                 </span>
             </div>
         </header>
+        @if($application->admissionCase)
+            <section class="wiz-panel status-result-card" aria-labelledby="exam-access-title">
+                <div class="wiz-panel-header">
+                    <div class="wiz-panel-icon"><i data-lucide="calendar-check" aria-hidden="true"></i></div>
+                    <div>
+                        <h2 class="wiz-panel-title" id="exam-access-title">Entrance examination appointment</h2>
+                        <p class="wiz-panel-sub">Track your booking and approval here.</p>
+                    </div>
+                </div>
+                <div class="wiz-panel-body">
+                    <p class="status-description" role="status">{{ $examTracking['message'] }}</p>
+                    @if($examBooking)
+                        @php($examStartsAt = \Carbon\Carbon::parse($examBooking->session->date.' '.$examBooking->session->start_time, 'Asia/Manila'))
+                        @php($examEndsAt = \Carbon\Carbon::parse($examBooking->session->date.' '.$examBooking->session->end_time, 'Asia/Manila'))
+                        <div class="status-update" role="status">
+                            <p><strong>Booking {{ $examBooking->reference }}</strong></p>
+                            <span class="status-result-badge is-{{ $examBooking->status }}">{{ match ($examBooking->status) {
+                                'pending' => 'Awaiting Admin / Registrar approval',
+                                'confirmed' => 'Appointment confirmed',
+                                'checked_in' => 'Checked in',
+                                'completed' => 'Examination attended',
+                                default => ucwords(str_replace('_', ' ', $examBooking->status)),
+                            } }}</span>
+                            <dl class="status-facts status-appointment-facts">
+                                <div><dt>Date</dt><dd>{{ $examStartsAt->format('l, F j, Y') }}</dd></div>
+                                <div><dt>Time</dt><dd><time datetime="{{ $examStartsAt->toIso8601String() }}">{{ $examStartsAt->format('g:i A') }}</time>–<time datetime="{{ $examEndsAt->toIso8601String() }}">{{ $examEndsAt->format('g:i A') }}</time> (Philippine time)</dd></div>
+                                <div><dt>Venue</dt><dd>{{ $examBooking->session->venue }}</dd></div>
+                            </dl>
+                            @if(filled($examBooking->session->instructions))
+                                <p class="status-description status-exam-instructions"><strong>Instructions:</strong> {{ $examBooking->session->instructions }}</p>
+                            @endif
+                            @if($examTracking['closed'] && $examBooking->status !== 'completed')
+                                <p class="status-description">An office closure affects this appointment. Contact the Registrar before attending.</p>
+                            @endif
+                        </div>
+                    @elseif($examTracking['booking'])
+                        <p>Open your private examination access or the signed status link in your email to view your appointment schedule and venue.</p>
+                    @endif
+
+                    @if($hasExamSession)
+                        <a class="wiz-btn wiz-btn--primary status-action-link" href="{{ route('public.examination.index') }}">Track my examination appointment</a>
+                    @elseif($canRequestExamAccess)
+                        <form method="POST" action="{{ route('public.examination.request') }}" class="status-exam-access-form">
+                            @csrf
+                            <input type="hidden" name="reference" value="{{ $application->reference_no }}">
+                            <input type="hidden" name="email" value="{{ $application->email }}">
+                            <button class="wiz-btn wiz-btn--ghost" type="submit">Email my private examination link</button>
+                        </form>
+                    @endif
+                </div>
+            </section>
+        @endif
     @endif
 
     @if(isset($application))
@@ -39,7 +91,7 @@
                 <div class="status-update" role="status">
                     <p class="status-description">{{ $application->getStatusDescription() }}</p>
                     <div class="status-next-step"><strong>Next step</strong><span>{{ $nextStep }}</span></div>
-                    @if($application->status === 'approved')
+                    @if($application->status === 'approved' && (!$application->admissionCase || $canViewExamDetails))
                         @if($application->user)
                             <a href="{{ route('login') }}" class="wiz-btn wiz-btn--ghost status-action-link">Sign in to your portal</a>
                         @else
@@ -119,6 +171,9 @@
                 <p>Enter the reference number and email address from your application.</p>
             </header>
             <div class="status-lookup-body">
+                @if(session('success'))
+                    <div class="alert alert-success status-error" role="status">{{ session('success') }}</div>
+                @endif
                 @if(session('error'))
                     <div class="alert alert-danger status-error" role="alert">{{ session('error') }}</div>
                 @endif

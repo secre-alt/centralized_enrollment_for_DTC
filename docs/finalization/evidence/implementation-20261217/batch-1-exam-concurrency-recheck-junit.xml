@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml" tests="1" assertions="40" errors="0" failures="0" skipped="0" time="105.155700">
+    <testsuite name="Feature" tests="1" assertions="40" errors="0" failures="0" skipped="0" time="105.155700">
+      <testsuite name="Tests\Feature\EntranceExaminationConcurrencyTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationConcurrencyTest.php" tests="1" assertions="40" errors="0" failures="0" skipped="0" time="105.155700">
+        <testcase name="test_real_workers_serialize_last_seat_duplicate_booking_release_and_activation" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EntranceExaminationConcurrencyTest.php" line="23" class="Tests\Feature\EntranceExaminationConcurrencyTest" classname="Tests.Feature.EntranceExaminationConcurrencyTest" assertions="40" time="105.155700"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

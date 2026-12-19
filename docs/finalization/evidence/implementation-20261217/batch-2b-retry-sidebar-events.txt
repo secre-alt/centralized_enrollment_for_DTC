@@ -1,0 +1,71 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor\autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Test Suite Loaded (5 tests)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (5 tests)
+Test Suite Started (Tests\Feature\SidebarNavigationTest, 5 tests)
+Test Suite Started (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts, 4 tests)
+Test Preparation Started (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#0)
+Before Test Method Called (Tests\Feature\SidebarNavigationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::setUp
+Test Prepared (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#0)
+After Test Method Called (Tests\Feature\SidebarNavigationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::tearDown
+Test Passed (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#0)
+Test Finished (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#0)
+Test Preparation Started (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#1)
+Before Test Method Called (Tests\Feature\SidebarNavigationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::setUp
+Test Prepared (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#1)
+After Test Method Called (Tests\Feature\SidebarNavigationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::tearDown
+Test Passed (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#1)
+Test Finished (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#1)
+Test Preparation Started (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#2)
+Before Test Method Called (Tests\Feature\SidebarNavigationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::setUp
+Test Prepared (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#2)
+After Test Method Called (Tests\Feature\SidebarNavigationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::tearDown
+Test Passed (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#2)
+Test Finished (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#2)
+Test Preparation Started (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#3)
+Before Test Method Called (Tests\Feature\SidebarNavigationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::setUp
+Test Prepared (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#3)
+After Test Method Called (Tests\Feature\SidebarNavigationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::tearDown
+Test Passed (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#3)
+Test Finished (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts#3)
+Test Suite Finished (Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts, 4 tests)
+Test Preparation Started (Tests\Feature\SidebarNavigationTest::test_student_document_submenu_links_and_active_state)
+Before Test Method Called (Tests\Feature\SidebarNavigationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::setUp
+Test Prepared (Tests\Feature\SidebarNavigationTest::test_student_document_submenu_links_and_active_state)
+After Test Method Called (Tests\Feature\SidebarNavigationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::tearDown
+Test Passed (Tests\Feature\SidebarNavigationTest::test_student_document_submenu_links_and_active_state)
+Test Finished (Tests\Feature\SidebarNavigationTest::test_student_document_submenu_links_and_active_state)
+After Last Test Method Called (Tests\Feature\SidebarNavigationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\SidebarNavigationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\SidebarNavigationTest, 5 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

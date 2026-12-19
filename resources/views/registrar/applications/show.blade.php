@@ -50,6 +50,29 @@
 <link rel="stylesheet" href="{{ asset('css/physical-requirements.css') }}">
 @endpush
 @section('content')
+    @can('admissions.confirm')
+        @php
+            $admissionCase = \App\Models\AdmissionCase::where('application_id', $application->id)->first();
+        @endphp
+        @if($admissionCase || (app(\App\Services\AdmissionSettings::class)->enabled() && $application->academic_status === 'new_student'))
+            <div class="card mb-4"><div class="card-body">
+                <h2 class="h4">Entrance examination admission</h2>
+                <p>{{ $admissionCase ? ucfirst(str_replace('_', ' ', $admissionCase->status)) : 'Classification and admission scope require verification.' }}</p>
+                @if($application->status === 'under_review' && (!$admissionCase || $admissionCase->status === 'awaiting_confirmation'))
+                    <form method="POST" action="{{ route('staff.examinations.confirm', $application) }}" id="confirm-exam-admission">
+                        @csrf<input type="hidden" name="operation_key" value="{{ (string) \Illuminate\Support\Str::uuid() }}"><input type="hidden" name="classification" value="new_student">
+                        <div class="row">
+                            <div class="form-group col-md-6"><label for="admission-year">Verified academic year</label><input class="form-control" id="admission-year" name="school_year" required pattern="[0-9]{4}-[0-9]{4}" value="{{ $admissionCase?->school_year ?? \App\Models\Setting::get('current_school_year') }}"></div>
+                            <div class="form-group col-md-6"><label for="admission-semester">Verified semester</label><select class="form-control" id="admission-semester" name="semester" required><option value="">Select</option><option value="1" @selected($admissionCase?->semester == 1)>First semester</option><option value="2" @selected($admissionCase?->semester == 2)>Second semester</option></select></div>
+                        </div>
+                        <label for="admission-evidence">Evidence confirming freshman / new student classification and admission requirements</label><textarea class="form-control mb-3" id="admission-evidence" name="evidence" required maxlength="2000"></textarea>
+                        <button type="button" class="btn btn-primary" data-dtc-confirm data-dtc-confirm-title="Confirm admission for examination?" data-dtc-confirm-message="Confirm the verified freshman/new-student classification and documents for {subject}. Examination booking will become available; no portal account will be created." data-dtc-confirm-subject="{{ $application->full_name }}" data-dtc-confirm-ok="Confirm" data-dtc-confirm-tone="info" data-dtc-confirm-form="#confirm-exam-admission">Confirm admission</button>
+                    </form>
+                @endif
+                <a class="btn btn-outline-secondary mt-3" href="{{ route('staff.examinations.index') }}">Manage entrance examinations</a>
+            </div></div>
+        @endif
+    @endcan
 <div class="registrar-workspace application-review-page">
 
 @if(session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
@@ -518,7 +541,7 @@
                 </form>
             </div>
         </div>
-        @elseif($application->status === 'under_review' && !$application->pendingCancellationRequest)
+        @elseif($application->status === 'under_review' && !$application->pendingCancellationRequest && (!app(\App\Services\AdmissionSettings::class)->enabled() || $application->academic_status !== 'new_student') && !\App\Models\AdmissionCase::where('application_id', $application->id)->exists())
         <div class="card">
             <div class="card-header">
                 <span class="font-weight-bold">Registrar Actions</span>
@@ -530,6 +553,11 @@
                       action="{{ route('registrar.applications.approve', $application) }}"
                       class="application-review-approve-form">
                     @csrf
+                    @if(app(\App\Services\AdmissionSettings::class)->enabled())
+                        <label for="classification-evidence">Evidence verifying non-freshman classification</label>
+                        <textarea class="form-control mb-2" id="classification-evidence" name="classification_evidence" required maxlength="2000">{{ old('classification_evidence') }}</textarea>
+                        @error('classification_evidence')<p class="text-danger" role="alert">{{ $message }}</p>@enderror
+                    @endif
                     <button type="button"
                             class="application-decision application-decision--approve"
                             data-dtc-confirm

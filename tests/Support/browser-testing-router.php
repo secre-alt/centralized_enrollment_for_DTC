@@ -26,6 +26,13 @@ $app['config']->set('app.env', 'production');
 $app['config']->set('app.debug', false);
 $app['config']->set('session.files', getenv('BROWSER_SESSION_PATH'));
 $app['config']->set('filesystems.disks.local.root', getenv('BROWSER_UPLOAD_PATH'));
+if (getenv('BROWSER_TRACE_PATH')) {
+    $traceDirectory = realpath(dirname(getenv('BROWSER_TRACE_PATH')));
+    if ($traceDirectory !== realpath(dirname(getenv('BROWSER_SESSION_PATH')))) {
+        throw new RuntimeException('Browser traces require the isolated fixture directory.');
+    }
+    $kernel->appendMiddlewareToGroup('web', Tests\Support\BrowserSessionTrace::class);
+}
 $request = Illuminate\Http\Request::capture();
 $response = $kernel->handle($request);
 $response->send();

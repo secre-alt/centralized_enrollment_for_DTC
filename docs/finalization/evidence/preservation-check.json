@@ -1,0 +1,26 @@
+{
+  "checked_pre_existing_files": 2519,
+  "changed": [
+    {
+      "path": "docs/ui-ux-remediation.md",
+      "status": "content changed since snapshot; audit must not overwrite it"
+    },
+    {
+      "path": "public/css/entrance-examination.css",
+      "status": "content changed since snapshot; audit must not overwrite it"
+    },
+    {
+      "path": "resources/views/registrar/entrance-examinations/index.blade.php",
+      "status": "content changed since snapshot; audit must not overwrite it"
+    },
+    {
+      "path": "tests/browser/EntranceExaminationBrowserTest.php",
+      "status": "content changed since snapshot; audit must not overwrite it"
+    },
+    {
+      "path": "tests/browser/entrance-examination.cjs",
+      "status": "content changed since snapshot; audit must not overwrite it"
+    }
+  ],
+  "note": "Environment files were not hashed; operational settings were read only. Runtime/test cache/log output is outside this source-file preservation assertion."
+}

@@ -1,0 +1,6 @@
+﻿{
+    "Status":  "Valid",
+    "StatusMessage":  "Signature verified.",
+    "Signer":  "CN=\"Oracle America, Inc.\", O=\"Oracle America, Inc.\", L=Redwood City, S=California, C=US",
+    "Thumbprint":  "2B1BD188256EB612578949A943DE0DDC52D1DF79"
+}

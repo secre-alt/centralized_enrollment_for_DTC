@@ -29,7 +29,10 @@ class ForgotPasswordController extends Controller
 
         // We always show the same success message regardless of whether
         // the email exists — this prevents user enumeration.
-        Password::sendResetLink($request->only('email'));
+        $case = app(\App\Services\ApplicantActivationService::class)->caseForEmail($request->input('email'));
+        if (! $case || ($case->application->user?->status === 'active' && $case->application->user?->email_verified_at)) {
+            Password::sendResetLink($request->only('email'));
+        }
 
         return back()->withInput($request->only('email'))->with(
             'status',

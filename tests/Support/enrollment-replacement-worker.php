@@ -8,6 +8,7 @@ if (! app()->environment('testing') || Illuminate\Support\Facades\DB::selectOne(
     throw new RuntimeException('The concurrency worker requires dtc_testing.');
 }
 [$script, $enrollmentId, $itemId, $offeringId, $ready, $result] = $argv;
+\Tests\Support\ConcurrencyTrace::record(dirname($ready), 'worker-bootstrapped');
 $enrollment = App\Models\Enrollment::findOrFail($enrollmentId);
 Illuminate\Support\Facades\Auth::loginUsingId($enrollment->user_id);
 $request = Illuminate\Http\Request::create('/portal/enrollment/'.$enrollmentId.'/revise', 'POST', [
@@ -17,6 +18,7 @@ $request->setLaravelSession(app('session')->driver());
 $request->setUserResolver(fn () => Illuminate\Support\Facades\Auth::user());
 $app->instance('request', $request);
 file_put_contents($ready, (string) Illuminate\Support\Facades\DB::selectOne('SELECT CONNECTION_ID() AS id')->id);
+\Tests\Support\ConcurrencyTrace::record(dirname($ready), 'worker-command-start');
 try {
     app(App\Http\Controllers\Student\EnrollmentController::class)->submitReplacement(
         $request, $enrollment, app(App\Services\EnrollmentSubjectReplacementService::class)
@@ -27,4 +29,6 @@ try {
 } catch (Throwable $exception) {
     file_put_contents($result, json_encode(['exception' => get_class($exception), 'message' => $exception->getMessage()]));
     exit(1);
+} finally {
+    \Tests\Support\ConcurrencyTrace::record(dirname($ready), 'worker-finished');
 }

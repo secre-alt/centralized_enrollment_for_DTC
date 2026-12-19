@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\JEREMY\centralized_enrollment_for_DTC\docs\finalization\evidence\implementation-20261217\phpunit-mysql84.xml" tests="1" assertions="16" errors="0" failures="0" skipped="0" time="72.722919">
+    <testsuite name="Feature" tests="1" assertions="16" errors="0" failures="0" skipped="0" time="72.722919">
+      <testsuite name="Tests\Feature\ClaimingAppointmentConcurrencyTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php" tests="1" assertions="16" errors="0" failures="0" skipped="0" time="72.722919">
+        <testcase name="test_two_registrars_cannot_release_the_same_document_twice" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ClaimingAppointmentConcurrencyTest.php" line="82" class="Tests\Feature\ClaimingAppointmentConcurrencyTest" classname="Tests.Feature.ClaimingAppointmentConcurrencyTest" assertions="16" time="72.722919"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,42 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml
+
+...............................................................  63 / 958 (  6%)
+............................................................... 126 / 958 ( 13%)
+............................................................... 189 / 958 ( 19%)
+............................................................... 252 / 958 ( 26%)
+............................................[41;37mF[0m.................. 315 / 958 ( 32%)
+............................................................... 378 / 958 ( 39%)
+.......................................[41;37mF[0m....................... 441 / 958 ( 46%)
+............................................................... 504 / 958 ( 52%)
+............................................................... 567 / 958 ( 59%)
+............................................................... 630 / 958 ( 65%)
+............................................................... 693 / 958 ( 72%)
+............................................................... 756 / 958 ( 78%)
+............................................................... 819 / 958 ( 85%)
+............................................................... 882 / 958 ( 92%)
+............................................................... 945 / 958 ( 98%)
+.............                                                   958 / 958 (100%)
+
+Time: 57:56.609, Memory: 166.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\ConsultationConcurrencyTest::test_waiting_bookings_and_reschedules_see_committed_closures
+Every consultation worker must wait on the held MySQL lock.
+Failed asserting that false is true.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ConsultationConcurrencyTest.php:221
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\ConsultationConcurrencyTest.php:171
+
+2) Tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest::test_two_students_competing_for_last_group_seat_leave_one_on_prepayment_hold
+Enrollment worker timed out.
+Failed asserting that true is false.
+
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest.php:100
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\Feature\EnrollmentAutomaticSectionsConcurrencyTest.php:33
+
+[37;41mFAILURES![0m
+[37;41mTests: 958[0m[37;41m, Assertions: 14175[0m[37;41m, Failures: 2[0m[37;41m.[0m

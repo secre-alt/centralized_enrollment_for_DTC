@@ -1,0 +1,25 @@
+{
+  "status": "Source reconciliation; rendered acceptance limited to separately recorded browser/test journeys",
+  "public_layout_callers": [
+    "resources/views/auth/required-password.blade.php",
+    "resources/views/auth/confirm-logout.blade.php",
+    "resources/views/public/application/success.blade.php",
+    "resources/views/public/application/status.blade.php",
+    "resources/views/public/application/examination.blade.php",
+    "resources/views/public/application/examination-access.blade.php",
+    "resources/views/public/application/email-change-confirm.blade.php",
+    "resources/views/public/application/create.blade.php"
+  ],
+  "feedback_owners": {
+    "required-password": "Own default validation alert.",
+    "application/create": "Own server error summary and field errors.",
+    "application/status": "Own generic session error and default lookup validation summary/fields.",
+    "application/examination": "Existing examination-errors partial.",
+    "application/success": "Own cancellation reason/state feedback.",
+    "examination-access": "Own unavailable/expired-link status branch.",
+    "email-change-confirm": "Confirmation page; failed/expired operations use controller status/error responses rather than sign-in feedback.",
+    "confirm-logout": "Standalone expiry recovery form; auth middleware redirects to login with existing default-bag errors."
+  },
+  "login_redirect_review": "Inspected AuthController and auth/setup/activation/middleware callers. Authentication failures use the named bag; revocation/inactivity default errors target login and retain the explicit partial fallback. Other inspected login redirects carry success or no errors.",
+  "limits": "Does not assert manual acceptance of every public action, email delivery or institutional workflow."
+}

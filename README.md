@@ -1,15 +1,15 @@
 # DTC EMS
 
-DTC EMS is a Laravel 13 enrollment management system for Danao Technological College, with a PHP requirement of `~8.4.28` in `composer.json`. It supports public applications, enrollment review, verified payment processing, student and alumni self-service, appointments, notifications, reporting, and administrator settings.
+DTC EMS is a Laravel 13 enrollment management system for Danao Technological College, with a PHP requirement of `~8.4.28` in `composer.json`. It supports public admissions, accountless entrance examination appointments, enrollment review, verified payment processing, student and alumni self-service, document requests, notifications, reporting, and administrator settings. The interface uses Blade, AdminLTE and shared DTC components with responsive light and dark themes.
 
 ## Modules
 
-- **Applicants:** submit an application and documents, check its status, respond to revision requests, and activate an account after approval.
+- **Applicants:** submit an application and documents, track admission progress, respond to revision requests, and recover private examination access by email. Scoped freshmen/new students book and track their physical entrance examination outside the portal; account activation follows a verified, released passing result.
 - **Students:** submit or resubmit enrollment, select subjects, submit GCash proof, view payment status and a Certificate of Registration (COR), manage profile details, and book appointments.
 - **Alumni:** request school documents and track requests and appointments.
-- **Registrar:** review applications and enrollments, manage appointment slots, document requests, and student progression.
+- **Registrar:** review applications and enrollments, confirm admission cases, approve examination bookings, record attendance, record/verify/release examination results, and manage consultation slots, document requests and student progression, subject to assigned permissions.
 - **Cashier:** record walk-in payments and verify or reject submitted GCash payments. Only verified/recorded payment marks an enrollment paid.
-- **Admin:** manage users, programs, subjects, settings, reports, audit logs, and database backup files.
+- **Admin:** manage users, programs, subjects, timetables, settings, reports, audit logs and database backup files; configure examination intake in Academic Settings and manage examinations with assigned permissions.
 - **Language preferences:** users can choose English or Tagalog in Profile Settings, or follow the system default selected by an administrator. The public landing page, shared navigation, account-access pages, profile settings, and main staff dashboards are localized; remaining role workflows still need translation.
 
 ## Requirements
@@ -46,14 +46,22 @@ Run `composer check-platform-reqs` after installing Composer dependencies to che
 
    `RoleSeeder` also creates a development administrator (`admin@dtc.edu.ph`) with the password `admin123` if that address does not already exist. This is a local convenience only: change that password immediately and never seed this account into a production database. For production, provision an administrator through a controlled, audited process.
 
-6. Build frontend assets and start the local server:
+6. Start the local server:
 
    ```powershell
-   npm run build
    php artisan serve
    ```
 
-   Visit the `APP_URL` shown by `artisan serve`. During frontend development, use `npm run dev` in a second terminal instead of the production build.
+   Visit the address shown by `artisan serve` and keep `APP_URL` consistent with it. Current Blade pages serve CSS/JS directly from `public/css` and `public/js`; AdminLTE asset bundling is disabled in `config/adminlte.php`. These assets do not require a Vite rebuild. For changes to Vite-managed assets, use `npm run dev` during development or `npm run build` for a release.
+
+7. Run background processing in separate terminals:
+
+   ```powershell
+   php artisan schedule:work
+   php artisan queue:work
+   ```
+
+   The scheduler processes examination access, booking approval and activation delivery intents every minute, alongside the existing scheduled tasks. The queue worker handles queued jobs when `QUEUE_CONNECTION=database`, as in `.env.example`; it is separate from the examination delivery command. See [entrance examinations](#admission-and-entrance-examinations) for permission setup before using that workspace.
 
 ### Other supported environments
 
@@ -73,6 +81,7 @@ The committed `.env.example` is a local template. At minimum configure:
 | `CACHE_DRIVER`, `QUEUE_CONNECTION`, `FILESYSTEM_DISK`, `LOG_CHANNEL`, `LOG_LEVEL` | Cache, queue, uploaded-file storage, and logs. The shipped defaults are suitable only for simple local use. |
 | `LOGIN_RATE_LIMIT_PER_IDENTITY`, `LOGIN_RATE_LIMIT_PER_IP`, `LOGIN_RATE_LIMIT_DECAY_SECONDS` | Optional login throttling overrides. Defaults are 5 attempts per normalized email+IP and 300 attempts per IP per 5 minutes to allow shared campus networks. Use a shared production cache backend so limits apply across application workers. |
 | `APPLICATION_SUBMISSION_LIMIT_PER_IP` | Public `POST /apply` attempt limit per source IP per hour (default 5; failed validation requests count too). Refreshing the form does not reset this limit. Applicants behind a shared campus/NAT address share the allowance; distributed requests from different IPs are not covered by this per-IP control. Use a shared production cache backend across application workers. |
+| `ADMISSION_EXAM_INTAKE_ENABLED` | Optional fallback when no examination settings are saved. Defaults to false in `config/admission.php`, whose policy list is empty. Configure approved intake through Admin Academic Settings; saved database settings take precedence over this environment value. |
 
 `APP_KEY` must not be regenerated on an existing installation: doing so can invalidate encrypted data and sessions. Do not commit `.env`, credentials, uploaded files, or generated backups.
 
@@ -86,21 +95,80 @@ php artisan migrate --seed
 
 For a deployed environment, use `php artisan migrate --force` only after taking and checking a backup. The standard `DatabaseSeeder` creates application roles, a sample BSIS program/subjects, and the development admin account described above. Review `database/seeders/DatabaseSeeder.php` and the individual seeders before using `--seed` on any database containing real data. Avoid `migrate:fresh`, `migrate:refresh`, or `db:wipe` on any database that must be preserved.
 
+Examination permissions use the separate `EntranceExaminationPermissionSeeder`, described below; the standard seeder does not invoke it. Examination schema and delivery retry scheduling are additive migrations. Existing applications are not automatically backfilled with examination cases; populated examination history is protected against destructive rollback.
+
 ## Tests
 
-The PHPUnit configuration uses a real MySQL-compatible test database named `dtc_testing`, because some migrations alter foreign keys/columns in ways the current SQLite test setup does not support. Create a separate **empty disposable database** and configure its host, port, username, and password in `.env.testing` or the `<env>` entries in `phpunit.xml`. Never point the test configuration at a production or development database: `RefreshDatabase` migrates and resets test schema state.
+The PHPUnit configuration uses a real MySQL-compatible test database named `dtc_testing`, because some migrations alter foreign keys/columns in ways the current SQLite test setup does not support. Create a separate **empty disposable database**. The forced database entries in `phpunit.xml` override `.env.testing`; review those exact values and ensure no cached application configuration redirects the connection before running tests. Tests and browser fixtures can rebuild the disposable schema and erase its contents. Never use the operational or development database.
 
 Run the suite with:
 
 ```sh
-php artisan test
+php vendor/phpunit/phpunit/phpunit --filter=TestDatabaseGuardTest --no-coverage
+php vendor/phpunit/phpunit/phpunit --no-coverage
 ```
 
-Or run selected coverage with `vendor/bin/phpunit tests/Feature/StudentGcashPaymentTest.php`. Tests use an array mailer, synchronous queue, and array session. Database connection values in `phpunit.xml` are forced and override `.env.testing` values; adjust the test configuration explicitly if needed. Run database suites sequentially because they share `dtc_testing`.
+Tests use an array mailer, synchronous queue, and array session. Run database suites sequentially because they share `dtc_testing`, including browser fixture runs. The guard checks the actual selected database before destructive statements.
+
+Focused examination and UI checks:
+
+```sh
+php vendor/phpunit/phpunit/phpunit --filter='AdmissionSettingsTest|EntranceExaminationSecurityTest|EntranceExaminationWorkflowTest|EntranceExaminationTrackingTest' --no-coverage
+node --test tests/js/*.test.cjs
+node tests/browser/advising-slot-picker.cjs
+php vendor/phpunit/phpunit/phpunit tests/browser/EntranceExaminationBrowserTest.php --no-coverage
+```
+
+Browser checks require installed npm dependencies and Microsoft Edge by default. The examination browser harness starts a temporary local server, rebuilds only the guarded disposable database, and exercises public booking, staff approval, tracking and Academic Settings with committed fixtures. It checks mobile/tablet/desktop layouts in both themes and writes screenshots/results under `storage/framework/testing/exam-browser-*`. The browser harness is run explicitly; it is outside the default Unit/Feature suites. Local automated results do not establish production mail delivery or institutional UAT. See the linked implementation and UI reports for dated evidence and remaining checks.
 
 ## Accounts and activation
 
-Applicants use the public **Apply** workflow; there is no public student self-registration route. The Registrar reviews an application. An approved application creates/links an account and sends a one-time password setup link through the configured email transport. The applicant sets a password at that link, which also marks the email verified. Expired links can be renewed through the activation request/resend flow; responses are intentionally generic. Students and alumni sign in at `/login`. Staff accounts and role assignments are managed by authorized administrators. Keep mail delivery working so approved applicants can activate their accounts.
+Applicants use the public **Apply** workflow; there is no public student self-registration route. For an examination-required admission case, confirmation and attendance create no portal account. A verified, released passing result creates a pending `new_applicant` account and a durable activation email intent. The existing password-broker setup flow activates an eligible account and verifies its email. Activation, recovery and enrollment writes recheck the saved admission requirement; account roles or password resets do not clear it.
+
+Applications outside the scoped examination path retain the existing approval/setup process, subject to Registrar classification evidence where required. Existing Student/Alumni academic-record invitations remain a separate provisioning path. Students and alumni sign in at `/login`; authorized administrators manage staff accounts and roles. Recovery responses remain generic.
+
+## Admission and entrance examinations
+
+The physical examination workflow applies to freshmen/new students covered by an approved academic-term/program policy. The application retains the case's policy snapshot, so disabling new intake does not waive existing requirements.
+
+1. The applicant submits the public application and required documents.
+2. Authorized Admin/Registrar staff verify the classification and documents, then confirm admission for examination without creating an account.
+3. The applicant follows private email access to choose an available calendar date and session time, including its venue. The public page uses the portal appointment picker and provides a session dropdown when JavaScript is unavailable.
+4. The booking reserves capacity while awaiting Admin/Registrar approval. Applicants track approval, schedule details, attendance and released outcomes without signing in to the portal.
+5. Authorized staff record attendance and a draft result, verify it, then release it. Attendance, draft passes and unreleased results do not grant clearance. The configured rule determines whether recorder and verifier must be different people.
+6. A released verified pass triggers account activation delivery. Activated applicants continue through the existing enrollment, payment verification and final Registrar approval flow. Official student profile creation remains part of enrollment completion.
+
+### Where to find it
+
+| User | Location |
+| --- | --- |
+| Applicant | **Check Status** (`/apply/status`) for progress and private email recovery; `/apply/examination` after establishing private applicant access. Reference/email lookup alone does not reveal the detailed schedule or authorize booking. |
+| Admin / Registrar | **Entrance examinations** in the permitted sidebar or Applications list, at `/staff/entrance-examinations`. Admission confirmation is on the application review page. |
+| Admin | **Settings > Academic > Entrance examinations**, at `/admin/settings/academic#examination-settings-heading`. |
+
+### Configure intake
+
+After applying reviewed migrations, initialize the examination permissions on an authorized installation:
+
+```sh
+php artisan db:seed --class=EntranceExaminationPermissionSeeder
+```
+
+This grants ordinary examination permissions to existing Admin/Registrar roles, creates no accounts, and grants Cashier no examination-result permissions. Revocation permission is created but must be assigned individually to authorized operators.
+
+In Academic Settings, save the academic year and semester first. Select every program available to new students, choose the approved recorder/verifier rule, enter the approved access-link and applicant-session lifetimes in minutes, then save examination settings. Enable intake only for an approved configuration after operational acceptance. The current settings form supports first and second semester. Missing policy coverage requires Registrar review and does not imply exemption. Intake is disabled by default; saved settings override the configuration fallback.
+
+### Delivery and operating limits
+
+The scheduler runs `admissions:deliver` every minute. Operators can also process due delivery intents with:
+
+```sh
+php artisan admissions:deliver
+```
+
+Delivery records retain pending, failed and exhausted outcomes, with bounded transport retries and recoverable delivery leases. Permitted staff can retry exhausted delivery from the examination workspace. Mail failure does not undo qualification or create another account. Verify actual SMTP delivery and scheduled recovery in the deployment environment.
+
+Applicant cancellation/rescheduling, retakes, confirmed-admission reversals, correction of verified/released results and post-activation revocation remain unavailable pending approved rules. Contact the Registrar for review; examination actions do not automatically refund payments or erase academic history. Detailed architecture, migration notes and dated acceptance evidence are in the [examination implementation report](docs/entrance-examination-implementation-2026-12-08.md).
 
 ## Enrollment and payment rules
 
@@ -124,6 +192,11 @@ See the [timetable guide](docs/draft-timetable-user-guide.md) for scheduling and
 
 ## Workflow documentation
 
+- [Admission and entrance examination implementation](docs/entrance-examination-implementation-2026-12-08.md)
+- [Examination tracking fix plan](docs/entrance-examination-tracking-fix-plan-2026-12-14.md)
+- [Portal advising appointments](docs/advising-appointments.md)
+- [Design system](docs/design-system.md)
+- [UI/UX remediation and verification](docs/ui-ux-remediation.md)
 - [Enrollment workflow and acceptance checklist](docs/enrollment-workflow-acceptance.md)
 - [Paid enrollment subject replacement](docs/paid-enrollment-subject-replacement-plan.md)
 - [Payment history enhancements](docs/payment-history-enhancements.md)
@@ -137,19 +210,21 @@ These documents describe behavior and verification requirements; they do not est
 
 These are deployment requirements, not steps verified against a live server:
 
-- Deploy a reviewed release and install exact Composer dependencies (`composer install --no-dev --optimize-autoloader`). Frontend dependencies are recorded in `package-lock.json`; use `npm ci` followed by `npm run build` for a reproducible build.
+- Deploy a reviewed release and install exact Composer dependencies (`composer install --no-dev --optimize-autoloader`). Deploy directly served `public/css`, `public/js` and vendor assets with the release. Frontend dependencies are recorded in `package-lock.json`; use `npm ci` followed by `npm run build` when the release includes Vite-managed assets.
 - Set `APP_ENV=production`, `APP_DEBUG=false`, the correct HTTPS `APP_URL`, and a protected, persistent `APP_KEY`. Do not expose `.env`, source files, logs, SQL dumps, or private uploads through the web root.
 - Set `APP_TRUSTED_HOSTS` to a comma-separated list of exact production hostnames (including any aliases). `TrustHosts` also accepts the host in `APP_URL`; it rejects other Host headers. Keep `APP_URL` set to the canonical HTTPS hostname.
 - Terminate HTTPS correctly and set `SESSION_SECURE_COOKIE=true`. Use a suitable production session/cache backend and restrict cookie domain/path as needed. Keep HTTP-only and SameSite protections enabled.
 - Login uses server-side rate limits, account status checks and session revocation. There is currently no reCAPTCHA integration; CAPTCHA environment keys do not enable a challenge. Verify valid login, throttling and rejection of invalid Host headers in staging.
 - Use a dedicated least-privilege database account, strong unique credentials, network restrictions, and regular tested backups.
 - Configure real outbound email and verify application, Student/Alumni portal invitation, and document-request delivery. Portal invitation delivery is synchronous so the Registrar receives an accurate sent/failed result; failed deliveries are recorded for retry. Document-request emails are queued after the related database write commits. With `QUEUE_CONNECTION=database`, migrate the `jobs` table and run a supervised `php artisan queue:work`; monitor `failed_jobs` and use `php artisan queue:retry` for recoverable delivery failures. With `QUEUE_CONNECTION=sync`, mail is sent during the request after commit and transport errors are logged without undoing the saved action.
+- Apply both examination migrations before serving dependent code, including the delivery retry schedule migration. Initialize reviewed permissions, run the Laravel scheduler every minute, verify `admissions:deliver` recovery, and accept the scoped policy/mail/browser flows before enabling new intake. Keep existing case requirements enforced during rollback; an older approval path that bypasses cases is not a safe rollback.
+- Redact applicant access tokens, activation/reset tokens and secret-bearing query strings at proxy/web logging boundaries, including `/apply/examination/access/{token}`. Private links must not enter logs or shared screenshots.
 - Cashier GCash payment alerts use authenticated database polling (5-second interval) so no broadcast server, extra environment variables, or queue worker is required. Deploy `public/js/cashier-notification-polling.js` with the application and apply the notification event-key migration before enabling the updated app. The navbar remains database-backed and recovers after temporary polling/network failures.
 - Set writable ownership/permissions only for Laravel's `storage/` and `bootstrap/cache/` as required by the web/PHP process. Do not make the whole project writable or world-writable.
 - Configure log retention/monitoring and alert on mail, database, storage, and backup failures.
 - From the release directory, after environment changes run `php artisan config:clear`, verify the deployment environment values, and then run `php artisan config:cache`; restart long-running PHP workers so they load the new configuration. Run database migrations with `php artisan migrate --force` after backup. Then run `php artisan route:cache` and `php artisan view:cache`. Confirm custom routes can be cached before relying on route caching in the target release.
 - Verify Host filtering in staging: requests with each listed hostname and the `APP_URL` host should work; a request sent with an unrelated `Host` header should be rejected by the application/web stack.
-- Verify the web root points to `public/`, built assets exist under `public/build`, and all application URLs use HTTPS.
+- Verify the web root points to `public/`, directly served assets are present, any enabled Vite bundle exists under `public/build`, and all application URLs use HTTPS.
 - Provision administrator accounts securely; do not use the seeded local default administrator in production.
 - Test login, role access, application email, enrollment, Cashier verification, COR access, private upload access, and restore procedure in a staging environment before release.
 
@@ -180,8 +255,10 @@ Test this procedure in staging; the repository does not include a dedicated data
 - **Database connection or migration fails:** confirm the DB service is running, the database exists, credentials/port are correct, and the configured account can create/alter tables. Check `php artisan migrate:status`; do not try destructive `fresh` commands on existing data.
 - **Tests connect to the wrong database:** inspect `.env.testing` and the DB values in `phpunit.xml`; create and use only the dedicated disposable `dtc_testing` database.
 - **Activation/application email is missing:** verify the configured SMTP/provider host, port, encryption, credentials, sender authorization, and `APP_URL`; inspect `storage/logs/laravel.log` and provider delivery/bounce logs. Local `.env.example` points to Mailpit by default, which must be running to capture local mail.
+- **Examination access/activation email is missing:** also inspect recent delivery records in the examination workspace and confirm the scheduler runs `admissions:deliver`. Exhausted attempts require an authorized retry; a passing draft or an unreleased result does not trigger account activation.
+- **Examination intake remains disabled:** open Admin Academic Settings. Saved examination settings take precedence over `ADMISSION_EXAM_INTAKE_ENABLED`; configure the current term, all offered programs and approved policy values before enabling. Disabling intake does not remove obligations from existing cases.
 - **Login/session loops or sessions do not persist:** check `APP_KEY`, session backend availability, writable `storage/framework/sessions` (for file sessions), correct HTTPS/proxy configuration, and cookie secure/domain settings. A secure cookie will not be sent over plain HTTP.
-- **Vite manifest or missing CSS/JS:** install npm dependencies and run `npm run build`; use `npm run dev` during local development. Ensure `public/build/manifest.json` was deployed with the release.
+- **Missing CSS/JS:** check that the directly served files under `public/css`, `public/js` and `public/vendor` were deployed. If Vite bundling is enabled, install npm dependencies and run `npm run build` (or `npm run dev` locally), and deploy its manifest and bundles.
 - **Uploads or backups fail:** ensure the PHP process can write the required `storage/` subdirectories, check free disk space and PHP upload limits, and confirm private files are not being placed under a public web directory.
 - **Stale pages/routes/config after deployment:** rebuild the appropriate configuration, route, and view caches for the current release and restart long-running PHP/queue processes as required by the host.
 
@@ -190,13 +267,16 @@ Test this procedure in staging; the repository does not include a dedicated data
 ```sh
 php artisan route:list
 php artisan migrate:status
-php artisan test
+php vendor/phpunit/phpunit/phpunit --no-coverage
+php artisan admissions:deliver
+php artisan schedule:list
+php artisan schedule:work
 npm run build
 ```
 
 ## Appointment schedule generation
 
-Configure operating weekdays, Registrar's office hours, breaks, slot duration, capacity, and booking window from **Registrar â†’ Appointments â†’ Office Schedule & Closures**. Class suspensions do not close appointment availability; only a confirmed office closure does. The generator does not create slots until a valid schedule is saved.
+Configure operating weekdays, Registrar's office hours, breaks, slot duration, capacity, and booking window from **Registrar > Appointments > Office Schedule & Closures**. Class suspensions do not close appointment availability; only a confirmed office closure does. The generator does not create slots until a valid schedule is saved.
 
 After deploying this feature, back up the database and apply the additive migration:
 
@@ -223,7 +303,7 @@ On Windows local development, run `php artisan schedule:work` in a dedicated ter
 
 Apply migrations before serving the updated application (`php artisan migrate --force` in a backed-up production deployment). The additive `email_verification_required` column preserves existing account activation workflows. Changing an existing user's email clears verification and requires a signed link sent to the new address before normal account access resumes. Profile corrections, verification, required password changes, and logout remain available. Verification links require the recipient's authenticated session; sign in to the matching account before opening the link.
 
-Admin security settings are enforced on the server through `App\Support\SecuritySettings`. Password minimums are 8â€“32 characters, symbols are optional, inactivity is 5â€“1440 minutes, and login attempts are 3â€“20 per normalized email/IP pair per configured login window. Older password-length settings below 8 are treated as 8. The effective inactivity limit is the shorter of the saved setting and `SESSION_LIFETIME`. Notification polling cannot renew inactivity. Saved settings are read from the database on subsequent requests, including existing sessions; they are not copied into Laravel's configuration cache.
+Admin security settings are enforced on the server through `App\Support\SecuritySettings`. Password minimums are 8-32 characters, symbols are optional, inactivity is 5-1440 minutes, and login attempts are 3-20 per normalized email/IP pair per configured login window. Older password-length settings below 8 are treated as 8. The effective inactivity limit is the shorter of the saved setting and `SESSION_LIFETIME`. Notification polling cannot renew inactivity. Saved settings are read from the database on subsequent requests, including existing sessions; they are not copied into Laravel's configuration cache.
 
 Login keeps its independent IP-wide budget. Password recovery has a shared budget of 20 requests/IP/minute and 5 requests/email/IP/minute; Laravel's existing per-account mail cooldown remains. Applicant setup pages allow 30 requests/IP/minute. Recovery responses remain generic, and no account-wide lockout is introduced by the new limits.
 

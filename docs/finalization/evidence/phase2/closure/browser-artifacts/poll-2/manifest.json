@@ -1,0 +1,101 @@
+{
+  "source": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\storage\\framework\\testing\\exam-closure-c5d6dd485bf4",
+  "files": [
+    {
+      "file": "browser.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "browser.out",
+      "bytes": 60,
+      "sha256": "41d9a7980f2ca85e28707d913c89f211fbba92b409003722d27d37c778b4b2b4"
+    },
+    {
+      "file": "ClosureBrowserTest.php",
+      "bytes": 10592,
+      "sha256": "c2c23fc615646286ee4d1562c19f84038bcdfd9de2a58f621acf70dfd1a5533b"
+    },
+    {
+      "file": "database-proof.json",
+      "bytes": 1507,
+      "sha256": "790e50ec7baefa60962dc8962e11f9bd0666691f65e5c68f6ce5da482249fad1"
+    },
+    {
+      "file": "probe-results.json",
+      "bytes": 6485,
+      "sha256": "bdb41c6d77eeb477ba80b9251fbfec61348a1aa74fe354e75d7c7ccb2f81c9bd"
+    },
+    {
+      "file": "probe.cjs",
+      "bytes": 11316,
+      "sha256": "f6fe3bb7218e1e219e727b2e795a74b98b190b9e1c6ffcbdfa641713e4497a70"
+    },
+    {
+      "file": "profile-language-interleaved.png",
+      "bytes": 134976,
+      "sha256": "a50d788c3fcb0280602a8a7f186268460ef3c1857672dc6d9b99bbfab29b1870"
+    },
+    {
+      "file": "result-failed-interleaved.png",
+      "bytes": 109084,
+      "sha256": "f108e55977158c8cb3d2d14c7fc23bc10a8e190b405fd83f48cfcda59aa9a379"
+    },
+    {
+      "file": "result-passed-control.png",
+      "bytes": 118008,
+      "sha256": "81583e78462afeacd7daa3f92924ca19826bbc14cbd526bfbeab334d6fc7eb14"
+    },
+    {
+      "file": "result-stale-interleaved.png",
+      "bytes": 109084,
+      "sha256": "f108e55977158c8cb3d2d14c7fc23bc10a8e190b405fd83f48cfcda59aa9a379"
+    },
+    {
+      "file": "router.php",
+      "bytes": 3271,
+      "sha256": "c86c372251cac1c63a35fe8a3e0c64ef4a40f22b63d7b02275a08612c01a0207"
+    },
+    {
+      "file": "save-concurrent.png",
+      "bytes": 51438,
+      "sha256": "78785dd53e4902fbd2f931bf89abdf3e0173206863682a7276e6533b606c6896"
+    },
+    {
+      "file": "save-control.png",
+      "bytes": 117904,
+      "sha256": "ebb682f902c9419210fed09c3910f7141ab8569df5691f06cb0ac84d30131b07"
+    },
+    {
+      "file": "save-interleaved.png",
+      "bytes": 109480,
+      "sha256": "e4639795cd56b217103d38a344748c68864c0bd81a4d9c7c36bcf400c74b1bb7"
+    },
+    {
+      "file": "save-slow-network.png",
+      "bytes": 109491,
+      "sha256": "5ef4d1d957a6bbff467bf815599bb63266a7cf633a9c9d795bb9cde8b42880c8"
+    },
+    {
+      "file": "save-three-polls.png",
+      "bytes": 109480,
+      "sha256": "e4639795cd56b217103d38a344748c68864c0bd81a4d9c7c36bcf400c74b1bb7"
+    },
+    {
+      "file": "session-events.jsonl",
+      "bytes": 19562,
+      "sha256": "3fd10246e5b2d8dc1719e06ed957461e675b58bcb3dd249847e26c51be647c33"
+    },
+    {
+      "file": "validation-control.png",
+      "bytes": 181046,
+      "sha256": "3d6eff071a9e473e9d4e4af67c915fb360ab45fbf4f3ee5ef4216ecb64906bc7"
+    },
+    {
+      "file": "validation-interleaved.png",
+      "bytes": 109480,
+      "sha256": "e4639795cd56b217103d38a344748c68864c0bd81a4d9c7c36bcf400c74b1bb7"
+    }
+  ],
+  "excluded": "sessions, uploads, tokens, raw server request logs"
+}

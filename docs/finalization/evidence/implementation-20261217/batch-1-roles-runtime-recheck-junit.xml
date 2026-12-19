@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" tests="1" assertions="8" errors="0" failures="1" skipped="0" time="1211.968860">
+    <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys" tests="1" assertions="8" errors="0" failures="1" skipped="0" time="1211.968860">
+      <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;roles&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="8" time="1211.968860">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys with data set "roles"&#13;
+Browser flow timed out: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/browser-flow-cd498e5b949b
+Failed asserting that true is false.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php:150</failure>
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>
