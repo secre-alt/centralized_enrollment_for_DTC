@@ -123,6 +123,10 @@
                         <div>{{ $application->current_address ?: '—' }}</div>
                     </div>
                     <div class="col-md-3 mb-2">
+                        <div class="text-muted small">Sitio / Purok</div>
+                        <div>{{ $application->sitio ?: '—' }}</div>
+                    </div>
+                    <div class="col-md-3 mb-2">
                         <div class="text-muted small">Barangay</div>
                         <div>{{ $application->barangay ?: '—' }}</div>
                     </div>

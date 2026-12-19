@@ -788,6 +788,7 @@ document.addEventListener('DOMContentLoaded', function () {
         function fullAddress() {
             const street   = val('current_address');
             const barangay = document.getElementById('barangay_text') ? document.getElementById('barangay_text').value.trim() : '';
+            const sitio    = document.getElementById('sitio_text')    ? document.getElementById('sitio_text').value.trim()    : '';
             const city     = document.getElementById('city_text')     ? document.getElementById('city_text').value.trim()     : '';
             const province = document.getElementById('province_text') ? document.getElementById('province_text').value.trim() : '';
             const region   = document.getElementById('region_text')   ? document.getElementById('region_text').value.trim()   : '';
@@ -795,7 +796,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const country  = val('country');
 
             const outside = country && country !== '—' && country.toLowerCase() !== 'philippines';
-            const parts = (outside ? [street, val('international_location')] : [street, barangay ? 'Brgy. ' + barangay : '', city, province, region]).filter(function(p){ return p && p !== '—'; });
+            const parts = (outside ? [street, val('international_location')] : [street, sitio, barangay ? 'Brgy. ' + barangay : '', city, province, region]).filter(function(p){ return p && p !== '—'; });
             let addr = parts.join(', ');
             if (postal && postal !== '—') addr += ' ' + postal;
             if (country && country !== '—') addr += ', ' + country;
