@@ -8,7 +8,7 @@ class ApplicationTextNormalizer
     private const TITLE_CASE_FIELDS = [
         'first_name', 'middle_name', 'last_name', 'father_name', 'mother_name', 'spouse_name', 'guardian_name',
         'birth_place', 'religion', 'nationality', 'current_address', 'city', 'province', 'region',
-        'barangay', 'international_location', 'country', 'father_occupation', 'mother_occupation',
+        'barangay', 'sitio', 'international_location', 'country', 'father_occupation', 'mother_occupation',
         'parent_address', 'occupation', 'disability', 'most_recent_school', 'school_location',
         'previous_program', 'home_institution', 'home_program', 'last_year_level',
     ];

@@ -87,6 +87,30 @@ class PsgcLocationCatalog
             ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->values()->all();
     }
 
+    /**
+     * Sitio/purok names for a barangay. PSA's PSGC has no sitio level, so this list comes from
+     * resources/data/psgc/sitios.json (see the psgc:import-sitios command) and is only a suggestion list.
+     */
+    public function sitios(string $barangayCode): array
+    {
+        return array_values($this->rows('sitios')->get($barangayCode, []));
+    }
+
+    public function hasBarangay(string $code): bool
+    {
+        return $this->rows('barangays')->contains('psgc_code', $code);
+    }
+
+    /**
+     * ZIP codes keyed by city/municipality PSGC code. A string is the city's single ZIP code; an array lists
+     * several ZIPs (possibly none, for Metro Manila, where the ZIP varies by barangay). Cities not present
+     * are left for manual entry rather than guessed.
+     */
+    public function postalCodes(): array
+    {
+        return $this->rows('postal_codes')->all();
+    }
+
     public function hasCity(string $code): bool
     {
         return $this->rows('cities')->contains('psgc_code', $code);

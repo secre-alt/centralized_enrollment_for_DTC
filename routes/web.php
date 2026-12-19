@@ -126,6 +126,7 @@ if (app()->environment('ui-testing')) {
         Route::get('/', [ApplicationController::class, 'create'])->name('create');
         Route::get('/locations/regions', [\App\Http\Controllers\Public\ApplicationLocationController::class, 'regions'])->name('locations.regions');
         Route::get('/locations/cities/{city}/barangays', [\App\Http\Controllers\Public\ApplicationLocationController::class, 'barangays'])->whereNumber('city')->name('locations.barangays');
+        Route::get('/locations/barangays/{barangay}/sitios', [\App\Http\Controllers\Public\ApplicationLocationController::class, 'sitios'])->whereNumber('barangay')->name('locations.sitios');
         Route::get('/locations/regions/{region}/areas', [\App\Http\Controllers\Public\ApplicationLocationController::class, 'areas'])->whereNumber('region')->name('locations.areas');
         Route::get('/locations/provinces/{province}/cities', [\App\Http\Controllers\Public\ApplicationLocationController::class, 'cities'])->whereNumber('province')->name('locations.cities');
         Route::post('/', [ApplicationController::class, 'store'])->middleware('throttle:application-submission')->name('store');
