@@ -45,7 +45,6 @@ class Application extends Model
         'region',
         'region_code',
         'barangay',
-        'sitio',
         'province_code',
         'city_code',
         'postal_code',
