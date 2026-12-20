@@ -12,9 +12,3 @@ Barangays were imported from the same repository on 2026-11-07 (`psgc/data/core/
 Maps each city/municipality PSGC code to its ZIP code, used to auto-fill the applicant's postal code. A string is the city's single ZIP code; an array lists several ZIPs (an empty array means the ZIP varies by barangay, as in Metro Manila, so nothing is filled). Cities that could not be matched with confidence (55 of 1,642, mostly newly created BARMM municipalities) are absent and remain manual entry.
 
 Source: GeoNames Philippines postal codes (CC BY 4.0, https://www.geonames.org), via the `@ph-dev-utils/postal` 0.2.0 package, joined to this snapshot by older PSGC code and, when that failed, by name within the same province (ambiguous names were dropped, not guessed). The result was cross-checked against the PHLPost-sourced `phzipcodes` 0.1.6 dataset (956 overlapping cities agreed; the one mismatch was a data-entry error in that package). Three cities where the source attached another place's ZIP (Samal, San Miguel, Bunawan) were corrected by hand. The data is community-sourced, not an official PHLPost feed; refresh it when the PSGC snapshot is refreshed.
-
-## Sitio / purok suggestions (`sitios.json`)
-
-PSGC stops at the barangay level, so sitios and puroks come from a separate, partial list keyed by barangay PSGC code (`php artisan psgc:import-sitios file.csv`; CSV columns `barangay_code,sitio`). They only feed the optional suggestions on the admission form; applicants can always type their own.
-
-Currently loaded: Bohol only, 401 sitio/purok names for 213 of its 1,109 barangays, compiled from public documents that print purok or sitio in addresses (DepEd school masterlist, PCIC program lists, DOT accreditations, DPWH/DSWD/TESDA lists and similar). Every code was checked against `barangays.json`. Coverage is incomplete and unreviewed by the barangays themselves; treat it as suggestions, not an official register.

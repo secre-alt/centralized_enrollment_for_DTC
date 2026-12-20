@@ -62,52 +62,12 @@ function initializeAdmissionLocations() {
     const barangayList = document.getElementById('barangayOptions');
     const barangayHint = document.getElementById('barangayHint');
     const barangayCache = new Map();
-    const sitio = document.getElementById('sitio_text');
-    const sitioList = document.getElementById('sitioOptions');
-    const sitioHint = document.getElementById('sitioHint');
-    const sitioCache = new Map();
-    let activeBarangay = null;
-    let sitioVersion = 0;
     let activeCity = null;
     let barangayRows = [];
     let requestVersion = 0;
-    // Sitio suggestions follow the confirmed barangay; manual entry always stays possible.
-    async function loadSitios(code, keepValue) {
-        if (!sitio || activeBarangay === code) return;
-        const previous = activeBarangay;
-        activeBarangay = code;
-        const version = ++sitioVersion;
-        options(sitioList, []);
-        if (!keepValue && previous !== null && sitio.value) { sitio.value = ''; persist(sitio); }
-        if (!code) {
-            sitio.placeholder = 'Choose your barangay first';
-            sitioHint.textContent = 'Optional. Choose your barangay to see its sitios or puroks, or enter yours manually.';
-            return;
-        }
-        sitio.placeholder = 'Search or enter sitio / purok';
-        try {
-            if (!sitioCache.has(code)) {
-                const response = await fetch(sitio.dataset.url.replace('BARANGAY', encodeURIComponent(code)), { headers: { Accept: 'application/json' } });
-                if (!response.ok) throw new Error('Sitio lookup failed');
-                sitioCache.set(code, await response.json());
-            }
-            if (version !== sitioVersion) return;
-            const names = sitioCache.get(code);
-            options(sitioList, names.map(name => ({ name })));
-            sitioHint.textContent = names.length
-                ? 'Search the sitios or puroks of your barangay. Not listed? Enter it manually.'
-                : 'No sitio list is available for this barangay yet. Enter your sitio or purok manually (optional).';
-        } catch (_) {
-            if (version === sitioVersion) {
-                activeBarangay = null;
-                sitioHint.textContent = 'Suggestions are unavailable. You can enter your sitio or purok manually.';
-            }
-        }
-    }
-    function resolveBarangay(keepSitio) {
+    function resolveBarangay() {
         const row = match(barangayRows, barangay);
         barangayCode.value = row ? row.code : '';
-        loadSitios(barangayCode.value, keepSitio === true);
     }
     async function loadBarangays(cityCode, preserveRestoredValue) {
         if (activeCity === cityCode) return;
@@ -139,7 +99,7 @@ function initializeAdmissionLocations() {
             if (version !== requestVersion) return;
             barangayRows = barangayCache.get(cityCode);
             options(barangayList, barangayRows);
-            resolveBarangay(true);
+            resolveBarangay();
             barangayHint.textContent = 'Search barangays in your city. Not listed? Enter it manually.';
             barangayHint.dataset.state = 'ready';
         } catch (_) {
@@ -178,7 +138,6 @@ function initializeAdmissionLocations() {
         barangay.value = '';
         barangayCode.value = '';
         persist(barangay, true);
-        if (sitio) { sitio.value = ''; persist(sitio, true); loadSitios('', true); }
     }
     function refresh(preserveRestoredValue) {
         const countryValue = country.value.trim().toLowerCase();
@@ -230,7 +189,6 @@ function initializeAdmissionLocations() {
         fields[1].closest('.wiz-field').hidden = !local;
         fields[2].closest('.wiz-field').hidden = !local || Boolean(area && area.type === 'city');
         barangay.closest('.wiz-field').hidden = !local;
-        if (sitio) { sitio.closest('.wiz-row').hidden = !local; sitio.disabled = !local; }
         // Hidden fields must not submit a stale Philippine address abroad.
         fields.forEach(field => { field.disabled = !local; });
         barangay.disabled = !local;
@@ -270,8 +228,8 @@ function initializeAdmissionLocations() {
     country.addEventListener('input', refresh);
     country.addEventListener('blur', normalizeCountry);
     country.addEventListener('change', refresh);
-    barangay.addEventListener('input', () => resolveBarangay());
-    barangay.addEventListener('change', () => resolveBarangay());
+    barangay.addEventListener('input', resolveBarangay);
+    barangay.addEventListener('change', resolveBarangay);
     // Browsers may restore/autofill values after deferred scripts without input events.
     window.addEventListener('pageshow', restoreLocationState);
     [country, ...fields, barangay].forEach(field => field.addEventListener('focus', restoreLocationState));
