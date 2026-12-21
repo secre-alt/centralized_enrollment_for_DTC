@@ -377,7 +377,7 @@
                 <div class="wiz-address-section">
                 <div class="wiz-address-heading">
                 <h3 class="wiz-subsection-title">Current Address</h3>
-                <p class="wiz-panel-sub">Select your location or enter it manually.</p>
+                <p class="wiz-panel-sub">Select your location or enter it manually. Include your street, purok, or sitio.</p>
                 </div>
                     <div class="wiz-field">
                         <label for="country">Country <span class="req">*</span></label>
@@ -432,17 +432,24 @@
                     <input type="text" name="international_location" id="international_location" placeholder="e.g. City, State or Province" class="wiz-input" value="{{ old('international_location') }}" maxlength="255" autocomplete="address-level2">
                     @error('international_location')<span class="wiz-err-msg">{{ $message }}</span>@enderror
                 </div>
+                <div class="wiz-row wiz-row--2 wiz-address-postal">
                 <div class="wiz-field">
                     <label for="current_address">House No., Street, Purok / Sitio <span class="req">*</span></label>
                     <input type="text" name="current_address" id="current_address" required
-                        placeholder="e.g. 24 Mabini St. or near the barangay hall" aria-describedby="currentAddressHint"
+                        placeholder="e.g. 0161 Mahayahay St. Purok 4"
                         class="wiz-input" value="{{ old('current_address') }}"
                         autocomplete="street-address">
-                <span class="wiz-hint" id="currentAddressHint">If you have no house number or street, enter a nearby landmark.</span>
                 @error('current_address')<span class="wiz-err-msg">{{ $message }}</span>@enderror
                 </div>
-
-
+                <div class="wiz-field">
+                    <label for="postal_code">ZIP / Postal Code</label>
+                    <input type="text" name="postal_code" id="postal_code" aria-describedby="postalCodeHint"
+                        class="wiz-input" value="{{ old('postal_code') }}"
+                        autocomplete="postal-code" inputmode="text" maxlength="20">
+                    @error('postal_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
+                    <span class="wiz-hint" id="postalCodeHint">Enter a valid postal code for your address (optional).</span>
+                </div>
+                </div>
             </div>
         </div>
 
