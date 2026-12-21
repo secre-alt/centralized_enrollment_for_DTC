@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="13" assertions="194" errors="0" failures="1" skipped="0" time="2280.699210">
+    <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" tests="9" assertions="144" errors="0" failures="1" skipped="0" time="1374.837769">
+      <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys" tests="9" assertions="144" errors="0" failures="1" skipped="0" time="1374.837769">
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;admission&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="16" time="195.337820"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;hold&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="17" time="84.391681"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;full-subject&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="22" time="108.519600"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;gcash&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="17" time="86.333775"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;replacement&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="17" time="84.377523"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;refund&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="24" time="104.095549"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;roles&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="9" time="209.677058"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;layout&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="9" time="327.619074">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys with data set "layout"&#13;
+Browser connected; loading admission
+Admission initialized
+
+Error: {"exceptionId":1,"text":"Uncaught (in promise) Error: Barangay suggestions are filtered by city","lineNumber":0,"columnNumber":0,"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Barangay suggestions are filtered by city\n    at check (&lt;anonymous&gt;:2:71)\n    at &lt;anonymous&gt;:108:9","objectId":"-9186614306834218195.2.1"}}
+    at evaluate (C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\admission-layout.cjs:50:44)
+    at async C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\admission-layout.cjs:133:24
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/browser-flow-d263383860d2
+Failed asserting that 1 is identical to 0.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php:151</failure>
+        </testcase>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;confirmations&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="13" time="174.485690"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Tests\Browser\CashierDashboardBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\CashierDashboardBrowserTest.php" tests="1" assertions="11" errors="0" failures="0" skipped="0" time="79.187731">
+      <testcase name="test_unverified_payment_rows_in_the_actual_cashier_shell" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\CashierDashboardBrowserTest.php" line="17" class="Tests\Browser\CashierDashboardBrowserTest" classname="Tests.Browser.CashierDashboardBrowserTest" assertions="11" time="79.187731"/>
+    </testsuite>
+    <testsuite name="Tests\Browser\EntranceExaminationBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\EntranceExaminationBrowserTest.php" tests="1" assertions="11" errors="0" failures="0" skipped="0" time="193.026728">
+      <testcase name="test_public_booking_staff_approval_and_responsive_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\EntranceExaminationBrowserTest.php" line="25" class="Tests\Browser\EntranceExaminationBrowserTest" classname="Tests.Browser.EntranceExaminationBrowserTest" assertions="11" time="193.026728"/>
+    </testsuite>
+    <testsuite name="Tests\Browser\PublicFeedbackBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\PublicFeedbackBrowserTest.php" tests="1" assertions="15" errors="0" failures="0" skipped="0" time="155.512756">
+      <testcase name="test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\PublicFeedbackBrowserTest.php" line="15" class="Tests\Browser\PublicFeedbackBrowserTest" classname="Tests.Browser.PublicFeedbackBrowserTest" assertions="15" time="155.512756"/>
+    </testsuite>
+    <testsuite name="Tests\Browser\SharedAccessibilityBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="478.134226">
+      <testcase name="test_shared_accessibility_in_six_authenticated_role_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" line="20" class="Tests\Browser\SharedAccessibilityBrowserTest" classname="Tests.Browser.SharedAccessibilityBrowserTest" assertions="13" time="478.134226"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

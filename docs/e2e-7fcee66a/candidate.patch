@@ -1,0 +1,112 @@
+diff --git a/resources/views/public/application/create.blade.php b/resources/views/public/application/create.blade.php
+index b00dd8ba..5112d316 100644
+--- a/resources/views/public/application/create.blade.php
++++ b/resources/views/public/application/create.blade.php
+@@ -441,8 +441,14 @@ class="wiz-input" value="{{ old('current_address') }}"
+                 <span class="wiz-hint" id="currentAddressHint">If you have no house number or street, enter a nearby landmark.</span>
+                 @error('current_address')<span class="wiz-err-msg">{{ $message }}</span>@enderror
+                 </div>
+-
+-
++                <div class="wiz-field">
++                    <label for="postal_code">ZIP / Postal Code</label>
++                    <input type="text" name="postal_code" id="postal_code" aria-describedby="postalCodeHint"
++                        class="wiz-input" value="{{ old('postal_code') }}"
++                        autocomplete="postal-code" inputmode="text" maxlength="20">
++                    @error('postal_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
++                    <span class="wiz-hint" id="postalCodeHint">Enter a valid postal code for your address (optional).</span>
++                </div>
+             </div>
+         </div>
+ 
+diff --git a/tests/Feature/ApplicationLocationPickerTest.php b/tests/Feature/ApplicationLocationPickerTest.php
+index 835ff1dd..fc08b198 100644
+--- a/tests/Feature/ApplicationLocationPickerTest.php
++++ b/tests/Feature/ApplicationLocationPickerTest.php
+@@ -181,6 +181,7 @@ public function test_location_bootstrap_is_valid_json_and_escapes_script_markup(
+         });
+ 
+         $response = $this->get(route('public.application.create'))->assertOk();
++        $this->assertSame(1, substr_count($response->getContent(), 'name="postal_code"'), 'The form must submit the editable postal code.');
+         $this->assertSame(1, preg_match('/window\.dtcLocations = (.*?);<\/script>/', $response->getContent(), $matches));
+         $payload = json_decode($matches[1], true, 512, JSON_THROW_ON_ERROR);
+ 
+diff --git a/tests/browser/AdmissionEnrollmentBrowserTest.php b/tests/browser/AdmissionEnrollmentBrowserTest.php
+index 07415185..4684ecd2 100644
+--- a/tests/browser/AdmissionEnrollmentBrowserTest.php
++++ b/tests/browser/AdmissionEnrollmentBrowserTest.php
+@@ -161,6 +161,12 @@ public function test_real_browser_admission_and_enrollment_journeys(string $jour
+                 return;
+             }
+             $email = $journey === 'admission' ? 'browser-applicant@example.test' : 'browser-student@example.test';
++            if ($journey === 'admission') {
++                $this->assertDatabaseHas('applications', [
++                    'email' => $email, 'city_code' => '0701218000',
++                    'postal_code' => '6344', 'current_address' => 'Purok One',
++                ]);
++            }
+             $enrollment = Enrollment::whereHas('user', fn ($query) => $query->where('email', $email))->firstOrFail();
+             $this->assertSame($journey === 'refund' ? 'rejected' : ($journey === 'hold' ? 'pending' : 'approved'), $enrollment->status);
+             $this->assertSame($journey !== 'hold', $enrollment->is_paid);
+diff --git a/tests/browser/admission-enrollment.cjs b/tests/browser/admission-enrollment.cjs
+index 4c3576e1..93b567e7 100644
+--- a/tests/browser/admission-enrollment.cjs
++++ b/tests/browser/admission-enrollment.cjs
+@@ -81,8 +81,11 @@ async function noOverflow(page, name) {
+     await applicant.locator('#wizNext').click();
+     await applicant.locator('#email').fill(email);
+     await applicant.locator('#country').fill('Philippines');
++    await applicant.locator('#region_text').fill('Region VII (Central Visayas)');
++    await applicant.locator('#province_text').fill('Bohol');
+     await applicant.locator('#city_text').fill('Danao');
+-    await applicant.locator('#current_address').fill('Test Street');
++    await expect(applicant.locator('#postal_code')).toHaveValue('6344');
++    await applicant.locator('#current_address').fill('Purok One');
+     await applicant.locator('#wizNext').click();
+     await applicant.locator('#education_status').selectOption('Graduated');
+     await applicant.locator('#most_recent_school').fill('Browser Test School');
+diff --git a/tests/browser/admission-layout.cjs b/tests/browser/admission-layout.cjs
+index 2fd2c7cf..dfbd7f0d 100644
+--- a/tests/browser/admission-layout.cjs
++++ b/tests/browser/admission-layout.cjs
+@@ -104,26 +104,33 @@ const watchdog = setTimeout(() => { console.error('Browser check timed out'); br
+         await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+         for (const dark of [false, true]) {
+             const layout = await evaluate(`(() => {
+-                document.body.classList.toggle('dtc-dark', ${dark});
++                const toggle = document.getElementById('darkModeToggle');
++                if (toggle.getAttribute('aria-pressed') !== '${dark}') toggle.click();
+                 window._wizGoTo(3, true);
+                 const rect = id => document.getElementById(id).getBoundingClientRect();
+                 const section = document.querySelector('.wiz-address-section').getBoundingClientRect();
+-                const sitio = rect('sitio_text'), postal = rect('postal_code'), street = rect('current_address');
++                const barangay = rect('barangay_text'), postal = rect('postal_code'), street = rect('current_address');
+                 const label = document.querySelector('label[for="current_address"]').getBoundingClientRect();
+-                window.scrollTo(0, document.querySelector('.wiz-address-section').getBoundingClientRect().top + scrollY - 20);
+-                return { sitio: {top: sitio.top, left: sitio.left}, postal: {top: postal.top, left: postal.left},
++                window.scrollTo(0, document.documentElement.scrollHeight);
++                const next = rect('wizNext');
++                return { themeApplied: [document.documentElement, document.body].every(el => el.classList.contains('dtc-dark') === ${dark})
++                        && toggle.getAttribute('aria-pressed') === '${dark}',
++                    reachable: next.bottom <= document.querySelector('.site-footer').getBoundingClientRect().top + 1
++                        && document.elementFromPoint(next.x + next.width / 2, next.y + next.height / 2)?.closest('#wizNext') === document.getElementById('wizNext'),
++                    separateRows: street.top >= barangay.bottom && postal.top >= street.bottom,
+                     street: {left: street.left, right: street.right}, section: {left: section.left, right: section.right},
+                     labelAbove: label.bottom <= street.top + 1, overflow: document.documentElement.scrollWidth > innerWidth };
+             })()`);
+             assert.ok(!layout.overflow && layout.labelAbove, `Address overflow or label overlap at ${width}`);
+             assert.ok(Math.abs(layout.street.left - layout.section.left) < 2 && Math.abs(layout.street.right - layout.section.right) < 2, `Street width at ${width}`);
+-            assert.ok(layout.postal.top > layout.sitio.top, `Sitio has its own row at ${width}`);
+-            await delay(100);
++            assert.ok(layout.separateRows, `Separate street and postal rows at ${width}`);
++            assert.ok(layout.themeApplied && layout.reachable, `Theme and Next button at ${width} (dark=${dark})`);
++            await delay(350);
+             const screenshot = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+             fs.writeFileSync(path.join(output, `address-${width}-${dark ? 'dark' : 'light'}.png`), Buffer.from(screenshot.data, 'base64'));
+         }
+     }
+-    await evaluate("document.body.classList.remove('dtc-dark')");
++    await evaluate("document.getElementById('darkModeToggle').click()");
+     await cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 660, deviceScaleFactor: 1, mobile: false });
+     const functional = await evaluate(`(async () => {
+         const check = (condition, message) => { if (!condition) throw Error(message); };

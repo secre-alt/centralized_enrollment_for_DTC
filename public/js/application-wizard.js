@@ -175,7 +175,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if ((rules.nameFields || []).includes(name)) value = value.replace(/\s+/gu, ' ');
         if (el.validity && el.validity.badInput) return 'Enter a complete, valid value.';
         if (el.required && !value) {
-            if (name === 'current_address') return 'Enter your house number, street, or a nearby landmark.';
             return name === 'school_year_completed'
                 ? 'Please enter your last school year attended.'
                 : 'This field is required.';

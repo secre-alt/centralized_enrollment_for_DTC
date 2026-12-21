@@ -1,0 +1,26 @@
+{
+  "public/css/application-wizard.css": {
+    "old": "d6a32559b98fd04c851c8e7578f42aca24b4894c5fc6a63a7690401734458dcc",
+    "sha256": "6e4ad71a36a0eff8eb6529508e954e0905826eecf5ae525de858af5bb8734355",
+    "mtime": "2026-12-21T20:20:33.819929+08:00",
+    "before_browser": true
+  },
+  "public/js/application-wizard.js": {
+    "old": "c9c6fd6746e3035cfaf6a49adf3d0c510c66908a49aa0c42a21c391f2748b2df",
+    "sha256": "1d285822dcbcb054b8ec742ab5ada23ed778a93ca332aaa3bb6854d0dda8c92d",
+    "mtime": "2026-12-21T20:20:33.524188+08:00",
+    "before_browser": true
+  },
+  "resources/views/public/application/create.blade.php": {
+    "old": "25e673126d64064281942e0fb040cd9c13a7925bcd785c7d788b9b8c5af434ba",
+    "sha256": "4a3bebc78be4f7ac7e3a71dc63027cd34f7e2afd8c96d702609703fb75514a04",
+    "mtime": "2026-12-21T20:20:33.093976+08:00",
+    "before_browser": true
+  },
+  "tests/browser/admission-layout.cjs": {
+    "old": "ee1fb8ca413462e4fddc494b91710b2d60894a407233759f4e1a2e1c527c9d0b",
+    "sha256": "69d0c2027df78c7a95f30bffb459a8a0613ea238845f375863a2175c482b5a87",
+    "mtime": "2026-12-21T20:20:34.106274+08:00",
+    "before_browser": true
+  }
+}

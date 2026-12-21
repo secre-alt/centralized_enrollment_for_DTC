@@ -181,6 +181,7 @@ class ApplicationLocationPickerTest extends TestCase
         });
 
         $response = $this->get(route('public.application.create'))->assertOk();
+        $this->assertSame(1, substr_count($response->getContent(), 'name="postal_code"'), 'The form must submit the editable postal code.');
         $this->assertSame(1, preg_match('/window\.dtcLocations = (.*?);<\/script>/', $response->getContent(), $matches));
         $payload = json_decode($matches[1], true, 512, JSON_THROW_ON_ERROR);
 

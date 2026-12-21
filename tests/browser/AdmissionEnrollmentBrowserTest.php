@@ -161,6 +161,12 @@ class AdmissionEnrollmentBrowserTest extends TestCase
                 return;
             }
             $email = $journey === 'admission' ? 'browser-applicant@example.test' : 'browser-student@example.test';
+            if ($journey === 'admission') {
+                $this->assertDatabaseHas('applications', [
+                    'email' => $email, 'city_code' => '0701218000',
+                    'barangay' => 'Remedios', 'postal_code' => '6344', 'current_address' => 'Purok One',
+                ]);
+            }
             $enrollment = Enrollment::whereHas('user', fn ($query) => $query->where('email', $email))->firstOrFail();
             $this->assertSame($journey === 'refund' ? 'rejected' : ($journey === 'hold' ? 'pending' : 'approved'), $enrollment->status);
             $this->assertSame($journey !== 'hold', $enrollment->is_paid);

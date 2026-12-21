@@ -1,0 +1,173 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor/autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::journeys for test method Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys)
+Data Provider Method Finished for Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::journeys
+Test Suite Loaded (13 tests)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (13 tests)
+Test Suite Started (CLI Arguments, 13 tests)
+Test Suite Started (Tests\Browser\AdmissionEnrollmentBrowserTest, 9 tests)
+Test Suite Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys, 9 tests)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#admission)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#admission)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#admission)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#admission)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#hold)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#hold)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#hold)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#hold)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#full-subject)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#full-subject)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#full-subject)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#full-subject)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#gcash)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#gcash)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#gcash)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#gcash)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#replacement)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#replacement)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#replacement)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#replacement)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#refund)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#refund)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#refund)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#refund)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#roles)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#layout)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#layout)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#layout)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#layout)
+Test Preparation Started (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#confirmations)
+Before Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::setUp
+Test Prepared (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#confirmations)
+After Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDown
+Test Passed (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#confirmations)
+Test Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys#confirmations)
+Test Suite Finished (Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys, 9 tests)
+After Last Test Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\AdmissionEnrollmentBrowserTest, 9 tests)
+Test Suite Started (Tests\Browser\CashierDashboardBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+Before Test Method Called (Tests\Browser\CashierDashboardBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\CashierDashboardBrowserTest::setUp
+Test Prepared (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+After Test Method Called (Tests\Browser\CashierDashboardBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\CashierDashboardBrowserTest::tearDown
+Test Passed (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+Test Finished (Tests\Browser\CashierDashboardBrowserTest::test_unverified_payment_rows_in_the_actual_cashier_shell)
+After Last Test Method Called (Tests\Browser\CashierDashboardBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\CashierDashboardBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\CashierDashboardBrowserTest, 1 test)
+Test Suite Started (Tests\Browser\EntranceExaminationBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+Before Test Method Called (Tests\Browser\EntranceExaminationBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\EntranceExaminationBrowserTest::setUp
+Test Prepared (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+After Test Method Called (Tests\Browser\EntranceExaminationBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\EntranceExaminationBrowserTest::tearDown
+Test Passed (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+Test Finished (Tests\Browser\EntranceExaminationBrowserTest::test_public_booking_staff_approval_and_responsive_shells)
+After Last Test Method Called (Tests\Browser\EntranceExaminationBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\EntranceExaminationBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\EntranceExaminationBrowserTest, 1 test)
+Test Suite Started (Tests\Browser\PublicFeedbackBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+Before Test Method Called (Tests\Browser\PublicFeedbackBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\PublicFeedbackBrowserTest::setUp
+Test Prepared (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+After Test Method Called (Tests\Browser\PublicFeedbackBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\PublicFeedbackBrowserTest::tearDown
+Test Passed (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+Test Finished (Tests\Browser\PublicFeedbackBrowserTest::test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell)
+After Last Test Method Called (Tests\Browser\PublicFeedbackBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\PublicFeedbackBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\PublicFeedbackBrowserTest, 1 test)
+Test Suite Started (Tests\Browser\SharedAccessibilityBrowserTest, 1 test)
+Test Preparation Started (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+Before Test Method Called (Tests\Browser\SharedAccessibilityBrowserTest::setUp)
+Before Test Method Finished:
+- Tests\Browser\SharedAccessibilityBrowserTest::setUp
+Test Prepared (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+After Test Method Called (Tests\Browser\SharedAccessibilityBrowserTest::tearDown)
+After Test Method Finished:
+- Tests\Browser\SharedAccessibilityBrowserTest::tearDown
+Test Passed (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+Test Finished (Tests\Browser\SharedAccessibilityBrowserTest::test_shared_accessibility_in_six_authenticated_role_shells)
+After Last Test Method Called (Tests\Browser\SharedAccessibilityBrowserTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Browser\SharedAccessibilityBrowserTest::tearDownAfterClass
+Test Suite Finished (Tests\Browser\SharedAccessibilityBrowserTest, 1 test)
+Test Suite Finished (CLI Arguments, 13 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

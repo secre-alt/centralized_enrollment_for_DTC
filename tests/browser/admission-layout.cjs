@@ -104,26 +104,31 @@ const watchdog = setTimeout(() => { console.error('Browser check timed out'); br
         await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
         for (const dark of [false, true]) {
             const layout = await evaluate(`(() => {
-                document.body.classList.toggle('dtc-dark', ${dark});
+                const toggle = document.getElementById('darkModeToggle');
+                if (toggle.getAttribute('aria-pressed') !== '${dark}') toggle.click();
                 window._wizGoTo(3, true);
                 const rect = id => document.getElementById(id).getBoundingClientRect();
                 const section = document.querySelector('.wiz-address-section').getBoundingClientRect();
-                const sitio = rect('sitio_text'), postal = rect('postal_code'), street = rect('current_address');
-                const label = document.querySelector('label[for="current_address"]').getBoundingClientRect();
-                window.scrollTo(0, document.querySelector('.wiz-address-section').getBoundingClientRect().top + scrollY - 20);
-                return { sitio: {top: sitio.top, left: sitio.left}, postal: {top: postal.top, left: postal.left},
-                    street: {left: street.left, right: street.right}, section: {left: section.left, right: section.right},
-                    labelAbove: label.bottom <= street.top + 1, overflow: document.documentElement.scrollWidth > innerWidth };
+                const barangay = rect('barangay_text'), postal = rect('postal_code'), street = rect('current_address');
+                window.scrollTo(0, document.documentElement.scrollHeight);
+                const next = rect('wizNext');
+                return { themeApplied: [document.documentElement, document.body].every(el => el.classList.contains('dtc-dark') === ${dark})
+                        && toggle.getAttribute('aria-pressed') === '${dark}',
+                    reachable: next.bottom <= document.querySelector('.site-footer').getBoundingClientRect().top + 1
+                        && document.elementFromPoint(next.x + next.width / 2, next.y + next.height / 2)?.closest('#wizNext') === document.getElementById('wizNext'),
+                    aligned: street.top >= barangay.bottom && (innerWidth >= 768 ? Math.abs(postal.top - street.top) < 2 && postal.left > street.left : postal.top >= street.bottom),
+                    edges: Math.abs(street.left - section.left) < 2 && Math.abs(postal.right - section.right) < 2,
+                    overflow: document.documentElement.scrollWidth > innerWidth };
             })()`);
-            assert.ok(!layout.overflow && layout.labelAbove, `Address overflow or label overlap at ${width}`);
-            assert.ok(Math.abs(layout.street.left - layout.section.left) < 2 && Math.abs(layout.street.right - layout.section.right) < 2, `Street width at ${width}`);
-            assert.ok(layout.postal.top > layout.sitio.top, `Sitio has its own row at ${width}`);
-            await delay(100);
+            assert.ok(!layout.overflow && layout.edges, `Address overflow or alignment at ${width}`);
+            assert.ok(layout.aligned, `Street and postal layout at ${width}`);
+            assert.ok(layout.themeApplied && layout.reachable, `Theme and Next button at ${width} (dark=${dark})`);
+            await delay(350);
             const screenshot = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
             fs.writeFileSync(path.join(output, `address-${width}-${dark ? 'dark' : 'light'}.png`), Buffer.from(screenshot.data, 'base64'));
         }
     }
-    await evaluate("document.body.classList.remove('dtc-dark')");
+    await evaluate("document.getElementById('darkModeToggle').click()");
     await cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 660, deviceScaleFactor: 1, mobile: false });
     const functional = await evaluate(`(async () => {
         const check = (condition, message) => { if (!condition) throw Error(message); };

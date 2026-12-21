@@ -1,0 +1,149 @@
+diff --git a/public/css/application-wizard.css b/public/css/application-wizard.css
+index de9bfc4e..fed7b57c 100644
+--- a/public/css/application-wizard.css
++++ b/public/css/application-wizard.css
+@@ -2551,6 +2551,10 @@ @media (min-width: 1100px) {
+     .admission-wizard .wiz-address-section > .wiz-field:has(#country) { grid-column: 1 / -1; }
+ }
+ 
++/* Street and postal code share one balanced row at desktop widths. */
++.admission-wizard .wiz-address-section .wiz-address-postal { display: grid; grid-column: 1 / -1; align-items: start; gap: var(--wiz-gap); }
++.admission-wizard .wiz-address-section .wiz-address-postal > .wiz-field { margin-bottom: 0; }
++
+ /* Outer card breathing room; preserve the original content spacing. */
+ .admission-wizard #suffix { background-image: none; }
+ .admission-wizard #suffix::-webkit-calendar-picker-indicator { display: none !important; }
+@@ -2572,11 +2576,7 @@ .admission-wizard .wiz-address-section {
+ .admission-wizard .wiz-address-section > .wiz-row { display: contents; }
+ .admission-wizard .wiz-address-section .wiz-field { margin: 0; }
+ .admission-wizard .wiz-address-section .wiz-address-heading { grid-column: 1 / -1; margin: 0; }
+-.admission-wizard .wiz-address-section .wiz-field:has(> label + .wiz-input) { gap: 4px; }
+-.admission-wizard .wiz-address-section .wiz-field:has(> label + .wiz-input) > label { position: static; padding: 0; max-width: none; background: transparent; transform: none; pointer-events: auto; }
+-.admission-wizard .wiz-address-section .wiz-field > .wiz-input::placeholder { color: #64748b; }
+-body.dtc-dark .admission-wizard .wiz-address-section .wiz-field > .wiz-input::placeholder { color: #a7b4c8; }
+-.admission-wizard .wiz-address-section .location-suggestions { top: calc(1.5em + var(--wiz-control-height, 48px) + 8px); }
++.admission-wizard .wiz-address-section .wiz-address-postal { display: grid; margin: 0; }
+ .admission-wizard .wiz-field > .wiz-hint { margin: 6px 0 0; line-height: 1.5; }
+ /* Repeated lookup instructions stay available to assistive technology without extra grid rows. */
+ .admission-wizard :is(#countryHint, #locationHint, #barangayHint[data-state="ready"]) {
+@@ -2588,5 +2588,4 @@ .admission-wizard :is(#countryHint, #locationHint, #barangayHint[data-state="rea
+ @media (min-width: 768px) {
+     .admission-wizard .wiz-address-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+     .admission-wizard .wiz-address-section > .wiz-field:has(#country) { grid-column: 1 / -1; }
+-    .admission-wizard .wiz-address-section > .wiz-field:has(#postal_code) { grid-column: 1 / -1; }
+ }
+diff --git a/public/js/application-wizard.js b/public/js/application-wizard.js
+index 85bf590b..a92d3866 100644
+--- a/public/js/application-wizard.js
++++ b/public/js/application-wizard.js
+@@ -175,7 +175,6 @@ document.addEventListener('DOMContentLoaded', function () {
+         if ((rules.nameFields || []).includes(name)) value = value.replace(/\s+/gu, ' ');
+         if (el.validity && el.validity.badInput) return 'Enter a complete, valid value.';
+         if (el.required && !value) {
+-            if (name === 'current_address') return 'Enter your house number, street, or a nearby landmark.';
+             return name === 'school_year_completed'
+                 ? 'Please enter your last school year attended.'
+                 : 'This field is required.';
+diff --git a/tests/Feature/ApplicationLocationPickerTest.php b/tests/Feature/ApplicationLocationPickerTest.php
+index 835ff1dd..fc08b198 100644
+--- a/tests/Feature/ApplicationLocationPickerTest.php
++++ b/tests/Feature/ApplicationLocationPickerTest.php
+@@ -181,6 +181,7 @@ public function test_location_bootstrap_is_valid_json_and_escapes_script_markup(
+         });
+ 
+         $response = $this->get(route('public.application.create'))->assertOk();
++        $this->assertSame(1, substr_count($response->getContent(), 'name="postal_code"'), 'The form must submit the editable postal code.');
+         $this->assertSame(1, preg_match('/window\.dtcLocations = (.*?);<\/script>/', $response->getContent(), $matches));
+         $payload = json_decode($matches[1], true, 512, JSON_THROW_ON_ERROR);
+ 
+diff --git a/tests/browser/AdmissionEnrollmentBrowserTest.php b/tests/browser/AdmissionEnrollmentBrowserTest.php
+index 07415185..05bfad0f 100644
+--- a/tests/browser/AdmissionEnrollmentBrowserTest.php
++++ b/tests/browser/AdmissionEnrollmentBrowserTest.php
+@@ -161,6 +161,12 @@ public function test_real_browser_admission_and_enrollment_journeys(string $jour
+                 return;
+             }
+             $email = $journey === 'admission' ? 'browser-applicant@example.test' : 'browser-student@example.test';
++            if ($journey === 'admission') {
++                $this->assertDatabaseHas('applications', [
++                    'email' => $email, 'city_code' => '0701218000',
++                    'barangay' => 'Remedios', 'postal_code' => '6344', 'current_address' => 'Purok One',
++                ]);
++            }
+             $enrollment = Enrollment::whereHas('user', fn ($query) => $query->where('email', $email))->firstOrFail();
+             $this->assertSame($journey === 'refund' ? 'rejected' : ($journey === 'hold' ? 'pending' : 'approved'), $enrollment->status);
+             $this->assertSame($journey !== 'hold', $enrollment->is_paid);
+diff --git a/tests/browser/admission-enrollment.cjs b/tests/browser/admission-enrollment.cjs
+index 4c3576e1..a3641e89 100644
+--- a/tests/browser/admission-enrollment.cjs
++++ b/tests/browser/admission-enrollment.cjs
+@@ -81,8 +81,20 @@ async function noOverflow(page, name) {
+     await applicant.locator('#wizNext').click();
+     await applicant.locator('#email').fill(email);
+     await applicant.locator('#country').fill('Philippines');
++    await applicant.locator('#region_text').fill('Region VII (Central Visayas)');
++    await applicant.locator('#province_text').fill('Bohol');
++    const barangays = applicant.waitForResponse(response => response.url().endsWith('/locations/cities/0701218000/barangays'));
+     await applicant.locator('#city_text').fill('Danao');
+-    await applicant.locator('#current_address').fill('Test Street');
++    await expect(applicant.locator('#postal_code')).toHaveValue('6344');
++    const lookup = await barangays;
++    assert.equal(lookup.status(), 200);
++    const remedios = (await lookup.json()).find(row => row.name === 'Remedios');
++    assert.ok(remedios, 'Danao lookup includes Remedios');
++    await expect(applicant.locator('#barangayOptions option[value="Remedios"]')).toHaveCount(1);
++    await applicant.locator('#barangay_text').fill('Remedios');
++    await expect(applicant.locator('#barangay_code')).toHaveValue(remedios.code);
++    console.log('PASS: Danao barangay lookup, suggestion and code selection');
++    await applicant.locator('#current_address').fill('Purok One');
+     await applicant.locator('#wizNext').click();
+     await applicant.locator('#education_status').selectOption('Graduated');
+     await applicant.locator('#most_recent_school').fill('Browser Test School');
+diff --git a/tests/browser/admission-layout.cjs b/tests/browser/admission-layout.cjs
+index 2fd2c7cf..2b32b8fb 100644
+--- a/tests/browser/admission-layout.cjs
++++ b/tests/browser/admission-layout.cjs
+@@ -104,26 +104,31 @@ const watchdog = setTimeout(() => { console.error('Browser check timed out'); br
+         await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+         for (const dark of [false, true]) {
+             const layout = await evaluate(`(() => {
+-                document.body.classList.toggle('dtc-dark', ${dark});
++                const toggle = document.getElementById('darkModeToggle');
++                if (toggle.getAttribute('aria-pressed') !== '${dark}') toggle.click();
+                 window._wizGoTo(3, true);
+                 const rect = id => document.getElementById(id).getBoundingClientRect();
+                 const section = document.querySelector('.wiz-address-section').getBoundingClientRect();
+-                const sitio = rect('sitio_text'), postal = rect('postal_code'), street = rect('current_address');
+-                const label = document.querySelector('label[for="current_address"]').getBoundingClientRect();
+-                window.scrollTo(0, document.querySelector('.wiz-address-section').getBoundingClientRect().top + scrollY - 20);
+-                return { sitio: {top: sitio.top, left: sitio.left}, postal: {top: postal.top, left: postal.left},
+-                    street: {left: street.left, right: street.right}, section: {left: section.left, right: section.right},
+-                    labelAbove: label.bottom <= street.top + 1, overflow: document.documentElement.scrollWidth > innerWidth };
++                const barangay = rect('barangay_text'), postal = rect('postal_code'), street = rect('current_address');
++                window.scrollTo(0, document.documentElement.scrollHeight);
++                const next = rect('wizNext');
++                return { themeApplied: [document.documentElement, document.body].every(el => el.classList.contains('dtc-dark') === ${dark})
++                        && toggle.getAttribute('aria-pressed') === '${dark}',
++                    reachable: next.bottom <= document.querySelector('.site-footer').getBoundingClientRect().top + 1
++                        && document.elementFromPoint(next.x + next.width / 2, next.y + next.height / 2)?.closest('#wizNext') === document.getElementById('wizNext'),
++                    aligned: street.top >= barangay.bottom && (innerWidth >= 768 ? Math.abs(postal.top - street.top) < 2 && postal.left > street.left : postal.top >= street.bottom),
++                    edges: Math.abs(street.left - section.left) < 2 && Math.abs(postal.right - section.right) < 2,
++                    overflow: document.documentElement.scrollWidth > innerWidth };
+             })()`);
+-            assert.ok(!layout.overflow && layout.labelAbove, `Address overflow or label overlap at ${width}`);
+-            assert.ok(Math.abs(layout.street.left - layout.section.left) < 2 && Math.abs(layout.street.right - layout.section.right) < 2, `Street width at ${width}`);
+-            assert.ok(layout.postal.top > layout.sitio.top, `Sitio has its own row at ${width}`);
+-            await delay(100);
++            assert.ok(!layout.overflow && layout.edges, `Address overflow or alignment at ${width}`);
++            assert.ok(layout.aligned, `Street and postal layout at ${width}`);
++            assert.ok(layout.themeApplied && layout.reachable, `Theme and Next button at ${width} (dark=${dark})`);
++            await delay(350);
+             const screenshot = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+             fs.writeFileSync(path.join(output, `address-${width}-${dark ? 'dark' : 'light'}.png`), Buffer.from(screenshot.data, 'base64'));
+         }
+     }
+-    await evaluate("document.body.classList.remove('dtc-dark')");
++    await evaluate("document.getElementById('darkModeToggle').click()");
+     await cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 660, deviceScaleFactor: 1, mobile: false });
+     const functional = await evaluate(`(async () => {
+         const check = (condition, message) => { if (!condition) throw Error(message); };

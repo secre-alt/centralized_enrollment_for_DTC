@@ -1,0 +1,306 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor/autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Unit\NameNormalizerTest::nameExamples for test method Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names)
+Data Provider Method Finished for Tests\Unit\NameNormalizerTest::test_it_normalizes_case_spacing_and_compound_names:
+- Tests\Unit\NameNormalizerTest::nameExamples
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_older_poll_cannot_overwrite_a_form_save:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_repeated_polls_preserve_errors_input_and_all_feedback_until_navigation:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_an_inflight_poll_cannot_resurrect_a_destroyed_session:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_invalidating_a_session_from_polling_still_destroys_it:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polls_do_not_extend_storage_expiration:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Unit\NotificationPollingSessionTest::drivers for test method Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions)
+Data Provider Method Finished for Tests\Unit\NotificationPollingSessionTest::test_polling_does_not_copy_feedback_between_sessions:
+- Tests\Unit\NotificationPollingSessionTest::drivers
+Data Provider Method Called (Tests\Feature\CashierDashboardPaymentStateTest::unverifiedPayments for test method Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid)
+Data Provider Method Finished for Tests\Feature\CashierDashboardPaymentStateTest::test_unverified_proof_has_no_collection_date_and_is_not_presented_as_paid:
+- Tests\Feature\CashierDashboardPaymentStateTest::unverifiedPayments
+Data Provider Method Called (Tests\Feature\SidebarNavigationTest::unreadCounts for test method Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts)
+Data Provider Method Finished for Tests\Feature\SidebarNavigationTest::test_sidebar_icon_structure_and_unread_counts:
+- Tests\Feature\SidebarNavigationTest::unreadCounts
+Data Provider Method Called (Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates for test method Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates)
+Data Provider Method Finished for Tests\Feature\StudentDashboardEnrollmentStatusTest::test_calendar_progress_uses_configured_dates:
+- Tests\Feature\StudentDashboardEnrollmentStatusTest::calendarDates
+Test Suite Loaded (997 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (24 tests)
+Test Runner Execution Started (24 tests)
+Test Suite Started (C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml, 24 tests)
+Test Suite Started (Feature, 24 tests)
+Test Suite Started (Tests\Feature\AdmissionRequirementsTest, 2 tests)
+Test Preparation Started (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+Before Test Method Called (Tests\Feature\AdmissionRequirementsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::setUp
+Test Prepared (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+After Test Method Called (Tests\Feature\AdmissionRequirementsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::tearDown
+Test Passed (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+Test Finished (Tests\Feature\AdmissionRequirementsTest::test_address_minimums_support_manual_independent_and_international_addresses)
+Test Preparation Started (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+Before Test Method Called (Tests\Feature\AdmissionRequirementsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::setUp
+Test Prepared (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+After Test Method Called (Tests\Feature\AdmissionRequirementsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::tearDown
+Test Passed (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+Test Finished (Tests\Feature\AdmissionRequirementsTest::test_education_minimums_are_enforced_for_every_applicant_type)
+After Last Test Method Called (Tests\Feature\AdmissionRequirementsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\AdmissionRequirementsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\AdmissionRequirementsTest, 2 tests)
+Test Suite Started (Tests\Feature\ApplicationEducationLevelsTest, 1 test)
+Test Preparation Started (Tests\Feature\ApplicationEducationLevelsTest::test_levels_are_validated_against_applicant_type_including_direct_posts)
+Before Test Method Called (Tests\Feature\ApplicationEducationLevelsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationEducationLevelsTest::setUp
+Test Prepared (Tests\Feature\ApplicationEducationLevelsTest::test_levels_are_validated_against_applicant_type_including_direct_posts)
+After Test Method Called (Tests\Feature\ApplicationEducationLevelsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationEducationLevelsTest::tearDown
+Test Passed (Tests\Feature\ApplicationEducationLevelsTest::test_levels_are_validated_against_applicant_type_including_direct_posts)
+Test Finished (Tests\Feature\ApplicationEducationLevelsTest::test_levels_are_validated_against_applicant_type_including_direct_posts)
+After Last Test Method Called (Tests\Feature\ApplicationEducationLevelsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\ApplicationEducationLevelsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\ApplicationEducationLevelsTest, 1 test)
+Test Suite Started (Tests\Feature\ApplicationLocationPickerTest, 9 tests)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_location_endpoints_return_a_consistent_searchable_hierarchy_including_independent_cities)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_location_endpoints_return_a_consistent_searchable_hierarchy_including_independent_cities)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_location_endpoints_return_a_consistent_searchable_hierarchy_including_independent_cities)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_location_endpoints_return_a_consistent_searchable_hierarchy_including_independent_cities)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_valid_province_city_and_independent_city_codes_are_persisted_with_canonical_names)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_valid_province_city_and_independent_city_codes_are_persisted_with_canonical_names)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_valid_province_city_and_independent_city_codes_are_persisted_with_canonical_names)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_valid_province_city_and_independent_city_codes_are_persisted_with_canonical_names)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_invalid_codes_and_parent_child_combinations_are_rejected)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_invalid_codes_and_parent_child_combinations_are_rejected)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_invalid_codes_and_parent_child_combinations_are_rejected)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_invalid_codes_and_parent_child_combinations_are_rejected)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_barangays_are_filtered_and_canonicalized_with_manual_fallback)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_barangays_are_filtered_and_canonicalized_with_manual_fallback)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_barangays_are_filtered_and_canonicalized_with_manual_fallback)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_barangays_are_filtered_and_canonicalized_with_manual_fallback)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_location_is_optional_and_form_contains_labeled_manual_address_and_draft_fields)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_location_is_optional_and_form_contains_labeled_manual_address_and_draft_fields)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_location_is_optional_and_form_contains_labeled_manual_address_and_draft_fields)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_location_is_optional_and_form_contains_labeled_manual_address_and_draft_fields)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_manual_philippine_address_labels_are_preserved_without_catalog_codes)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_manual_philippine_address_labels_are_preserved_without_catalog_codes)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_manual_philippine_address_labels_are_preserved_without_catalog_codes)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_manual_philippine_address_labels_are_preserved_without_catalog_codes)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_international_applicants_can_provide_a_manual_city_or_province)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_international_applicants_can_provide_a_manual_city_or_province)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_international_applicants_can_provide_a_manual_city_or_province)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_international_applicants_can_provide_a_manual_city_or_province)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_country_suggestions_are_canonical_and_unknown_names_are_rejected)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_country_suggestions_are_canonical_and_unknown_names_are_rejected)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_country_suggestions_are_canonical_and_unknown_names_are_rejected)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_country_suggestions_are_canonical_and_unknown_names_are_rejected)
+Test Preparation Started (Tests\Feature\ApplicationLocationPickerTest::test_location_bootstrap_is_valid_json_and_escapes_script_markup)
+Before Test Method Called (Tests\Feature\ApplicationLocationPickerTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::setUp
+Test Prepared (Tests\Feature\ApplicationLocationPickerTest::test_location_bootstrap_is_valid_json_and_escapes_script_markup)
+After Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDown
+Test Passed (Tests\Feature\ApplicationLocationPickerTest::test_location_bootstrap_is_valid_json_and_escapes_script_markup)
+Test Finished (Tests\Feature\ApplicationLocationPickerTest::test_location_bootstrap_is_valid_json_and_escapes_script_markup)
+After Last Test Method Called (Tests\Feature\ApplicationLocationPickerTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\ApplicationLocationPickerTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\ApplicationLocationPickerTest, 9 tests)
+Test Suite Started (Tests\Feature\PublicApplicationValidationTest, 12 tests)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_invalid_supplied_values_are_rejected_without_creating_an_application)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_invalid_supplied_values_are_rejected_without_creating_an_application)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_invalid_supplied_values_are_rejected_without_creating_an_application)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_invalid_supplied_values_are_rejected_without_creating_an_application)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_uses_the_configured_academic_year)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_uses_the_configured_academic_year)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_uses_the_configured_academic_year)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_uses_the_configured_academic_year)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_reports_format_and_consecutive_year_errors)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_reports_format_and_consecutive_year_errors)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_reports_format_and_consecutive_year_errors)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_school_year_validation_reports_format_and_consecutive_year_errors)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_school_year_fallback_uses_the_calendar_year_as_the_academic_start_year)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_school_year_fallback_uses_the_calendar_year_as_the_academic_start_year)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_school_year_fallback_uses_the_calendar_year_as_the_academic_start_year)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_school_year_fallback_uses_the_calendar_year_as_the_academic_start_year)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_school_year_is_required_for_returnees_with_a_specific_message)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_school_year_is_required_for_returnees_with_a_specific_message)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_school_year_is_required_for_returnees_with_a_specific_message)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_school_year_is_required_for_returnees_with_a_specific_message)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_configured_current_school_year_is_valid_for_each_applicant_type)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_configured_current_school_year_is_valid_for_each_applicant_type)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_configured_current_school_year_is_valid_for_each_applicant_type)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_configured_current_school_year_is_valid_for_each_applicant_type)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_academic_settings_reject_malformed_or_nonconsecutive_current_years)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_academic_settings_reject_malformed_or_nonconsecutive_current_years)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_academic_settings_reject_malformed_or_nonconsecutive_current_years)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_academic_settings_reject_malformed_or_nonconsecutive_current_years)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_formatted_mobile_landline_and_international_contacts_are_accepted)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_formatted_mobile_landline_and_international_contacts_are_accepted)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_formatted_mobile_landline_and_international_contacts_are_accepted)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_formatted_mobile_landline_and_international_contacts_are_accepted)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_leap_day_unicode_names_lrn_and_country_specific_postal_codes_are_preserved)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_leap_day_unicode_names_lrn_and_country_specific_postal_codes_are_preserved)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_leap_day_unicode_names_lrn_and_country_specific_postal_codes_are_preserved)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_leap_day_unicode_names_lrn_and_country_specific_postal_codes_are_preserved)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_inapplicable_values_are_excluded_and_nationality_is_not_assumed)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_inapplicable_values_are_excluded_and_nationality_is_not_assumed)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_inapplicable_values_are_excluded_and_nationality_is_not_assumed)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_inapplicable_values_are_excluded_and_nationality_is_not_assumed)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_optional_values_remain_optional)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_optional_values_remain_optional)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_optional_values_remain_optional)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_optional_values_remain_optional)
+Test Preparation Started (Tests\Feature\PublicApplicationValidationTest::test_unsafe_oversize_empty_or_unknown_uploads_are_rejected)
+Before Test Method Called (Tests\Feature\PublicApplicationValidationTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::setUp
+Test Prepared (Tests\Feature\PublicApplicationValidationTest::test_unsafe_oversize_empty_or_unknown_uploads_are_rejected)
+After Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDown
+Test Passed (Tests\Feature\PublicApplicationValidationTest::test_unsafe_oversize_empty_or_unknown_uploads_are_rejected)
+Test Finished (Tests\Feature\PublicApplicationValidationTest::test_unsafe_oversize_empty_or_unknown_uploads_are_rejected)
+After Last Test Method Called (Tests\Feature\PublicApplicationValidationTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\PublicApplicationValidationTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\PublicApplicationValidationTest, 12 tests)
+Test Suite Finished (Feature, 24 tests)
+Test Suite Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\phpunit.xml, 24 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)
