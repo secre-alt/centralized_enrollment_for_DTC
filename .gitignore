@@ -24,3 +24,5 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/graphify-out/
+/debug.log
