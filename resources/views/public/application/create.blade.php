@@ -427,30 +427,13 @@
                         @error('barangay_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
                     </div>
                 </div>
-                <div class="wiz-row wiz-row--2">
-                    <div class="wiz-field" id="sitioField">
-                        <label for="sitio_text">Sitio / Purok</label>
-                        <input type="text" name="sitio" id="sitio_text" list="sitioOptions" aria-describedby="sitioHint" data-url="{{ route('public.application.locations.sitios', ['barangay' => 'BARANGAY']) }}" placeholder="Choose your barangay first" class="wiz-input" value="{{ old('sitio') }}" maxlength="255" autocomplete="off">
-                        <datalist id="sitioOptions"></datalist>
-                        <span class="wiz-hint" id="sitioHint" data-state="ready" role="status" aria-live="polite">Optional. Choose your barangay to see its sitios or puroks, or enter yours manually.</span>
-                        @error('sitio')<span class="wiz-err-msg">{{ $message }}</span>@enderror
-                    </div>
-                </div>
-                <div class="wiz-field">
-                    <label for="postal_code">Postal Code</label>
-                    <input type="text" name="postal_code" id="postal_code" placeholder="e.g. 6344" aria-describedby="postalCodeHint"
-                        class="wiz-input" value="{{ old('postal_code') }}"
-                        autocomplete="postal-code" inputmode="text" maxlength="20">
-                    @error('postal_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
-                    <span class="wiz-hint" id="postalCodeHint">Enter a valid postal code for your address (optional).</span>
-                </div>
                 <div class="wiz-field" id="internationalLocationField" hidden>
                     <label for="international_location">City / Province outside the Philippines</label>
                     <input type="text" name="international_location" id="international_location" placeholder="e.g. City, State or Province" class="wiz-input" value="{{ old('international_location') }}" maxlength="255" autocomplete="address-level2">
                     @error('international_location')<span class="wiz-err-msg">{{ $message }}</span>@enderror
                 </div>
                 <div class="wiz-field">
-                    <label for="current_address">House no., street, or landmark <span class="req">*</span></label>
+                    <label for="current_address">House No., Street, Purok / Sitio <span class="req">*</span></label>
                     <input type="text" name="current_address" id="current_address" required
                         placeholder="e.g. 24 Mabini St. or near the barangay hall" aria-describedby="currentAddressHint"
                         class="wiz-input" value="{{ old('current_address') }}"
@@ -946,7 +929,7 @@
     $errorStep = match (true) {
         in_array($firstErrorKey, ['academic_status', 'program_id'], true) => 1,
         in_array($firstErrorKey, ['first_name', 'last_name', 'middle_name', 'honorific', 'suffix', 'gender', 'birthdate', 'birth_place', 'religion', 'nationality', 'lrn', 'marital_status', 'spouse_name', 'occupation', 'disability', 'pwd_id'], true) => 2,
-        in_array($firstErrorKey, ['current_address', 'region', 'province', 'city', 'region_code', 'province_code', 'city_code', 'international_location', 'barangay', 'barangay_code', 'sitio', 'postal_code', 'country'], true) => 3,
+        in_array($firstErrorKey, ['current_address', 'region', 'province', 'city', 'region_code', 'province_code', 'city_code', 'international_location', 'barangay', 'barangay_code', 'postal_code', 'country'], true) => 3,
         in_array($firstErrorKey, ['email', 'phone'], true) => 3,
         in_array($firstErrorKey, ['education_level', 'education_status', 'most_recent_school', 'school_year_completed', 'school_location', 'shs_strand', 'previous_program', 'last_year_level', 'home_institution', 'home_program'], true) => 4,
         $firstErrorKey === 'documents' || str_starts_with($firstErrorKey, 'documents.') => 6,
