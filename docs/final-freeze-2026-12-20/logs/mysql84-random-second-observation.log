@@ -1,0 +1,20 @@
+database_name	version	data_directory	binary_log_enabled
+dtc_testing	8.4.11	C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tmp\\final-freeze-mysql84\\	0
+ID	COMMAND	TIME	STATE	statement_type
+2600	Execute	0	committing alter table to storage engine	alter
+2601	Query	0	executing	SELECT
+EVENT_NAME	COUNT_STAR	total_seconds	max_seconds
+statement/sql/create_trigger	1286	8.15	0.18
+statement/sql/rollback	2025	4.23	0.30
+statement/sql/savepoint	16031	1.85	0.01
+statement/sql/change_db	2594	0.81	0.02
+statement/sql/drop_trigger	98	0.79	0.13
+statement/sql/commit	521	0.59	0.05
+statement/sql/set_option	2590	0.58	0.03
+statement/sql/begin	2546	0.35	0.05
+statement/sql/select	27	0.23	0.05
+statement/sql/rollback_to_savepoint	626	0.11	0.00
+pending_metadata_locks
+0
+innodb_lock_waits
+0

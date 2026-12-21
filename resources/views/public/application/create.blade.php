@@ -377,7 +377,7 @@
                 <div class="wiz-address-section">
                 <div class="wiz-address-heading">
                 <h3 class="wiz-subsection-title">Current Address</h3>
-                <p class="wiz-panel-sub">Select your location or enter it manually. Include your street, purok, or sitio.</p>
+                <p class="wiz-panel-sub">Select your location or enter it manually.</p>
                 </div>
                     <div class="wiz-field">
                         <label for="country">Country <span class="req">*</span></label>
@@ -436,30 +436,28 @@
                         @error('sitio')<span class="wiz-err-msg">{{ $message }}</span>@enderror
                     </div>
                 </div>
+                <div class="wiz-field">
+                    <label for="postal_code">Postal Code</label>
+                    <input type="text" name="postal_code" id="postal_code" placeholder="e.g. 6344" aria-describedby="postalCodeHint"
+                        class="wiz-input" value="{{ old('postal_code') }}"
+                        autocomplete="postal-code" inputmode="text" maxlength="20">
+                    @error('postal_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
+                    <span class="wiz-hint" id="postalCodeHint">Enter a valid postal code for your address (optional).</span>
+                </div>
                 <div class="wiz-field" id="internationalLocationField" hidden>
                     <label for="international_location">City / Province outside the Philippines</label>
                     <input type="text" name="international_location" id="international_location" placeholder="e.g. City, State or Province" class="wiz-input" value="{{ old('international_location') }}" maxlength="255" autocomplete="address-level2">
                     @error('international_location')<span class="wiz-err-msg">{{ $message }}</span>@enderror
                 </div>
-                <div class="wiz-row wiz-row--2 wiz-address-postal">
                 <div class="wiz-field">
-                    <label for="current_address">House No., Street <span class="req">*</span></label>
+                    <label for="current_address">House no., street, or landmark <span class="req">*</span></label>
                     <input type="text" name="current_address" id="current_address" required
-                        placeholder="e.g. 0161 Mahayahay St."
+                        placeholder="e.g. 24 Mabini St. or near the barangay hall" aria-describedby="currentAddressHint"
                         class="wiz-input" value="{{ old('current_address') }}"
                         autocomplete="street-address">
+                <span class="wiz-hint" id="currentAddressHint">If you have no house number or street, enter a nearby landmark.</span>
                 @error('current_address')<span class="wiz-err-msg">{{ $message }}</span>@enderror
-                    </div>
-                    <div class="wiz-field">
-                        <label for="postal_code">Postal Code</label>
-                        <input type="text" name="postal_code" id="postal_code" placeholder="e.g. 6344" aria-describedby="postalCodeHint"
-                            class="wiz-input" value="{{ old('postal_code') }}"
-                            autocomplete="postal-code" inputmode="text" maxlength="20">
-                        @error('postal_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
-                        <span class="wiz-hint" id="postalCodeHint">Enter a valid postal code for your address (optional).</span>
-                    </div>
-
-                                </div>
+                </div>
 
 
             </div>
@@ -929,12 +927,18 @@
             }
         }
     }
+    $locationPayload = [
+        'regions' => $locationRegions,
+        'areas' => $locationAreas,
+        'cities' => $locationCities,
+        'postal' => $locationCatalog->postalCodes(),
+    ];
 @endphp
 <datalist id="regionOptions"></datalist>
 <datalist id="provinceOptions"></datalist>
 <datalist id="cityOptions"></datalist>
 <datalist id="postalOptions"></datalist>
-<script>window.dtcLocations = @json(['regions' => $locationRegions, 'areas' => $locationAreas, 'cities' => $locationCities, 'postal' => $locationCatalog->postalCodes()]);</script>
+<script>window.dtcLocations = @json($locationPayload);</script>
 <script src="{{ asset('js/admission-location.js') }}?v={{ filemtime(public_path('js/admission-location.js')) }}" defer></script>
 <script src="{{ asset('js/admission-combobox.js') }}?v={{ filemtime(public_path('js/admission-combobox.js')) }}" defer></script>
 @php

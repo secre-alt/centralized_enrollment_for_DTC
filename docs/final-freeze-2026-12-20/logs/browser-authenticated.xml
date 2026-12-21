@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="13" assertions="174" errors="0" failures="2" skipped="0" time="2667.367809">
+    <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" tests="9" assertions="124" errors="0" failures="2" skipped="0" time="1579.714666">
+      <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys" tests="9" assertions="124" errors="0" failures="2" skipped="0" time="1579.714666">
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;admission&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="15" time="227.906923"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;hold&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="17" time="191.933380"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;full-subject&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="22" time="121.297136"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;gcash&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="17" time="135.489534"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;replacement&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="17" time="110.951984"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;refund&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="9" time="395.863771">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys with data set "refund"&#13;
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/browser-flow-fceef45555e8
+Failed asserting that 1 is identical to 0.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php:151</failure>
+        </testcase>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;roles&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="9" time="205.810158"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;layout&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="9" time="92.365932"/>
+        <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;confirmations&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="9" time="98.095848">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys with data set "confirmations"&#13;
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator:  locator('#dashboardAvatarCropModal')
+Expected: visible
+Received: hidden
+Timeout:  5000ms
+
+Call log:
+  - Expect "toBeVisible" locator('#dashboardAvatarCropModal') with timeout 5000ms
+  - waiting for locator('#dashboardAvatarCropModal')
+    13 × locator resolved to &lt;div tabindex="-1" role="dialog" aria-modal="true" class="modal fade" id="dashboardAvatarCropModal"&gt;…&lt;/div&gt;
+       - unexpected value "hidden"
+
+    at captureRawStack (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright-core\lib\coreBundle.js:9551:17)
+    at callMatcherAsStep (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright\lib\matchers\expect.js:13342:57)
+    at Object.toBeVisible (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright\lib\matchers\expect.js:13334:23)
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\confirmation-role-pages.cjs:102:69 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator:  locator('#dashboardAvatarCropModal')\n" +
+      'Expected: visible\n' +
+      'Received: hidden\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" locator('#dashboardAvatarCropModal') with timeout 5000ms\n` +
+      "  - waiting for locator('#dashboardAvatarCropModal')\n" +
+      '    13 × locator resolved to &lt;div tabindex="-1" role="dialog" aria-modal="true" class="modal fade" id="dashboardAvatarCropModal"&gt;…&lt;/div&gt;\n' +
+      '       - unexpected value "hidden"\n',
+    pass: false,
+    actual: 'hidden',
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" locator('#dashboardAvatarCropModal') with timeout 5000ms`,
+      "  - waiting for locator('#dashboardAvatarCropModal')",
+      '    13 × locator resolved to &lt;div tabindex="-1" role="dialog" aria-modal="true" class="modal fade" id="dashboardAvatarCropModal"&gt;…&lt;/div&gt;',
+      '       - unexpected value "hidden"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- navigation:\n' +
+      '  - list:\n' +
+      '    - listitem:\n' +
+      '      - link "Toggle navigation":\n' +
+      '        - /url: "#"\n' +
+      '  - list:\n' +
+      '    - listitem:\n' +
+      '      - textbox "Search"\n' +
+      '      - text: Ctrl K\n' +
+      '    - listitem:\n' +
+      '      - button "Enable dark mode"\n' +
+      '    - listitem:\n' +
+      '      - link "Notifications":\n' +
+      '        - /url: "#"\n' +
+      '- complementary:\n' +
+      '  - link "Admin Logo DTC EMS":\n' +
+      '    - /url: http://127.0.0.1:55953/home\n' +
+      '    - img "Admin Logo"\n' +
+      '    - text: DTC EMS\n' +
+      '  - navigation:\n' +
+      '    - list:\n' +
+      '      - listitem: Admin panel\n' +
+      '      - listitem:\n' +
+      '        - link "Dashboard":\n' +
+      '          - /url: http://127.0.0.1:55953/admin/dashboard\n' +
+      '          - paragraph: Dashboard\n' +
+      '      - listitem:\n' +
+      '        - link "Manage Users":\n' +
+      '          - /url: http://127.0.0.1:55953/admin/users\n' +
+      '          - paragraph: Manage Users\n' +
+      '      - listitem:\n' +
+      '        - button "Reports":\n' +
+      '          - paragraph: Reports\n' +
+      '      - listitem: Academic\n' +
+      '      - listitem:\n' +
+      '        - button "Programs":\n' +
+      '          - paragraph: Programs\n' +
+      '      - listitem: Registrar\n' +
+      '      - listitem:\n' +
+      '        - link "Registrar Dashboard":\n' +
+      '          - /url: http://127.0.0.1:55953/registrar/dashboard\n' +
+      '          - paragraph: Registrar Dashboard\n' +
+      '      - listitem:\n' +
+      '        - link "1 applications awaiting review Applications":\n' +
+      '          - /url: http://127.0.0.1:55953/registrar/applications\n' +
+      '          - text: "1"\n' +
+      '          - paragraph: Applications\n' +
+      '      - listitem:\n' +
+      '        - link "Review Enrollments":\n' +
+      '          - /url: http://127.0.0.1:55953/registrar/enrollments\n' +
+      '          - paragraph: Review Enrollments\n' +
+      '      - listitem:\n' +
+      '        - link "Students &amp; Alumni":\n' +
+      '          - /url: http://127.0.0.1:55953/registrar/students\n' +
+      '          - paragraph: Students &amp; Alumni\n' +
+      '      - listitem:\n' +
+      '        - link "Academic Import Center":\n' +
+      '          - /url: http://127.0.0.1:55953/registrar/imports\n' +
+      '          - paragraph: Academic Import Center\n' +
+      '      - listitem:\n' +
+      '        - button "Appointments":\n' +
+      '          - paragraph: Appointments\n' +
+      '      - listitem:\n' +
+      '        - link "Document Requests":\n' +
+      '          - /url: http://127.0.0.1:55953/registrar/documents\n' +
+      '          - paragraph: Document Requests\n' +
+      '      - listitem: Cashier\n' +
+      '      - listitem:\n' +
+      '        - link "Cashier Dashboard":\n' +
+      '          - /url: http://127.0.0.1:55953/cashier/dashboard\n' +
+      '          - paragraph: Cashier Dashboard\n' +
+      '      - listitem:\n' +
+      '        - link "1 payments or refunds requiring Cashier follow-up Process Payments":\n' +
+      '          - /url: http://127.0.0.1:55953/cashier/payments\n' +
+      '          - text: "1"\n' +
+      '          - paragraph: Process Payments\n' +
+      '      - listitem:\n' +
+      '        - link "Document Fees":\n' +
+      '          - /url: http://127.0.0.1:55953/cashier/document-payments\n' +
+      '          - paragraph: Document Fees\n' +
+      '      - listitem:\n' +
+      '        - link "Payment History":\n' +
+      '          - /url: http://127.0.0.1:55953/admin/transactions\n' +
+      '          - paragraph: Payment History\n' +
+      '      - listitem: System\n' +
+      '      - listitem:\n' +
+      '        - link "Notifications":\n' +
+      '          - /url: http://127.0.0.1:55953/notifications\n' +
+      '          - paragraph: Notifications\n' +
+      '      - listitem:\n' +
+      '        - link "Settings":\n' +
+      '          - /url: http://127.0.0.1:55953/admin/settings\n' +
+      '          - paragraph: Settings\n' +
+      '      - listitem:\n' +
+      '        - link "Help Center":\n' +
+      '          - /url: http://127.0.0.1:55953/help\n' +
+      '          - paragraph: Help Center\n' +
+      '  - button "Misty Gleason DVM Admin"\n' +
+      '- heading "Admin Dashboard" [level=4]\n' +
+      '- paragraph: Overview of the system\n' +
+      '- link "Add New User":\n' +
+      '  - /url: http://127.0.0.1:55953/admin/users\n' +
+      '- text: Total Revenue ₱0.00\n' +
+      '- term: Transactions\n' +
+      '- definition: "0"\n' +
+      '- term: Avg. per transaction\n' +
+      '- definition: ₱0.00\n' +
+      '- text: Students 1\n' +
+      '- link "View students →":\n' +
+      '  - /url: http://127.0.0.1:55953/admin/users\n' +
+      '- text: Enrollments Awaiting Review 0 Payment verified Appointments Today 0 Scheduled visits Alumni 1 Registered alumni\n' +
+      '- region "Profile Settings":\n' +
+      '  - link "Open profile settings":\n' +
+      '    - /url: http://127.0.0.1:55953/profile\n' +
+      '  - button "Choose a new profile photo"\n' +
+      '  - heading "Misty Gleason DVM" [level=2]\n' +
+      '  - paragraph: Administrator\n' +
+      '  - paragraph: Manage accounts and system settings.\n' +
+      '- text: Enrollment Overview 2026\n' +
+      '- paragraph: Chart unavailable. Summary figures remain available on this page.\n' +
+      '- text: Payment Statistics\n' +
+      '- paragraph: Chart unavailable. Summary figures remain available on this page.\n' +
+      '- text: ₱0 TOTAL Paid 0 Unpaid Enrollments 1 Pending 0 Recent Activities\n' +
+      '- link "View All":\n' +
+      '  - /url: http://127.0.0.1:55953/notifications\n' +
+      '- paragraph: No recent activities.\n' +
+      '- text: Upcoming Appointments\n' +
+      '- link "View All":\n' +
+      '  - /url: http://127.0.0.1:55953/registrar/appointments\n' +
+      '- paragraph: No upcoming appointments.\n' +
+      '- text: Quick Actions\n' +
+      '- link "Add New User":\n' +
+      '  - /url: http://127.0.0.1:55953/admin/users\n' +
+      '- link "Manage Enrollments":\n' +
+      '  - /url: http://127.0.0.1:55953/registrar/enrollments\n' +
+      '- link "Manage Slots":\n' +
+      '  - /url: http://127.0.0.1:55953/registrar/appointments/slots\n' +
+      '- link "Process Payments":\n' +
+      '  - /url: http://127.0.0.1:55953/cashier/payments\n' +
+      '- link "All Users":\n' +
+      '  - /url: http://127.0.0.1:55953/admin/users\n' +
+      '- link "Download Enrollment Report":\n' +
+      '  - /url: http://127.0.0.1:55953/admin/reports/enrollment\n' +
+      '- link "Payment Reports":\n' +
+      '  - /url: http://127.0.0.1:55953/reports/payments\n' +
+      '- contentinfo: © 2026 Danao Technological College. All rights reserved. Centralized Enrollment System\n' +
+      '- region "Notifications"'
+  }
+}
+
+Artifacts: C:\Users\JEREMY\centralized_enrollment_for_DTC\storage\framework/testing/browser-flow-8f10d575a975
+Failed asserting that 1 is identical to 0.
+&#13;
+C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php:151</failure>
+        </testcase>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Tests\Browser\CashierDashboardBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\CashierDashboardBrowserTest.php" tests="1" assertions="11" errors="0" failures="0" skipped="0" time="106.541456">
+      <testcase name="test_unverified_payment_rows_in_the_actual_cashier_shell" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\CashierDashboardBrowserTest.php" line="17" class="Tests\Browser\CashierDashboardBrowserTest" classname="Tests.Browser.CashierDashboardBrowserTest" assertions="11" time="106.541456"/>
+    </testsuite>
+    <testsuite name="Tests\Browser\EntranceExaminationBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\EntranceExaminationBrowserTest.php" tests="1" assertions="11" errors="0" failures="0" skipped="0" time="229.610262">
+      <testcase name="test_public_booking_staff_approval_and_responsive_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\EntranceExaminationBrowserTest.php" line="25" class="Tests\Browser\EntranceExaminationBrowserTest" classname="Tests.Browser.EntranceExaminationBrowserTest" assertions="11" time="229.610262"/>
+    </testsuite>
+    <testsuite name="Tests\Browser\PublicFeedbackBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\PublicFeedbackBrowserTest.php" tests="1" assertions="15" errors="0" failures="0" skipped="0" time="226.611010">
+      <testcase name="test_public_feedback_contrast_and_keyboard_focus_in_the_live_shell" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\PublicFeedbackBrowserTest.php" line="15" class="Tests\Browser\PublicFeedbackBrowserTest" classname="Tests.Browser.PublicFeedbackBrowserTest" assertions="15" time="226.611010"/>
+    </testsuite>
+    <testsuite name="Tests\Browser\SharedAccessibilityBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="524.890415">
+      <testcase name="test_shared_accessibility_in_six_authenticated_role_shells" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\SharedAccessibilityBrowserTest.php" line="20" class="Tests\Browser\SharedAccessibilityBrowserTest" classname="Tests.Browser.SharedAccessibilityBrowserTest" assertions="13" time="524.890415"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

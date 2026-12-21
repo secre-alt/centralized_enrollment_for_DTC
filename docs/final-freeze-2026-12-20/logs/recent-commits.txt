@@ -1,0 +1,139 @@
+commit e391ff4b9d9403a8f00519263e78390d4ae6db29
+Merge: b8aafe82 24276a9a
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-20T07:36:28+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-20T08:21:28+08:00
+
+    Merge branch 'main' of https://github.com/secre-alt/centralized_enrollment_for_DTC
+
+commit b8aafe8251ad64e3a0c5f170f6499bb568b441aa
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-20T07:10:18+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-20T08:21:28+08:00
+
+    SEC-04’s Apache logging correction passed local regression:
+    
+    - PHP: **992 tests, 14,492 assertions**
+    - JavaScript: **112 passed**
+    - Production build and all scheduled browser gates passed
+    - Candidate hashes unchanged; Git diff check passed
+    
+    Evidence and progress documentation updated in the [SEC-04 report](docs/finalization/evidence/implementation-20261217/batch-3-sec04-report.md).
+    
+    Other logging layers, staging and institutional acceptance remain unchecked. SEC-04 stays partial; production approval remains withheld.
+
+commit 24276a9a7704163d99872053d6013af8339a7609
+Merge: 337ba62a 7b7e4be5
+Author:     Eldren Dela Cruz <triannesano@gmail.com>
+AuthorDate: 2026-12-19T17:50:53+08:00
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-19T17:50:53+08:00
+
+    Merge pull request #6 from secre-alt/feature/postal-code-autofill-and-sitio
+    
+    Feature/postal code autofill and sitio
+
+commit 7b7e4be5599d797bce9aabbef8c9f3f7ecbec407
+Author:     Claude <noreply@anthropic.com>
+AuthorDate: 2026-12-19T16:54:45+08:00
+Commit:     Claude <noreply@anthropic.com>
+CommitDate: 2026-12-19T16:54:45+08:00
+
+    Add 22 more Bohol sitio/purok suggestions
+    
+    Merge the patch list into sitios.json: 401 names across 213 barangays.
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01Ka5TUGddRjmtC6htesoP3f
+
+commit 394ae4e10cc8c19f683aac75f2b833392674ee3e
+Author:     Claude <noreply@anthropic.com>
+AuthorDate: 2026-12-19T15:46:11+08:00
+Commit:     Claude <noreply@anthropic.com>
+CommitDate: 2026-12-19T15:46:11+08:00
+
+    Auto-fill postal code from city and add sitio/purok suggestions
+    
+    - Add resources/data/psgc/postal_codes.json (ZIP per city/municipality, GeoNames
+      data matched to PSGC and cross-checked against a PHLPost-sourced dataset).
+      Single-ZIP cities auto-fill; multi-ZIP cities (NCR, Davao, ...) get
+      suggestions or a hint instead of a guessed ZIP; unmatched cities stay manual.
+    - Add an optional Sitio / Purok field with suggestions per barangay, a
+      /apply/locations/barangays/{barangay}/sitios endpoint, a nullable
+      applications.sitio column (new migration) and a psgc:import-sitios command.
+    - Load Bohol sitio/purok suggestions (379 names, 202 barangays).
+    - Unit tests for the postal data and the sitio import.
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01Ka5TUGddRjmtC6htesoP3f
+
+commit 337ba62adac40cb09dfa55f6f63f6ae6d506669b
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-05T07:42:25+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-05T07:42:25+08:00
+
+    mplemented auto-apply across shared filter pages, including appointment sorting and rows per page. Existing AJAX behavior, date validation and no-JavaScript fallbacks are preserved.
+
+commit deec27f067ff875f75999d28be9557154366780f
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-04T17:54:31+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-04T17:54:31+08:00
+
+    Cleaned up the table:
+    - Reduced nine columns to seven.
+    - Grouped payment type and method.
+    - Removed repeated verification timestamps.
+    - Balanced column widths and aligned amounts.
+    - Preserved refund labels and negative values.
+
+commit 494044e81552f1b7413172d79685a1b22a6163b9
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-04T17:33:56+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-04T17:33:56+08:00
+
+    Implemented automatic filters without an Apply button. Custom ranges wait for valid dates, and rapid changes produce one submission.
+
+commit b0caca60c17182db570455bb59e34a0667c2a653
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-04T16:42:05+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-04T16:42:05+08:00
+
+    Aligned the staff and student pages with shared headings, status badges, card spacing and result counts. Staff lists now use matching tabs and responsive cards; appointment PDF links sit with the other card actions.
+
+commit bdccd36c1458e986ff256eed4089665297f2d14e
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-04T15:50:36+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-04T15:50:36+08:00
+
+    Implemented clearer action labels, distinct rejection stages, Cancel-first ordering, and translated “Use crop” wording with a save reminder. Rotation controls now have accessible names and a separate toolbar.
+
+commit b994ecf9bdd8ee65ee4517272a5a490a8d559b08
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-04T13:58:44+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-04T13:58:44+08:00
+
+    Fixed all five visual gaps:
+    - Cards keep tablet status/actions visible.
+    - Desktop rows use compact, horizontal actions.
+    - Workflow buttons share consistent styling.
+    - Mobile cards group information more tightly.
+    - Summary and filter controls have less visual clutter.
+
+commit db1b47e28b6bdccc0aea35f4bff55b6e1717c212
+Author:     secre-alt <triannesano@gmail.com>
+AuthorDate: 2026-12-04T13:23:25+08:00
+Commit:     secre-alt <triannesano@gmail.com>
+CommitDate: 2026-12-04T13:23:25+08:00
+
+    Continued the appointment table polish:
+    - More consistent desktop row heights and action-button widths.
+    - Two-line purpose previews and single-line emails, with full values in Details.
+    - Reduced excess spacing in mobile cards.

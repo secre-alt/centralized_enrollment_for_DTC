@@ -1,0 +1,12 @@
+{
+    "database": {
+        "name": "dtc_testing",
+        "data_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tmp\\final-freeze-mysql84\\",
+        "version": "8.4.11"
+    },
+    "tables": 58,
+    "columns": 672,
+    "foreign_keys": 107,
+    "migrations": 75,
+    "elapsed_seconds": 908.1060981750488
+}

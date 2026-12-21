@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "required feedback",
+    "Next/Back",
+    "draft persistence",
+    "personal/spouse/PWD/international/marriage visibility",
+    "populated review",
+    "legal-dialog focus and Escape",
+    "submission confirmation cancel"
+  ]
+}

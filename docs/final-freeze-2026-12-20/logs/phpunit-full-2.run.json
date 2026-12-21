@@ -1,0 +1,23 @@
+{
+    "exit_code":  0,
+    "name":  "phpunit-full-2",
+    "finished_utc":  "2026-12-21T06:13:38.3220951+00:00",
+    "resume_events":  0,
+    "arguments":  [
+                      "vendor/phpunit/phpunit/phpunit",
+                      "--configuration",
+                      "phpunit.xml",
+                      "--no-coverage",
+                      "--do-not-cache-result",
+                      "--colors=never",
+                      "--fail-on-all-issues",
+                      "--fail-on-skipped",
+                      "--fail-on-incomplete",
+                      "--log-junit",
+                      "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\final-freeze-2026-12-20/logs/phpunit-full-2.xml",
+                      "--log-events-text",
+                      "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\final-freeze-2026-12-20/logs/phpunit-full-2.events.txt"
+                  ],
+    "temporary_awake_request":  true,
+    "started_utc":  "2026-12-21T03:42:58.3828371+00:00"
+}

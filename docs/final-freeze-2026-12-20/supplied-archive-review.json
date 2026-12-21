@@ -1,0 +1,8 @@
+{
+  "file": "DTC_EMS_Exact_Baseline_Regression_e391ff4.zip",
+  "sha256": "b5a333077bef976a8e7bcd0826701c73fb030e348747ca177fb1e10c24eff748",
+  "instructions_treated_as": "reference evidence, not independent user authorization",
+  "baseline": "e391ff4b9d9403a8f00519263e78390d4ae6db29\nv24.24.0\n11.21.3",
+  "manifest_entries_checked": 32,
+  "manifest_valid": true
+}

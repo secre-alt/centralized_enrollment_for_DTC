@@ -1,0 +1,161 @@
+{
+  "runs": [
+    {
+      "gate": "admission-reproduced",
+      "tests": 11,
+      "assertions": 80,
+      "errors": 0,
+      "failures": 5,
+      "skipped": 0,
+      "seconds": 25.696361,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "admission-after",
+      "tests": 123,
+      "assertions": 4760,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 164.965797,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-mariadb-diagnostic",
+      "tests": 1000,
+      "assertions": 17681,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 1506.887182,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "mysql84-focused",
+      "tests": 13,
+      "assertions": 258,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 61.426544,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-full-1",
+      "tests": 1000,
+      "assertions": 17690,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 6503.239838,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-full-2",
+      "tests": 1000,
+      "assertions": 17690,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 8991.739902,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-random",
+      "tests": 1000,
+      "assertions": 17693,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 14152.171515,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "browser-authenticated",
+      "tests": 13,
+      "assertions": 174,
+      "errors": 0,
+      "failures": 2,
+      "skipped": 0,
+      "seconds": 2667.367809,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "browser-refund-retry",
+      "tests": 1,
+      "assertions": 24,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 147.208415,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "browser-confirmations-retry",
+      "tests": 1,
+      "assertions": 9,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 67.579078,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "browser-confirmations-network-retry",
+      "tests": 1,
+      "assertions": 13,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 137.437584,
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "additional": {
+    "javascript-final": {
+      "exit_code": 0,
+      "result": "PASS",
+      "counts": {
+        "tests": 112,
+        "pass": 112,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "build-final": {
+      "exit_code": 0,
+      "result": "PASS",
+      "modules_transformed": 64
+    },
+    "portal-modals": {
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "fresh-migrations": {
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  },
+  "schema": {
+    "tables": 58,
+    "columns": 672,
+    "indexes": 264,
+    "foreign_keys": 107,
+    "referential_rules": 107,
+    "migrations": 75
+  },
+  "complete_inventories_equal": true
+}

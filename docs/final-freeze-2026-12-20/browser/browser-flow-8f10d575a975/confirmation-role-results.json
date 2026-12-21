@@ -1,0 +1,179 @@
+{
+  "results": [
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "light",
+      "width": 1366
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "role": "admin",
+      "name": "logout",
+      "theme": "dark",
+      "width": 1366
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "light",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "light",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "light",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "dark",
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 150,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "dark",
+      "width": 400,
+      "left": 184,
+      "right": 584,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    },
+    {
+      "role": "admin",
+      "name": "delete-user",
+      "theme": "dark",
+      "width": 400,
+      "left": 483,
+      "right": 883,
+      "radius": "12px",
+      "buttons": [
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        },
+        {
+          "width": 171,
+          "height": 44,
+          "top": 502.984375
+        }
+      ],
+      "title": "Delete user?",
+      "label": "Delete"
+    }
+  ],
+  "errors": []
+}

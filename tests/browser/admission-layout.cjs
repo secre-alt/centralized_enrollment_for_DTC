@@ -100,6 +100,30 @@ const watchdog = setTimeout(() => { console.error('Browser check timed out'); br
             }
         }
     }
+    for (const [width, height] of [[390,844], [768,1024], [1366,768]]) {
+        await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+        for (const dark of [false, true]) {
+            const layout = await evaluate(`(() => {
+                document.body.classList.toggle('dtc-dark', ${dark});
+                window._wizGoTo(3, true);
+                const rect = id => document.getElementById(id).getBoundingClientRect();
+                const section = document.querySelector('.wiz-address-section').getBoundingClientRect();
+                const sitio = rect('sitio_text'), postal = rect('postal_code'), street = rect('current_address');
+                const label = document.querySelector('label[for="current_address"]').getBoundingClientRect();
+                window.scrollTo(0, document.querySelector('.wiz-address-section').getBoundingClientRect().top + scrollY - 20);
+                return { sitio: {top: sitio.top, left: sitio.left}, postal: {top: postal.top, left: postal.left},
+                    street: {left: street.left, right: street.right}, section: {left: section.left, right: section.right},
+                    labelAbove: label.bottom <= street.top + 1, overflow: document.documentElement.scrollWidth > innerWidth };
+            })()`);
+            assert.ok(!layout.overflow && layout.labelAbove, `Address overflow or label overlap at ${width}`);
+            assert.ok(Math.abs(layout.street.left - layout.section.left) < 2 && Math.abs(layout.street.right - layout.section.right) < 2, `Street width at ${width}`);
+            assert.ok(layout.postal.top > layout.sitio.top, `Sitio has its own row at ${width}`);
+            await delay(100);
+            const screenshot = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+            fs.writeFileSync(path.join(output, `address-${width}-${dark ? 'dark' : 'light'}.png`), Buffer.from(screenshot.data, 'base64'));
+        }
+    }
+    await evaluate("document.body.classList.remove('dtc-dark')");
     await cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 660, deviceScaleFactor: 1, mobile: false });
     const functional = await evaluate(`(async () => {
         const check = (condition, message) => { if (!condition) throw Error(message); };

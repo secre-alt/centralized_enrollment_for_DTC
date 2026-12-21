@@ -173,6 +173,26 @@ class ApplicationLocationPickerTest extends TestCase
         $this->assertLocationRejected(['country' => 'Not a country'], 'country');
     }
 
+    public function test_location_bootstrap_is_valid_json_and_escapes_script_markup(): void
+    {
+        $unsafe = '</script><script>alert("location")</script>&\'';
+        $this->partialMock(\App\Services\PsgcLocationCatalog::class, function ($mock) use ($unsafe) {
+            $mock->shouldReceive('postalCodes')->once()->andReturn(['test' => $unsafe]);
+        });
+
+        $response = $this->get(route('public.application.create'))->assertOk();
+        $this->assertSame(1, preg_match('/window\.dtcLocations = (.*?);<\/script>/', $response->getContent(), $matches));
+        $payload = json_decode($matches[1], true, 512, JSON_THROW_ON_ERROR);
+
+        $this->assertSame(['regions', 'areas', 'cities', 'postal'], array_keys($payload));
+        $this->assertContains('0700000000', array_column($payload['regions'], 'code'));
+        $this->assertContains('0730600000', array_column($payload['areas']['0700000000'], 'code'));
+        $this->assertContains('0701218000', array_column($payload['cities']['0701200000'], 'code'));
+        $this->assertSame($unsafe, $payload['postal']['test']);
+        $this->assertStringNotContainsString('<', $matches[1]);
+        $this->assertStringContainsString('\\u003C', $matches[1]);
+    }
+
     private function submitLocation(array $location, string $email): Application
     {
         $program = Program::factory()->create();

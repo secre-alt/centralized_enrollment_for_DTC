@@ -1,0 +1,86 @@
+[
+  {
+    "file": "browser/admission-layout/dark.json",
+    "array_counts": {
+      "records": 7
+    }
+  },
+  {
+    "file": "browser/admission-layout/expanded.json",
+    "array_counts": {
+      "records": 4
+    }
+  },
+  {
+    "file": "browser/admission-layout/functional.json",
+    "array_counts": {
+      "checks": 7
+    }
+  },
+  {
+    "file": "browser/admission-layout/measurements.json",
+    "array_counts": {
+      "records": 315
+    }
+  },
+  {
+    "file": "browser/browser-flow-06a7642f6132/confirmation-role-results.json",
+    "array_counts": {
+      "results": 12,
+      "errors": 0
+    }
+  },
+  {
+    "file": "browser/browser-flow-231a997ca427/confirmation-role-results.json",
+    "array_counts": {
+      "results": 84,
+      "errors": 0
+    }
+  },
+  {
+    "file": "browser/browser-flow-8f10d575a975/confirmation-role-results.json",
+    "array_counts": {
+      "results": 12,
+      "errors": 0
+    }
+  },
+  {
+    "file": "browser/browser-flow-df8cbb9bbb40/role-pages-results.json",
+    "array_counts": {
+      "results": 60,
+      "boundaries": 4,
+      "errors": 0,
+      "consoleErrors": 122,
+      "requests": 125
+    }
+  },
+  {
+    "file": "browser/cashier-dashboard-b2909d1b6332/results.json",
+    "array_counts": {
+      "results": 12,
+      "errors": 0
+    }
+  },
+  {
+    "file": "browser/exam-browser-e595373efd66/results.json",
+    "array_counts": {
+      "records": 140
+    }
+  },
+  {
+    "file": "browser/public-feedback-9f745c24940f/results.json",
+    "array_counts": {
+      "keyboard": 24,
+      "feedback": 36,
+      "errors": 0
+    }
+  },
+  {
+    "file": "browser/shared-accessibility-1ea28f05f761/results.json",
+    "array_counts": {
+      "states": 240,
+      "defects": 0,
+      "errors": 0
+    }
+  }
+]

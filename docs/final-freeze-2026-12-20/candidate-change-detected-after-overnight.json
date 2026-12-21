@@ -1,0 +1,9 @@
+{
+  "unchanged": false,
+  "files_checked": 974,
+  "changed": [
+    "public/css/application-wizard.css",
+    "public/js/admission-location.js",
+    "tests/browser/admission-layout.cjs"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "browser": "Microsoft Edge",
+  "engine": "Chromium",
+  "version": "159.0.4402.72",
+  "mode": "headless",
+  "platform": "win32"
+}

@@ -1,0 +1,7 @@
+Browser connected; loading admission
+Admission initialized
+{
+  "cases": 315,
+  "desktopFailures": [],
+  "horizontalFailures": []
+}

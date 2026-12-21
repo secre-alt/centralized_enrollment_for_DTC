@@ -1,0 +1,335 @@
+{
+  "system": "DTC EMS",
+  "scope": "Local development; no institutional or production approval",
+  "generated_manila": "2026-12-21T19:04:48.410498+08:00",
+  "branch": "main",
+  "commit": "e391ff4b9d9403a8f00519263e78390d4ae6db29",
+  "commit_date": "2026-12-20T08:21:28+08:00",
+  "candidate": "Uncommitted patch on audited commit; exact runtime source hashes supplied",
+  "changed_tracked_files": [
+    "public/css/application-wizard.css",
+    "public/js/application-wizard.js",
+    "resources/views/public/application/create.blade.php",
+    "tests/Feature/ApplicationLocationPickerTest.php",
+    "tests/browser/admission-layout.cjs"
+  ],
+  "authored_corrections": {
+    "resources/views/public/application/create.blade.php": "Prepare location payload before safe JSON serialization",
+    "tests/Feature/ApplicationLocationPickerTest.php": "Rendered valid JSON, hierarchy and script escaping regression"
+  },
+  "preserved_concurrent_edits": [
+    "public/css/application-wizard.css",
+    "public/js/application-wizard.js",
+    "resources/views/public/application/create.blade.php (address markup)",
+    "tests/browser/admission-layout.cjs"
+  ],
+  "candidate_patch_sha256": "2543b8e78d7472e39d7ca06c7485dad88044bc17d1305014d913007831b3ed04",
+  "source_manifest_sha256": "fb0ae7018f2a75e17d1e825ee2ead062fa8dabc71a9d7d08af4550f996f9269a",
+  "lockfiles": {
+    "composer.lock": "aac8968c209a2c9b32f94a2668a2fa6d1faa01b5e57b14b4abd69fa236b35657",
+    "package-lock.json": "7ca9694d47182999ede147907c5c4f31545f172c243ea7243cb7e6a7d9cb472d",
+    "phpunit.xml": "3f7dbb5c434ca4dc2b7a8d33222dc9f45befd34888f6fcdb3dcb1264b3247b5c"
+  },
+  "production_assets": {
+    "public/build/assets/app-DTCEmWQc.js": "ef43b3fcbc72db578867141c09bda81854956a41c90601486d95f9a40c8e391d",
+    "public/build/manifest.json": "5879d1d8f767b6ae4853ee0b322d560ef54669a5102072e86d9a32983d045539"
+  },
+  "runtime": {
+    "PHP": "PHP 8.4.28 (cli) (built: Nov 18 2026 00:57:45) (NTS Visual C++ 2022 x64)",
+    "Node": "v24.21.0",
+    "npm": "11.19.0",
+    "Composer": "2.8.8",
+    "database": {
+      "name": "dtc_testing",
+      "data_directory": "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\tmp\\final-freeze-mysql84\\",
+      "version": "8.4.11"
+    },
+    "database_server_settings": {
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "innodb_flush_log_at_trx_commit": 1,
+      "sync_binlog": 1,
+      "log_bin": 0,
+      "innodb_buffer_pool_size": 67108864,
+      "innodb_redo_log_capacity": 67108864,
+      "max_connections": 30
+    },
+    "PHP_packages": {
+      "laravel/framework": "v13.48.0",
+      "phpunit/phpunit": "12.5.45",
+      "barryvdh/laravel-dompdf": "v3.1.2",
+      "dompdf/dompdf": "v3.1.6",
+      "spatie/laravel-permission": "7.4.2",
+      "jeroennoten/laravel-adminlte": "v3.16.0"
+    },
+    "Node_packages": {
+      "@axe-core/playwright": "4.14.1",
+      "@playwright/test": "1.65.1",
+      "axios": "1.21.1",
+      "laravel-vite-plugin": "2.1.0",
+      "lodash": "4.18.1",
+      "postcss": "8.5.33",
+      "vite": "7.3.8"
+    },
+    "browser": {
+      "browser": "Microsoft Edge",
+      "engine": "Chromium",
+      "version": "159.0.4402.72",
+      "mode": "headless",
+      "platform": "win32"
+    }
+  },
+  "schema_statistics": {
+    "tables": 58,
+    "columns": 672,
+    "indexes": 264,
+    "foreign_keys": 107,
+    "referential_rules": 107,
+    "migrations": 75
+  },
+  "regression_runs": [
+    {
+      "gate": "admission-reproduced",
+      "tests": 11,
+      "assertions": 80,
+      "errors": 0,
+      "failures": 5,
+      "skipped": 0,
+      "seconds": 25.696361,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "admission-after",
+      "tests": 123,
+      "assertions": 4760,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 164.965797,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-mariadb-diagnostic",
+      "tests": 1000,
+      "assertions": 17681,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 1506.887182,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "mysql84-focused",
+      "tests": 13,
+      "assertions": 258,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 61.426544,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-full-1",
+      "tests": 1000,
+      "assertions": 17690,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 6503.239838,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-full-2",
+      "tests": 1000,
+      "assertions": 17690,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 8991.739902,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "phpunit-random",
+      "tests": 1000,
+      "assertions": 17693,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 14152.171515,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "browser-authenticated",
+      "tests": 13,
+      "assertions": 174,
+      "errors": 0,
+      "failures": 2,
+      "skipped": 0,
+      "seconds": 2667.367809,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "browser-refund-retry",
+      "tests": 1,
+      "assertions": 24,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 147.208415,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "gate": "browser-confirmations-retry",
+      "tests": 1,
+      "assertions": 9,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 67.579078,
+      "exit_code": 1,
+      "result": "FAIL"
+    },
+    {
+      "gate": "browser-confirmations-network-retry",
+      "tests": 1,
+      "assertions": 13,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 137.437584,
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "browser_results": [
+    {
+      "file": "browser/admission-layout/dark.json",
+      "array_counts": {
+        "records": 7
+      }
+    },
+    {
+      "file": "browser/admission-layout/expanded.json",
+      "array_counts": {
+        "records": 4
+      }
+    },
+    {
+      "file": "browser/admission-layout/functional.json",
+      "array_counts": {
+        "checks": 7
+      }
+    },
+    {
+      "file": "browser/admission-layout/measurements.json",
+      "array_counts": {
+        "records": 315
+      }
+    },
+    {
+      "file": "browser/browser-flow-06a7642f6132/confirmation-role-results.json",
+      "array_counts": {
+        "results": 12,
+        "errors": 0
+      }
+    },
+    {
+      "file": "browser/browser-flow-231a997ca427/confirmation-role-results.json",
+      "array_counts": {
+        "results": 84,
+        "errors": 0
+      }
+    },
+    {
+      "file": "browser/browser-flow-8f10d575a975/confirmation-role-results.json",
+      "array_counts": {
+        "results": 12,
+        "errors": 0
+      }
+    },
+    {
+      "file": "browser/browser-flow-df8cbb9bbb40/role-pages-results.json",
+      "array_counts": {
+        "results": 60,
+        "boundaries": 4,
+        "errors": 0,
+        "consoleErrors": 122,
+        "requests": 125
+      }
+    },
+    {
+      "file": "browser/cashier-dashboard-b2909d1b6332/results.json",
+      "array_counts": {
+        "results": 12,
+        "errors": 0
+      }
+    },
+    {
+      "file": "browser/exam-browser-e595373efd66/results.json",
+      "array_counts": {
+        "records": 140
+      }
+    },
+    {
+      "file": "browser/public-feedback-9f745c24940f/results.json",
+      "array_counts": {
+        "keyboard": 24,
+        "feedback": 36,
+        "errors": 0
+      }
+    },
+    {
+      "file": "browser/shared-accessibility-1ea28f05f761/results.json",
+      "array_counts": {
+        "states": 240,
+        "defects": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "additional_gates": {
+    "javascript-final": {
+      "exit_code": 0,
+      "result": "PASS",
+      "counts": {
+        "tests": 112,
+        "pass": 112,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "build-final": {
+      "exit_code": 0,
+      "result": "PASS",
+      "modules_transformed": 64
+    },
+    "portal-modals": {
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "fresh-migrations": {
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  },
+  "identical_complete_test_inventories": true,
+  "automated_gates_pass": false,
+  "freeze_verdict": "NO-GO",
+  "verdict_reason": "Retained local security/recovery findings and unaccepted qualification limits; see assessment",
+  "migrations_added": 0,
+  "deployment_performed": false,
+  "formal_UAT_performed": false,
+  "evaluation_boundary": "20 October 2026 / 261 students evaluated the earlier deployed system, not this local candidate",
+  "evidence_manifest": "SHA256SUMS.txt",
+  "manifest_exclusions": "Manifest itself and archive/hash sidecar to avoid circular hashes"
+}

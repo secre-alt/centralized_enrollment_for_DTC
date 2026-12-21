@@ -1,0 +1,190 @@
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator:  locator('#dashboardAvatarCropModal')
+Expected: visible
+Received: hidden
+Timeout:  5000ms
+
+Call log:
+  - Expect "toBeVisible" locator('#dashboardAvatarCropModal') with timeout 5000ms
+  - waiting for locator('#dashboardAvatarCropModal')
+    13 × locator resolved to <div tabindex="-1" role="dialog" aria-modal="true" class="modal fade" id="dashboardAvatarCropModal">…</div>
+       - unexpected value "hidden"
+
+    at captureRawStack (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright-core\lib\coreBundle.js:9551:17)
+    at callMatcherAsStep (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright\lib\matchers\expect.js:13342:57)
+    at Object.toBeVisible (C:\Users\JEREMY\centralized_enrollment_for_DTC\node_modules\playwright\lib\matchers\expect.js:13334:23)
+    at C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\confirmation-role-pages.cjs:102:69 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator:  locator('#dashboardAvatarCropModal')\n" +
+      'Expected: visible\n' +
+      'Received: hidden\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" locator('#dashboardAvatarCropModal') with timeout 5000ms\n` +
+      "  - waiting for locator('#dashboardAvatarCropModal')\n" +
+      '    13 × locator resolved to <div tabindex="-1" role="dialog" aria-modal="true" class="modal fade" id="dashboardAvatarCropModal">…</div>\n' +
+      '       - unexpected value "hidden"\n',
+    pass: false,
+    actual: 'hidden',
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" locator('#dashboardAvatarCropModal') with timeout 5000ms`,
+      "  - waiting for locator('#dashboardAvatarCropModal')",
+      '    13 × locator resolved to <div tabindex="-1" role="dialog" aria-modal="true" class="modal fade" id="dashboardAvatarCropModal">…</div>',
+      '       - unexpected value "hidden"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- navigation:\n' +
+      '  - list:\n' +
+      '    - listitem:\n' +
+      '      - link "Toggle navigation":\n' +
+      '        - /url: "#"\n' +
+      '  - list:\n' +
+      '    - listitem:\n' +
+      '      - textbox "Search"\n' +
+      '      - text: Ctrl K\n' +
+      '    - listitem:\n' +
+      '      - button "Enable dark mode"\n' +
+      '    - listitem:\n' +
+      '      - link "Notifications":\n' +
+      '        - /url: "#"\n' +
+      '- complementary:\n' +
+      '  - link "Admin Logo DTC EMS":\n' +
+      '    - /url: http://127.0.0.1:63722/home\n' +
+      '    - img "Admin Logo"\n' +
+      '    - text: DTC EMS\n' +
+      '  - navigation:\n' +
+      '    - list:\n' +
+      '      - listitem: Admin panel\n' +
+      '      - listitem:\n' +
+      '        - link "Dashboard":\n' +
+      '          - /url: http://127.0.0.1:63722/admin/dashboard\n' +
+      '          - paragraph: Dashboard\n' +
+      '      - listitem:\n' +
+      '        - link "Manage Users":\n' +
+      '          - /url: http://127.0.0.1:63722/admin/users\n' +
+      '          - paragraph: Manage Users\n' +
+      '      - listitem:\n' +
+      '        - button "Reports":\n' +
+      '          - paragraph: Reports\n' +
+      '      - listitem: Academic\n' +
+      '      - listitem:\n' +
+      '        - button "Programs":\n' +
+      '          - paragraph: Programs\n' +
+      '      - listitem: Registrar\n' +
+      '      - listitem:\n' +
+      '        - link "Registrar Dashboard":\n' +
+      '          - /url: http://127.0.0.1:63722/registrar/dashboard\n' +
+      '          - paragraph: Registrar Dashboard\n' +
+      '      - listitem:\n' +
+      '        - link "1 applications awaiting review Applications":\n' +
+      '          - /url: http://127.0.0.1:63722/registrar/applications\n' +
+      '          - text: "1"\n' +
+      '          - paragraph: Applications\n' +
+      '      - listitem:\n' +
+      '        - link "Review Enrollments":\n' +
+      '          - /url: http://127.0.0.1:63722/registrar/enrollments\n' +
+      '          - paragraph: Review Enrollments\n' +
+      '      - listitem:\n' +
+      '        - link "Students & Alumni":\n' +
+      '          - /url: http://127.0.0.1:63722/registrar/students\n' +
+      '          - paragraph: Students & Alumni\n' +
+      '      - listitem:\n' +
+      '        - link "Academic Import Center":\n' +
+      '          - /url: http://127.0.0.1:63722/registrar/imports\n' +
+      '          - paragraph: Academic Import Center\n' +
+      '      - listitem:\n' +
+      '        - button "Appointments":\n' +
+      '          - paragraph: Appointments\n' +
+      '      - listitem:\n' +
+      '        - link "Document Requests":\n' +
+      '          - /url: http://127.0.0.1:63722/registrar/documents\n' +
+      '          - paragraph: Document Requests\n' +
+      '      - listitem: Cashier\n' +
+      '      - listitem:\n' +
+      '        - link "Cashier Dashboard":\n' +
+      '          - /url: http://127.0.0.1:63722/cashier/dashboard\n' +
+      '          - paragraph: Cashier Dashboard\n' +
+      '      - listitem:\n' +
+      '        - link "1 payments or refunds requiring Cashier follow-up Process Payments":\n' +
+      '          - /url: http://127.0.0.1:63722/cashier/payments\n' +
+      '          - text: "1"\n' +
+      '          - paragraph: Process Payments\n' +
+      '      - listitem:\n' +
+      '        - link "Document Fees":\n' +
+      '          - /url: http://127.0.0.1:63722/cashier/document-payments\n' +
+      '          - paragraph: Document Fees\n' +
+      '      - listitem:\n' +
+      '        - link "Payment History":\n' +
+      '          - /url: http://127.0.0.1:63722/admin/transactions\n' +
+      '          - paragraph: Payment History\n' +
+      '      - listitem: System\n' +
+      '      - listitem:\n' +
+      '        - link "Notifications":\n' +
+      '          - /url: http://127.0.0.1:63722/notifications\n' +
+      '          - paragraph: Notifications\n' +
+      '      - listitem:\n' +
+      '        - link "Settings":\n' +
+      '          - /url: http://127.0.0.1:63722/admin/settings\n' +
+      '          - paragraph: Settings\n' +
+      '      - listitem:\n' +
+      '        - link "Help Center":\n' +
+      '          - /url: http://127.0.0.1:63722/help\n' +
+      '          - paragraph: Help Center\n' +
+      '  - button "Dr. Kevin Schuster IV Admin"\n' +
+      '- heading "Admin Dashboard" [level=4]\n' +
+      '- paragraph: Overview of the system\n' +
+      '- link "Add New User":\n' +
+      '  - /url: http://127.0.0.1:63722/admin/users\n' +
+      '- text: Total Revenue ₱0.00\n' +
+      '- term: Transactions\n' +
+      '- definition: "0"\n' +
+      '- term: Avg. per transaction\n' +
+      '- definition: ₱0.00\n' +
+      '- text: Students 1\n' +
+      '- link "View students →":\n' +
+      '  - /url: http://127.0.0.1:63722/admin/users\n' +
+      '- text: Enrollments Awaiting Review 0 Payment verified Appointments Today 0 Scheduled visits Alumni 1 Registered alumni\n' +
+      '- region "Profile Settings":\n' +
+      '  - link "Open profile settings":\n' +
+      '    - /url: http://127.0.0.1:63722/profile\n' +
+      '  - button "Choose a new profile photo"\n' +
+      '  - heading "Dr. Kevin Schuster IV" [level=2]\n' +
+      '  - paragraph: Administrator\n' +
+      '  - paragraph: Manage accounts and system settings.\n' +
+      '- text: Enrollment Overview 2026\n' +
+      '- paragraph: Chart unavailable. Summary figures remain available on this page.\n' +
+      '- text: Payment Statistics\n' +
+      '- paragraph: Chart unavailable. Summary figures remain available on this page.\n' +
+      '- text: ₱0 TOTAL Paid 0 Unpaid Enrollments 1 Pending 0 Recent Activities\n' +
+      '- link "View All":\n' +
+      '  - /url: http://127.0.0.1:63722/notifications\n' +
+      '- paragraph: No recent activities.\n' +
+      '- text: Upcoming Appointments\n' +
+      '- link "View All":\n' +
+      '  - /url: http://127.0.0.1:63722/registrar/appointments\n' +
+      '- paragraph: No upcoming appointments.\n' +
+      '- text: Quick Actions\n' +
+      '- link "Add New User":\n' +
+      '  - /url: http://127.0.0.1:63722/admin/users\n' +
+      '- link "Manage Enrollments":\n' +
+      '  - /url: http://127.0.0.1:63722/registrar/enrollments\n' +
+      '- link "Manage Slots":\n' +
+      '  - /url: http://127.0.0.1:63722/registrar/appointments/slots\n' +
+      '- link "Process Payments":\n' +
+      '  - /url: http://127.0.0.1:63722/cashier/payments\n' +
+      '- link "All Users":\n' +
+      '  - /url: http://127.0.0.1:63722/admin/users\n' +
+      '- link "Download Enrollment Report":\n' +
+      '  - /url: http://127.0.0.1:63722/admin/reports/enrollment\n' +
+      '- link "Payment Reports":\n' +
+      '  - /url: http://127.0.0.1:63722/reports/payments\n' +
+      '- contentinfo: © 2026 Danao Technological College. All rights reserved. Centralized Enrollment System\n' +
+      '- region "Notifications"'
+  }
+}

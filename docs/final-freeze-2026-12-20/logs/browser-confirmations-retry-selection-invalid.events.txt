@@ -1,0 +1,15 @@
+PHPUnit Started (PHPUnit 12.5.45 using PHP 8.4.28 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\JEREMY\centralized_enrollment_for_DTC\vendor/autoload.php)
+Event Facade Sealed
+Data Provider Method Called (Tests\Browser\AdmissionEnrollmentBrowserTest::journeys for test method Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys)
+Data Provider Method Finished for Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys:
+- Tests\Browser\AdmissionEnrollmentBrowserTest::journeys
+Test Suite Loaded (9 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (0 tests)
+Test Runner Execution Started (0 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 1)

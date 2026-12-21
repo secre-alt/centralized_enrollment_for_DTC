@@ -1,0 +1,26 @@
+{
+    "exit_code":  0,
+    "name":  "browser-confirmations-network-retry",
+    "finished_utc":  "2026-12-21T11:02:20.1204297+00:00",
+    "resume_events":  0,
+    "arguments":  [
+                      "vendor/phpunit/phpunit/phpunit",
+                      "--configuration",
+                      "phpunit.xml",
+                      "--no-coverage",
+                      "--do-not-cache-result",
+                      "--colors=never",
+                      "--fail-on-all-issues",
+                      "--fail-on-skipped",
+                      "--fail-on-incomplete",
+                      "--log-junit",
+                      "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\final-freeze-2026-12-20/logs/browser-confirmations-network-retry.xml",
+                      "--log-events-text",
+                      "C:\\Users\\JEREMY\\centralized_enrollment_for_DTC\\docs\\final-freeze-2026-12-20/logs/browser-confirmations-network-retry.events.txt",
+                      "--filter",
+                      "confirmations",
+                      "tests/browser/AdmissionEnrollmentBrowserTest.php"
+                  ],
+    "temporary_awake_request":  true,
+    "started_utc":  "2026-12-21T11:00:01.0198455+00:00"
+}

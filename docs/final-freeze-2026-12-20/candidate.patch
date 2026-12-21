@@ -1,0 +1,188 @@
+diff --git a/public/css/application-wizard.css b/public/css/application-wizard.css
+index fed7b57c..de9bfc4e 100644
+--- a/public/css/application-wizard.css
++++ b/public/css/application-wizard.css
+@@ -2551,10 +2551,6 @@ @media (min-width: 1100px) {
+     .admission-wizard .wiz-address-section > .wiz-field:has(#country) { grid-column: 1 / -1; }
+ }
+ 
+-/* Street and postal code share one balanced row at desktop widths. */
+-.admission-wizard .wiz-address-section .wiz-address-postal { display: grid; grid-column: 1 / -1; align-items: start; gap: var(--wiz-gap); }
+-.admission-wizard .wiz-address-section .wiz-address-postal > .wiz-field { margin-bottom: 0; }
+-
+ /* Outer card breathing room; preserve the original content spacing. */
+ .admission-wizard #suffix { background-image: none; }
+ .admission-wizard #suffix::-webkit-calendar-picker-indicator { display: none !important; }
+@@ -2576,7 +2572,11 @@ .admission-wizard .wiz-address-section {
+ .admission-wizard .wiz-address-section > .wiz-row { display: contents; }
+ .admission-wizard .wiz-address-section .wiz-field { margin: 0; }
+ .admission-wizard .wiz-address-section .wiz-address-heading { grid-column: 1 / -1; margin: 0; }
+-.admission-wizard .wiz-address-section .wiz-address-postal { display: grid; margin: 0; }
++.admission-wizard .wiz-address-section .wiz-field:has(> label + .wiz-input) { gap: 4px; }
++.admission-wizard .wiz-address-section .wiz-field:has(> label + .wiz-input) > label { position: static; padding: 0; max-width: none; background: transparent; transform: none; pointer-events: auto; }
++.admission-wizard .wiz-address-section .wiz-field > .wiz-input::placeholder { color: #64748b; }
++body.dtc-dark .admission-wizard .wiz-address-section .wiz-field > .wiz-input::placeholder { color: #a7b4c8; }
++.admission-wizard .wiz-address-section .location-suggestions { top: calc(1.5em + var(--wiz-control-height, 48px) + 8px); }
+ .admission-wizard .wiz-field > .wiz-hint { margin: 6px 0 0; line-height: 1.5; }
+ /* Repeated lookup instructions stay available to assistive technology without extra grid rows. */
+ .admission-wizard :is(#countryHint, #locationHint, #barangayHint[data-state="ready"]) {
+@@ -2588,4 +2588,5 @@ .admission-wizard :is(#countryHint, #locationHint, #barangayHint[data-state="rea
+ @media (min-width: 768px) {
+     .admission-wizard .wiz-address-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+     .admission-wizard .wiz-address-section > .wiz-field:has(#country) { grid-column: 1 / -1; }
++    .admission-wizard .wiz-address-section > .wiz-field:has(#postal_code) { grid-column: 1 / -1; }
+ }
+diff --git a/public/js/application-wizard.js b/public/js/application-wizard.js
+index 11ba8329..b43743f8 100644
+--- a/public/js/application-wizard.js
++++ b/public/js/application-wizard.js
+@@ -175,6 +175,7 @@ document.addEventListener('DOMContentLoaded', function () {
+         if ((rules.nameFields || []).includes(name)) value = value.replace(/\s+/gu, ' ');
+         if (el.validity && el.validity.badInput) return 'Enter a complete, valid value.';
+         if (el.required && !value) {
++            if (name === 'current_address') return 'Enter your house number, street, or a nearby landmark.';
+             return name === 'school_year_completed'
+                 ? 'Please enter your last school year attended.'
+                 : 'This field is required.';
+diff --git a/resources/views/public/application/create.blade.php b/resources/views/public/application/create.blade.php
+index 0a4f2b68..19470054 100644
+--- a/resources/views/public/application/create.blade.php
++++ b/resources/views/public/application/create.blade.php
+@@ -377,7 +377,7 @@ class="wiz-input" value="{{ old('phone') }}"
+                 <div class="wiz-address-section">
+                 <div class="wiz-address-heading">
+                 <h3 class="wiz-subsection-title">Current Address</h3>
+-                <p class="wiz-panel-sub">Select your location or enter it manually. Include your street, purok, or sitio.</p>
++                <p class="wiz-panel-sub">Select your location or enter it manually.</p>
+                 </div>
+                     <div class="wiz-field">
+                         <label for="country">Country <span class="req">*</span></label>
+@@ -436,30 +436,28 @@ class="wiz-input" value="{{ old('country', 'Philippines') }}"
+                         @error('sitio')<span class="wiz-err-msg">{{ $message }}</span>@enderror
+                     </div>
+                 </div>
++                <div class="wiz-field">
++                    <label for="postal_code">Postal Code</label>
++                    <input type="text" name="postal_code" id="postal_code" placeholder="e.g. 6344" aria-describedby="postalCodeHint"
++                        class="wiz-input" value="{{ old('postal_code') }}"
++                        autocomplete="postal-code" inputmode="text" maxlength="20">
++                    @error('postal_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
++                    <span class="wiz-hint" id="postalCodeHint">Enter a valid postal code for your address (optional).</span>
++                </div>
+                 <div class="wiz-field" id="internationalLocationField" hidden>
+                     <label for="international_location">City / Province outside the Philippines</label>
+                     <input type="text" name="international_location" id="international_location" placeholder="e.g. City, State or Province" class="wiz-input" value="{{ old('international_location') }}" maxlength="255" autocomplete="address-level2">
+                     @error('international_location')<span class="wiz-err-msg">{{ $message }}</span>@enderror
+                 </div>
+-                <div class="wiz-row wiz-row--2 wiz-address-postal">
+                 <div class="wiz-field">
+-                    <label for="current_address">House No., Street <span class="req">*</span></label>
++                    <label for="current_address">House no., street, or landmark <span class="req">*</span></label>
+                     <input type="text" name="current_address" id="current_address" required
+-                        placeholder="e.g. 0161 Mahayahay St."
++                        placeholder="e.g. 24 Mabini St. or near the barangay hall" aria-describedby="currentAddressHint"
+                         class="wiz-input" value="{{ old('current_address') }}"
+                         autocomplete="street-address">
++                <span class="wiz-hint" id="currentAddressHint">If you have no house number or street, enter a nearby landmark.</span>
+                 @error('current_address')<span class="wiz-err-msg">{{ $message }}</span>@enderror
+-                    </div>
+-                    <div class="wiz-field">
+-                        <label for="postal_code">Postal Code</label>
+-                        <input type="text" name="postal_code" id="postal_code" placeholder="e.g. 6344" aria-describedby="postalCodeHint"
+-                            class="wiz-input" value="{{ old('postal_code') }}"
+-                            autocomplete="postal-code" inputmode="text" maxlength="20">
+-                        @error('postal_code')<span class="wiz-err-msg">{{ $message }}</span>@enderror
+-                        <span class="wiz-hint" id="postalCodeHint">Enter a valid postal code for your address (optional).</span>
+-                    </div>
+-
+-                                </div>
++                </div>
+ 
+ 
+             </div>
+@@ -929,12 +927,18 @@ class="wiz-input" value="{{ old('postal_code') }}"
+             }
+         }
+     }
++    $locationPayload = [
++        'regions' => $locationRegions,
++        'areas' => $locationAreas,
++        'cities' => $locationCities,
++        'postal' => $locationCatalog->postalCodes(),
++    ];
+ @endphp
+ <datalist id="regionOptions"></datalist>
+ <datalist id="provinceOptions"></datalist>
+ <datalist id="cityOptions"></datalist>
+ <datalist id="postalOptions"></datalist>
+-<script>window.dtcLocations = @json(['regions' => $locationRegions, 'areas' => $locationAreas, 'cities' => $locationCities, 'postal' => $locationCatalog->postalCodes()]);</script>
++<script>window.dtcLocations = @json($locationPayload);</script>
+ <script src="{{ asset('js/admission-location.js') }}?v={{ filemtime(public_path('js/admission-location.js')) }}" defer></script>
+ <script src="{{ asset('js/admission-combobox.js') }}?v={{ filemtime(public_path('js/admission-combobox.js')) }}" defer></script>
+ @php
+diff --git a/tests/Feature/ApplicationLocationPickerTest.php b/tests/Feature/ApplicationLocationPickerTest.php
+index 1f7f81d8..835ff1dd 100644
+--- a/tests/Feature/ApplicationLocationPickerTest.php
++++ b/tests/Feature/ApplicationLocationPickerTest.php
+@@ -173,6 +173,26 @@ public function test_country_suggestions_are_canonical_and_unknown_names_are_rej
+         $this->assertLocationRejected(['country' => 'Not a country'], 'country');
+     }
+ 
++    public function test_location_bootstrap_is_valid_json_and_escapes_script_markup(): void
++    {
++        $unsafe = '</script><script>alert("location")</script>&\'';
++        $this->partialMock(\App\Services\PsgcLocationCatalog::class, function ($mock) use ($unsafe) {
++            $mock->shouldReceive('postalCodes')->once()->andReturn(['test' => $unsafe]);
++        });
++
++        $response = $this->get(route('public.application.create'))->assertOk();
++        $this->assertSame(1, preg_match('/window\.dtcLocations = (.*?);<\/script>/', $response->getContent(), $matches));
++        $payload = json_decode($matches[1], true, 512, JSON_THROW_ON_ERROR);
++
++        $this->assertSame(['regions', 'areas', 'cities', 'postal'], array_keys($payload));
++        $this->assertContains('0700000000', array_column($payload['regions'], 'code'));
++        $this->assertContains('0730600000', array_column($payload['areas']['0700000000'], 'code'));
++        $this->assertContains('0701218000', array_column($payload['cities']['0701200000'], 'code'));
++        $this->assertSame($unsafe, $payload['postal']['test']);
++        $this->assertStringNotContainsString('<', $matches[1]);
++        $this->assertStringContainsString('\\u003C', $matches[1]);
++    }
++
+     private function submitLocation(array $location, string $email): Application
+     {
+         $program = Program::factory()->create();
+diff --git a/tests/browser/admission-layout.cjs b/tests/browser/admission-layout.cjs
+index 8ee4151f..2fd2c7cf 100644
+--- a/tests/browser/admission-layout.cjs
++++ b/tests/browser/admission-layout.cjs
+@@ -100,6 +100,30 @@ const watchdog = setTimeout(() => { console.error('Browser check timed out'); br
+             }
+         }
+     }
++    for (const [width, height] of [[390,844], [768,1024], [1366,768]]) {
++        await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
++        for (const dark of [false, true]) {
++            const layout = await evaluate(`(() => {
++                document.body.classList.toggle('dtc-dark', ${dark});
++                window._wizGoTo(3, true);
++                const rect = id => document.getElementById(id).getBoundingClientRect();
++                const section = document.querySelector('.wiz-address-section').getBoundingClientRect();
++                const sitio = rect('sitio_text'), postal = rect('postal_code'), street = rect('current_address');
++                const label = document.querySelector('label[for="current_address"]').getBoundingClientRect();
++                window.scrollTo(0, document.querySelector('.wiz-address-section').getBoundingClientRect().top + scrollY - 20);
++                return { sitio: {top: sitio.top, left: sitio.left}, postal: {top: postal.top, left: postal.left},
++                    street: {left: street.left, right: street.right}, section: {left: section.left, right: section.right},
++                    labelAbove: label.bottom <= street.top + 1, overflow: document.documentElement.scrollWidth > innerWidth };
++            })()`);
++            assert.ok(!layout.overflow && layout.labelAbove, `Address overflow or label overlap at ${width}`);
++            assert.ok(Math.abs(layout.street.left - layout.section.left) < 2 && Math.abs(layout.street.right - layout.section.right) < 2, `Street width at ${width}`);
++            assert.ok(layout.postal.top > layout.sitio.top, `Sitio has its own row at ${width}`);
++            await delay(100);
++            const screenshot = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
++            fs.writeFileSync(path.join(output, `address-${width}-${dark ? 'dark' : 'light'}.png`), Buffer.from(screenshot.data, 'base64'));
++        }
++    }
++    await evaluate("document.body.classList.remove('dtc-dark')");
+     await cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 660, deviceScaleFactor: 1, mobile: false });
+     const functional = await evaluate(`(async () => {
+         const check = (condition, message) => { if (!condition) throw Error(message); };

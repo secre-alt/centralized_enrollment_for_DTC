@@ -1,0 +1,896 @@
+erDiagram
+    academic_import_batch_profiles {
+        bigint id PK
+        bigint academic_import_batch_id FK
+        bigint student_profile_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    academic_import_batches {
+        bigint id PK
+        varchar reference
+        varchar import_type
+        varchar status
+        bigint imported_by FK
+        varchar source_path
+        varchar source_sha256
+        varchar report_path
+        int total_rows
+        int valid_rows
+        int invalid_rows
+        int existing_rows
+        int created_rows
+        int skipped_rows
+        int failed_rows
+        timestamp expires_at
+        timestamp previewed_at
+        timestamp completed_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    admission_cases {
+        bigint id PK
+        bigint application_id FK
+        bigint program_id FK
+        varchar school_year
+        tinyint semester
+        varchar classification
+        varchar policy_key
+        varchar policy_version
+        json policy_snapshot
+        varchar status
+        varchar qualification
+        text confirmation_evidence
+        bigint confirmed_by FK
+        timestamp confirmed_at
+        int version
+        varchar access_hash
+        timestamp access_expires_at
+        int access_generation
+        varchar access_email
+        timestamp created_at
+        timestamp updated_at
+    }
+    admission_deliveries {
+        bigint id PK
+        bigint admission_case_id FK
+        varchar intent_key
+        varchar kind
+        varchar status
+        int attempts
+        char lease
+        timestamp lease_expires_at
+        timestamp sent_at
+        varchar failure_code
+        timestamp created_at
+        timestamp updated_at
+        timestamp next_attempt_at
+    }
+    application_cancellation_requests {
+        bigint id PK
+        bigint application_id FK
+        bigint requested_by FK
+        bigint reviewed_by FK
+        varchar previous_status
+        varchar status
+        varchar reason
+        varchar review_remarks
+        timestamp reviewed_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    application_documents {
+        bigint id PK
+        bigint application_id FK
+        varchar document_type
+        varchar file_path
+        varchar original_name
+        varchar mime_type
+        bigint size_bytes
+        timestamp created_at
+        timestamp updated_at
+    }
+    application_email_changes {
+        bigint id PK
+        bigint application_id FK
+        varchar old_email
+        varchar new_email
+        char token_hash
+        timestamp expires_at
+        timestamp verified_at
+        text previous_remarks
+        bigint previous_reviewed_by FK
+        timestamp previous_reviewed_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    applications {
+        bigint id PK
+        varchar reference_no
+        bigint program_id FK
+        enum academic_status
+        varchar first_name
+        varchar last_name
+        varchar middle_name
+        enum gender
+        varchar email
+        varchar phone
+        text address
+        varchar current_address
+        varchar city
+        varchar province
+        varchar postal_code
+        varchar country
+        date birthdate
+        varchar birth_place
+        varchar religion
+        varchar nationality
+        varchar lrn
+        enum marital_status
+        varchar guardian_name
+        varchar guardian_contact
+        varchar father_name
+        varchar father_occupation
+        varchar mother_name
+        varchar mother_occupation
+        varchar parent_address
+        varchar parent_contact
+        varchar spouse_name
+        varchar occupation
+        varchar disability
+        varchar pwd_id
+        enum status
+        bigint reviewed_by FK
+        timestamp reviewed_at
+        text remarks
+        varchar duplicate_review_outcome
+        bigint duplicate_reviewed_by FK
+        timestamp duplicate_reviewed_at
+        bigint user_id FK
+        timestamp created_at
+        timestamp updated_at
+        char confirmation_token_hash
+        timestamp confirmation_token_expires_at
+        varchar submission_token_hash
+        varchar education_level
+        varchar education_status
+        varchar most_recent_school
+        varchar school_year_completed
+        varchar school_location
+        varchar shs_strand
+        varchar previous_program
+        varchar last_year_level
+        varchar home_institution
+        varchar home_program
+        varchar honorific
+        varchar suffix
+        varchar region
+        varchar barangay
+        varchar sitio
+        timestamp acknowledged_at
+        varchar region_code
+        varchar province_code
+        varchar city_code
+    }
+    appointment_disruptions {
+        bigint id PK
+        bigint appointment_id FK
+        bigint office_closure_id FK
+        varchar status
+        varchar notification_key
+        varchar notification_status
+        int notification_attempts
+        timestamp notification_available_at
+        text notification_last_error
+        timestamp notified_at
+        timestamp resolved_at
+        bigint resolved_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    appointment_document_items {
+        bigint id PK
+        bigint appointment_id FK
+        bigint document_request_id FK
+        timestamp released_at
+        bigint released_by FK
+        timestamp created_at
+        timestamp updated_at
+        varchar resolution
+        timestamp resolved_at
+        bigint resolved_by FK
+    }
+    appointment_lifecycle_events {
+        bigint id PK
+        bigint appointment_id FK
+        bigint actor_id FK
+        char operation_key
+        char request_fingerprint
+        varchar action
+        bigint previous_version
+        bigint resulting_version
+        json document_item_ids
+        json before
+        json after
+        json outcome
+        text reason
+        timestamp created_at
+    }
+    appointment_payments {
+        bigint id PK
+        bigint appointment_id FK
+        tinyint is_document_bundle
+        varchar payment_method
+        varchar reference_number
+        varchar proof_of_payment
+        varchar status
+        decimal amount
+        varchar receipt_no
+        text rejection_reason
+        bigint verified_by FK
+        timestamp verified_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    appointment_services {
+        bigint id PK
+        varchar slug
+        varchar name
+        text description
+        text instructions
+        json eligible_roles
+        tinyint is_active
+        tinyint requires_approval
+        smallint sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+    appointment_slots {
+        bigint id PK
+        date date
+        time start_time
+        time end_time
+        int max_bookings
+        varchar source
+        varchar status
+        timestamp created_at
+        timestamp updated_at
+    }
+    appointments {
+        bigint id PK
+        bigint user_id FK
+        bigint appointment_service_id FK
+        bigint appointment_slot_id FK
+        varchar document_type
+        text purpose
+        enum status
+        text remarks
+        timestamp created_at
+        timestamp updated_at
+        varchar visit_type
+        timestamp completed_at
+        bigint completed_by FK
+        bigint lifecycle_version
+        bigint previous_appointment_id FK
+        varchar reference_number
+        bigint confirmed_by FK
+        timestamp confirmed_at
+        bigint checked_in_by FK
+        timestamp checked_in_at
+        varchar cancellation_reason
+        varchar rejection_reason
+        text staff_remarks
+    }
+    audit_logs {
+        bigint id PK
+        bigint user_id FK
+        varchar action
+        varchar description
+        varchar ip_address
+        text user_agent
+        json metadata
+        timestamp created_at
+        timestamp updated_at
+    }
+    backup_logs {
+        bigint id PK
+        varchar filename
+        bigint size
+        varchar status
+        bigint created_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    certificates {
+        bigint id PK
+        timestamp created_at
+        timestamp updated_at
+    }
+    class_schedules {
+        bigint id PK
+        bigint course_subject_id FK
+        varchar section_code
+        varchar school_year
+        tinyint semester
+        smallint capacity
+        tinyint is_active
+        tinyint requires_irregular
+        bigint hosting_program_id FK
+        varchar day_pattern
+        time time_start
+        time time_end
+        varchar room
+        varchar instructor_name
+        timestamp created_at
+        timestamp updated_at
+        bigint timetable_draft_id FK
+    }
+    course_subject_equivalencies {
+        bigint id PK
+        bigint source_subject_id FK
+        bigint equivalent_subject_id FK
+        bigint approved_by FK
+        text approval_reason
+        tinyint requires_irregular
+        timestamp approved_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    course_subjects {
+        bigint id PK
+        bigint program_id FK
+        varchar subject_code
+        varchar subject_name
+        varchar classification
+        decimal units
+        int year_level
+        int semester
+        timestamp created_at
+        timestamp updated_at
+    }
+    credited_subjects {
+        bigint id PK
+        bigint enrollment_id FK
+        bigint course_subject_id FK
+        varchar equivalent_subject
+        varchar equivalent_school
+        decimal credited_units
+        text remarks
+        bigint approved_by FK
+        timestamp approved_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    document_payment_notification_outbox {
+        bigint id PK
+        varchar event_key
+        bigint document_request_id
+        json recipient_ids
+        varchar title
+        text message
+        varchar type
+        varchar link
+        varchar status
+        tinyint attempts
+        tinyint max_attempts
+        timestamp available_at
+        timestamp delivered_at
+        varchar last_error
+        timestamp created_at
+        timestamp updated_at
+    }
+    document_payment_proofs {
+        bigint id PK
+        bigint document_request_id FK
+        bigint appointment_payment_id FK
+        varchar path
+        varchar reference_number
+        bigint submitted_by FK
+        timestamp submitted_at
+        varchar status
+        bigint reviewed_by FK
+        timestamp reviewed_at
+        text rejection_reason
+        timestamp created_at
+        timestamp updated_at
+    }
+    document_requests {
+        bigint id PK
+        bigint user_id FK
+        bigint appointment_id FK
+        varchar document_type
+        int copies
+        text purpose
+        enum status
+        decimal fee
+        tinyint is_paid
+        varchar payment_method
+        varchar payment_status
+        decimal amount_received
+        varchar reference_number
+        varchar proof_of_payment
+        varchar receipt_no
+        text remarks
+        timestamp created_at
+        timestamp updated_at
+        bigint verified_by FK
+        timestamp verified_at
+        timestamp payment_submitted_at
+        text payment_rejection_reason
+        bigint rejected_by FK
+        timestamp rejected_at
+        bigint payment_appointment_id FK
+        bigint pending_claim_appointment_id FK
+        timestamp released_at
+        bigint released_by FK
+        tinyint assessment_required
+        varchar assessment_status
+        text requirements_notes
+        decimal assessed_fee
+        bigint assessed_by FK
+        timestamp assessed_at
+        int assessment_version
+    }
+    document_workflow_events {
+        bigint id PK
+        bigint actor_id FK
+        char operation_key
+        char request_fingerprint
+        varchar action
+        json document_request_ids
+        json before
+        json after
+        json outcome
+        timestamp created_at
+    }
+    enrollment_replacement_items {
+        bigint id PK
+        bigint request_id FK
+        bigint original_subject_id FK
+        bigint original_schedule_id FK
+        bigint selected_schedule_id FK
+        bigint equivalency_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    enrollment_replacement_requests {
+        bigint id PK
+        bigint enrollment_id FK
+        bigint requested_by FK
+        varchar status
+        text reason
+        tinyint baseline_is_irregular
+        text student_reason
+        timestamp submitted_at
+        timestamp resolved_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    enrollment_subject_offerings {
+        bigint id PK
+        bigint enrollment_id FK
+        bigint curriculum_subject_id FK
+        bigint class_schedule_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    enrollments {
+        bigint id PK
+        bigint user_id FK
+        bigint program_id FK
+        int year_level
+        int semester
+        varchar school_year
+        tinyint is_irregular
+        json subject_ids
+        enum status
+        text remarks
+        tinyint is_paid
+        timestamp created_at
+        timestamp updated_at
+        tinyint requires_section_assignment
+        bigint original_cohort_id FK
+        json prescribed_subject_ids
+    }
+    entrance_examination_attempts {
+        bigint id PK
+        bigint admission_case_id FK
+        bigint booking_id FK
+        int attempt_number
+        varchar outcome
+        bigint recorded_by FK
+        timestamp recorded_at
+        bigint verified_by FK
+        timestamp verified_at
+        bigint released_by FK
+        timestamp released_at
+        bigint revoked_by FK
+        timestamp revoked_at
+        text reason
+        int version
+        timestamp created_at
+        timestamp updated_at
+    }
+    entrance_examination_bookings {
+        bigint id PK
+        bigint admission_case_id FK
+        bigint session_id FK
+        varchar reference
+        varchar status
+        int version
+        bigint active_case_id
+        timestamp created_at
+        timestamp updated_at
+    }
+    entrance_examination_events {
+        bigint id PK
+        char operation_key
+        bigint admission_case_id FK
+        bigint actor_user_id FK
+        bigint actor_case_id FK
+        varchar action
+        varchar fingerprint
+        json before
+        json after
+        text reason
+        timestamp created_at
+    }
+    entrance_examination_locks {
+        tinyint id PK
+    }
+    entrance_examination_sessions {
+        bigint id PK
+        varchar school_year
+        tinyint semester
+        bigint program_id FK
+        date date
+        time start_time
+        time end_time
+        varchar venue
+        text instructions
+        int capacity
+        varchar status
+        int version
+        bigint created_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    failed_jobs {
+        bigint id PK
+        varchar uuid
+        text connection
+        text queue
+        longtext payload
+        longtext exception
+        timestamp failed_at
+    }
+    jobs {
+        bigint id PK
+        varchar queue
+        longtext payload
+        tinyint attempts
+        int reserved_at
+        int available_at
+        int created_at
+    }
+    migrations {
+        int id PK
+        varchar migration
+        int batch
+    }
+    model_has_permissions {
+        bigint permission_id PK
+        varchar model_type PK
+        bigint model_id PK
+    }
+    model_has_roles {
+        bigint role_id PK
+        varchar model_type PK
+        bigint model_id PK
+    }
+    notifications {
+        bigint id PK
+        timestamp created_at
+        timestamp updated_at
+    }
+    office_closures {
+        bigint id PK
+        date start_date
+        date end_date
+        time start_time
+        time end_time
+        varchar title
+        varchar type
+        text reason
+        tinyint is_confirmed
+        tinyint is_active
+        bigint created_by FK
+        bigint updated_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    password_resets {
+        varchar email PK
+        varchar token
+        timestamp created_at
+    }
+    payments {
+        bigint id PK
+        bigint enrollment_id FK
+        varchar payment_method
+        varchar reference_number
+        varchar proof_of_payment
+        varchar status
+        varchar refund_status
+        varchar refund_reference
+        decimal refund_amount
+        text rejection_reason
+        decimal amount
+        varchar receipt_no
+        timestamp paid_at
+        timestamp created_at
+        timestamp updated_at
+        bigint verified_by FK
+        timestamp verified_at
+        bigint processed_by FK
+        bigint refunded_by FK
+        timestamp refunded_at
+    }
+    permissions {
+        bigint id PK
+        varchar name
+        varchar guard_name
+        timestamp created_at
+        timestamp updated_at
+    }
+    personal_access_tokens {
+        bigint id PK
+        varchar tokenable_type
+        bigint tokenable_id
+        varchar name
+        varchar token
+        text abilities
+        timestamp last_used_at
+        timestamp expires_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    portal_account_invitations {
+        bigint id PK
+        bigint student_profile_id FK
+        bigint user_id FK
+        bigint invited_by FK
+        char token_hash
+        varchar status
+        varchar failure_category
+        timestamp expires_at
+        timestamp delivered_at
+        timestamp consumed_at
+        timestamp revoked_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    programs {
+        bigint id PK
+        varchar name
+        varchar code
+        timestamp created_at
+        timestamp updated_at
+    }
+    role_has_permissions {
+        bigint permission_id PK
+        bigint role_id PK
+    }
+    roles {
+        bigint id PK
+        varchar name
+        varchar guard_name
+        timestamp created_at
+        timestamp updated_at
+    }
+    settings {
+        bigint id PK
+        varchar key
+        text value
+        timestamp created_at
+        timestamp updated_at
+    }
+    student_profiles {
+        bigint id PK
+        bigint user_id FK
+        varchar student_number
+        varchar lrn
+        enum admission_type
+        varchar gender
+        date birthdate
+        varchar phone
+        text address
+        bigint program_id FK
+        varchar enrolled_ay
+        smallint graduation_year
+        timestamp created_at
+        timestamp updated_at
+        varchar first_name
+        varchar middle_name
+        varchar last_name
+        varchar suffix
+        varchar email
+        tinyint year_level
+        varchar academic_status
+        date graduation_date
+    }
+    student_welcomes {
+        bigint id PK
+        bigint user_id FK
+        timestamp promoted_at
+        timestamp acknowledged_at
+        char claim_token
+        timestamp claimed_until
+    }
+    timetable_drafts {
+        bigint id PK
+        bigint program_id FK
+        tinyint year_level
+        varchar group_code
+        smallint capacity
+        varchar school_year
+        tinyint semester
+        tinyint is_demo
+        varchar status
+        json configuration
+        json proposals
+        bigint created_by FK
+        bigint published_by FK
+        timestamp published_at
+        timestamp created_at
+        timestamp updated_at
+        bigint cohort_origin_id FK
+    }
+    timetable_locks {
+        int id PK
+    }
+    timetable_resources {
+        bigint id PK
+        varchar kind
+        varchar name
+        json configuration
+        timestamp created_at
+        timestamp updated_at
+    }
+    user_notifications {
+        bigint id PK
+        bigint user_id FK
+        varchar title
+        text message
+        varchar type
+        varchar link
+        varchar event_key
+        timestamp read_at
+        timestamp created_at
+        timestamp updated_at
+        varchar email_status
+        timestamp email_sent_at
+    }
+    users {
+        bigint id PK
+        varchar name
+        varchar email
+        varchar preferred_language
+        enum status
+        varchar avatar
+        timestamp email_verified_at
+        varchar password
+        varchar remember_token
+        timestamp created_at
+        timestamp updated_at
+        varchar auth_session_token
+        tinyint must_change_password
+        tinyint email_verification_required
+    }
+    academic_import_batches ||..o{ academic_import_batch_profiles : "academic_import_batch_profiles_academic_import_batch_id_foreign"
+    student_profiles ||..o| academic_import_batch_profiles : "academic_import_batch_profiles_student_profile_id_foreign"
+    users o|..o{ academic_import_batches : "academic_import_batches_imported_by_foreign"
+    applications ||..o| admission_cases : "admission_cases_application_id_foreign"
+    users o|..o{ admission_cases : "admission_cases_confirmed_by_foreign"
+    programs ||..o{ admission_cases : "admission_cases_program_id_foreign"
+    admission_cases ||..o{ admission_deliveries : "admission_deliveries_admission_case_id_foreign"
+    applications ||..o{ application_cancellation_requests : "application_cancellation_requests_application_id_foreign"
+    users o|..o{ application_cancellation_requests : "application_cancellation_requests_requested_by_foreign"
+    users o|..o{ application_cancellation_requests : "application_cancellation_requests_reviewed_by_foreign"
+    applications ||..o{ application_documents : "application_documents_application_id_foreign"
+    applications ||..o{ application_email_changes : "application_email_changes_application_id_foreign"
+    users o|..o{ application_email_changes : "application_email_changes_previous_reviewed_by_foreign"
+    users o|..o{ applications : "applications_duplicate_reviewed_by_foreign"
+    programs ||..o{ applications : "applications_program_id_foreign"
+    users o|..o{ applications : "applications_reviewed_by_foreign"
+    users o|..o{ applications : "applications_user_id_foreign"
+    appointments ||..o{ appointment_disruptions : "appointment_disruptions_appointment_id_foreign"
+    office_closures ||..o{ appointment_disruptions : "appointment_disruptions_office_closure_id_foreign"
+    users o|..o{ appointment_disruptions : "appointment_disruptions_resolved_by_foreign"
+    appointments ||..o{ appointment_document_items : "appointment_document_items_appointment_id_foreign"
+    document_requests ||..o{ appointment_document_items : "appointment_document_items_document_request_id_foreign"
+    users o|..o{ appointment_document_items : "appointment_document_items_released_by_foreign"
+    users o|..o{ appointment_document_items : "appointment_document_items_resolved_by_foreign"
+    users ||..o{ appointment_lifecycle_events : "appointment_lifecycle_events_actor_id_foreign"
+    appointments ||..o{ appointment_lifecycle_events : "appointment_lifecycle_events_appointment_id_foreign"
+    appointments ||..o{ appointment_payments : "appointment_payments_appointment_id_foreign"
+    users o|..o{ appointment_payments : "appointment_payments_verified_by_foreign"
+    appointment_services o|..o{ appointments : "appointments_appointment_service_id_foreign"
+    appointment_slots ||..o{ appointments : "appointments_appointment_slot_id_foreign"
+    users o|..o{ appointments : "appointments_checked_in_by_foreign"
+    users o|..o{ appointments : "appointments_completed_by_foreign"
+    users o|..o{ appointments : "appointments_confirmed_by_foreign"
+    appointments o|..o| appointments : "appointments_previous_appointment_id_foreign"
+    users ||..o{ appointments : "appointments_user_id_foreign"
+    users o|..o{ audit_logs : "audit_logs_user_id_foreign"
+    users ||..o{ backup_logs : "backup_logs_created_by_foreign"
+    course_subjects ||..o{ class_schedules : "class_schedules_course_subject_id_foreign"
+    programs o|..o{ class_schedules : "class_schedules_hosting_program_id_foreign"
+    timetable_drafts o|..o{ class_schedules : "class_schedules_timetable_draft_id_foreign"
+    users ||..o{ course_subject_equivalencies : "course_subject_equivalencies_approved_by_foreign"
+    course_subjects ||..o{ course_subject_equivalencies : "course_subject_equivalencies_equivalent_subject_id_foreign"
+    course_subjects ||..o{ course_subject_equivalencies : "course_subject_equivalencies_source_subject_id_foreign"
+    programs ||..o{ course_subjects : "course_subjects_program_id_foreign"
+    users o|..o{ credited_subjects : "credited_subjects_approved_by_foreign"
+    course_subjects ||..o{ credited_subjects : "credited_subjects_course_subject_id_foreign"
+    enrollments ||..o{ credited_subjects : "credited_subjects_enrollment_id_foreign"
+    appointment_payments o|..o{ document_payment_proofs : "document_payment_proofs_appointment_payment_id_foreign"
+    document_requests o|..o{ document_payment_proofs : "document_payment_proofs_document_request_id_foreign"
+    users o|..o{ document_payment_proofs : "document_payment_proofs_reviewed_by_foreign"
+    users o|..o{ document_payment_proofs : "document_payment_proofs_submitted_by_foreign"
+    appointments o|..o{ document_requests : "document_requests_appointment_id_foreign"
+    users o|..o{ document_requests : "document_requests_assessed_by_foreign"
+    appointments o|..o{ document_requests : "document_requests_payment_appointment_id_foreign"
+    appointments o|..o{ document_requests : "document_requests_pending_claim_appointment_id_foreign"
+    users o|..o{ document_requests : "document_requests_rejected_by_foreign"
+    users o|..o{ document_requests : "document_requests_released_by_foreign"
+    users ||..o{ document_requests : "document_requests_user_id_foreign"
+    users o|..o{ document_requests : "document_requests_verified_by_foreign"
+    users ||..o{ document_workflow_events : "document_workflow_events_actor_id_foreign"
+    course_subject_equivalencies o|..o{ enrollment_replacement_items : "enrollment_replacement_items_equivalency_id_foreign"
+    class_schedules o|..o{ enrollment_replacement_items : "enrollment_replacement_items_original_schedule_id_foreign"
+    course_subjects ||..o{ enrollment_replacement_items : "enrollment_replacement_items_original_subject_id_foreign"
+    enrollment_replacement_requests ||..o{ enrollment_replacement_items : "enrollment_replacement_items_request_id_foreign"
+    class_schedules o|..o{ enrollment_replacement_items : "enrollment_replacement_items_selected_schedule_id_foreign"
+    enrollments ||..o{ enrollment_replacement_requests : "enrollment_replacement_requests_enrollment_id_foreign"
+    users ||..o{ enrollment_replacement_requests : "enrollment_replacement_requests_requested_by_foreign"
+    class_schedules ||..o{ enrollment_subject_offerings : "enrollment_subject_offerings_class_schedule_id_foreign"
+    course_subjects ||..o{ enrollment_subject_offerings : "enrollment_subject_offerings_curriculum_subject_id_foreign"
+    enrollments ||..o{ enrollment_subject_offerings : "enrollment_subject_offerings_enrollment_id_foreign"
+    timetable_drafts o|..o{ enrollments : "enrollments_original_cohort_id_foreign"
+    programs ||..o{ enrollments : "enrollments_program_id_foreign"
+    users ||..o{ enrollments : "enrollments_user_id_foreign"
+    admission_cases ||..o{ entrance_examination_attempts : "entrance_examination_attempts_admission_case_id_foreign"
+    entrance_examination_bookings ||..o| entrance_examination_attempts : "entrance_examination_attempts_booking_id_foreign"
+    users o|..o{ entrance_examination_attempts : "entrance_examination_attempts_recorded_by_foreign"
+    users o|..o{ entrance_examination_attempts : "entrance_examination_attempts_released_by_foreign"
+    users o|..o{ entrance_examination_attempts : "entrance_examination_attempts_revoked_by_foreign"
+    users o|..o{ entrance_examination_attempts : "entrance_examination_attempts_verified_by_foreign"
+    admission_cases ||..o{ entrance_examination_bookings : "entrance_examination_bookings_admission_case_id_foreign"
+    entrance_examination_sessions ||..o{ entrance_examination_bookings : "entrance_examination_bookings_session_id_foreign"
+    admission_cases o|..o{ entrance_examination_events : "entrance_examination_events_actor_case_id_foreign"
+    users o|..o{ entrance_examination_events : "entrance_examination_events_actor_user_id_foreign"
+    admission_cases o|..o{ entrance_examination_events : "entrance_examination_events_admission_case_id_foreign"
+    users ||..o{ entrance_examination_sessions : "entrance_examination_sessions_created_by_foreign"
+    programs ||..o{ entrance_examination_sessions : "entrance_examination_sessions_program_id_foreign"
+    permissions ||--o{ model_has_permissions : "model_has_permissions_permission_id_foreign"
+    roles ||--o{ model_has_roles : "model_has_roles_role_id_foreign"
+    users o|..o{ office_closures : "office_closures_created_by_foreign"
+    users o|..o{ office_closures : "office_closures_updated_by_foreign"
+    enrollments ||..o{ payments : "payments_enrollment_id_foreign"
+    users o|..o{ payments : "payments_processed_by_foreign"
+    users o|..o{ payments : "payments_refunded_by_foreign"
+    users o|..o{ payments : "payments_verified_by_foreign"
+    users ||..o{ portal_account_invitations : "portal_account_invitations_invited_by_foreign"
+    student_profiles ||..o| portal_account_invitations : "portal_account_invitations_student_profile_id_foreign"
+    users ||..o| portal_account_invitations : "portal_account_invitations_user_id_foreign"
+    permissions ||--o{ role_has_permissions : "role_has_permissions_permission_id_foreign"
+    roles ||--o{ role_has_permissions : "role_has_permissions_role_id_foreign"
+    programs o|..o{ student_profiles : "student_profiles_program_id_foreign"
+    users o|..o| student_profiles : "student_profiles_user_id_foreign"
+    users ||..o| student_welcomes : "student_welcomes_user_id_foreign"
+    timetable_drafts o|..o{ timetable_drafts : "timetable_drafts_cohort_origin_id_foreign"
+    users ||..o{ timetable_drafts : "timetable_drafts_created_by_foreign"
+    programs ||..o{ timetable_drafts : "timetable_drafts_program_id_foreign"
+    users o|..o{ timetable_drafts : "timetable_drafts_published_by_foreign"
+    users ||..o{ user_notifications : "user_notifications_user_id_foreign"

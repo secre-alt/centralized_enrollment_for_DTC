@@ -2551,10 +2551,6 @@ body.dtc-dark .admission-wizard .location-suggestions [role="option"]:hover, bod
     .admission-wizard .wiz-address-section > .wiz-field:has(#country) { grid-column: 1 / -1; }
 }
 
-/* Street and postal code share one balanced row at desktop widths. */
-.admission-wizard .wiz-address-section .wiz-address-postal { display: grid; grid-column: 1 / -1; align-items: start; gap: var(--wiz-gap); }
-.admission-wizard .wiz-address-section .wiz-address-postal > .wiz-field { margin-bottom: 0; }
-
 /* Outer card breathing room; preserve the original content spacing. */
 .admission-wizard #suffix { background-image: none; }
 .admission-wizard #suffix::-webkit-calendar-picker-indicator { display: none !important; }
@@ -2576,7 +2572,11 @@ body.dtc-dark .admission-wizard .location-suggestions [role="option"]:hover, bod
 .admission-wizard .wiz-address-section > .wiz-row { display: contents; }
 .admission-wizard .wiz-address-section .wiz-field { margin: 0; }
 .admission-wizard .wiz-address-section .wiz-address-heading { grid-column: 1 / -1; margin: 0; }
-.admission-wizard .wiz-address-section .wiz-address-postal { display: grid; margin: 0; }
+.admission-wizard .wiz-address-section .wiz-field:has(> label + .wiz-input) { gap: 4px; }
+.admission-wizard .wiz-address-section .wiz-field:has(> label + .wiz-input) > label { position: static; padding: 0; max-width: none; background: transparent; transform: none; pointer-events: auto; }
+.admission-wizard .wiz-address-section .wiz-field > .wiz-input::placeholder { color: #64748b; }
+body.dtc-dark .admission-wizard .wiz-address-section .wiz-field > .wiz-input::placeholder { color: #a7b4c8; }
+.admission-wizard .wiz-address-section .location-suggestions { top: calc(1.5em + var(--wiz-control-height, 48px) + 8px); }
 .admission-wizard .wiz-field > .wiz-hint { margin: 6px 0 0; line-height: 1.5; }
 /* Repeated lookup instructions stay available to assistive technology without extra grid rows. */
 .admission-wizard :is(#countryHint, #locationHint, #barangayHint[data-state="ready"]) {
@@ -2588,4 +2588,5 @@ body.dtc-dark .admission-wizard .location-suggestions [role="option"]:hover, bod
 @media (min-width: 768px) {
     .admission-wizard .wiz-address-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .admission-wizard .wiz-address-section > .wiz-field:has(#country) { grid-column: 1 / -1; }
+    .admission-wizard .wiz-address-section > .wiz-field:has(#postal_code) { grid-column: 1 / -1; }
 }

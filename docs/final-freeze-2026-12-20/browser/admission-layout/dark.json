@@ -1,0 +1,65 @@
+[
+  {
+    "step": 1,
+    "width": 1366,
+    "height": 660,
+    "navBottom": 463,
+    "fits": true,
+    "overflow": false,
+    "schoolYearBackgroundRepeat": null
+  },
+  {
+    "step": 2,
+    "width": 1366,
+    "height": 660,
+    "navBottom": 610,
+    "fits": true,
+    "overflow": false,
+    "schoolYearBackgroundRepeat": null
+  },
+  {
+    "step": 3,
+    "width": 1366,
+    "height": 660,
+    "navBottom": 1169,
+    "fits": false,
+    "overflow": false,
+    "schoolYearBackgroundRepeat": null
+  },
+  {
+    "step": 4,
+    "width": 1366,
+    "height": 660,
+    "navBottom": 630,
+    "fits": true,
+    "overflow": false,
+    "schoolYearBackgroundRepeat": "no-repeat"
+  },
+  {
+    "step": 5,
+    "width": 1366,
+    "height": 660,
+    "navBottom": 492,
+    "fits": true,
+    "overflow": false,
+    "schoolYearBackgroundRepeat": null
+  },
+  {
+    "step": 6,
+    "width": 1366,
+    "height": 660,
+    "navBottom": 622,
+    "fits": true,
+    "overflow": false,
+    "schoolYearBackgroundRepeat": null
+  },
+  {
+    "step": 7,
+    "width": 1366,
+    "height": 660,
+    "navBottom": 2489,
+    "fits": false,
+    "overflow": false,
+    "schoolYearBackgroundRepeat": null
+  }
+]

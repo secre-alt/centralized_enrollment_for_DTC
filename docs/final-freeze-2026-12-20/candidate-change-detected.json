@@ -1,0 +1,11 @@
+{
+  "unchanged": false,
+  "files_checked": 974,
+  "changed": [
+    "public/css/application-wizard.css",
+    "public/js/admission-location.js",
+    "public/js/application-wizard.js",
+    "resources/views/public/application/create.blade.php",
+    "tests/browser/admission-layout.cjs"
+  ]
+}

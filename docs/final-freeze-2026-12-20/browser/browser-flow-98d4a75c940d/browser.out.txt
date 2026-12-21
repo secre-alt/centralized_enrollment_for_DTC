@@ -1,0 +1,1 @@
+PASS: full group holds enrollment, blocks cash collection, rejects full section and releases payment only after valid assignment

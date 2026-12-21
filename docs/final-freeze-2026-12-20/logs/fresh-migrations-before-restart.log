@@ -1,0 +1,85 @@
+
+  Dropping all tables .................................................................................. 495.53ms DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table .............................................................................. 41.33ms DONE
+
+   INFO  Running migrations.  
+
+  2014_10_12_000000_create_users_table .................................................................. 60.14ms DONE
+  2014_10_12_100000_create_password_resets_table ........................................................ 15.51ms DONE
+  2019_08_19_000000_create_failed_jobs_table ............................................................ 52.91ms DONE
+  2019_12_14_000001_create_personal_access_tokens_table ................................................. 55.90ms DONE
+  2026_06_18_043815_create_permission_tables ........................................................... 389.71ms DONE
+  2026_06_18_043820_create_programs_table ............................................................... 18.18ms DONE
+  2026_06_18_043830_create_enrollments_table ........................................................... 186.55ms DONE
+  2026_06_18_043838_create_payments_table .............................................................. 251.99ms DONE
+  2026_06_18_043848_create_certificates_table ........................................................... 46.36ms DONE
+  2026_06_18_044711_add_status_to_users_table ........................................................... 81.96ms DONE
+  2026_06_19_013553_create_course_subjects_table ........................................................ 88.21ms DONE
+  2026_06_20_002948_create_notifications_table .......................................................... 16.56ms DONE
+  2026_06_20_003009_create_user_notifications_table ..................................................... 90.15ms DONE
+  2026_06_30_220654_create_appointment_slots_table ...................................................... 19.69ms DONE
+  2026_06_30_221949_create_appointments_table .......................................................... 183.63ms DONE
+  2026_07_06_120153_create_document_requests_table ..................................................... 123.90ms DONE
+  2026_07_30_134301_create_settings_table ............................................................... 40.37ms DONE
+  2026_07_30_134348_create_audit_logs_table ............................................................ 191.09ms DONE
+  2026_08_02_133156_create_backup_logs_table ............................................................ 53.97ms DONE
+  2026_08_08_140000_create_applications_table .......................................................... 154.16ms DONE
+  2026_08_08_140010_create_application_documents_table .................................................. 55.48ms DONE
+  2026_08_10_090000_add_student_information_to_applications_table ............................................ 2s DONE
+  2026_08_16_224500_update_payments_table_add_gcash_fields ................................................... 1s DONE
+  2026_08_19_070000_fix_payments_status_default ......................................................... 13.20ms DONE
+  2026_08_19_211805_make_receipt_no_nullable_on_payments_table ......................................... 123.92ms DONE
+  2026_08_29_000001_add_units_to_course_subjects_table .................................................. 64.50ms DONE
+  2026_08_29_000002_create_class_schedules_table ........................................................ 93.10ms DONE
+  2026_08_29_000003_add_school_year_to_enrollments_table ................................................ 88.88ms DONE
+  2026_08_30_000001_create_student_profiles_table ...................................................... 285.85ms DONE
+  2026_08_30_000002_add_is_irregular_to_enrollments_table ............................................... 82.35ms DONE
+  2026_08_30_000003_create_credited_subjects_table ..................................................... 344.17ms DONE
+  2026_08_31_000001_create_appointment_payments_table .................................................. 184.69ms DONE
+  2026_09_01_000001_add_ay_fields_to_student_profiles_table ............................................ 302.17ms DONE
+  2026_09_08_000001_add_avatar_to_users_table .......................................................... 123.93ms DONE
+  2026_10_13_000001_add_public_confirmation_token_to_applications ...................................... 303.15ms DONE
+  2026_10_18_000001_add_payment_tracking_to_document_requests ................................................ 1s DONE
+  2026_10_18_000002_add_automatic_scheduling_and_office_closures ....................................... 324.78ms DONE
+  2026_10_19_000001_add_rejection_reason_to_payments_table .............................................. 62.20ms DONE
+  2026_10_19_000002_add_education_background_to_applications ........................................... 940.02ms DONE
+  2026_10_19_000003_add_admission_acknowledgment_and_name_address_fields ............................... 343.47ms DONE
+  2026_10_20_000001_add_psgc_codes_to_applications ..................................................... 180.51ms DONE
+  2026_10_20_000002_create_academic_record_management_tables ........................................... 574.67ms DONE
+  2026_10_20_000003_create_jobs_table ................................................................... 19.07ms DONE
+  2026_10_20_000004_add_cancelled_status_to_document_requests ............................................ 7.15ms DONE
+  2026_10_21_000001_create_document_payment_notification_outbox ......................................... 84.83ms DONE
+  2026_10_21_000002_create_portal_account_invitations_table ............................................ 164.92ms DONE
+  2026_10_21_000003_create_academic_import_batch_profiles_table ........................................ 136.78ms DONE
+  2026_10_22_000001_add_cancelled_application_status .................................................... 22.07ms DONE
+  2026_10_22_000002_create_application_cancellation_requests_table ..................................... 225.26ms DONE
+  2026_10_22_160000_add_account_session_security_to_users .............................................. 258.77ms DONE
+  2026_10_23_030000_add_workflow_email_state_to_user_notifications ..................................... 122.26ms DONE
+  2026_10_24_000001_create_student_welcomes_table ....................................................... 84.60ms DONE
+  2026_10_25_140000_add_email_verification_required_to_users ........................................... 131.26ms DONE
+  2026_10_26_000001_add_bundle_tracking_to_appointment_payments ........................................ 105.90ms DONE
+  2026_11_06_000001_add_preferred_language_to_users .................................................... 106.01ms DONE
+  2026_11_07_000001_add_refund_tracking_to_payments_table .............................................. 315.36ms DONE
+  2026_11_11_000001_create_enrollment_subject_replacement_workflow ........................................... 1s DONE
+  2026_11_11_000002_add_baseline_load_classification_to_replacement_requests ............................ 52.77ms DONE
+  2026_11_17_000001_create_timetable_drafts ............................................................ 224.27ms DONE
+  2026_11_18_000001_add_section_assignment_hold_to_enrollments .......................................... 40.53ms DONE
+  2026_11_19_000001_preserve_payment_collection_timestamp ................................................ 5.47ms DONE
+  2026_11_21_000001_preserve_document_payment_origin .................................................... 80.33ms DONE
+  2026_11_21_000002_create_document_payment_proofs_table ............................................... 167.23ms DONE
+  2026_11_23_000001_add_appointment_lifecycle_relationships ............................................ 601.13ms DONE
+  2026_11_24_000001_add_appointment_lifecycle_integrity ................................................ 417.91ms DONE
+  2026_11_25_000001_add_document_workflow_integrity .................................................... 218.77ms DONE
+  2026_11_25_000002_add_document_assessment ............................................................ 462.77ms DONE
+  2026_11_28_000001_create_application_email_changes_table ............................................. 106.19ms DONE
+  2026_11_28_000001_create_appointment_services_and_consultation_lifecycle ............................. 740.54ms DONE
+  2026_11_28_000002_add_duplicate_review_fields_to_applications ........................................ 183.82ms DONE
+  2026_12_04_000001_add_enrollment_cohort_tracking ..................................................... 277.14ms DONE
+  2026_12_07_000001_create_admission_examination_workflow .............................................. 905.97ms DONE
+  2026_12_14_000001_add_admission_delivery_retry_schedule ............................................... 51.91ms DONE
+  2026_12_17_000001_allow_pending_payment_collection_timestamp .......................................... 34.45ms DONE
+  2026_12_19_000001_add_sitio_to_applications_table ..................................................... 65.22ms DONE
+

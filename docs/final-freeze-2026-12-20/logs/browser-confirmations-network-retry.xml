@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="137.437584">
+    <testsuite name="Tests\Browser\AdmissionEnrollmentBrowserTest::test_real_browser_admission_and_enrollment_journeys" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="137.437584">
+      <testcase name="test_real_browser_admission_and_enrollment_journeys with data set &quot;confirmations&quot;" file="C:\Users\JEREMY\centralized_enrollment_for_DTC\tests\browser\AdmissionEnrollmentBrowserTest.php" line="29" class="Tests\Browser\AdmissionEnrollmentBrowserTest" classname="Tests.Browser.AdmissionEnrollmentBrowserTest" assertions="13" time="137.437584"/>
+    </testsuite>
+  </testsuite>
+</testsuites>
