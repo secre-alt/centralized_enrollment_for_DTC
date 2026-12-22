@@ -1,0 +1,34 @@
+{
+  "original": "C:\\Users\\JEREMY\\Downloads\\DTC_EMS_Chapter_4 (2).docx",
+  "output": "deliverables\\chapter4-light-mode\\DTC_EMS_Chapter_4_Light_Mode.docx",
+  "capture_directory": "storage\\framework\\testing\\browser-flow-852ccbf9eeab",
+  "figures_replaced": [
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12"
+  ],
+  "replacements": {
+    "5": "registrar-_registrar_enrollments-light-1366.png",
+    "6": "student-_portal_enrollment-light-1366.png",
+    "7": "cashier-_cashier_payments-light-1366.png",
+    "8": "alumni-_portal_documents_create-light-1366.png",
+    "9": "cashier-_cashier_document-payments-light-1366.png",
+    "10": "registrar-_registrar_documents-light-1366.png",
+    "11": "registrar-_registrar_appointments_slots-light-1366.png",
+    "12": "student-_portal_transactions-light-1366.png"
+  },
+  "unchanged": "All non-replaced DOCX members are byte-identical. Text and captions are unchanged. Figure 4.8 width is reduced proportionally to fit its original height; all other image positions and dimensions are unchanged.",
+  "checks": [
+    "ZIP integrity",
+    "Exact replacement image bytes",
+    "Seven images retain identical pixel dimensions; the taller eighth is scaled proportionally within its original space",
+    "Only eight media entries and the two width attributes for Figure 4.8 changed"
+  ],
+  "capture_note": "Fresh authenticated light-mode captures with synthetic accounts in isolated dtc_testing. Displayed test names and capture dates may differ from the previous screenshots.",
+  "not_checked": "Full document pagination in Microsoft Word; live production acceptance; application regression suite."
+}
