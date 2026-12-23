@@ -16,9 +16,10 @@ require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
 $kernel->bootstrap();
-if (Illuminate\Support\Facades\DB::selectOne('SELECT DATABASE() AS name')->name !== 'dtc_testing') {
+if (config('mail.default') !== 'array' || config('mail.mailers.array.transport') !== 'array'
+    || Illuminate\Support\Facades\DB::selectOne('SELECT DATABASE() AS name')->name !== 'dtc_testing') {
     http_response_code(503);
-    exit('Unsafe browser database configuration.');
+    exit('Unsafe browser database or mail configuration.');
 }
 // Exercise real HTTP security middleware only after confirming database isolation.
 $app->detectEnvironment(fn () => 'production');

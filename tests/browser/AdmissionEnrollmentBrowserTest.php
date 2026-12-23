@@ -22,7 +22,7 @@ class AdmissionEnrollmentBrowserTest extends TestCase
     {
         return ['admission' => ['admission'], 'hold' => ['hold'], 'full-subject' => ['full-subject'], 'gcash' => ['gcash'],
             'replacement' => ['replacement'], 'refund' => ['refund'], 'roles' => ['roles'], 'layout' => ['layout'],
-            'confirmations' => ['confirmations']];
+            'confirmations' => ['confirmations'], 'playwright' => ['playwright']];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('journeys')]
@@ -30,6 +30,8 @@ class AdmissionEnrollmentBrowserTest extends TestCase
     {
         $this->assertTrue(app()->environment('testing'));
         $this->assertFalse(app()->configurationIsCached(), 'Clear cached configuration before browser testing.');
+        $this->assertSame('array', config('mail.default'));
+        $this->assertFileDoesNotExist(storage_path('framework/testing/playwright-session.json'), 'Close the agent session first.');
         $this->assertSame('dtc_testing', DB::selectOne('SELECT DATABASE() AS name')->name);
         $this->artisan('migrate:fresh')->assertExitCode(0);
         $this->beforeApplicationDestroyed(function () {
@@ -52,7 +54,13 @@ class AdmissionEnrollmentBrowserTest extends TestCase
             'semester' => 1, 'capacity' => 1, 'is_active' => true, 'requires_irregular' => false,
             'day_pattern' => 'MWF', 'time_start' => '08:00', 'time_end' => '09:00', 'room' => '1T']);
         $paymentBefore = null;
-        if (in_array($journey, ['roles', 'confirmations'], true)) {
+        if ($journey === 'playwright') {
+            Setting::set('document_fee_tor', '12.25');
+            $this->seed(\Database\Seeders\EntranceExaminationPermissionSeeder::class);
+            $this->makeUserWithRole('student', ['email' => 'locked@example.test',
+                'password' => Hash::make($password), 'status' => 'locked']);
+        }
+        if (in_array($journey, ['roles', 'confirmations', 'playwright'], true)) {
             foreach (['admin', 'alumni', 'new_applicant'] as $role) {
                 $account = $this->makeUserWithRole($role, ['email' => 'browser-'.$role.'@example.test',
                     'password' => Hash::make($password), 'status' => 'active']);
@@ -124,6 +132,21 @@ class AdmissionEnrollmentBrowserTest extends TestCase
         $this->assertIsResource($process);
         fclose($pipes[0]);
         try {
+            if ($journey === 'playwright' && getenv('DTC_AGENT_SESSION') === '1') {
+                $session = storage_path('framework/testing/playwright-session.json');
+                $handle = fopen($session, 'x');
+                $this->assertIsResource($handle);
+                try {
+                    fwrite($handle, json_encode(['pid' => getmypid(), 'baseURL' => $baseUrl, 'password' => $password], JSON_THROW_ON_ERROR));
+                    fclose($handle);
+                    fwrite(STDOUT, "Disposable Playwright session ready. Press Enter to stop.\n");
+                    fgets(STDIN);
+                } finally {
+                    unlink($session);
+                }
+
+                return;
+            }
             $script = match ($journey) {
                 'admission' => 'admission-enrollment.cjs',
                 'roles' => 'role-pages.cjs',
@@ -131,11 +154,14 @@ class AdmissionEnrollmentBrowserTest extends TestCase
                 'confirmations' => 'confirmation-role-pages.cjs',
                 default => 'enrollment-journeys.cjs',
             };
-            $browser = proc_open(['node', base_path('tests/browser/'.$script)],
+            $command = $journey === 'playwright'
+                ? ['node', base_path('node_modules/playwright/cli.js'), 'test']
+                : ['node', base_path('tests/browser/'.$script)];
+            $browser = proc_open($command,
                 [0 => ['pipe', 'r'], 1 => ['file', $directory.'/browser.out', 'w'], 2 => ['file', $directory.'/browser.err', 'w']], $browserPipes, base_path(), $environment);
             $this->assertIsResource($browser);
             fclose($browserPipes[0]);
-            $deadline = microtime(true) + 330;
+            $deadline = microtime(true) + ($journey === 'playwright' ? 3600 : 330);
             do {
                 $status = proc_get_status($browser);
                 if (! $status['running']) {
@@ -157,7 +183,7 @@ class AdmissionEnrollmentBrowserTest extends TestCase
 
                 return;
             }
-            if (in_array($journey, ['roles', 'layout'], true)) {
+            if (in_array($journey, ['roles', 'layout', 'playwright'], true)) {
                 return;
             }
             $email = $journey === 'admission' ? 'browser-applicant@example.test' : 'browser-student@example.test';

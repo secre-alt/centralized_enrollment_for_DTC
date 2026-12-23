@@ -1,6 +1,8 @@
 {
     "private": true,
     "scripts": {
+        "qa:e2e": "php tests/e2e/locked.php e2e",
+        "qa:all": "php tests/e2e/locked.php all",
         "dev": "vite",
         "build": "vite build"
     },

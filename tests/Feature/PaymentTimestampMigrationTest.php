@@ -28,10 +28,12 @@ class PaymentTimestampMigrationTest extends TestCase
         $migration->up();
 
         $this->assertSame($before, $payment->fresh()->getRawOriginal());
-        $column = DB::selectOne("SELECT IS_NULLABLE AS nullable_flag, COLUMN_DEFAULT AS default_value, EXTRA AS extra FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'payments' AND COLUMN_NAME = 'paid_at'");
-        $this->assertSame('YES', $column->nullable_flag);
-        $this->assertNull($column->default_value);
-        $this->assertStringNotContainsString('on update', strtolower($column->extra));
+        // MariaDB reports SQL NULL as the string "NULL" in information_schema.COLUMNS.
+        $column = DB::selectOne("SHOW COLUMNS FROM payments WHERE Field = 'paid_at'");
+        $this->assertSame('timestamp', $column->Type);
+        $this->assertSame('YES', $column->Null);
+        $this->assertNull($column->Default);
+        $this->assertStringNotContainsString('on update', strtolower($column->Extra));
         $pending = Payment::factory()->gcashPending()->create();
         $this->assertNull($pending->fresh()->paid_at);
         $payment->update(['refund_status' => 'pending']);
